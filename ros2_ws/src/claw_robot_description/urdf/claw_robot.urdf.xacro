@@ -14,8 +14,16 @@
   <material name="alu"><color rgba="0.65 0.68 0.72 1"/></material>
   <material name="rubber"><color rgba="0.12 0.12 0.12 1"/></material>
 
-  <!-- Macro link chuan: visual/collision = -(frame); inertial = COM - frame -->
-  <xacro:macro name="part" params="name file vox voy voz imx imy imz mass ixx iyy izz mat">
+  <!-- Macro link chuan: visual/collision = -(frame); inertial = COM - frame.
+
+       collision:=false  -> chi co visual (khong va cham)
+       col_dz            -> nang RIENG khoi collision len theo Z, giu nguyen visual
+
+       Vi sao can col_dz: mesh placeholder hien tai co day chassis trung mat dat
+       (z = 0.000, bang day banh), nen robot bi keo le tren mat dat va banh quay
+       truot. Nang collision chassis len 30 mm tao khoang sang gam nhu robot that.
+       Khi co mesh that tu VibeCAD thi bo tham so nay. -->
+  <xacro:macro name="part" params="name file vox voy voz imx imy imz mass ixx iyy izz mat collision:=true col_dz:=0">
     <link name="${name}">
       <inertial>
         <origin xyz="${imx} ${imy} ${imz}" rpy="0 0 0"/>
@@ -27,10 +35,12 @@
         <geometry><mesh filename="${mesh_dir_uri}/${file}"/></geometry>
         <material name="${mat}"/>
       </visual>
-      <collision>
-        <origin xyz="${vox} ${voy} ${voz}" rpy="0 0 0"/>
-        <geometry><mesh filename="${mesh_dir_uri}/${file}"/></geometry>
-      </collision>
+      <xacro:if value="${collision}">
+        <collision>
+          <origin xyz="${vox} ${voy} ${float(voz) + float(col_dz)}" rpy="0 0 0"/>
+          <geometry><mesh filename="${mesh_dir_uri}/${file}"/></geometry>
+        </collision>
+      </xacro:if>
     </link>
   </xacro:macro>
 
@@ -73,11 +83,14 @@
   <xacro:j_fixed name="base_footprint_to_chassis" parent="base_footprint" child="chassis"
                  x="0" y="0" z="0.018"/>
 
-  <!-- 1. Khung & thanh truot -->
+  <!-- 1. Khung & thanh truot.
+       Chassis nang collision len 30 mm (col_dz): mesh placeholder co day khung
+       ngang mat dat, de nguyen thi robot keo le va banh khong bam. -->
   <xacro:part name="chassis" file="chassis.stl"
               vox="0" voy="0" voz="0"
               imx="0.005172" imy="0.000000" imz="0.054436"
-              mass="15.393716" ixx="0.474640" iyy="0.833826" izz="1.282810" mat="steel"/>
+              mass="15.393716" ixx="0.474640" iyy="0.833826" izz="1.282810" mat="steel"
+              col_dz="0.030"/>
 
   <xacro:part name="slider_rail" file="slider_rail.stl"
               vox="0" voy="0" voz="0"
@@ -85,15 +98,22 @@
               mass="1.836900" ixx="0.041420" iyy="0.011611" izz="0.052971" mat="steel"/>
   <xacro:j_fixed name="slider_rail_mount" parent="chassis" child="slider_rail" x="0" y="0" z="0"/>
 
-  <!-- 2. Xich, nhong, con lan dan huong va 6 banh (front/mid/rear x trai/phai) -->
+  <!-- 2. Xich, nhong, con lan dan huong va 6 banh (front/mid/rear x trai/phai).
+       XICH KHONG CO COLLISION (collision="false"):
+       do tu mesh, xich thap hon banh 18 mm (xich z = -0.018, banh z = 0.000).
+       Neu de collision, robot se dung tren 2 dai xich cao su, banh quay trong
+       khong va robot KHONG DI CHUYEN duoc. Bo collision xich -> robot lan tren
+       6 banh, dung vat ly cua he truyen banh; xich chi con la visual. -->
   <xacro:part name="track_left" file="track_left.stl"
               vox="0" voy="0" voz="0"
               imx="-0.014592" imy="0.335000" imz="0.076682"
-              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"/>
+              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"
+              collision="false"/>
   <xacro:part name="track_right" file="track_right.stl"
               vox="0" voy="0" voz="0"
               imx="-0.014592" imy="-0.335000" imz="0.076682"
-              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"/>
+              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"
+              collision="false"/>
   <xacro:j_fixed name="track_left_mount"  parent="chassis" child="track_left"  x="0" y="0" z="0"/>
   <xacro:j_fixed name="track_right_mount" parent="chassis" child="track_right" x="0" y="0" z="0"/>
 
@@ -161,11 +181,15 @@
   <xacro:j_cont name="wheel_rear_right_spin"  parent="chassis" child="wheel_rear_right"
                 x="-0.200" y="-0.335" z="0.075" ax="0" ay="1" az="0"/>
 
-  <!-- 3. Cum cat chinh (carriage truot +-0.110 m tren truc Y tai (-0.065, 0, 0.003)) -->
+  <!-- 3. Cum cat chinh (carriage truot +-0.110 m tren truc Y tai (-0.065, 0, 0.003)).
+       Ca cum cat chi co VISUAL (collision="false"): day cum cat trong mesh
+       placeholder thap hon day banh 16-19 mm, de collision thi robot dung tren
+       cum cat va banh quay truot. Khi co mesh that tu VibeCAD thi bat lai. -->
   <xacro:part name="carriage" file="carriage.stl"
               vox="0.065000" voy="0.000000" voz="-0.003000"
               imx="0.064640" imy="0.000000" imz="0.023844"
-              mass="2.643750" ixx="0.013427" iyy="0.022590" izz="0.030491" mat="alu"/>
+              mass="2.643750" ixx="0.013427" iyy="0.022590" izz="0.030491" mat="alu"
+              collision="false"/>
   <xacro:j_prism name="carriage_slide" parent="chassis" child="carriage"
                  x="-0.065" y="0" z="0.003" ax="0" ay="1" az="0"
                  lower="-0.110" upper="0.110"/>
@@ -182,10 +206,8 @@
       <geometry><mesh filename="${mesh_dir_uri}/blade.stl"/></geometry>
       <material name="steel"/>
     </visual>
-    <collision>
-      <origin xyz="0.000000 0.000000 0.008000" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.12" length="0.02"/></geometry>
-    </collision>
+    <!-- Khong co collision: luoi cat nam ngang mat dat (z ~ 0.001) va chi la
+         visual. Xem ghi chu o cum cat (carriage). -->
   </link>
   <xacro:j_cont name="blade_spin" parent="carriage" child="blade"
                 x="0" y="0" z="0" ax="0" ay="0" az="1"/>
@@ -203,20 +225,24 @@
   <xacro:part name="trimmer_rotor_left" file="trimmer_rotor_left.stl"
               vox="-0.405000" voy="-0.415000" voz="-0.195000"
               imx="0.000000" imy="0.000000" imz="-0.175263"
-              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"/>
+              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"
+              collision="false"/>
   <xacro:part name="trimmer_rotor_right" file="trimmer_rotor_right.stl"
               vox="-0.405000" voy="0.415000" voz="-0.195000"
               imx="0.000000" imy="0.000000" imz="-0.175263"
-              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"/>
+              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"
+              collision="false"/>
 
   <xacro:part name="trimmer_static_left" file="trimmer_static_left.stl"
               vox="-0.405000" voy="-0.415000" voz="-0.195000"
               imx="0.011812" imy="0.034453" imz="-0.071186"
-              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"/>
+              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"
+              collision="false"/>
   <xacro:part name="trimmer_static_right" file="trimmer_static_right.stl"
               vox="-0.405000" voy="0.415000" voz="-0.195000"
               imx="0.011812" imy="-0.034453" imz="-0.071186"
-              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"/>
+              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"
+              collision="false"/>
 
   <xacro:j_rev name="trimmer_arm_left_hinge" parent="chassis" child="trimmer_arm_left"
                x="0.330" y="0.260" z="0.100" ax="0" ay="0" az="1"
@@ -238,5 +264,116 @@
   <gazebo reference="track_left"><mu1>1.1</mu1><mu2>1.1</mu2><kp>1e6</kp><kd>1e3</kd></gazebo>
   <gazebo reference="track_right"><mu1>1.1</mu1><mu2>1.1</mu2><kp>1e6</kp><kd>1e3</kd></gazebo>
   <gazebo reference="chassis"><selfCollide>false</selfCollide></gazebo>
+
+  <!-- =====================================================================
+       6. Plugin dieu khien (gz-sim, Gazebo Harmonic)
+
+       Khong co cac plugin nay thi /cmd_vel va cac topic cmd_* KHONG co tac dung:
+       URDF chi mo ta hinh hoc + khop, khong mo ta dong co.
+
+       Thong so lay tu mesh do duoc:
+         ban kinh banh      = 0.075 m   (banh cao 0.150)
+         khoang cach banh   = 0.670 m   (tam banh y = +-0.335)
+       ===================================================================== -->
+
+  <!-- 6.1 Dan dong vi sai: 3 banh trai + 3 banh phai dung chung mot lenh -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>wheel_front_left_spin</left_joint>
+      <left_joint>wheel_mid_left_spin</left_joint>
+      <left_joint>wheel_rear_left_spin</left_joint>
+      <right_joint>wheel_front_right_spin</right_joint>
+      <right_joint>wheel_mid_right_spin</right_joint>
+      <right_joint>wheel_rear_right_spin</right_joint>
+      <wheel_separation>0.670</wheel_separation>
+      <wheel_radius>0.075</wheel_radius>
+      <max_wheel_torque>25</max_wheel_torque>
+      <max_wheel_acceleration>3.0</max_wheel_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+
+    <!-- 6.2 Trang thai khop -> /joint_states (cho RViz va kiem tra) -->
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <joint_name>carriage_slide</joint_name>
+      <joint_name>blade_spin</joint_name>
+      <joint_name>trimmer_arm_left_hinge</joint_name>
+      <joint_name>trimmer_arm_right_hinge</joint_name>
+      <joint_name>trimmer_rotor_left_spin</joint_name>
+      <joint_name>trimmer_rotor_right_spin</joint_name>
+      <joint_name>wheel_front_left_spin</joint_name>
+      <joint_name>wheel_front_right_spin</joint_name>
+    </plugin>
+
+    <!-- 6.3 Module cat o GIUA: truot ngang (prismatic) + luoi quay -->
+    <plugin filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+      <joint_name>carriage_slide</joint_name>
+      <topic>carriage_slide/cmd_pos</topic>
+      <p_gain>300</p_gain>
+      <i_gain>2</i_gain>
+      <d_gain>30</d_gain>
+      <i_max>20</i_max>
+      <i_min>-20</i_min>
+      <cmd_max>800</cmd_max>
+      <cmd_min>-800</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>blade_spin</joint_name>
+      <topic>blade_spin/cmd_vel</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_velocity>0</initial_velocity>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+
+    <!-- 6.4 Hai module cat o GOC CAY, phia truoc, hai ben: tay xoay + rotor quay -->
+    <plugin filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+      <joint_name>trimmer_arm_left_hinge</joint_name>
+      <topic>trimmer_arm_left/cmd_pos</topic>
+      <p_gain>150</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>12</d_gain>
+      <i_max>10</i_max>
+      <i_min>-10</i_min>
+      <cmd_max>200</cmd_max>
+      <cmd_min>-200</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system"
+            name="gz::sim::systems::JointPositionController">
+      <joint_name>trimmer_arm_right_hinge</joint_name>
+      <topic>trimmer_arm_right/cmd_pos</topic>
+      <p_gain>150</p_gain>
+      <i_gain>1</i_gain>
+      <d_gain>12</d_gain>
+      <i_max>10</i_max>
+      <i_min>-10</i_min>
+      <cmd_max>200</cmd_max>
+      <cmd_min>-200</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>trimmer_rotor_left_spin</joint_name>
+      <topic>trimmer_rotor_left/cmd_vel</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_velocity>0</initial_velocity>
+      <cmd_max>120</cmd_max>
+      <cmd_min>-120</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>trimmer_rotor_right_spin</joint_name>
+      <topic>trimmer_rotor_right/cmd_vel</topic>
+      <use_velocity_commands>true</use_velocity_commands>
+      <initial_velocity>0</initial_velocity>
+      <cmd_max>120</cmd_max>
+      <cmd_min>-120</cmd_min>
+    </plugin>
+  </gazebo>
 
 </robot>

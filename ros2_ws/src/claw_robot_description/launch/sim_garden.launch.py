@@ -1,7 +1,7 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess, SetEnvironmentVariable, TimerAction
+from launch.actions import ExecuteProcess, SetEnvironmentVariable, Shutdown, TimerAction
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
@@ -42,6 +42,10 @@ def generate_launch_description():
     gz_sim = ExecuteProcess(
         cmd=["gz", "sim", "-r", world_file],
         output="screen",
+        # Đóng cửa sổ Gazebo (hoặc Ctrl-C) -> tắt luôn robot_state_publisher và
+        # bridge. Không có cái này, launch sẽ treo lại với 2 node mồ côi giữ
+        # tài nguyên DDS, và lần chạy sau dễ sinh phiên chồng nhau.
+        on_exit=Shutdown(),
     )
 
     robot_state_pub = Node(
@@ -56,7 +60,7 @@ def generate_launch_description():
         executable="create",
         output="screen",
         arguments=[
-            "-world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
+            "--world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
             "-name", "claw_robot",
             "-topic", "robot_description",
             "-x", "0.0",
@@ -77,10 +81,14 @@ def generate_launch_description():
         arguments=[
             "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
             "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
+            "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
+            "/joint_states@sensor_msgs/msg/JointState@gz.msgs.Model",
             "/carriage_slide/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
             "/trimmer_arm_left/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
             "/trimmer_arm_right/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
             "/blade_spin/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
+            "/trimmer_rotor_left/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
+            "/trimmer_rotor_right/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
         ],
     )
 

@@ -54,9 +54,11 @@ Write-Host ""
 Write-Host "Thay đổi:" -ForegroundColor Cyan
 $status | ForEach-Object { Write-Host "  $_" }
 
-# Cảnh báo nếu .FCStd bị stage mà không qua LFS (file > 1 MB sẽ thành blob thường)
-$lfsPattern = git -C $Repo lfs track
-if ($lfsPattern -notmatch 'FCStd') {
+# Cảnh báo nếu .FCStd chưa được track bởi LFS.
+# Lưu ý: `git lfs track` trả về mảng, và nó in pattern ở dạng chữ thường
+# ("*.fcstd") -> phải nối lại và so khớp không phân biệt hoa/thường.
+$lfsText = (git -C $Repo lfs track 2>$null) -join "`n"
+if ($lfsText -notmatch '(?i)fcstd') {
     Write-Host "CẢNH BÁO: *.FCStd chưa được track bởi LFS — kiểm tra .gitattributes" -ForegroundColor Yellow
 }
 

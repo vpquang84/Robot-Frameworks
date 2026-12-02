@@ -56,7 +56,7 @@ gz model -m claw_robot -p 2>&1 | tail -4 | sed 's/^/  /'
 
 echo
 echo "=== 5. Số link (mô hình đủ chưa) ==="
-echo "  $(gz model -m claw_robot -l 2>/dev/null | grep -c '^-') link (URDF có 17 link)"
+echo "  $(gz model -m claw_robot -l 2>/dev/null | grep -c '^-') link sau khi gộp khớp fixed (URDF có 23 link)"
 
 if [ "$fail" -ne 0 ]; then
   echo
@@ -65,3 +65,8 @@ if [ "$fail" -ne 0 ]; then
 fi
 echo
 echo "KẾT LUẬN: OK — Gazebo đang chạy và robot đã trong world."
+echo
+echo "Không thấy robot trong cửa sổ Gazebo? Đó là vấn đề CAMERA, không phải spawn:"
+echo "    bash scripts/focus-robot.sh"
+echo "Trong Entity Tree, claw_robot nằm ở mục bắt đầu bằng 'c' (danh sách xếp"
+echo "theo bảng chữ cái, phía trên các orchard_tree_*)."

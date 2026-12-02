@@ -1,8 +1,15 @@
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess, SetEnvironmentVariable, Shutdown, TimerAction
-from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
+from launch.actions import (
+    DeclareLaunchArgument,
+    ExecuteProcess,
+    SetEnvironmentVariable,
+    Shutdown,
+    TimerAction,
+)
+from launch.conditions import IfCondition
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -92,10 +99,50 @@ def generate_launch_description():
         ],
     )
 
+    # ---------------------------------------------------------------------
+    # Đưa camera Gazebo về phía robot.
+    #
+    # Vì sao cần: Gazebo lưu camera của lần chạy trước vào
+    # ~/.gz/sim/8/gui.config và khôi phục lại lần sau. Sau khi thêm khu vườn,
+    # camera hay còn ở chỗ cũ (ví dụ "-6 0 6") nên robot 0.8 m đứng ở gốc toạ độ
+    # nằm ngoài/che khuất khung hình — người dùng tưởng robot không spawn, dù
+    # log đã báo "Entity creation successful".
+    #
+    # Dùng service /gui/move_to/pose, thử lại nhiều lần vì GUI có thể chưa lên.
+    # Tắt bằng: ros2 launch ... focus_robot:=false
+    # ---------------------------------------------------------------------
+    focus_robot_arg = DeclareLaunchArgument(
+        "focus_robot", default_value="true",
+        description="Đưa camera Gazebo về phía robot sau khi spawn",
+    )
+
+    focus_cmd = (
+        "for i in $(seq 1 12); do "
+        "  out=$(gz service --service /gui/move_to/pose "
+        "        --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean "
+        "        --timeout 3000 "
+        "        --req 'pose: {position: {x: -2.5, y: 0.0, z: 1.0}, orientation: {x: 0.0, y: 0.1305, z: 0.0, w: 0.9914}}' 2>/dev/null); "
+        "  case \"$out\" in *'data: true'*) echo '[focus_robot] camera đã về phía robot'; exit 0;; esac; "
+        "  sleep 2; "
+        "done; "
+        "echo '[focus_robot] không gọi được service camera (GUI chưa lên?) — bỏ qua'"
+    )
+
+    delayed_focus_camera = TimerAction(
+        period=8.0,
+        actions=[ExecuteProcess(
+            cmd=["bash", "-c", focus_cmd],
+            output="screen",
+            condition=IfCondition(LaunchConfiguration("focus_robot")),
+        )],
+    )
+
     return LaunchDescription([
+        focus_robot_arg,
         gz_resource_path,
         gz_sim,
         robot_state_pub,
         delayed_spawn_robot,
         bridge,
+        delayed_focus_camera,
     ])

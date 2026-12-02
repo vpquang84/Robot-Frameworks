@@ -651,6 +651,8 @@ RTF thấp vì WSLg render bằng CPU. Muốn nhanh hơn: chạy server không G
 | `/cmd_vel` gửi mà robot không nhúc nhích | URDF **thiếu plugin** DiffDrive | Thêm `<plugin filename="gz-sim-diff-drive-system">` |
 | Gửi lệnh chạy, odom tăng nhưng thân robot đứng yên | **Bánh trượt / không chạm đất** — part khác thấp hơn bánh | Đo đáy từng mesh, bỏ collision của part thấp hơn hoặc nâng collision liên quan |
 | Robot không hiện trong Gazebo | (1) chạy `gz sim <world>` trực tiếp; (2) còn Gazebo cũ; (3) chưa đủ ~3 s; (4) chưa source install | `bash scripts/check-sim.sh` |
+| **Log báo `Entity creation successful` mà không thấy robot** | **Camera**: Gazebo lưu camera lần trước vào `~/.gz/sim/8/gui.config`. Robot chỉ cao ~0.15 m, nếu camera ngang tầm mắt và không nghiêng thì robot nằm **dưới mép khung hình** (góc nhìn dọc chỉ ±17°). Also: nhiều phiên Gazebo chồng nhau — cửa sổ bạn nhìn thuộc phiên cũ (Entity Tree không có `claw_robot`) | `bash scripts/focus-robot.sh`. Trong Entity Tree, `claw_robot` ở mục bắt đầu bằng `c`, phía **trên** các `orchard_tree_*` |
+| Robot có trong `gz model --list` nhưng Entity Tree không thấy | Tree xếp theo bảng chữ cái và đang cuộn ở giữa danh sách | Cuộn lên đầu, hoặc gõ tên vào ô lọc |
 | Robot spawn vào "world khác" | Nhiều `gz sim` server chạy chồng | `launch-wsl.sh` tự dọn; hoặc `pkill -f "gz sim"` |
 | `Failed to load system plugin … could not find shared library` | Sai `filename` | So với `ls /opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/` |
 | `Failed to load system plugin … library does not contain requested plugin` | Sai `name` (tên class) | Dùng đúng tên class, ví dụ `gz::sim::systems::DiffDrive` |

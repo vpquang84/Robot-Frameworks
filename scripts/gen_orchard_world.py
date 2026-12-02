@@ -33,9 +33,13 @@ WORLDS = os.path.abspath(os.path.join(
     HERE, "..", "ros2_ws", "src", "claw_robot_description", "worlds"))
 
 # =============================================================== light ========
-# Robot chạy dọc lối đi y = 0. Hai hàng gần nhất (y = ±1.5) là mục tiêu của
-# 2 module cắt gốc cây; hai hàng xa hơn (±4.5) chỉ để lối đi kế bên không trống.
-LIGHT_ROW_Y = [-4.5, -1.5, 1.5, 4.5]
+# Robot chạy dọc lối đi y = 0. Hai hàng gần nhất (y = ±2.0) là mục tiêu của
+# 2 module cắt gốc cây; hai hàng xa hơn (±6.0) chỉ để lối đi kế bên không trống.
+#
+# Khoảng cách hàng 4.0 m (lối đi thông thuỷ 4.0 - 2x0.62 = 2.76 m): với 3.0 m
+# lề chỉ còn ±0.44 m, trong khi robot quay tại chỗ trôi ngang 0.2-0.5 m -> hay
+# chạm mô đất khi chuyển luống. Vườn thực tế cũng thường 3.5-4 m.
+LIGHT_ROW_Y = [-6.0, -2.0, 2.0, 6.0]
 LIGHT_TREE_X0, LIGHT_TREE_DX, LIGHT_TREE_N = -10.8, 2.4, 10
 
 # ================================================================ full ========

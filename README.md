@@ -128,10 +128,11 @@ scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
 
 > **Trạng thái mesh (2026-12-02):** 22 file `.stl` trong repo hiện là *placeholder*
 > (hộp/trụ sinh tự động, header `MESH-MESH-…`), không phải hình học thật của VibeCAD.
-> Mắt xích còn thiếu của pipeline là bước **Export STL từ VibeCAD**; sau khi export,
-> chạy `scripts\import-cad.ps1 -MeshesFrom <thư mục export>` để thay thế.
+> Quy trình thay mesh thật (macro xuất hàng loạt + kiểm tra + cập nhật URDF):
+> [docs/VIBECAD-MESH.md](docs/VIBECAD-MESH.md).
 
 Bắt đầu từ đây: [docs/HUONG-DAN.md](docs/HUONG-DAN.md) ·
+Mesh thật từ VibeCAD: [docs/VIBECAD-MESH.md](docs/VIBECAD-MESH.md) ·
 Kiến trúc đồng bộ: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md) ·
 Môi trường mô phỏng (bố cục vườn, cách đổi hàng cây): [docs/WORLD.md](docs/WORLD.md)

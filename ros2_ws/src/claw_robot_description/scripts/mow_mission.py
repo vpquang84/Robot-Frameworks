@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""mow_mission — robot cắt cỏ chạy tuần tự nhiều luống (boustrophedon).
+
+Trình tự cho mỗi luống:
+    RUN      chạy dọc luống, bám tim lối đi, module cắt BẬT
+    HEADLAND chạy thêm một đoạn ra khỏi hàng cây (đầu bờ)
+    TURN     quay 90° sang bên luống kế
+    SHIFT    chạy ngang sang luống kế
+    TURN     quay 90° để hướng theo luống mới
+    (lặp lại, chiều ngược lại — luống 1 đi +X, luống 2 đi -X)
+
+    Module cắt chỉ chạy khi RUN; lúc quay đầu thì tắt và nâng tay cắt lên.
+
+VỀ NGUỒN TOẠ ĐỘ — đây là điểm quan trọng nhất của file này:
+
+    Robot 6 bánh kiểu skid-steer KHÔNG thể tin /odom khi quay: bánh phải trượt
+    ngang nên odom báo quá góc quay thật. Đo trên máy này: quay tại chỗ làm
+    odom báo quá ~27% (turn_slip ≈ 1.27). Dùng odom để điều khiển sẽ lệch dần
+    và cuối cùng robot lao vào gốc cây.
+
+    Vì vậy node ưu tiên dùng GROUND TRUTH lấy từ Gazebo
+    (/world/garden_beds_world/pose/info, bridge sang TFMessage). Khi có nó thì
+    điều khiển chính xác tuyệt đối; chỉ khi không có mới quay về odom + hệ số
+    bù trượt.
+
+Dùng:
+    ros2 run claw_robot_description mow_mission
+    ros2 run claw_robot_description mow_mission --ros-args \
+        -p aisles:="[0.0, 3.0]" -p row_length:=21.0 -p speed:=0.8
+"""
+from __future__ import annotations
+
+import math
+import sys
+import threading
+import time
+from typing import Any
+
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from std_msgs.msg import Float64
+
+
+def wrap(a: float) -> float:
+    while a > math.pi:
+        a -= 2.0 * math.pi
+    while a < -math.pi:
+        a += 2.0 * math.pi
+    return a
+
+
+def yaw_of(q) -> float:
+    return math.atan2(2.0 * (q.w * q.z + q.x * q.y),
+                      1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+
+
+class MowMission(Node):
+    def __init__(self) -> None:
+        super().__init__("mow_mission")
+
+        self.declare_parameter("aisles", [0.0, 3.0])
+        self.declare_parameter("row_length", 21.0)
+        self.declare_parameter("headland", 2.5)
+        self.declare_parameter("speed", 0.8)
+        self.declare_parameter("turn_speed", 0.35)
+        self.declare_parameter("k_yaw", 2.0)
+        self.declare_parameter("k_y", 1.5)
+        self.declare_parameter("yaw_tol", 0.05)
+        self.declare_parameter("y_tol", 0.06)
+        self.declare_parameter("turn_slip", 1.27)
+        self.declare_parameter("blade_vel", 40.0)
+        self.declare_parameter("rotor_vel", 60.0)
+        self.declare_parameter("arm_work", 0.35)
+        self.declare_parameter("timeout", 1800.0)
+        self.declare_parameter("ground_truth_topic",
+                               "/world/garden_beds_world/pose/info")
+
+        gp = self.get_parameter
+        self.aisles = [float(v) for v in gp("aisles").value]
+        self.row_length = float(gp("row_length").value)
+        self.headland = float(gp("headland").value)
+        self.speed = float(gp("speed").value)
+        self.turn_speed = float(gp("turn_speed").value)
+        self.k_yaw = float(gp("k_yaw").value)
+        self.k_y = float(gp("k_y").value)
+        self.yaw_tol = float(gp("yaw_tol").value)
+        self.y_tol = float(gp("y_tol").value)
+        self.turn_slip = float(gp("turn_slip").value)
+        self.blade_vel = float(gp("blade_vel").value)
+        self.rotor_vel = float(gp("rotor_vel").value)
+        self.arm_work = float(gp("arm_work").value)
+        self.timeout = float(gp("timeout").value)
+        gt_topic = str(gp("ground_truth_topic").value)
+
+        # ---- giao tiếp ----
+        self.pub_cmd = self.create_publisher(Twist, "/cmd_vel", 10)
+        self.pub_blade = self.create_publisher(Float64, "/blade_spin/cmd_vel", 10)
+        self.pub_rotor_l = self.create_publisher(Float64, "/trimmer_rotor_left/cmd_vel", 10)
+        self.pub_rotor_r = self.create_publisher(Float64, "/trimmer_rotor_right/cmd_vel", 10)
+        self.pub_arm_l = self.create_publisher(Float64, "/trimmer_arm_left/cmd_pos", 10)
+        self.pub_arm_r = self.create_publisher(Float64, "/trimmer_arm_right/cmd_pos", 10)
+
+        self.create_subscription(Odometry, "/odom", self.on_odom, 10)
+        # Ground truth: đọc thẳng topic gz bằng gz-transport (xem _gt_thread)
+        self._gt = None
+        self._gt_lock = threading.Lock()
+        self._gt_stamp = 0.0
+        self._gt_ok = False
+        threading.Thread(target=self._gt_thread, args=(gt_topic,), daemon=True).start()
+        self.create_timer(0.05, self.loop)
+
+        # ---- odom ----
+        self.odo_x = self.odo_y = self.odo_yaw = None
+        self.odo_yaw_cont = 0.0
+        self.prev_odo_yaw = None
+
+        # ---- ground truth ----
+        self.gt_x = self.gt_y = self.gt_yaw = None
+        self.gt_seen = False
+
+        # ---- trạng thái điều khiển ----
+        self.x = self.y = self.yaw = None      # ước lượng tốt nhất đang dùng
+        self.x0 = self.y0 = self.yaw0 = None
+        self.stages = self.build_stages()
+        self.idx = -1
+        self.stage: dict[str, Any] = {}
+        self.done = False
+        self.exit_code = 0
+        self.mowers_on = False
+        self.t0 = self.get_clock().now().nanoseconds
+        self.last_log = 0
+        self.warned_no_odom = False
+
+        self.get_logger().info(
+            f"mow_mission: {len(self.aisles)} luống tại y={self.aisles}, "
+            f"{self.row_length} m/luống, {self.speed} m/s — "
+            f"nguồn toạ độ: ground truth nếu có, không thì odom"
+        )
+
+    # ==================================================================
+    def build_stages(self) -> list[dict[str, Any]]:
+        st: list[dict[str, Any]] = []
+        for i, y in enumerate(self.aisles):
+            direction = 1 if i % 2 == 0 else -1
+            st.append({"type": "run", "y": y, "dir": direction,
+                       "target_yaw": 0.0 if direction > 0 else math.pi,
+                       "distance": self.row_length, "label": f"luống {i + 1} (y={y:+.1f})"})
+            if i < len(self.aisles) - 1:
+                ny = self.aisles[i + 1]
+                side = 1.0 if ny > y else -1.0
+                st.append({"type": "headland", "distance": self.headland,
+                           "label": "chạy ra đầu bờ"})
+                st.append({"type": "turn", "target_yaw": side * math.pi / 2,
+                           "label": f"quay {'trái' if side > 0 else 'phải'} 90°"})
+                st.append({"type": "shift", "distance": abs(ny - y),
+                           "side": side, "target_yaw": side * math.pi / 2,
+                           "label": f"chạy ngang sang y={ny:+.1f}"})
+                st.append({"type": "turn",
+                           "target_yaw": math.pi if direction > 0 else 0.0,
+                           "label": "quay đầu theo luống kế"})
+                # Quay tại chỗ bằng bánh xích luôn trôi ngang vài chục cm. Nếu
+                # vào luống với sai số đó thì robot chạm mô đất (lề chỉ ~0.88 m).
+                # Bước này căn lại tim luống trước khi chạy.
+                next_dir = -direction
+                st.append({"type": "align", "y": ny,
+                           "target_yaw": 0.0 if next_dir > 0 else math.pi,
+                           "label": f"căn lại tim luống y={ny:+.1f}"})
+        return st
+
+    # ==================================================================
+    def on_odom(self, msg: Odometry) -> None:
+        p = msg.pose.pose.position
+        yaw = yaw_of(msg.pose.pose.orientation)
+        if self.prev_odo_yaw is not None:
+            self.odo_yaw_cont += wrap(yaw - self.prev_odo_yaw)
+        self.prev_odo_yaw = yaw
+        self.odo_x, self.odo_y, self.odo_yaw = p.x, p.y, yaw
+
+    def _gt_thread(self, topic: str) -> None:
+        """Đọc pose THẬT của claw_robot thẳng từ Gazebo bằng gz-transport.
+
+        ros_gz_bridge làm mất tên entity khi map Pose_V -> TFMessage (mọi
+        child_frame_id đều rỗng) nên không dùng bridge được. Ở đây dùng binding
+        Python của gz-transport. Máy không có binding thì node tự về /odom.
+        """
+        try:
+            import gz.transport13 as gz_transport
+            from gz.msgs10.pose_v_pb2 import Pose_V  # type: ignore
+        except Exception as exc:
+            self.get_logger().warn(
+                f"không có gz-transport Python ({exc}) — điều khiển bằng /odom")
+            return
+
+        node = gz_transport.Node()
+
+        def cb(msg) -> None:
+            for p in msg.pose:
+                if p.name == "claw_robot":
+                    with self._gt_lock:
+                        self._gt = (p.position.x, p.position.y,
+                                    p.orientation.x, p.orientation.y,
+                                    p.orientation.z, p.orientation.w)
+                        self._gt_stamp = time.monotonic()
+                    if not self._gt_ok:
+                        self._gt_ok = True
+                        self.get_logger().info(f"ground truth: đọc từ {topic}")
+                    return
+
+        node.subscribe(Pose_V, topic, cb)
+        while rclpy.ok():
+            time.sleep(0.2)
+
+    # ==================================================================
+    def update_pose(self) -> bool:
+        """Chọn nguồn toạ độ tốt nhất. Trả về True nếu đã có."""
+        with self._gt_lock:
+            gt = self._gt
+            fresh = gt is not None and (time.monotonic() - self._gt_stamp) < 1.0
+        if fresh:
+            self.x, self.y = gt[0], gt[1]
+            qx, qy, qz, qw = gt[2], gt[3], gt[4], gt[5]
+            self.yaw = math.atan2(2.0 * (qw * qz + qx * qy),
+                                  1.0 - 2.0 * (qy * qy + qz * qz))
+            self.gt_seen = True
+        elif self.odo_x is not None:
+            self.x, self.y = self.odo_x, self.odo_y
+            # bù trượt quay cho odom (chỉ dùng khi không có ground truth)
+            self.yaw = wrap(self.odo_yaw_cont / self.turn_slip)
+        else:
+            return False
+
+        if self.x0 is None:
+            self.x0, self.y0, self.yaw0 = self.x, self.y, self.yaw
+            self.get_logger().info(
+                f"vị trí đầu: x={self.x:+.2f} y={self.y:+.2f} yaw={self.yaw:+.3f}")
+        return True
+
+    # ==================================================================
+    def mowers(self, on: bool) -> None:
+        if on == self.mowers_on:
+            return
+        self.mowers_on = on
+        b = Float64(); b.data = self.blade_vel if on else 0.0
+        rl = Float64(); rl.data = self.rotor_vel if on else 0.0
+        rr = Float64(); rr.data = -self.rotor_vel if on else 0.0
+        al = Float64(); al.data = self.arm_work if on else 0.0
+        ar = Float64(); ar.data = -self.arm_work if on else 0.0
+        for _ in range(3):
+            self.pub_blade.publish(b)
+            self.pub_rotor_l.publish(rl)
+            self.pub_rotor_r.publish(rr)
+            self.pub_arm_l.publish(al)
+            self.pub_arm_r.publish(ar)
+        self.get_logger().info("module cắt: " + ("BẬT + hạ tay cắt" if on else "TẮT + nâng tay"))
+
+    def enter_stage(self, k: int) -> None:
+        self.idx = k
+        self.stage = self.stages[k]
+        self.stage["_start"] = (self.x, self.y, self.yaw)
+        self.get_logger().info(f"[{k + 1}/{len(self.stages)}] {self.stage['label']}")
+        self.mowers(self.stage["type"] == "run")
+
+    def finish(self, code: int, reason: str) -> None:
+        self.pub_cmd.publish(Twist())
+        self.mowers(False)
+        self.done = True
+        self.exit_code = code
+        self.get_logger().info(f"KẾT THÚC: {reason}")
+
+    def hold(self, y_target: float, yaw_target: float, v: float) -> Twist:
+        err_yaw = wrap(yaw_target - self.yaw)
+        err_y = self.y - y_target
+        omega = self.k_yaw * err_yaw - self.k_y * err_y
+        cmd = Twist()
+        cmd.linear.x = v
+        cmd.angular.z = max(-1.0, min(1.0, omega))
+        return cmd
+
+    # ==================================================================
+    def loop(self) -> None:
+        if self.done:
+            return
+
+        now = self.get_clock().now().nanoseconds
+        if (now - self.t0) / 1e9 > self.timeout:
+            self.finish(1, f"quá thời gian {self.timeout:.0f} s")
+            return
+
+        if not self.update_pose():
+            if (now - self.t0) / 1e9 > 30 and not self.warned_no_odom:
+                self.warned_no_odom = True
+                self.get_logger().error("chưa có toạ độ — mô phỏng chưa chạy?")
+            return
+
+        if self.idx < 0:
+            self.enter_stage(0)
+            return
+
+        st = self.stage
+        typ = st["type"]
+        cmd = Twist()
+
+        if typ == "run":
+            sx = st["_start"][0]
+            travelled = (self.x - sx) * st["dir"]
+            remaining = st["distance"] - travelled
+            if remaining <= 0:
+                self.advance()
+                return
+            v = self.speed if remaining > 1.5 else max(0.15, self.speed * remaining / 1.5)
+            cmd = self.hold(st["y"], st["target_yaw"], v)
+
+        elif typ == "headland":
+            sx, sy = st["_start"][0], st["_start"][1]
+            gone = math.hypot(self.x - sx, self.y - sy)
+            if gone >= st["distance"]:
+                self.advance()
+                return
+            cmd = self.hold(self.y, self.yaw, self.speed * 0.7)
+
+        elif typ == "shift":
+            sy = st["_start"][1]
+            moved = abs(self.y - sy)
+            if moved >= st["distance"] - self.y_tol:
+                self.advance()
+                return
+            remaining = st["distance"] - moved
+            base = self.speed * 0.6
+            v = base if remaining > 0.6 else max(0.12, base * remaining / 0.6)
+            cmd = self.hold(self.y, st["target_yaw"], v)
+
+        elif typ == "align":
+            # Căn lại tim luống: nếu lệch ngang, quay 90°, đi ngang cho hết lệch,
+            # rồi quay lại hướng chạy luống. Xong mới sang stage kế.
+            err_y = self.y - st["y"]
+            if abs(err_y) <= 0.06:
+                err_yaw = wrap(st["target_yaw"] - self.yaw)
+                if abs(err_yaw) <= self.yaw_tol:
+                    self.advance()
+                    return
+                cmd.linear.x = 0.0
+                cmd.angular.z = max(-self.turn_speed,
+                                    min(self.turn_speed, 1.5 * err_yaw))
+            else:
+                # err_y > 0 (đang ở phía +y so với tim) -> phải đi về phía -y
+                want = -1.0 if err_y > 0 else 1.0
+                lat_yaw = want * math.pi / 2
+                err_yaw = wrap(lat_yaw - self.yaw)
+                if abs(err_yaw) > 0.10:
+                    cmd.linear.x = 0.0
+                    cmd.angular.z = max(-self.turn_speed,
+                                        min(self.turn_speed, 1.5 * err_yaw))
+                else:
+                    v = min(0.30, 0.15 + abs(err_y))
+                    cmd = self.hold(self.y, lat_yaw, v)
+
+        elif typ == "turn":
+            err = wrap(st["target_yaw"] - self.yaw)
+            if abs(err) <= self.yaw_tol:
+                self.advance()
+                return
+            cmd.linear.x = 0.0
+            cmd.angular.z = max(-self.turn_speed, min(self.turn_speed, 1.5 * err))
+
+        self.pub_cmd.publish(cmd)
+
+        if now - self.last_log > 2_000_000_000:
+            self.last_log = now
+            self.get_logger().info(
+                f"{typ:8s} x={self.x:+6.2f} y={self.y:+5.2f} yaw={self.yaw:+.2f} "
+                f"v={cmd.linear.x:.2f} omega={cmd.angular.z:+.2f} "
+                f"cắt={'ON' if self.mowers_on else 'off'} "
+                f"[{'GT' if self.gt_seen else 'odom'}]")
+
+    def advance(self) -> None:
+        if self.idx + 1 >= len(self.stages):
+            self.finish(0, f"xong {len(self.aisles)} luống")
+            return
+        self.enter_stage(self.idx + 1)
+
+
+def main(argv=None) -> int:
+    rclpy.init(args=argv)
+    node = MowMission()
+    try:
+        while rclpy.ok() and not node.done:
+            rclpy.spin_once(node, timeout_sec=0.1)
+    except KeyboardInterrupt:
+        node.get_logger().warn("dừng bằng Ctrl-C")
+    finally:
+        node.pub_cmd.publish(Twist())
+        node.mowers(False)
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+    return node.exit_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

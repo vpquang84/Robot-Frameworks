@@ -19,5 +19,11 @@ install(
   DESTINATION lib/${PROJECT_NAME}
   RENAME row_drive
 )
+# Mission nhiều luống (chạy hết luống -> quay đầu -> luống kế), module cắt bật/tắt
+install(
+  PROGRAMS scripts/mow_mission.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME mow_mission
+)
 
 ament_package()

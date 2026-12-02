@@ -34,9 +34,9 @@ Robot có **3 module cắt**:
 ```
                 ← +X (chiều tiến)
 
-   y=+1.5   ○ ○ ○ ○ ○ ○ ○ ○ ○ ○     hàng cây + mô đất  ← module cắt TRƯỚC-PHẢI
+   y=+2.0   ○ ○ ○ ○ ○ ○ ○ ○ ○ ○     hàng cây + mô đất  ← module cắt TRƯỚC-PHẢI
    y=  0    ─────────────────────   lối đi (cỏ)        ← module cắt TRUNG TÂM
-   y=-1.5   ○ ○ ○ ○ ○ ○ ○ ○ ○ ○     hàng cây + mô đất  ← module cắt TRƯỚC-TRÁI
+   y=-2.0   ○ ○ ○ ○ ○ ○ ○ ○ ○ ○     hàng cây + mô đất  ← module cắt TRƯỚC-TRÁI
    y=-4.5   ○ ○ ○ ○ ○ ○ ○ ○ ○ ○
 ```
 
@@ -52,10 +52,10 @@ luống khi chạy.
 
 | Tham số | Giá trị | Ghi chú |
 |---|---|---|
-| Hàng cây | `y = -4.5, -1.5, 1.5, 4.5` | 3.0 m giữa tâm hai hàng |
+| Hàng cây | `y = -6.0, -2.0, 2.0, 6.0` | **4.0 m** giữa tâm hai hàng |
 | Cây mỗi hàng | 10, `x = -10.8 → 10.8` | bước 2.4 m |
 | Mô đất gốc | Ø 1.24 m, cao 0.09 m | bán kính 0.62 m |
-| Khoảng trống lối đi | `3.0 − 2×0.62 ≈ 1.76 m` | robot rộng ~0.85 m |
+| Khoảng trống lối đi | `4.0 − 2×0.62 ≈ 2.76 m` | robot rộng ~0.85 m, lề ±0.95 m |
 | Xuất phát robot | `(0, 0, 0.05)` | giữa hai hàng ±1.5, không đè gốc |
 | Nền | 90 × 60 m, mặt trên `z = 0` | |
 

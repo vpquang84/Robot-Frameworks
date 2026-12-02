@@ -45,212 +45,212 @@
       · Lối đi y = 0: module cắt cỏ TRUNG TÂM của robot làm việc.
       · Hàng y = ±1.5: 2 module cắt TRƯỚC, HAI BÊN làm việc ở gốc cây.
     -->
-    <!-- Hàng y = -4.5 -->
+    <!-- Hàng y = -6 -->
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c0</name>
-      <pose>-10.8 -4.5 0 0 0 0</pose>
+      <pose>-10.8 -6 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c1</name>
-      <pose>-8.4 -4.5 0 0 0 0.42</pose>
+      <pose>-8.4 -6 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c2</name>
-      <pose>-6 -4.5 0 0 0 -0.31</pose>
+      <pose>-6 -6 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c3</name>
-      <pose>-3.6 -4.5 0 0 0 0.18</pose>
+      <pose>-3.6 -6 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c4</name>
-      <pose>-1.2 -4.5 0 0 0 -0.12</pose>
+      <pose>-1.2 -6 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c5</name>
-      <pose>1.2 -4.5 0 0 0 0.55</pose>
+      <pose>1.2 -6 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c6</name>
-      <pose>3.6 -4.5 0 0 0 0</pose>
+      <pose>3.6 -6 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c7</name>
-      <pose>6 -4.5 0 0 0 0.42</pose>
+      <pose>6 -6 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c8</name>
-      <pose>8.4 -4.5 0 0 0 -0.31</pose>
+      <pose>8.4 -6 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c9</name>
-      <pose>10.8 -4.5 0 0 0 0.18</pose>
+      <pose>10.8 -6 0 0 0 0.18</pose>
     </include>
 
-    <!-- Hàng y = -1.5 -->
+    <!-- Hàng y = -2 -->
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c0</name>
-      <pose>-10.8 -1.5 0 0 0 -0.12</pose>
+      <pose>-10.8 -2 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c1</name>
-      <pose>-8.4 -1.5 0 0 0 0.55</pose>
+      <pose>-8.4 -2 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c2</name>
-      <pose>-6 -1.5 0 0 0 0</pose>
+      <pose>-6 -2 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c3</name>
-      <pose>-3.6 -1.5 0 0 0 0.42</pose>
+      <pose>-3.6 -2 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c4</name>
-      <pose>-1.2 -1.5 0 0 0 -0.31</pose>
+      <pose>-1.2 -2 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c5</name>
-      <pose>1.2 -1.5 0 0 0 0.18</pose>
+      <pose>1.2 -2 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c6</name>
-      <pose>3.6 -1.5 0 0 0 -0.12</pose>
+      <pose>3.6 -2 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c7</name>
-      <pose>6 -1.5 0 0 0 0.55</pose>
+      <pose>6 -2 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c8</name>
-      <pose>8.4 -1.5 0 0 0 0</pose>
+      <pose>8.4 -2 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r1_c9</name>
-      <pose>10.8 -1.5 0 0 0 0.42</pose>
+      <pose>10.8 -2 0 0 0 0.42</pose>
     </include>
 
-    <!-- Hàng y = 1.5 -->
+    <!-- Hàng y = 2 -->
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c0</name>
-      <pose>-10.8 1.5 0 0 0 -0.31</pose>
+      <pose>-10.8 2 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c1</name>
-      <pose>-8.4 1.5 0 0 0 0.18</pose>
+      <pose>-8.4 2 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c2</name>
-      <pose>-6 1.5 0 0 0 -0.12</pose>
+      <pose>-6 2 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c3</name>
-      <pose>-3.6 1.5 0 0 0 0.55</pose>
+      <pose>-3.6 2 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c4</name>
-      <pose>-1.2 1.5 0 0 0 0</pose>
+      <pose>-1.2 2 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c5</name>
-      <pose>1.2 1.5 0 0 0 0.42</pose>
+      <pose>1.2 2 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c6</name>
-      <pose>3.6 1.5 0 0 0 -0.31</pose>
+      <pose>3.6 2 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c7</name>
-      <pose>6 1.5 0 0 0 0.18</pose>
+      <pose>6 2 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c8</name>
-      <pose>8.4 1.5 0 0 0 -0.12</pose>
+      <pose>8.4 2 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r2_c9</name>
-      <pose>10.8 1.5 0 0 0 0.55</pose>
+      <pose>10.8 2 0 0 0 0.55</pose>
     </include>
 
-    <!-- Hàng y = 4.5 -->
+    <!-- Hàng y = 6 -->
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c0</name>
-      <pose>-10.8 4.5 0 0 0 0</pose>
+      <pose>-10.8 6 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c1</name>
-      <pose>-8.4 4.5 0 0 0 0.42</pose>
+      <pose>-8.4 6 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c2</name>
-      <pose>-6 4.5 0 0 0 -0.31</pose>
+      <pose>-6 6 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c3</name>
-      <pose>-3.6 4.5 0 0 0 0.18</pose>
+      <pose>-3.6 6 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c4</name>
-      <pose>-1.2 4.5 0 0 0 -0.12</pose>
+      <pose>-1.2 6 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c5</name>
-      <pose>1.2 4.5 0 0 0 0.55</pose>
+      <pose>1.2 6 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c6</name>
-      <pose>3.6 4.5 0 0 0 0</pose>
+      <pose>3.6 6 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c7</name>
-      <pose>6 4.5 0 0 0 0.42</pose>
+      <pose>6 6 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c8</name>
-      <pose>8.4 4.5 0 0 0 -0.31</pose>
+      <pose>8.4 6 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r3_c9</name>
-      <pose>10.8 4.5 0 0 0 0.18</pose>
+      <pose>10.8 6 0 0 0 0.18</pose>
     </include>
 
   </world>

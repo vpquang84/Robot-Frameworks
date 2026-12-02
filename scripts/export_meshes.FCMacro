@@ -1,0 +1,150 @@
+# -*- coding: utf-8 -*-
+"""export_meshes.FCMacro — xuất STL + thông số khối lượng từ VibeCAD/FreeCAD.
+
+CÁCH DÙNG
+    1. Mở file thiết kế trong VibeCAD (FreeCAD-based).
+    2. Macro ▸ Macros… ▸ chọn file này ▸ Execute
+       (hoặc dán vào cửa sổ Python Console rồi Enter)
+    3. Kết quả ghi vào thư mục OUT_DIR:
+         <tên>.stl              — mỗi Body một file, đơn vị MÉT
+         mass_properties.csv    — khối lượng, COM, tensor quán tính
+
+VÌ SAO PHẢI CÓ MACRO NÀY
+    URDF cần, cho TỪNG chi tiết: 1 file STL + khối lượng + COM + tensor quán
+    tính. Làm tay 22 chi tiết rất dễ sai đơn vị (mm vs m) và sai tên. Macro làm
+    đúng quy ước một lần cho tất cả.
+
+QUY ƯỚC XUẤT (quan trọng, URDF đang giả định đúng như vậy)
+    · Đơn vị     : MÉT (FreeCAD nội bộ là mm -> chia 1000)
+    · Gốc toạ độ : GỐC MÔ HÌNH, không phải tâm hình học (dùng global placement)
+    · Không scale/normalize
+    · Tên file   : lấy từ Label của Body, phải trùng danh sách PARTS bên dưới
+"""
+
+import csv
+import os
+
+import FreeCAD
+import Mesh
+import MeshPart
+
+# ---------------------------------------------------------------------------
+# SỬA 3 DÒNG NÀY CHO ĐÚNG VỚI MÁY BẠN
+# ---------------------------------------------------------------------------
+OUT_DIR = os.path.expanduser("~/vibecad_export")   # nơi chứa STL xuất ra
+DENSITY_KG_M3 = 7850.0      # thép; nhôm ~2700; cao su ~1200
+LINEAR_DEFLECTION_MM = 0.25  # mịn hơn = file to hơn; 0.25 mm là đủ để mô phỏng
+
+# Tên các chi tiết phải xuất — phải TRÙNG với file= trong claw_robot.urdf.xacro
+PARTS = [
+    "chassis", "slider_rail", "track_left", "track_right",
+    "sprocket_left", "sprocket_right", "idler_left", "idler_right",
+    "wheel_front_left", "wheel_mid_left", "wheel_rear_left",
+    "wheel_front_right", "wheel_mid_right", "wheel_rear_right",
+    "carriage", "blade",
+    "trimmer_arm_left", "trimmer_arm_right",
+    "trimmer_rotor_left", "trimmer_rotor_right",
+    "trimmer_static_left", "trimmer_static_right",
+]
+
+
+def die(msg):
+    FreeCAD.Console.PrintError(msg + "\n")
+    raise SystemExit(msg)
+
+
+def objects_by_label(doc):
+    """Map Label -> object, ưu tiên Body (PartDesign) rồi Part::Feature."""
+    found = {}
+    for obj in doc.Objects:
+        if not hasattr(obj, "Shape"):
+            continue
+        if not obj.Shape or obj.Shape.isNull():
+            continue
+        found.setdefault(obj.Label.strip(), obj)
+    return found
+
+
+def export_one(obj, path):
+    """Xuất shape ra STL theo MÉT, toạ độ toàn cục (gốc mô hình)."""
+    shape = obj.Shape.copy()
+    shape.transformShape(obj.getGlobalPlacement().toMatrix())
+    mesh = MeshPart.meshFromShape(
+        Shape=shape,
+        LinearDeflection=LINEAR_DEFLECTION_MM,
+        AngularDeflection=0.30,
+        Relative=False,
+    )
+    # FreeCAD nội bộ dùng mm -> STL phải là mét
+    mesh.scale(0.001, 0.001, 0.001)
+    mesh.write(path)
+
+
+def mass_props(obj, density_kg_m3):
+    """Trả về (volume_mm3, mass_kg, com_mm, I_mm5 3x3) trong hệ toàn cục."""
+    shape = obj.Shape.copy()
+    shape.transformShape(obj.getGlobalPlacement().toMatrix())
+    vol_mm3 = shape.Volume
+    com = shape.CenterOfMass
+    m = shape.MatrixOfInertia          # mm^5, mật độ 1
+    # mm^5 -> kg.m^2 : x density[kg/mm^3] x 1e-6 ; density kg/mm^3 = kg/m^3 * 1e-9
+    k = density_kg_m3 * 1e-15
+    mass_kg = vol_mm3 * density_kg_m3 * 1e-9
+    return (vol_mm3, mass_kg, (com.x, com.y, com.z),
+            [[m.A11 * k, m.A12 * k, m.A13 * k],
+             [m.A21 * k, m.A22 * k, m.A23 * k],
+             [m.A31 * k, m.A32 * k, m.A33 * k]])
+
+
+def main():
+    doc = FreeCAD.ActiveDocument
+    if doc is None:
+        die("Không có document nào đang mở.")
+    if not os.path.isdir(OUT_DIR):
+        os.makedirs(OUT_DIR)
+
+    objs = objects_by_label(doc)
+    rows = []
+    missing = []
+    for name in PARTS:
+        obj = objs.get(name)
+        if obj is None:
+            missing.append(name)
+            continue
+        stl = os.path.join(OUT_DIR, name + ".stl")
+        export_one(obj, stl)
+        vol, mass, com, I = mass_props(obj, DENSITY_KG_M3)
+        rows.append({
+            "name": name,
+            "stl": os.path.basename(stl),
+            "volume_mm3": round(vol, 3),
+            "mass_kg": round(mass, 4),
+            "com_x_mm": round(com[0], 3),
+            "com_y_mm": round(com[1], 3),
+            "com_z_mm": round(com[2], 3),
+            "ixx_kgm2": f"{I[0][0]:.6f}",
+            "iyy_kgm2": f"{I[1][1]:.6f}",
+            "izz_kgm2": f"{I[2][2]:.6f}",
+            "ixy_kgm2": f"{I[0][1]:.6f}",
+            "ixz_kgm2": f"{I[0][2]:.6f}",
+            "iyz_kgm2": f"{I[1][2]:.6f}",
+        })
+        FreeCAD.Console.PrintMessage(f"  OK  {name}.stl  ({mass:.3f} kg)\n")
+
+    csv_path = os.path.join(OUT_DIR, "mass_properties.csv")
+    if rows:
+        with open(csv_path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+
+    FreeCAD.Console.PrintMessage(
+        f"\nXuất xong {len(rows)}/{len(PARTS)} chi tiết -> {OUT_DIR}\n"
+        f"CSV: {csv_path}\n")
+    if missing:
+        FreeCAD.Console.PrintWarning(
+            "THIẾU các Label sau (đặt tên Body đúng như danh sách PARTS):\n  "
+            + "\n  ".join(missing) + "\n")
+
+
+main()

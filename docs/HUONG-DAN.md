@@ -239,6 +239,8 @@ source install/setup.bash      # phải source trong ĐÚNG shell đang dùng
 Đây là **phase duy nhất phải làm trên GUI CAD**. Robot chỉ đẹp và đúng vật lý khi
 mesh + khối lượng xuất đúng quy ước.
 
+> Bộ công cụ đầy đủ cho phase này (macro xuất hàng loạt, kiểm tra mesh, cách map
+> CSV sang URDF, prompt mẫu để nhờ AI): [VIBECAD-MESH.md](VIBECAD-MESH.md).
 ### 4.1 Quy ước bắt buộc
 
 | Quy ước | Giá trị | Vì sao |

@@ -68,5 +68,5 @@ echo "KẾT LUẬN: OK — Gazebo đang chạy và robot đã trong world."
 echo
 echo "Không thấy robot trong cửa sổ Gazebo? Đó là vấn đề CAMERA, không phải spawn:"
 echo "    bash scripts/focus-robot.sh"
-echo "Trong Entity Tree, claw_robot nằm ở mục bắt đầu bằng 'c' (danh sách xếp"
-echo "theo bảng chữ cái, phía trên các orchard_tree_*)."
+echo "Trong Entity Tree, claw_robot nằm ở CUỐI danh sách (nó được tạo sau cùng,"
+echo "sau các orchard_tree_*) — cuộn xuống dưới hoặc gõ vào ô lọc."

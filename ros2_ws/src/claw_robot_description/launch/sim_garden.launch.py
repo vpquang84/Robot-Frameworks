@@ -70,8 +70,8 @@ def generate_launch_description():
             "--world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
             "-name", "claw_robot",
             "-topic", "robot_description",
-            "-x", "0.0",
-            "-y", "0.0",
+            "-x", LaunchConfiguration("spawn_x"),
+            "-y", LaunchConfiguration("spawn_y"),
             "-z", "0.05",
         ],
     )
@@ -116,6 +116,15 @@ def generate_launch_description():
         description="Đưa camera Gazebo về phía robot sau khi spawn",
     )
 
+    # Điểm xuất phát của robot. Mặc định (0,0) là giữa luống; đặt spawn_x:=-11.0
+    # để robot đứng ở ĐẦU luống và chạy hết cả hàng cây.
+    spawn_args = [
+        DeclareLaunchArgument("spawn_x", default_value="0.0",
+                              description="Toạ độ X khi spawn (m). -11.0 = đầu luống"),
+        DeclareLaunchArgument("spawn_y", default_value="0.0",
+                              description="Toạ độ Y khi spawn (m). 0 = tim lối đi"),
+    ]
+
     focus_cmd = (
         "for i in $(seq 1 12); do "
         "  out=$(gz service --service /gui/move_to/pose "
@@ -139,6 +148,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         focus_robot_arg,
+        *spawn_args,
         gz_resource_path,
         gz_sim,
         robot_state_pub,

@@ -35,7 +35,7 @@ for i in $(seq 1 5); do
   case "$out" in
     *'data: true'*)
       echo "Camera: ($X, $Y, $Z), nhìn +X, nghiêng xuống ${PITCH_DEG}°."
-      echo "Mẹo: chọn claw_robot trong Entity Tree (mục bắt đầu bằng 'c')"
+      echo "Mẹo: chọn claw_robot trong Entity Tree (nằm CUỐI danh sách)"
       echo "     -> chuột phải -> Follow để camera bám theo robot."
       exit 0 ;;
   esac

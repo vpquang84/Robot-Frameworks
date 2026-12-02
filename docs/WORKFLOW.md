@@ -67,6 +67,26 @@ xacro ~/claw_ws/src/claw_robot_description/urdf/claw_robot.urdf.xacro > /tmp/cla
 check_urdf /tmp/claw_robot.urdf
 ```
 
+### B2b. Cho robot chạy hết một luống
+
+Robot đứng ở **đầu luống** rồi tự chạy bám tim lối đi, camera bám theo:
+
+```bash
+# 1. spawn ở đầu luống (x = -11), có cả hàng cây phía trước
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh spawn_x:=-11.0
+
+# 2. chạy hết luống, camera bám robot
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/demo-row.sh
+#    SPEED=0.4 DISTANCE=8 bash .../demo-row.sh      # ngắn/chậm hơn
+#    bash .../demo-row.sh --no-follow               # không bám camera
+```
+
+Node `row_drive` dùng `/odom` để giữ tim luống (P control trên sai số ngang và
+hướng) — không có nó, robot trôi dần trong lối đi 1.76 m rồi va gốc cây.
+Đo thật: 21 m, lệch ngang 3.8 cm, lệch hướng 0.0025 rad.
+
+Cần xem lại camera bất cứ lúc nào: `bash scripts/focus-robot.sh`.
+
 ### B3. Sửa URDF / world / launch (WSL hoặc Windows — cùng một file)
 
 Sửa trực tiếp trong repo: `ros2_ws/src/claw_robot_description/...`

@@ -80,6 +80,20 @@ cd ~/claw_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch claw_robot_description sim_garden.launch.py
 ```
 
+### Cho robot chạy hết một luống
+
+Robot đứng ở đầu luống rồi tự bám tim lối đi chạy hết cả hàng cây, camera bám theo:
+
+```bash
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh spawn_x:=-11.0
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/demo-row.sh
+```
+
+Đo thật: 21.00 m từ x=−11 tới x=+10, lệch ngang **3.8 cm**, lệch hướng **0.0025 rad**.
+Node `row_drive` dùng `/odom` để giữ tim luống — xem [docs/HUONG-DAN.md](docs/HUONG-DAN.md) mục 8.5.
+
+![Robot chạy giữa luống, camera bám theo](docs/images/robot_row_run.png)
+
 Robot **không hiện** trong Gazebo? Chạy script chẩn đoán — nó nói rõ đang tắc ở đâu:
 
 ```bash
@@ -90,7 +104,7 @@ bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/check-sim.sh
 === 3. Robot có trong world không ===
   CÓ: claw_robot đã spawn.
 === 5. Số link (mô hình đủ chưa) ===
-  17 link (URDF có 17 link)
+  17 link sau khi gộp khớp fixed (URDF có 23 link)
 KẾT LUẬN: OK — Gazebo đang chạy và robot đã trong world.
 ```
 

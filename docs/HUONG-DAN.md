@@ -632,6 +632,54 @@ Kết quả kiểm chứng thật của dự án (đo theo sim time):
 
 RTF thấp vì WSLg render bằng CPU. Muốn nhanh hơn: chạy server không GUI để test logic.
 
+### 8.5 Cho robot chạy hết một luống (demo có camera bám)
+
+Chỉ gửi `/cmd_vel` bằng tay thì robot sẽ trôi dần trong lối đi rộng 1.76 m rồi va
+vào gốc cây, vì không có gì giữ nó ở tim luống. Package có node **`row_drive`**
+điều khiển bám luống bằng chính `/odom`:
+
+```bash
+# 1. Cho robot đứng ở ĐẦU luống (x = -11) để có cả hàng cây phía trước
+bash scripts/launch-wsl.sh spawn_x:=-11.0
+
+# 2. Chạy hết luống, camera bám theo robot
+bash scripts/demo-row.sh
+#    SPEED=0.4 DISTANCE=8 bash scripts/demo-row.sh     # ngắn hơn / chậm hơn
+```
+
+Node làm gì (`ros2_ws/src/claw_robot_description/scripts/row_drive.py`):
+
+```
+odom →  sai số ngang  err_y   = y - target_y
+        sai số hướng  err_yaw = yaw - yaw_ban_đầu
+        omega = -k_yaw·err_yaw - k_y*err_y        (điều khiển P)
+        v     = speed, giảm dần khi còn < slow_zone mét
+        dừng khi đã đi đủ `distance`
+```
+
+Tham số: `speed` (m/s), `distance` (m), `target_y` (m), `k_y`, `k_yaw`,
+`max_omega`, `slow_zone`, `timeout`.
+
+Kết quả đo thật (từ x = −11.0, quãng 21 m, tốc độ 0.8 m/s):
+
+| Chỉ số | Giá trị |
+|---|---|
+| Quãng đường | **21.00 m** (−8.04 → +12.92, cả hàng cây) |
+| Lệch ngang sau 21 m | **3.8 cm** |
+| Lệch hướng sau 21 m | **0.0025 rad** |
+| Thời gian | ~90 s thực (RTF ≈ 0.29) |
+
+Camera bám dùng service của Gazebo (không cần node ROS):
+
+```bash
+gz service --service /gui/follow --reqtype gz.msgs.StringMsg \
+  --reptype gz.msgs.Boolean --req 'data: "claw_robot"'
+gz service --service /gui/follow/offset --reqtype gz.msgs.Vector3d \
+  --reptype gz.msgs.Boolean --req 'x: -3.5, y: 0.0, z: 1.4'
+```
+
+![Robot chạy giữa luống, camera bám theo](images/robot_row_run.png)
+
 ### 8.4 Hạn chế đã biết
 
 - **Quay tại chỗ chậm hơn lệnh 40–70%.** Robot có 6 bánh cố định, muốn quay phải
@@ -651,8 +699,8 @@ RTF thấp vì WSLg render bằng CPU. Muốn nhanh hơn: chạy server không G
 | `/cmd_vel` gửi mà robot không nhúc nhích | URDF **thiếu plugin** DiffDrive | Thêm `<plugin filename="gz-sim-diff-drive-system">` |
 | Gửi lệnh chạy, odom tăng nhưng thân robot đứng yên | **Bánh trượt / không chạm đất** — part khác thấp hơn bánh | Đo đáy từng mesh, bỏ collision của part thấp hơn hoặc nâng collision liên quan |
 | Robot không hiện trong Gazebo | (1) chạy `gz sim <world>` trực tiếp; (2) còn Gazebo cũ; (3) chưa đủ ~3 s; (4) chưa source install | `bash scripts/check-sim.sh` |
-| **Log báo `Entity creation successful` mà không thấy robot** | **Camera**: Gazebo lưu camera lần trước vào `~/.gz/sim/8/gui.config`. Robot chỉ cao ~0.15 m, nếu camera ngang tầm mắt và không nghiêng thì robot nằm **dưới mép khung hình** (góc nhìn dọc chỉ ±17°). Also: nhiều phiên Gazebo chồng nhau — cửa sổ bạn nhìn thuộc phiên cũ (Entity Tree không có `claw_robot`) | `bash scripts/focus-robot.sh`. Trong Entity Tree, `claw_robot` ở mục bắt đầu bằng `c`, phía **trên** các `orchard_tree_*` |
-| Robot có trong `gz model --list` nhưng Entity Tree không thấy | Tree xếp theo bảng chữ cái và đang cuộn ở giữa danh sách | Cuộn lên đầu, hoặc gõ tên vào ô lọc |
+| **Log báo `Entity creation successful` mà không thấy robot** | **Camera**: Gazebo lưu camera lần trước vào `~/.gz/sim/8/gui.config`. Robot chỉ cao ~0.15 m, nếu camera ngang tầm mắt và không nghiêng thì robot nằm **dưới mép khung hình** (góc nhìn dọc chỉ ±17°). Also: nhiều phiên Gazebo chồng nhau — cửa sổ bạn nhìn thuộc phiên cũ (Entity Tree không có `claw_robot`) | `bash scripts/focus-robot.sh`. Trong Entity Tree, `claw_robot` ở **cuối** danh sách (tạo sau cùng) — cuộn xuống hoặc gõ vào ô lọc |
+| Robot có trong `gz model --list` nhưng Entity Tree không thấy | Tree xếp theo **thứ tự tạo**; `claw_robot` được tạo sau cùng nên nằm ở **cuối** danh sách | Cuộn xuống dưới, hoặc gõ tên vào ô lọc |
 | Robot spawn vào "world khác" | Nhiều `gz sim` server chạy chồng | `launch-wsl.sh` tự dọn; hoặc `pkill -f "gz sim"` |
 | `Failed to load system plugin … could not find shared library` | Sai `filename` | So với `ls /opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/` |
 | `Failed to load system plugin … library does not contain requested plugin` | Sai `name` (tên class) | Dùng đúng tên class, ví dụ `gz::sim::systems::DiffDrive` |
@@ -709,6 +757,9 @@ Tài liệu liên quan: [ARCHITECTURE.md](ARCHITECTURE.md) (đồng bộ Windows
 | Nạp môi trường | `source /opt/ros/jazzy/setup.bash && source install/setup.bash` |
 | Kiểm tra URDF | `xacro urdf/claw_robot.urdf.xacro > /tmp/r.urdf && check_urdf /tmp/r.urdf` |
 | Chạy mô phỏng | `ros2 launch claw_robot_description sim_garden.launch.py` |
+| Chạy mô phỏng, robot ở đầu luống | `ros2 launch claw_robot_description sim_garden.launch.py spawn_x:=-11.0` |
+| Chạy hết 1 luống (demo + camera bám) | `bash scripts/demo-row.sh` |
+| Node bám luống (trực tiếp) | `ros2 run claw_robot_description row_drive --ros-args -p speed:=0.8 -p distance:=21.0` |
 | Chẩn đoán phiên chạy | `bash scripts/check-sim.sh` |
 | Xem model trong world | `gz model --list` |
 | Vị trí robot | `gz model -m claw_robot -p` |

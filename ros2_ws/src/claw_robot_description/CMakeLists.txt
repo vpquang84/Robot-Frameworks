@@ -12,4 +12,12 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+# Node Python: chạy bằng `ros2 run claw_robot_description row_drive`
+# RENAME: ros2 run tìm đúng tên file, nên cài thành "row_drive" (không có .py)
+install(
+  PROGRAMS scripts/row_drive.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME row_drive
+)
+
 ament_package()

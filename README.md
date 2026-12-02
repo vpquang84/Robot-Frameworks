@@ -49,9 +49,9 @@ Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết k�
 | `ros2_ws/src/claw_robot_description/` | Package ROS 2 (`package.xml`, `CMakeLists.txt`) | |
 | `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
 | `…/meshes/*.stl` | 22 mesh (1.4 MB) — **hiện là placeholder hộp/trụ**, chưa export từ VibeCAD | git thường |
-| `…/worlds/orchard_beds.sdf` | World Gazebo — **vườn cây ăn trái dựng lại từ video hiện trường** | LF, sinh bởi script |
-| `…/worlds/models/` | 13 model: cây, mô đất, lưới che nắng, cọc, 3 vạt cỏ, dừa, nhà, dải bụi | |
-| `scripts/gen_orchard_world.py` | Sinh world theo tham số bố cục (khoảng cách hàng, số cây…) | |
+| `…/worlds/orchard_beds.sdf` | World **light** (mặc định) — chỉ nền cỏ + hàng cây có mô đất, **41 entity** | sinh bởi script |
+| `…/worlds/models/` | 13 model dùng chung; world light chỉ dùng `orchard_ground` + `orchard_tree` | |
+| `scripts/gen_orchard_world.py` | Sinh world: mặc định light, `--full` cho bản chi tiết để chụp ảnh | |
 | `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
 | `docs/` | Kiến trúc & quy trình | |
 | `scripts/` | Script build / import / sync | |
@@ -90,6 +90,9 @@ scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
 3. **`.FCStd` vào LFS, `.stl` ở git thường** — xem giải thích trong `.gitattributes`.
 4. **Mesh phải export ở đơn vị mét, gốc toạ độ ở gốc mô hình, không normalize** — URDF đang giả định vậy.
 5. **Commit từ Windows** (đã có Git Credential Manager + git-lfs). WSL chưa có `git-lfs`.
+6. **World chỉ giữ thứ robot cần cắt cỏ** — nền cỏ + hàng cây có mô đất gốc.
+   Lưới che nắng / cọc / nền phông chỉ bật khi muốn chụp ảnh đối chiếu (`--full`),
+   vì chúng chiếm 158/199 entity mà không tham gia bài toán cắt cỏ.
 
 > **Trạng thái mesh (2026-12-02):** 22 file `.stl` trong repo hiện là *placeholder*
 > (hộp/trụ sinh tự động, header `MESH-MESH-…`), không phải hình học thật của VibeCAD.

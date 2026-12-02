@@ -1,16 +1,19 @@
 <?xml version="1.0" ?>
 <!--
-  orchard_beds.sdf — KHU VƯỜN THỰC TẾ (dựng lại từ video hiện trường).
+  orchard_beds.sdf — KHU VƯỜN TỐI GIẢN CHO ROBOT CẮT CỎ
 
-  Video hiện trường cho thấy: vườn cây có múi non trồng thành hàng, mỗi gốc
-  có mô đất đắp, toàn bộ lối đi phủ cỏ, phía trên là lưới che nắng xanh căng
-  trên cọc sắt mạ kẽm, rải rác có cọc đánh dấu và vạt đất trơ.
+  Chỉ giữ những gì robot cần: nền cỏ + hàng cây có mô đất ở gốc.
+  
+    · 4 hàng cây, cách nhau 3.0 m, mỗi hàng 10 cây cách 2.4 m
+    · Robot xuất phát tại (0, 0) — lối đi giữa hai hàng y = -1.5 và y = +1.5
+    · Trục +X là hướng robot tiến; hàng cây chạy dọc trục X
+    · Khoảng trống lối đi: 3.0 - 2×0.62 ≈ 1.76 m (robot rộng ~0.85 m)
+  
+    Không có lưới che nắng / cọc / nền phông: chúng không tham gia vào bài
+    toán cắt cỏ và chỉ làm world nặng thêm. Cần bản đầy đủ thì chạy script
+    này kèm tham số 'full'.
 
-  Bố cục (sinh bởi scripts/gen_orchard_world.py):
-    - 6 hàng cây, cách nhau 3.0 m, mỗi hàng 12 cây cách 2.4 m
-    - Robot xuất phát ở (0, 0) — lối đi giữa hai hàng y = -1.5 và y = +1.5
-    - Trục +X là hướng robot tiến; hàng cây chạy dọc trục X
-    - Lưới che nắng ở cao độ 2.4 m phủ nửa vườn phía +X, cọc đỡ né lối đi y = 0
+  Sinh bởi scripts/gen_orchard_world.py — đừng sửa tay, sửa tham số rồi sinh lại.
 -->
 <sdf version="1.9">
   <world name="garden_beds_world">
@@ -37,1022 +40,217 @@
       <pose>0 0 0 0 0 0</pose>
     </include>
 
-    <!-- ================= Vạt cỏ lốm đốm ================= -->
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_0</name>
-      <pose>-15.956 -5.302 0 0 0 2.294</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_1</name>
-      <pose>-17.632 0.177 0 0 0 1.717</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_2</name>
-      <pose>-23.591 -0.722 0 0 0 0.113</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_3</name>
-      <pose>-8.002 -9.769 0 0 0 0.235</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_4</name>
-      <pose>-20.788 -4.654 0 0 0 2.089</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_5</name>
-      <pose>-6.183 -2.459 0 0 0 1.389</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_6</name>
-      <pose>1.523 -2.065 0 0 0 1.205</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_7</name>
-      <pose>8.291 1.955 0 0 0 0.425</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_8</name>
-      <pose>-1.265 -4.237 0 0 0 0.876</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_9</name>
-      <pose>-1.454 12.446 0 0 0 1.344</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_10</name>
-      <pose>-13.464 -11.797 0 0 0 2.688</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_11</name>
-      <pose>-10.729 -1.978 0 0 0 1.202</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_12</name>
-      <pose>14.375 -6.218 0 0 0 0.824</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_13</name>
-      <pose>-16.72 -0.923 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_14</name>
-      <pose>-14.621 -5.381 0 0 0 2.151</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_15</name>
-      <pose>1.724 10.894 0 0 0 2.299</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_16</name>
-      <pose>-18.691 -12.132 0 0 0 1.014</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_17</name>
-      <pose>1.873 -11.996 0 0 0 2.911</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_18</name>
-      <pose>6.181 1.939 0 0 0 0.779</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_19</name>
-      <pose>8.075 -4.812 0 0 0 2.528</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_20</name>
-      <pose>18.096 -2.088 0 0 0 1.422</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_21</name>
-      <pose>1.467 10.288 0 0 0 1.298</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_22</name>
-      <pose>-20.823 3.159 0 0 0 2.781</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_23</name>
-      <pose>8.174 0.23 0 0 0 0.366</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_24</name>
-      <pose>-10.384 -6.607 0 0 0 0.64</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_25</name>
-      <pose>-20.565 -12.693 0 0 0 1.38</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_26</name>
-      <pose>-22.816 -7.573 0 0 0 2.48</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_27</name>
-      <pose>-4.362 -2.074 0 0 0 0.982</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_28</name>
-      <pose>-5.087 10.545 0 0 0 0.023</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_29</name>
-      <pose>14.476 3.187 0 0 0 2.296</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_30</name>
-      <pose>-21.995 13.299 0 0 0 2.647</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_31</name>
-      <pose>-22.722 3.797 0 0 0 1.272</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_32</name>
-      <pose>10.471 -11.814 0 0 0 1.273</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_33</name>
-      <pose>10.022 10.004 0 0 0 1.92</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_34</name>
-      <pose>-3.507 4.154 0 0 0 1.407</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_35</name>
-      <pose>-23.699 7.3 0 0 0 2.921</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_36</name>
-      <pose>8.911 -10.958 0 0 0 3.06</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_37</name>
-      <pose>5.741 -2.272 0 0 0 2.623</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_38</name>
-      <pose>12.865 1.362 0 0 0 0.497</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_39</name>
-      <pose>17.336 -8.186 0 0 0 0.804</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_40</name>
-      <pose>-19.666 -12.353 0 0 0 2.788</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_41</name>
-      <pose>14.929 13.975 0 0 0 0.384</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_42</name>
-      <pose>-7.508 11.767 0 0 0 2.514</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_43</name>
-      <pose>-18.574 -7.06 0 0 0 1.935</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_44</name>
-      <pose>-8.136 9.366 0 0 0 1.612</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_45</name>
-      <pose>-3.938 -0.781 0 0 0 1.291</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_46</name>
-      <pose>14.608 0.11 0 0 0 2.574</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_47</name>
-      <pose>2.11 5.894 0 0 0 2.405</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_48</name>
-      <pose>-6.357 -7.121 0 0 0 2.122</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_49</name>
-      <pose>5.607 -8.932 0 0 0 1.72</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_50</name>
-      <pose>16.404 10.595 0 0 0 0.905</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_51</name>
-      <pose>10.711 -4.754 0 0 0 1.477</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_52</name>
-      <pose>4.783 -7.931 0 0 0 1.395</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_53</name>
-      <pose>8.574 -6.337 0 0 0 0.081</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_54</name>
-      <pose>13.605 -3.719 0 0 0 1.13</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_55</name>
-      <pose>16.479 -11.001 0 0 0 1.987</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_56</name>
-      <pose>20.571 -8.625 0 0 0 0.1</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_57</name>
-      <pose>-0.853 -5.03 0 0 0 1.358</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_58</name>
-      <pose>19.047 -7.148 0 0 0 0.737</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_59</name>
-      <pose>1.422 -7.101 0 0 0 0.627</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_60</name>
-      <pose>3.099 -2.766 0 0 0 0.88</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_61</name>
-      <pose>12.424 -8.035 0 0 0 2.787</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_62</name>
-      <pose>16.001 6.468 0 0 0 2.693</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_63</name>
-      <pose>-20.674 -6.064 0 0 0 2.614</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_64</name>
-      <pose>-5.169 -9.774 0 0 0 2.283</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_65</name>
-      <pose>-14.401 -5.882 0 0 0 2.111</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_66</name>
-      <pose>-3.096 -2.503 0 0 0 0.086</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_67</name>
-      <pose>10.339 -1.657 0 0 0 2.285</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_68</name>
-      <pose>-21.246 1.959 0 0 0 2.416</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_69</name>
-      <pose>-10.923 3.259 0 0 0 1.21</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_70</name>
-      <pose>23.78 -9.9 0 0 0 1.333</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_71</name>
-      <pose>13.243 1.398 0 0 0 2.183</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_72</name>
-      <pose>21.518 7.182 0 0 0 0.163</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_73</name>
-      <pose>-8.142 -11.886 0 0 0 2.07</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_74</name>
-      <pose>13.675 4.626 0 0 0 2.676</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_75</name>
-      <pose>-21.879 -1.231 0 0 0 0.286</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_76</name>
-      <pose>2.273 -1.1 0 0 0 3.061</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dry</uri>
-      <name>grass_patch_dry_77</name>
-      <pose>21.283 7.54 0 0 0 2.352</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_light</uri>
-      <name>grass_patch_light_78</name>
-      <pose>-12.448 13.485 0 0 0 1.87</pose>
-    </include>
-    <include>
-      <uri>model://grass_patch_dark</uri>
-      <name>grass_patch_dark_79</name>
-      <pose>0.475 -13.566 0 0 0 1.106</pose>
-    </include>
-
-    <!-- ================= Vạt đất trơ / bùn trong lối đi ================= -->
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_0</name>
-      <pose>-9 0.55 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_1</name>
-      <pose>-6.2 -0.45 0 0 0 0.5</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_2</name>
-      <pose>-3.1 0.6 0 0 0 1.1</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_3</name>
-      <pose>0.9 -0.62 0 0 0 0.3</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_4</name>
-      <pose>3.8 0.5 0 0 0 2</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_5</name>
-      <pose>6.9 -0.55 0 0 0 0.8</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_6</name>
-      <pose>10.2 0.48 0 0 0 1.6</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_7</name>
-      <pose>-11.8 -0.5 0 0 0 2.4</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_8</name>
-      <pose>1.8 2.9 0 0 0 0.9</pose>
-    </include>
-    <include>
-      <uri>model://soil_patch</uri>
-      <name>soil_patch_9</name>
-      <pose>-4.6 -2.95 0 0 0 1.7</pose>
-    </include>
-
-    <!-- ================= Ụ đất lồi (thử roll/pitch, cao độ cắt) ================= -->
-    <include>
-      <uri>model://dirt_bump</uri>
-      <name>dirt_bump_0</name>
-      <pose>2 0.05 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://dirt_bump</uri>
-      <name>dirt_bump_1</name>
-      <pose>5.6 -0.06 0 0 0 0.7</pose>
-    </include>
-
-    <!-- ================= Hàng cây có múi ================= -->
-    <!-- Hàng y = -7.5 -->
+    <!--
+      Hàng cây có múi: mỗi gốc có mô đất đắp.
+      · Lối đi y = 0: module cắt cỏ TRUNG TÂM của robot làm việc.
+      · Hàng y = ±1.5: 2 module cắt TRƯỚC, HAI BÊN làm việc ở gốc cây.
+    -->
+    <!-- Hàng y = -4.5 -->
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c0</name>
-      <pose>-13.2 -7.5 0 0 0 0</pose>
+      <pose>-10.8 -4.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c1</name>
-      <pose>-10.8 -7.5 0 0 0 0.42</pose>
+      <pose>-8.4 -4.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c2</name>
-      <pose>-8.4 -7.5 0 0 0 -0.31</pose>
+      <pose>-6 -4.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c3</name>
-      <pose>-6 -7.5 0 0 0 0.18</pose>
+      <pose>-3.6 -4.5 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c4</name>
-      <pose>-3.6 -7.5 0 0 0 -0.12</pose>
+      <pose>-1.2 -4.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c5</name>
-      <pose>-1.2 -7.5 0 0 0 0.55</pose>
+      <pose>1.2 -4.5 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c6</name>
-      <pose>1.2 -7.5 0 0 0 0</pose>
+      <pose>3.6 -4.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c7</name>
-      <pose>3.6 -7.5 0 0 0 0.42</pose>
+      <pose>6 -4.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c8</name>
-      <pose>6 -7.5 0 0 0 -0.31</pose>
+      <pose>8.4 -4.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
       <name>orchard_tree_r0_c9</name>
-      <pose>8.4 -7.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r0_c10</name>
-      <pose>10.8 -7.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r0_c11</name>
-      <pose>13.2 -7.5 0 0 0 0.55</pose>
-    </include>
-
-    <!-- Hàng y = -4.5 -->
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c0</name>
-      <pose>-13.2 -4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c1</name>
-      <pose>-10.8 -4.5 0 0 0 0.42</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c2</name>
-      <pose>-8.4 -4.5 0 0 0 -0.31</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c3</name>
-      <pose>-6 -4.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c4</name>
-      <pose>-3.6 -4.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c5</name>
-      <pose>-1.2 -4.5 0 0 0 0.55</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c6</name>
-      <pose>1.2 -4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c7</name>
-      <pose>3.6 -4.5 0 0 0 0.42</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c8</name>
-      <pose>6 -4.5 0 0 0 -0.31</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c9</name>
-      <pose>8.4 -4.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c10</name>
-      <pose>10.8 -4.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r1_c11</name>
-      <pose>13.2 -4.5 0 0 0 0.55</pose>
+      <pose>10.8 -4.5 0 0 0 0.18</pose>
     </include>
 
     <!-- Hàng y = -1.5 -->
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c0</name>
-      <pose>-13.2 -1.5 0 0 0 0</pose>
+      <name>orchard_tree_r1_c0</name>
+      <pose>-10.8 -1.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c1</name>
-      <pose>-10.8 -1.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r1_c1</name>
+      <pose>-8.4 -1.5 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c2</name>
-      <pose>-8.4 -1.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r1_c2</name>
+      <pose>-6 -1.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c3</name>
-      <pose>-6 -1.5 0 0 0 0.18</pose>
+      <name>orchard_tree_r1_c3</name>
+      <pose>-3.6 -1.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c4</name>
-      <pose>-3.6 -1.5 0 0 0 -0.12</pose>
+      <name>orchard_tree_r1_c4</name>
+      <pose>-1.2 -1.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c5</name>
-      <pose>-1.2 -1.5 0 0 0 0.55</pose>
+      <name>orchard_tree_r1_c5</name>
+      <pose>1.2 -1.5 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c6</name>
-      <pose>1.2 -1.5 0 0 0 0</pose>
+      <name>orchard_tree_r1_c6</name>
+      <pose>3.6 -1.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c7</name>
-      <pose>3.6 -1.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r1_c7</name>
+      <pose>6 -1.5 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c8</name>
-      <pose>6 -1.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r1_c8</name>
+      <pose>8.4 -1.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c9</name>
-      <pose>8.4 -1.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c10</name>
-      <pose>10.8 -1.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r2_c11</name>
-      <pose>13.2 -1.5 0 0 0 0.55</pose>
+      <name>orchard_tree_r1_c9</name>
+      <pose>10.8 -1.5 0 0 0 0.42</pose>
     </include>
 
     <!-- Hàng y = 1.5 -->
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c0</name>
-      <pose>-13.2 1.5 0 0 0 0</pose>
+      <name>orchard_tree_r2_c0</name>
+      <pose>-10.8 1.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c1</name>
-      <pose>-10.8 1.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r2_c1</name>
+      <pose>-8.4 1.5 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c2</name>
-      <pose>-8.4 1.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r2_c2</name>
+      <pose>-6 1.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c3</name>
-      <pose>-6 1.5 0 0 0 0.18</pose>
+      <name>orchard_tree_r2_c3</name>
+      <pose>-3.6 1.5 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c4</name>
-      <pose>-3.6 1.5 0 0 0 -0.12</pose>
+      <name>orchard_tree_r2_c4</name>
+      <pose>-1.2 1.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c5</name>
-      <pose>-1.2 1.5 0 0 0 0.55</pose>
+      <name>orchard_tree_r2_c5</name>
+      <pose>1.2 1.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c6</name>
-      <pose>1.2 1.5 0 0 0 0</pose>
+      <name>orchard_tree_r2_c6</name>
+      <pose>3.6 1.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c7</name>
-      <pose>3.6 1.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r2_c7</name>
+      <pose>6 1.5 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c8</name>
-      <pose>6 1.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r2_c8</name>
+      <pose>8.4 1.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c9</name>
-      <pose>8.4 1.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c10</name>
-      <pose>10.8 1.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r3_c11</name>
-      <pose>13.2 1.5 0 0 0 0.55</pose>
+      <name>orchard_tree_r2_c9</name>
+      <pose>10.8 1.5 0 0 0 0.55</pose>
     </include>
 
     <!-- Hàng y = 4.5 -->
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c0</name>
-      <pose>-13.2 4.5 0 0 0 0</pose>
+      <name>orchard_tree_r3_c0</name>
+      <pose>-10.8 4.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c1</name>
-      <pose>-10.8 4.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r3_c1</name>
+      <pose>-8.4 4.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c2</name>
-      <pose>-8.4 4.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r3_c2</name>
+      <pose>-6 4.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c3</name>
-      <pose>-6 4.5 0 0 0 0.18</pose>
+      <name>orchard_tree_r3_c3</name>
+      <pose>-3.6 4.5 0 0 0 0.18</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c4</name>
-      <pose>-3.6 4.5 0 0 0 -0.12</pose>
+      <name>orchard_tree_r3_c4</name>
+      <pose>-1.2 4.5 0 0 0 -0.12</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c5</name>
-      <pose>-1.2 4.5 0 0 0 0.55</pose>
+      <name>orchard_tree_r3_c5</name>
+      <pose>1.2 4.5 0 0 0 0.55</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c6</name>
-      <pose>1.2 4.5 0 0 0 0</pose>
+      <name>orchard_tree_r3_c6</name>
+      <pose>3.6 4.5 0 0 0 0</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c7</name>
-      <pose>3.6 4.5 0 0 0 0.42</pose>
+      <name>orchard_tree_r3_c7</name>
+      <pose>6 4.5 0 0 0 0.42</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c8</name>
-      <pose>6 4.5 0 0 0 -0.31</pose>
+      <name>orchard_tree_r3_c8</name>
+      <pose>8.4 4.5 0 0 0 -0.31</pose>
     </include>
     <include>
       <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c9</name>
-      <pose>8.4 4.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c10</name>
-      <pose>10.8 4.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r4_c11</name>
-      <pose>13.2 4.5 0 0 0 0.55</pose>
-    </include>
-
-    <!-- Hàng y = 7.5 -->
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c0</name>
-      <pose>-13.2 7.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c1</name>
-      <pose>-10.8 7.5 0 0 0 0.42</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c2</name>
-      <pose>-8.4 7.5 0 0 0 -0.31</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c3</name>
-      <pose>-6 7.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c4</name>
-      <pose>-3.6 7.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c5</name>
-      <pose>-1.2 7.5 0 0 0 0.55</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c6</name>
-      <pose>1.2 7.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c7</name>
-      <pose>3.6 7.5 0 0 0 0.42</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c8</name>
-      <pose>6 7.5 0 0 0 -0.31</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c9</name>
-      <pose>8.4 7.5 0 0 0 0.18</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c10</name>
-      <pose>10.8 7.5 0 0 0 -0.12</pose>
-    </include>
-    <include>
-      <uri>model://orchard_tree</uri>
-      <name>orchard_tree_r5_c11</name>
-      <pose>13.2 7.5 0 0 0 0.55</pose>
-    </include>
-
-    <!-- ================= Lưới che nắng + cọc đỡ ================= -->
-    <include>
-      <uri>model://shade_net</uri>
-      <name>shade_net_0</name>
-      <pose>6.5 0 2.4 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_0_0</name>
-      <pose>0 -8.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_0_1</name>
-      <pose>0 -4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_0_2</name>
-      <pose>0 4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_0_3</name>
-      <pose>0 8.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_1_0</name>
-      <pose>6.5 -8.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_1_1</name>
-      <pose>6.5 -4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_1_2</name>
-      <pose>6.5 4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_1_3</name>
-      <pose>6.5 8.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_2_0</name>
-      <pose>13 -8.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_2_1</name>
-      <pose>13 -4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_2_2</name>
-      <pose>13 4.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://net_post</uri>
-      <name>net_post_2_3</name>
-      <pose>13 8.6 0 0 0 0</pose>
-    </include>
-
-    <!-- ================= Cọc đánh dấu ================= -->
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_0</name>
-      <pose>-11.4 1.05 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_1</name>
-      <pose>-7.2 -1.12 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_2</name>
-      <pose>-4 1.1 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_3</name>
-      <pose>-1.6 -1.05 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_4</name>
-      <pose>3 1.08 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_5</name>
-      <pose>6.4 -1.1 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_6</name>
-      <pose>9.2 1.06 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://marker_stake</uri>
-      <name>marker_stake_7</name>
-      <pose>12 -1.08 0 0 0 0</pose>
-    </include>
-
-    <!-- ================= Nền phông: dừa, hàng cây xa, nhà ================= -->
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_0</name>
-      <pose>-6 12.8 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_1</name>
-      <pose>2.2 14.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_2</name>
-      <pose>9.4 12.4 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_3</name>
-      <pose>-15.6 11.8 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_4</name>
-      <pose>16.8 13.2 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://palm_tree</uri>
-      <name>palm_tree_5</name>
-      <pose>-11 -13.4 0 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_0</name>
-      <pose>-22 16 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_1</name>
-      <pose>-9 17.2 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_2</name>
-      <pose>4 17.6 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_3</name>
-      <pose>17 16.4 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_4</name>
-      <pose>-18 -15.5 0 0 0 0</pose>
-    </include>
-    <include>
-      <uri>model://hedge_row</uri>
-      <name>hedge_row_5</name>
-      <pose>8 -16 0 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://farm_house</uri>
-      <name>farm_house</name>
-      <pose>19 13 0 0 0 0.35</pose>
+      <name>orchard_tree_r3_c9</name>
+      <pose>10.8 4.5 0 0 0 0.18</pose>
     </include>
 
   </world>

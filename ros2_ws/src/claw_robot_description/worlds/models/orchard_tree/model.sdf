@@ -43,7 +43,9 @@
         </material>
       </visual>
 
-      <!-- Tán lá: 4 khối cầu dẹt chồng lệch để tán trông có khối, không tròn đều -->
+      <!-- Tán lá: 2 khối cầu dẹt. Cố ý giữ tối thiểu (bản trước có 4 khối +
+           một collision bao) vì với robot cắt cỏ chỉ cần nhận ra cây và mô đất;
+           tán nằm cao 1.1-1.7 m, không tham gia va chạm. -->
       <visual name="canopy_main">
         <pose>0 0 1.14 0 0 0</pose>
         <geometry><ellipsoid><radii>0.56 0.56 0.40</radii></ellipsoid></geometry>
@@ -62,29 +64,6 @@
           <specular>0.05 0.05 0.05 1</specular>
         </material>
       </visual>
-      <visual name="canopy_side_a">
-        <pose>0.26 0.18 1.02 0 0 0</pose>
-        <geometry><ellipsoid><radii>0.33 0.33 0.26</radii></ellipsoid></geometry>
-        <material>
-          <ambient>0.13 0.23 0.08 1</ambient>
-          <diffuse>0.17 0.33 0.11 1</diffuse>
-          <specular>0.05 0.05 0.05 1</specular>
-        </material>
-      </visual>
-      <visual name="canopy_side_b">
-        <pose>-0.24 -0.20 1.06 0 0 0</pose>
-        <geometry><ellipsoid><radii>0.32 0.32 0.25</radii></ellipsoid></geometry>
-        <material>
-          <ambient>0.14 0.25 0.09 1</ambient>
-          <diffuse>0.18 0.35 0.12 1</diffuse>
-        </material>
-      </visual>
-
-      <!-- Va chạm tán: một ellipsoid bao để cây không bị xuyên qua -->
-      <collision name="canopy_collision">
-        <pose>0 0 1.20 0 0 0</pose>
-        <geometry><ellipsoid><radii>0.50 0.50 0.38</radii></ellipsoid></geometry>
-      </collision>
 
     </link>
   </model>

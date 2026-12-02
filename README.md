@@ -5,6 +5,10 @@ Thiết kế khung robot (VibeCAD) → xuất mesh → mô phỏng ROS 2 Jazzy +
 Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết kế CAD và mô hình mô phỏng,
 được dùng đồng thời từ Windows (VibeCAD) và WSL (ROS 2 / Gazebo).
 
+> **Mới bắt đầu?** Đọc [docs/HUONG-DAN.md](docs/HUONG-DAN.md) — hướng dẫn toàn tập
+> 9 phase từ cài môi trường → thiết kế VibeCAD → URDF → Gazebo → điều khiển →
+> gỡ lỗi, viết cho người chưa biết ROS 2/Gazebo.
+
 ---
 
 ## 1. Luồng dữ liệu
@@ -113,6 +117,7 @@ scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
 > Mắt xích còn thiếu của pipeline là bước **Export STL từ VibeCAD**; sau khi export,
 > chạy `scripts\import-cad.ps1 -MeshesFrom <thư mục export>` để thay thế.
 
-Xem chi tiết quyết định kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
+Bắt đầu từ đây: [docs/HUONG-DAN.md](docs/HUONG-DAN.md) ·
+Kiến trúc đồng bộ: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md) ·
 Môi trường mô phỏng (bố cục vườn, cách đổi hàng cây): [docs/WORLD.md](docs/WORLD.md)

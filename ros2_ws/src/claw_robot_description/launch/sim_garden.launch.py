@@ -56,6 +56,7 @@ def generate_launch_description():
         executable="create",
         output="screen",
         arguments=[
+            "-world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
             "-name", "claw_robot",
             "-topic", "robot_description",
             "-x", "0.0",

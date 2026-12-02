@@ -54,7 +54,7 @@ Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết k�
 | `scripts/gen_orchard_world.py` | Sinh world: mặc định light, `--full` cho bản chi tiết để chụp ảnh | |
 | `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
 | `docs/` | Kiến trúc & quy trình | |
-| `scripts/` | Script build / import / sync | |
+| `scripts/` | Script build / import / sync, và `check-sim.sh` để chẩn đoán phiên chạy | |
 
 ## 3. Bắt đầu nhanh
 
@@ -74,6 +74,20 @@ bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh
 # hoặc dùng đúng thói quen cũ (symlink làm cho lệnh này vẫn chạy y như trước)
 cd ~/claw_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch claw_robot_description sim_garden.launch.py
+```
+
+Robot **không hiện** trong Gazebo? Chạy script chẩn đoán — nó nói rõ đang tắc ở đâu:
+
+```bash
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/check-sim.sh
+```
+
+```
+=== 3. Robot có trong world không ===
+  CÓ: claw_robot đã spawn.
+=== 5. Số link (mô hình đủ chưa) ===
+  17 link (URDF có 17 link)
+KẾT LUẬN: OK — Gazebo đang chạy và robot đã trong world.
 ```
 
 Windows (sau khi sửa thiết kế trong VibeCAD):

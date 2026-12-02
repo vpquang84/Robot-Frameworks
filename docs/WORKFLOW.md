@@ -87,6 +87,8 @@ Quy ước message gợi ý: `cad:` / `sim:` / `urdf:` / `docs:` / `chore:`.
 
 | Tình huống | Cách xử lý |
 |---|---|
+| **Robot không hiện trong Gazebo** | Chạy `bash scripts/check-sim.sh` để biết chính xác vướng ở đâu. Bốn nguyên nhân theo thứ tự thường gặp: **(1)** bạn mở world bằng `gz sim <world>` — lệnh đó chỉ dựng cảnh, **không spawn robot**; robot do launch file tạo. **(2)** còn Gazebo cũ đang chạy nên `create` bắn robot vào world khác. **(3)** mới mở chưa đủ ~3 s (node `create` chờ topic `robot_description`). **(4)** chưa `source ~/claw_ws/install/setup.bash` trong đúng shell. |
+| Nhiều phiên Gazebo chồng nhau | `bash scripts/launch-wsl.sh` — script tự dọn `gz sim` / bridge / `robot_state_publisher` cũ trước khi launch. Kiểm tra bằng `pgrep -af "gz sim"`. |
 | Sửa mesh xong, Gazebo vẫn hiện hình cũ | Tắt hẳn `gz sim` (Ctrl-C cả cửa sổ lẫn terminal), launch lại. `--symlink-install` đọc thẳng file trên đĩa nên không cần build lại. |
 | `colcon build` báo không thấy package | Chưa chạy `setup-wsl-link.sh`, hoặc `~/claw_ws/src` rỗng. Kiểm tra `ls -l ~/claw_ws/src`. |
 | `PackageNotFoundError: claw_robot_description` | Chưa `source install/setup.bash` trong **đúng** shell đang chạy `ros2 launch`. |

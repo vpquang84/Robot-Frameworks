@@ -48,7 +48,7 @@ Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết k�
 | `cad/vibecad/archive/` | Các phiên bản thiết kế trước | Git LFS |
 | `ros2_ws/src/claw_robot_description/` | Package ROS 2 (`package.xml`, `CMakeLists.txt`) | |
 | `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
-| `…/meshes/*.stl` | 22 mesh do VibeCAD export (1.4 MB) | git thường |
+| `…/meshes/*.stl` | 22 mesh (1.4 MB) — **hiện là placeholder hộp/trụ**, chưa export từ VibeCAD | git thường |
 | `…/worlds/orchard_beds.sdf` | World Gazebo | LF |
 | `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
 | `docs/` | Kiến trúc & quy trình | |
@@ -88,6 +88,11 @@ scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
 3. **`.FCStd` vào LFS, `.stl` ở git thường** — xem giải thích trong `.gitattributes`.
 4. **Mesh phải export ở đơn vị mét, gốc toạ độ ở gốc mô hình, không normalize** — URDF đang giả định vậy.
 5. **Commit từ Windows** (đã có Git Credential Manager + git-lfs). WSL chưa có `git-lfs`.
+
+> **Trạng thái mesh (2026-12-02):** 22 file `.stl` trong repo hiện là *placeholder*
+> (hộp/trụ sinh tự động, header `MESH-MESH-…`), không phải hình học thật của VibeCAD.
+> Mắt xích còn thiếu của pipeline là bước **Export STL từ VibeCAD**; sau khi export,
+> chạy `scripts\import-cad.ps1 -MeshesFrom <thư mục export>` để thay thế.
 
 Xem chi tiết quyết định kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md)

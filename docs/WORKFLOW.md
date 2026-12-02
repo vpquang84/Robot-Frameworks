@@ -28,6 +28,9 @@ cd D:\DeepSeek-Harness\Robot-Frameworks
 
 ### B1. Sửa thiết kế trong VibeCAD (Windows)
 
+> Hiện 22 mesh trong repo là placeholder (hộp/trụ), chưa phải export từ VibeCAD.
+> Bước dưới đây là bước còn thiếu để mô phỏng đúng hình học thật.
+
 1. Mở `D:\VibeCAD-workspace\...FCStd`, sửa, **Save**.
 2. Export từng part ra STL vào một thư mục, ví dụ `D:\VibeCAD-workspace\export`.
    - Đơn vị **mét**, gốc toạ độ ở gốc mô hình, **không** normalize/scale.

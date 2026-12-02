@@ -18,8 +18,12 @@ WS="${ROBOT_WS:-$HOME/claw_ws}"
 
 mkdir -p "$WS/build" "$WS/install" "$WS/log"
 
+# ROS 2 setup.bash có đọc biến chưa được set (AMENT_TRACE_SETUP_FILES) nên sẽ
+# chết dưới `set -u`. Tắt -u trong lúc source rồi bật lại.
+set +u
 # shellcheck disable=SC1091
 source /opt/ros/jazzy/setup.bash
+set -u
 
 echo "repo     : $REPO"
 echo "workspace: $WS  (build/install/log trên ext4)"

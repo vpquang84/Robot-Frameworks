@@ -15,6 +15,7 @@ chọn phương án đang dùng. Mục tiêu: một người phát triển, hai 
 | Gazebo | `gz` (Harmonic) — `/usr/bin/gz` |
 | Package ROS 2 | `~/claw_ws/src/claw_robot_description` — `ament_cmake`, 27 file |
 | Kích thước source | 1.4 MB, trong đó `meshes/` 22 file STL (1.2 KB – 145 KB) |
+| **Nội dung mesh** | **Placeholder**: header `MESH-MESH-…`, `chassis` = hộp 0.80 × 0.60 × 0.10 m. Chưa phải hình học từ VibeCAD ⇒ mắt xích `VibeCAD → Export STL` **chưa được nối** |
 | Workspace colcon | `~/claw_ws` = 2.8 MB, `build/ install/ log/` chiếm 1.4 MB |
 | Thiết kế VibeCAD | `D:\VibeCAD-workspace` — 5 `.FCStd` + 2 `.FCBak`, **≈ 17 MB** |
 | Định dạng `.FCStd` | ZIP 3059 entry (`*.Shape.brp` BREP + `Document.xml`) → nhị phân, không diff được |
@@ -165,6 +166,10 @@ git add --renormalize .
 
 ## 6. Việc còn có thể làm (chưa bắt buộc)
 
+- [ ] **Nối mắt xích VibeCAD → STL** (quan trọng nhất): hiện 22 mesh là placeholder
+      hộp/trụ. Quy trình đề xuất: trong VibeCAD, mỗi `Body` đặt tên trùng file mesh
+      (`chassis`, `wheel_front_left`, …), rồi export riêng từng body ra STL với đơn vị
+      mét và gốc toạ độ ở gốc mô hình; sau đó chạy `scripts\import-cad.ps1 -MeshesFrom`.
 - [ ] Thêm `sudo apt install git-lfs` trong WSL để có thể commit từ hai phía.
 - [ ] Thêm `options="metadata,umask=22,fmask=11"` vào `/etc/wsl.conf` (mount D:) để quyền file giống Linux.
 - [ ] CI: `colcon build` + `check_urdf` + `xacro` lint trên GitHub Actions (`ubuntu-24.04`, ROS Jazzy).

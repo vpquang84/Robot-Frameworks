@@ -50,9 +50,15 @@ if [ -e "$LINK" ]; then
     echo "FORCE=1 — dùng repo làm chuẩn, bản workspace sẽ được backup."
   fi
 
-  BACKUP="$LINK.orig-$(date +%Y%m%d-%H%M%S)"
+  # QUAN TRỌNG: bản backup KHÔNG được nằm trong src/.
+  # colcon quét mọi thư mục con của src/ và sẽ thấy 2 package trùng tên
+  # -> build thất bại ("Multiple packages found with the same name").
+  BACKUP_DIR="$WS/.src-backups"
+  mkdir -p "$BACKUP_DIR"
+  BACKUP="$BACKUP_DIR/$PKG.orig-$(date +%Y%m%d-%H%M%S)"
   mv "$LINK" "$BACKUP"
   echo "Đã backup: $BACKUP"
+  echo "  (nằm ngoài src/ để colcon không thấy trùng tên package)"
 fi
 
 ln -s "$SRC_PKG" "$LINK"
@@ -61,10 +67,24 @@ echo "  $LINK -> $SRC_PKG"
 echo
 
 echo "=== Kiểm chứng colcon nhận package ==="
+# setup.bash của ROS không an toàn với `set -u`
+set +u
 # shellcheck disable=SC1091
 source /opt/ros/jazzy/setup.bash
+set -u
 cd "$WS"
 colcon list || die "colcon không thấy package sau khi symlink"
+
+# Chốt an toàn: đúng MỘT package mang tên này, nếu không thì dừng ngay.
+dup=$(colcon list 2>/dev/null | awk -v p="$PKG" '$1==p' | wc -l)
+if [ "$dup" -ne 1 ]; then
+  echo >&2
+  echo "LỖI: colcon thấy $dup package tên '$PKG' (phải là 1)." >&2
+  echo "Nguyên nhân thường gặp: còn bản copy/backup nằm trong $WS/src/." >&2
+  colcon list 2>/dev/null | awk -v p="$PKG" '$1==p' | sed 's/^/    /' >&2
+  echo "Xử lý: chuyển các thư mục đó ra khỏi $WS/src/ rồi chạy lại." >&2
+  exit 3
+fi
 
 cat <<'EOF'
 

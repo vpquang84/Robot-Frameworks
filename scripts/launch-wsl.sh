@@ -18,10 +18,13 @@ if [ "${NO_BUILD:-0}" != "1" ]; then
   REPO_DIR="$REPO" ROBOT_WS="$WS" bash "$SCRIPT_DIR/build-wsl.sh"
 fi
 
+# setup.bash của ROS 1/2 không an toàn với `set -u` -> tắt trong lúc source
+set +u
 # shellcheck disable=SC1091
 source /opt/ros/jazzy/setup.bash
 # shellcheck disable=SC1091
 source "$WS/install/setup.bash"
+set -u
 
 export DISPLAY="${DISPLAY:-:0}"
 export GZ_SIM_RESOURCE_PATH="$REPO/ros2_ws/src:$WS/install/claw_robot_description/share:${GZ_SIM_RESOURCE_PATH:-}"

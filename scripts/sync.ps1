@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # sync.ps1 — commit + push thay đổi lên GitHub, có kiểm tra an toàn cho LFS.
 #
 #   .\scripts\sync.ps1 -Message "cad: chỉnh khoảng sáng gầm 20mm"
@@ -34,7 +34,21 @@ if ($bad) { Fail "có thư mục build/install/log chưa bị ignore — kiểm 
 
 # ---- 2. Xem sẽ làm gì -------------------------------------------------------
 $status = git -C $Repo status --short
-if (-not $status) { Ok "không có thay đổi để commit"; exit 0 }
+if (-not $status) {
+    Ok "không có thay đổi để commit"
+    # Vẫn phải đẩy nếu đang có commit chưa lên remote (ví dụ commit từ nơi khác).
+    if (-not $NoPush) {
+        $ahead = @(git -C $Repo log --oneline '@{u}..HEAD' 2>$null)
+        if ($ahead.Count -gt 0) {
+            Info "có $($ahead.Count) commit chưa push — đang đẩy…"
+            git -C $Repo push
+            if ($LASTEXITCODE -ne 0) { Fail "push thất bại — kiểm tra đăng nhập và quyền ghi repo" }
+            Ok "đã push lên origin"
+        }
+        else { Info "remote đã đồng bộ" }
+    }
+    exit 0
+}
 
 Write-Host ""
 Write-Host "Thay đổi:" -ForegroundColor Cyan

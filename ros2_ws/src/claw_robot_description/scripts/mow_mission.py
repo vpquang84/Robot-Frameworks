@@ -335,7 +335,9 @@ class MowMission(Node):
             # Căn lại tim luống: nếu lệch ngang, quay 90°, đi ngang cho hết lệch,
             # rồi quay lại hướng chạy luống. Xong mới sang stage kế.
             err_y = self.y - st["y"]
-            if abs(err_y) <= 0.06:
+            # Ngưỡng phải RỘNG hơn y_tol: nếu để sát (0.06) thì khi sai số đúng
+            # bằng ngưỡng, node nhảy qua lại giữa "căn ngang" và "quay về hướng" mãi.
+            if abs(err_y) <= 0.12:
                 err_yaw = wrap(st["target_yaw"] - self.yaw)
                 if abs(err_yaw) <= self.yaw_tol:
                     self.advance()

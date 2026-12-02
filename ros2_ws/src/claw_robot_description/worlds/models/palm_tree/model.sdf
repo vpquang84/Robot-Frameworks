@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<!--
+  palm_tree — cây dừa/cau ở hành lang phía sau vườn (nền phông trong video).
+
+  Thân cao ~7 m, tán 8 tàu lá. Chỉ để tạo chiều sâu cho cảnh, nằm ngoài
+  vùng robot chạy nên không cần collision.
+-->
+<sdf version="1.8">
+  <model name="palm_tree">
+    <static>true</static>
+    <link name="palm">
+      <visual name="trunk_lower">
+        <pose>0 0 2.0 0 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>4.0</length></cylinder></geometry>
+        <material>
+          <ambient>0.26 0.22 0.16 1</ambient>
+          <diffuse>0.34 0.29 0.21 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+      <visual name="trunk_upper">
+        <pose>0 0 5.5 0 0 0</pose>
+        <geometry><cylinder><radius>0.11</radius><length>3.0</length></cylinder></geometry>
+        <material>
+          <ambient>0.30 0.26 0.19 1</ambient>
+          <diffuse>0.38 0.33 0.24 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+
+      <!-- 8 tàu lá: nghiêng xuống 25 deg, chia đều 45 deg quanh thân -->
+      <visual name="frond_0"><pose>1.087 0.000 6.49 0 0.436 0.000</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.10 0.20 0.05 1</ambient><diffuse>0.14 0.30 0.08 1</diffuse></material></visual>
+      <visual name="frond_1"><pose>0.769 0.769 6.49 0 0.436 0.785</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.09 0.19 0.05 1</ambient><diffuse>0.13 0.28 0.07 1</diffuse></material></visual>
+      <visual name="frond_2"><pose>0.000 1.087 6.49 0 0.436 1.571</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.10 0.20 0.05 1</ambient><diffuse>0.14 0.30 0.08 1</diffuse></material></visual>
+      <visual name="frond_3"><pose>-0.769 0.769 6.49 0 0.436 2.356</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.09 0.19 0.05 1</ambient><diffuse>0.13 0.28 0.07 1</diffuse></material></visual>
+      <visual name="frond_4"><pose>-1.087 0.000 6.49 0 0.436 3.142</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.10 0.20 0.05 1</ambient><diffuse>0.14 0.30 0.08 1</diffuse></material></visual>
+      <visual name="frond_5"><pose>-0.769 -0.769 6.49 0 0.436 3.927</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.09 0.19 0.05 1</ambient><diffuse>0.13 0.28 0.07 1</diffuse></material></visual>
+      <visual name="frond_6"><pose>0.000 -1.087 6.49 0 0.436 4.712</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.10 0.20 0.05 1</ambient><diffuse>0.14 0.30 0.08 1</diffuse></material></visual>
+      <visual name="frond_7"><pose>0.769 -0.769 6.49 0 0.436 5.498</pose>
+        <geometry><box><size>2.6 0.55 0.05</size></box></geometry>
+        <material><ambient>0.09 0.19 0.05 1</ambient><diffuse>0.13 0.28 0.07 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

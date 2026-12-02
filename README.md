@@ -49,7 +49,9 @@ Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết k�
 | `ros2_ws/src/claw_robot_description/` | Package ROS 2 (`package.xml`, `CMakeLists.txt`) | |
 | `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
 | `…/meshes/*.stl` | 22 mesh (1.4 MB) — **hiện là placeholder hộp/trụ**, chưa export từ VibeCAD | git thường |
-| `…/worlds/orchard_beds.sdf` | World Gazebo | LF |
+| `…/worlds/orchard_beds.sdf` | World Gazebo — **vườn cây ăn trái dựng lại từ video hiện trường** | LF, sinh bởi script |
+| `…/worlds/models/` | 12 model: cây, mô đất, lưới che nắng, cọc, vạt cỏ, dừa, nhà | |
+| `scripts/gen_orchard_world.py` | Sinh world theo tham số bố cục (khoảng cách hàng, số cây…) | |
 | `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
 | `docs/` | Kiến trúc & quy trình | |
 | `scripts/` | Script build / import / sync | |
@@ -95,4 +97,5 @@ scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
 > chạy `scripts\import-cad.ps1 -MeshesFrom <thư mục export>` để thay thế.
 
 Xem chi tiết quyết định kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
-Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md)
+Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md) ·
+Môi trường mô phỏng (bố cục vườn, cách đổi hàng cây): [docs/WORLD.md](docs/WORLD.md)

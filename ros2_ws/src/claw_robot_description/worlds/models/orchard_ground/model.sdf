@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<!--
+  orchard_ground — nền đất phủ cỏ của khu vườn (60 x 40 m, mặt trên ở z = 0).
+
+  Dùng material CỔ ĐIỂN (ambient/diffuse), không dùng PBR albedo_map:
+  trên WSLg ở máy này, mọi visual khai báo <pbr><...><albedo_map> đều render
+  ĐEN (đã thử cả metal và specular workflow), trong khi material cổ điển hiển
+  thị đúng. Xem docs/ARCHITECTURE.md mục "Vì sao không dùng PBR".
+
+  Màu lấy từ video hiện trường; độ lốm đốm của cỏ do các model grass_patch rải
+  ngẫu nhiên trên nền đảm nhiệm.
+-->
+<sdf version="1.8">
+  <model name="orchard_ground">
+    <static>true</static>
+    <link name="ground">
+      <collision name="collision">
+        <pose>0 0 -0.10 0 0 0</pose>
+        <geometry><box><size>90 60 0.20</size></box></geometry>
+        <surface>
+          <friction><ode><mu>1.1</mu><mu2>1.0</mu2></ode></friction>
+        </surface>
+      </collision>
+      <visual name="visual">
+        <pose>0 0 -0.10 0 0 0</pose>
+        <geometry><box><size>90 60 0.20</size></box></geometry>
+        <material>
+          <ambient>0.16 0.26 0.11 1</ambient>
+          <diffuse>0.21 0.34 0.14 1</diffuse>
+          <specular>0.04 0.04 0.04 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

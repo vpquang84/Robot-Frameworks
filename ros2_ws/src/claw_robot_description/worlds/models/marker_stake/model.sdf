@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<!--
+  marker_stake — cọc đánh dấu cắm trong vườn (thấy rải rác trong video).
+
+  Cọc thép/tre ~16 mm, cao 0.9 m. Có collision: vật cản thật đối với robot.
+-->
+<sdf version="1.8">
+  <model name="marker_stake">
+    <static>true</static>
+    <link name="stake">
+      <collision name="stake_collision">
+        <pose>0 0 0.45 0 0 0</pose>
+        <geometry><cylinder><radius>0.012</radius><length>0.90</length></cylinder></geometry>
+      </collision>
+      <visual name="stake_visual">
+        <pose>0 0 0.45 0 0 0</pose>
+        <geometry><cylinder><radius>0.012</radius><length>0.90</length></cylinder></geometry>
+        <material>
+          <ambient>0.52 0.52 0.50 1</ambient>
+          <diffuse>0.72 0.72 0.68 1</diffuse>
+          <specular>0.15 0.15 0.15 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

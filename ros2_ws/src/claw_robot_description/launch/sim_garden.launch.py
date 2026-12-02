@@ -13,6 +13,9 @@ def generate_launch_description():
     pkg_parent = os.path.dirname(pkg_share)
     src_parent = os.path.expanduser("~/claw_ws/src")
     world_file = os.path.join(pkg_share, "worlds", "orchard_beds.sdf")
+    # World tham chiếu model bằng model://<name>; Gazebo tìm trong các đường dẫn
+    # của GZ_SIM_RESOURCE_PATH, nên phải trỏ tới thư mục CHỨA các thư mục model.
+    models_dir = os.path.join(pkg_share, "worlds", "models")
 
     xacro_file = PathJoinSubstitution([
         FindPackageShare("claw_robot_description"),
@@ -33,7 +36,7 @@ def generate_launch_description():
 
     gz_resource_path = SetEnvironmentVariable(
         name="GZ_SIM_RESOURCE_PATH",
-        value=f"{src_parent}:{pkg_parent}:" + os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
+        value=f"{models_dir}:{src_parent}:{pkg_parent}:" + os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
     )
 
     gz_sim = ExecuteProcess(

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<!--
+  shade_net — tấm lưới che nắng xanh (như trong video hiện trường).
+
+  Kích thước 1 tấm: 13.0 x 17.2 m (phủ trọn 6 hàng cây), dày 8 mm, cao 2.4 m.
+  World chỉ phủ NỬA khu vườn theo trục X để cảnh không bị nhuộm xanh toàn bộ
+  và để nhìn được cả vùng có lưới lẫn vùng ngoài trời — giống video hiện trường.
+
+  Lưới chỉ có visual (không collision) vì robot chạy dưới mặt đất.
+  cast_shadows=false để khu vườn không bị tối đen — lưới thật cho ánh sáng
+  lốm đốm, còn shadow map của Gazebo sẽ biến nó thành bóng đặc.
+-->
+<sdf version="1.8">
+  <model name="shade_net">
+    <static>true</static>
+    <link name="net">
+      <visual name="net_visual">
+        <cast_shadows>false</cast_shadows>
+        <!-- transparency là con của <visual>, KHÔNG phải của <material>.
+             0.35 = đục 65%, đủ để đọc ra "lưới xanh" chứ không chỉ là mảng xám. -->
+        <transparency>0.20</transparency>
+        <geometry><box><size>13.0 17.2 0.008</size></box></geometry>
+        <material>
+          <!-- Mặt dưới của lưới không nhận nắng trực tiếp (nắng chiếu từ trên
+               xuống), nên phải nâng ambient để nhìn từ dưới lên vẫn ra màu xanh
+               thay vì một dải xám. -->
+          <ambient>0.30 0.62 0.24 1</ambient>
+          <diffuse>0.14 0.40 0.16 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

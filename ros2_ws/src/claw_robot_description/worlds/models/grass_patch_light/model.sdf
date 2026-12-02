@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<!--
+  grass_patch_light — Vạt cỏ xanh non / chỗ cỏ mọc tốt.
+
+  Chỉ là visual phẳng dán sát mặt đất (không collision), dùng để phá thế
+  "một màu xanh phẳng" của nền cỏ. Rải ngẫu nhiên trong world.
+-->
+<sdf version="1.8">
+  <model name="grass_patch_light">
+    <static>true</static>
+    <link name="patch">
+      <visual name="main">
+        <pose>0 0 0.004 0 0 0</pose>
+        <geometry><ellipsoid><radii>1.35 0.85 0.006</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.20 0.32 0.13 1</ambient>
+          <diffuse>0.27 0.42 0.17 1</diffuse>
+          <specular>0.03 0.03 0.03 1</specular>
+        </material>
+      </visual>
+      <visual name="lobe">
+        <pose>0.85 0.30 0.003 0 0 1.1</pose>
+        <geometry><ellipsoid><radii>0.75 0.50 0.005</radii></ellipsoid></geometry>
+        <material>
+          <ambient>0.20 0.32 0.13 1</ambient>
+          <diffuse>0.27 0.42 0.17 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

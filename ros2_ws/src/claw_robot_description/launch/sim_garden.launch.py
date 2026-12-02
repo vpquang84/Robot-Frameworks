@@ -1,0 +1,89 @@
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import ExecuteProcess, SetEnvironmentVariable, TimerAction
+from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    pkg_share = get_package_share_directory("claw_robot_description")
+    pkg_parent = os.path.dirname(pkg_share)
+    src_parent = os.path.expanduser("~/claw_ws/src")
+    world_file = os.path.join(pkg_share, "worlds", "orchard_beds.sdf")
+
+    xacro_file = PathJoinSubstitution([
+        FindPackageShare("claw_robot_description"),
+        "urdf",
+        "claw_robot.urdf.xacro",
+    ])
+
+    robot_description_content = Command([
+        FindExecutable(name="xacro"),
+        " ",
+        xacro_file,
+    ])
+
+    robot_description = {
+        "robot_description": ParameterValue(robot_description_content, value_type=str),
+        "use_sim_time": True,
+    }
+
+    gz_resource_path = SetEnvironmentVariable(
+        name="GZ_SIM_RESOURCE_PATH",
+        value=f"{src_parent}:{pkg_parent}:" + os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
+    )
+
+    gz_sim = ExecuteProcess(
+        cmd=["gz", "sim", "-r", world_file],
+        output="screen",
+    )
+
+    robot_state_pub = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        output="screen",
+        parameters=[robot_description],
+    )
+
+    spawn_robot = Node(
+        package="ros_gz_sim",
+        executable="create",
+        output="screen",
+        arguments=[
+            "-name", "claw_robot",
+            "-topic", "robot_description",
+            "-x", "0.0",
+            "-y", "0.0",
+            "-z", "0.05",
+        ],
+    )
+
+    delayed_spawn_robot = TimerAction(
+        period=3.0,
+        actions=[spawn_robot],
+    )
+
+    bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        output="screen",
+        arguments=[
+            "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
+            "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
+            "/carriage_slide/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
+            "/trimmer_arm_left/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
+            "/trimmer_arm_right/cmd_pos@std_msgs/msg/Float64@gz.msgs.Double",
+            "/blade_spin/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
+        ],
+    )
+
+    return LaunchDescription([
+        gz_resource_path,
+        gz_sim,
+        robot_state_pub,
+        delayed_spawn_robot,
+        bridge,
+    ])

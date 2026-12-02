@@ -1,0 +1,242 @@
+<?xml version="1.0"?>
+<!-- =====================================================================
+     claw_robot.urdf.xacro   -   ROS 2 Jazzy / Gazebo Harmonic
+     Package: claw_robot_description
+     He toa do: +X tien, +Y trai, +Z len, goc (0,0,0) = goc mo hinh.
+     Mesh xuat o he mo hinh, don vi MET (100 mm = 0.100 m), khong normalize.
+     ===================================================================== -->
+<robot name="claw_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="mesh_dir" default="package://claw_robot_description/meshes"/>
+  <xacro:property name="mesh_dir_uri" value="$(arg mesh_dir)"/>
+
+  <material name="steel"><color rgba="0.25 0.28 0.32 1"/></material>
+  <material name="alu"><color rgba="0.65 0.68 0.72 1"/></material>
+  <material name="rubber"><color rgba="0.12 0.12 0.12 1"/></material>
+
+  <!-- Macro link chuan: visual/collision = -(frame); inertial = COM - frame -->
+  <xacro:macro name="part" params="name file vox voy voz imx imy imz mass ixx iyy izz mat">
+    <link name="${name}">
+      <inertial>
+        <origin xyz="${imx} ${imy} ${imz}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${ixx}" ixy="0.0" ixz="0.0" iyy="${iyy}" iyz="0.0" izz="${izz}"/>
+      </inertial>
+      <visual>
+        <origin xyz="${vox} ${voy} ${voz}" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_dir_uri}/${file}"/></geometry>
+        <material name="${mat}"/>
+      </visual>
+      <collision>
+        <origin xyz="${vox} ${voy} ${voz}" rpy="0 0 0"/>
+        <geometry><mesh filename="${mesh_dir_uri}/${file}"/></geometry>
+      </collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="j_fixed" params="name parent child x y z">
+    <joint name="${name}" type="fixed">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="j_cont" params="name parent child x y z ax ay az">
+    <joint name="${name}" type="continuous">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <axis xyz="${ax} ${ay} ${az}"/>
+      <limit effort="50.0" velocity="30.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="j_rev" params="name parent child x y z ax ay az lower upper">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <axis xyz="${ax} ${ay} ${az}"/>
+      <limit lower="${lower}" upper="${upper}" effort="20.0" velocity="1.0"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="j_prism" params="name parent child x y z ax ay az lower upper">
+    <joint name="${name}" type="prismatic">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <axis xyz="${ax} ${ay} ${az}"/>
+      <limit lower="${lower}" upper="${upper}" effort="500.0" velocity="0.2"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- 0. Goc base_footprint (mat tiep xuc xich Z = -0.018 m trong he mo hinh) -->
+  <link name="base_footprint"/>
+  <xacro:j_fixed name="base_footprint_to_chassis" parent="base_footprint" child="chassis"
+                 x="0" y="0" z="0.018"/>
+
+  <!-- 1. Khung & thanh truot -->
+  <xacro:part name="chassis" file="chassis.stl"
+              vox="0" voy="0" voz="0"
+              imx="0.005172" imy="0.000000" imz="0.054436"
+              mass="15.393716" ixx="0.474640" iyy="0.833826" izz="1.282810" mat="steel"/>
+
+  <xacro:part name="slider_rail" file="slider_rail.stl"
+              vox="0" voy="0" voz="0"
+              imx="0.000000" imy="0.000000" imz="0.032500"
+              mass="1.836900" ixx="0.041420" iyy="0.011611" izz="0.052971" mat="steel"/>
+  <xacro:j_fixed name="slider_rail_mount" parent="chassis" child="slider_rail" x="0" y="0" z="0"/>
+
+  <!-- 2. Xich, nhong, con lan dan huong va 6 banh (front/mid/rear x trai/phai) -->
+  <xacro:part name="track_left" file="track_left.stl"
+              vox="0" voy="0" voz="0"
+              imx="-0.014592" imy="0.335000" imz="0.076682"
+              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"/>
+  <xacro:part name="track_right" file="track_right.stl"
+              vox="0" voy="0" voz="0"
+              imx="-0.014592" imy="-0.335000" imz="0.076682"
+              mass="1.896504" ixx="0.006935" iyy="0.138566" izz="0.132423" mat="rubber"/>
+  <xacro:j_fixed name="track_left_mount"  parent="chassis" child="track_left"  x="0" y="0" z="0"/>
+  <xacro:j_fixed name="track_right_mount" parent="chassis" child="track_right" x="0" y="0" z="0"/>
+
+  <xacro:part name="sprocket_left" file="sprocket_left.stl"
+              vox="0.370000" voy="-0.335000" voz="-0.085000"
+              imx="0" imy="0" imz="0"
+              mass="7.670652" ixx="0.015453" iyy="0.027710" izz="0.015453" mat="steel"/>
+  <xacro:part name="sprocket_right" file="sprocket_right.stl"
+              vox="0.370000" voy="0.335000" voz="-0.085000"
+              imx="0" imy="0" imz="0"
+              mass="7.670652" ixx="0.015453" iyy="0.027710" izz="0.015453" mat="steel"/>
+  <xacro:j_cont name="sprocket_left_spin"  parent="chassis" child="sprocket_left"
+                x="-0.370" y="0.335"  z="0.085" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="sprocket_right_spin" parent="chassis" child="sprocket_right"
+                x="-0.370" y="-0.335" z="0.085" ax="0" ay="1" az="0"/>
+
+  <xacro:part name="idler_left" file="idler_left.stl"
+              vox="-0.370000" voy="-0.335000" voz="-0.065000"
+              imx="0" imy="0" imz="0"
+              mass="5.086435" ixx="0.006432" iyy="0.010745" izz="0.006432" mat="steel"/>
+  <xacro:part name="idler_right" file="idler_right.stl"
+              vox="-0.370000" voy="0.335000" voz="-0.065000"
+              imx="0" imy="0" imz="0"
+              mass="5.086435" ixx="0.006432" iyy="0.010745" izz="0.006432" mat="steel"/>
+  <xacro:j_cont name="idler_left_spin"  parent="chassis" child="idler_left"
+                x="0.370" y="0.335"  z="0.065" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="idler_right_spin" parent="chassis" child="idler_right"
+                x="0.370" y="-0.335" z="0.065" ax="0" ay="1" az="0"/>
+
+  <xacro:part name="wheel_front_left" file="wheel_front_left.stl"
+              vox="-0.200000" voy="-0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+  <xacro:part name="wheel_mid_left" file="wheel_mid_left.stl"
+              vox="0.000000" voy="-0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+  <xacro:part name="wheel_rear_left" file="wheel_rear_left.stl"
+              vox="0.200000" voy="-0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+  <xacro:part name="wheel_front_right" file="wheel_front_right.stl"
+              vox="-0.200000" voy="0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+  <xacro:part name="wheel_mid_right" file="wheel_mid_right.stl"
+              vox="0.000000" voy="0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+  <xacro:part name="wheel_rear_right" file="wheel_rear_right.stl"
+              vox="0.200000" voy="0.335000" voz="-0.075000"
+              imx="0" imy="0" imz="0"
+              mass="1.008698" ixx="0.001629" iyy="0.002837" izz="0.001629" mat="alu"/>
+
+  <xacro:j_cont name="wheel_front_left_spin"  parent="chassis" child="wheel_front_left"
+                x="0.200" y="0.335"  z="0.075" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="wheel_mid_left_spin"    parent="chassis" child="wheel_mid_left"
+                x="0.000" y="0.335"  z="0.075" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="wheel_rear_left_spin"   parent="chassis" child="wheel_rear_left"
+                x="-0.200" y="0.335" z="0.075" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="wheel_front_right_spin" parent="chassis" child="wheel_front_right"
+                x="0.200" y="-0.335" z="0.075" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="wheel_mid_right_spin"   parent="chassis" child="wheel_mid_right"
+                x="0.000" y="-0.335" z="0.075" ax="0" ay="1" az="0"/>
+  <xacro:j_cont name="wheel_rear_right_spin"  parent="chassis" child="wheel_rear_right"
+                x="-0.200" y="-0.335" z="0.075" ax="0" ay="1" az="0"/>
+
+  <!-- 3. Cum cat chinh (carriage truot +-0.110 m tren truc Y tai (-0.065, 0, 0.003)) -->
+  <xacro:part name="carriage" file="carriage.stl"
+              vox="0.065000" voy="0.000000" voz="-0.003000"
+              imx="0.064640" imy="0.000000" imz="0.023844"
+              mass="2.643750" ixx="0.013427" iyy="0.022590" izz="0.030491" mat="alu"/>
+  <xacro:j_prism name="carriage_slide" parent="chassis" child="carriage"
+                 x="-0.065" y="0" z="0.003" ax="0" ay="1" az="0"
+                 lower="-0.110" upper="0.110"/>
+
+  <!-- Luoi cat: giu mesh cho visual, dung hinh tru collision cao hon day dia 10 mm -->
+  <link name="blade">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.008921" rpy="0 0 0"/>
+      <mass value="1.754027"/>
+      <inertia ixx="0.006710" ixy="0.0" ixz="0.0" iyy="0.006710" iyz="0.0" izz="0.012629"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.000000 0.000000 0.028000" rpy="0 0 0"/>
+      <geometry><mesh filename="${mesh_dir_uri}/blade.stl"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <collision>
+      <origin xyz="0.000000 0.000000 0.008000" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.12" length="0.02"/></geometry>
+    </collision>
+  </link>
+  <xacro:j_cont name="blade_spin" parent="carriage" child="blade"
+                x="0" y="0" z="0" ax="0" ay="0" az="1"/>
+
+  <!-- 4. Dau cat phu trai/phai: tay cat revolute, rotor continuous, static fixed -->
+  <xacro:part name="trimmer_arm_left" file="trimmer_arm_left.stl"
+              vox="-0.330000" voy="-0.260000" voz="-0.100000"
+              imx="0.009052" imy="0.015597" imz="0.061963"
+              mass="0.543427" ixx="0.002023" iyy="0.001284" izz="0.002172" mat="alu"/>
+  <xacro:part name="trimmer_arm_right" file="trimmer_arm_right.stl"
+              vox="-0.330000" voy="0.260000" voz="-0.100000"
+              imx="0.009052" imy="-0.015597" imz="0.061963"
+              mass="0.543427" ixx="0.002023" iyy="0.001284" izz="0.002172" mat="alu"/>
+
+  <xacro:part name="trimmer_rotor_left" file="trimmer_rotor_left.stl"
+              vox="-0.405000" voy="-0.415000" voz="-0.195000"
+              imx="0.000000" imy="0.000000" imz="-0.175263"
+              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"/>
+  <xacro:part name="trimmer_rotor_right" file="trimmer_rotor_right.stl"
+              vox="-0.405000" voy="0.415000" voz="-0.195000"
+              imx="0.000000" imy="0.000000" imz="-0.175263"
+              mass="0.418737" ixx="0.001133" iyy="0.001133" izz="0.000523" mat="alu"/>
+
+  <xacro:part name="trimmer_static_left" file="trimmer_static_left.stl"
+              vox="-0.405000" voy="-0.415000" voz="-0.195000"
+              imx="0.011812" imy="0.034453" imz="-0.071186"
+              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"/>
+  <xacro:part name="trimmer_static_right" file="trimmer_static_right.stl"
+              vox="-0.405000" voy="0.415000" voz="-0.195000"
+              imx="0.011812" imy="-0.034453" imz="-0.071186"
+              mass="0.536645" ixx="0.001981" iyy="0.001664" izz="0.000650" mat="alu"/>
+
+  <xacro:j_rev name="trimmer_arm_left_hinge" parent="chassis" child="trimmer_arm_left"
+               x="0.330" y="0.260" z="0.100" ax="0" ay="0" az="1"
+               lower="-0.034907" upper="0.890118"/>
+  <xacro:j_rev name="trimmer_arm_right_hinge" parent="chassis" child="trimmer_arm_right"
+               x="0.330" y="-0.260" z="0.100" ax="0" ay="0" az="1"
+               lower="-0.890118" upper="0.034907"/>
+
+  <xacro:j_cont name="trimmer_rotor_left_spin" parent="trimmer_arm_left" child="trimmer_rotor_left"
+                x="0.075" y="0.155" z="0.095" ax="0" ay="0" az="1"/>
+  <xacro:j_cont name="trimmer_rotor_right_spin" parent="trimmer_arm_right" child="trimmer_rotor_right"
+                x="0.075" y="-0.155" z="0.095" ax="0" ay="0" az="1"/>
+  <xacro:j_fixed name="trimmer_static_left_mount" parent="trimmer_arm_left" child="trimmer_static_left"
+                 x="0.075" y="0.155" z="0.095"/>
+  <xacro:j_fixed name="trimmer_static_right_mount" parent="trimmer_arm_right" child="trimmer_static_right"
+                 x="0.075" y="-0.155" z="0.095"/>
+
+  <!-- 5. Thong so ma sat tren Gazebo Harmonic -->
+  <gazebo reference="track_left"><mu1>1.1</mu1><mu2>1.1</mu2><kp>1e6</kp><kd>1e3</kd></gazebo>
+  <gazebo reference="track_right"><mu1>1.1</mu1><mu2>1.1</mu2><kp>1e6</kp><kd>1e3</kd></gazebo>
+  <gazebo reference="chassis"><selfCollide>false</selfCollide></gazebo>
+
+</robot>

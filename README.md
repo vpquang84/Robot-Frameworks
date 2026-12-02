@@ -1,0 +1,93 @@
+# Robot-Frameworks
+
+Thiết kế khung robot (VibeCAD) → xuất mesh → mô phỏng ROS 2 Jazzy + Gazebo Harmonic (WSL2 Ubuntu 24.04).
+
+Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết kế CAD và mô hình mô phỏng,
+được dùng đồng thời từ Windows (VibeCAD) và WSL (ROS 2 / Gazebo).
+
+---
+
+## 1. Luồng dữ liệu
+
+```
+┌─────────────────────────── Windows ───────────────────────────┐
+│  VibeCAD 26.3 (FreeCAD-based)                                 │
+│      D:\VibeCAD-workspace\*.FCStd                             │
+│                          │                                    │
+│                          │ ① Save thiết kế                    │
+│                          │ ② Export STL (theo tên part)       │
+│                          ▼                                    │
+│  scripts\import-cad.ps1 ──► cad\vibecad\claw_robot.FCStd      │
+│                          └─► ros2_ws\src\...\meshes\*.stl     │
+│                          │                                    │
+│                          │ ③ git commit + push                │
+└──────────────────────────┼────────────────────────────────────┘
+                           ▼
+                  github.com/vpquang84/Robot-Frameworks
+                           │
+┌──────────────────────────┼──────────────────── WSL2 Ubuntu 24.04 ─┐
+│                          ▼                                        │
+│  /mnt/d/DeepSeek-Harness/Robot-Frameworks   ← checkout duy nhất   │
+│      ros2_ws/src/claw_robot_description                           │
+│      │                                                            │
+│      │ symlink  ~/claw_ws/src/claw_robot_description              │
+│      ▼                                                            │
+│  ~/claw_ws  (build/ install/ log/ nằm trên ext4 — KHÔNG vào git)  │
+│      │                                                            │
+│      ▼                                                            │
+│  colcon build  ──►  ros2 launch claw_robot_description            │
+│                     sim_garden.launch.py  ──►  Gazebo             │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+## 2. Cấu trúc repo
+
+| Đường dẫn | Nội dung | Ghi chú |
+|---|---|---|
+| `cad/vibecad/claw_robot.FCStd` | Bản thiết kế gốc đang dùng | Git LFS |
+| `cad/vibecad/archive/` | Các phiên bản thiết kế trước | Git LFS |
+| `ros2_ws/src/claw_robot_description/` | Package ROS 2 (`package.xml`, `CMakeLists.txt`) | |
+| `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
+| `…/meshes/*.stl` | 22 mesh do VibeCAD export (1.4 MB) | git thường |
+| `…/worlds/orchard_beds.sdf` | World Gazebo | LF |
+| `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
+| `docs/` | Kiến trúc & quy trình | |
+| `scripts/` | Script build / import / sync | |
+
+## 3. Bắt đầu nhanh
+
+### WSL (một lần)
+
+```bash
+# Trỏ workspace colcon hiện có (~/claw_ws/src/...) về repo — không copy file
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/setup-wsl-link.sh
+```
+
+### Mỗi ngày
+
+```bash
+# Build + chạy mô phỏng
+bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh
+
+# hoặc dùng đúng thói quen cũ (symlink làm cho lệnh này vẫn chạy y như trước)
+cd ~/claw_ws && colcon build --symlink-install && source install/setup.bash
+ros2 launch claw_robot_description sim_garden.launch.py
+```
+
+Windows (sau khi sửa thiết kế trong VibeCAD):
+
+```powershell
+scripts\import-cad.ps1 -MeshesFrom "D:\VibeCAD-workspace\export"
+scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
+```
+
+## 4. Nguyên tắc
+
+1. **Không bao giờ commit `build/`, `install/`, `log/`** — đã ignore, và chúng nằm trên ext4 của WSL.
+2. **Không copy file qua lại giữa Windows và WSL** — cùng một checkout `/mnt/d`, chỉ một bản.
+3. **`.FCStd` vào LFS, `.stl` ở git thường** — xem giải thích trong `.gitattributes`.
+4. **Mesh phải export ở đơn vị mét, gốc toạ độ ở gốc mô hình, không normalize** — URDF đang giả định vậy.
+5. **Commit từ Windows** (đã có Git Credential Manager + git-lfs). WSL chưa có `git-lfs`.
+
+Xem chi tiết quyết định kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
+Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md)

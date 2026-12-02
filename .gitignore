@@ -1,0 +1,45 @@
+# =============================================================================
+# Robot-Frameworks — .gitignore
+# Nguyên tắc: chỉ commit NGUỒN (source of truth).
+# Mọi thứ colcon sinh ra đều nằm trong WSL ext4, không bao giờ vào git.
+# =============================================================================
+
+# ---- colcon build artifacts (colcon build / install / log) ----
+build/
+install/
+log/
+**/build/
+**/install/
+**/log/
+
+# ---- VibeCAD / FreeCAD transient files ----
+# .FCBak = autosave backup của VibeCAD, sinh liên tục, không phải thiết kế gốc
+*.FCBak
+*.FCStd1
+*.FCStd2
+*_temp*.FCStd
+*.FCStd.lock
+.fuse_hidden*
+
+# ---- OS / editor / IDE ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---- Agent tooling (DSH / openwolf) — state của công cụ, không phải dữ án ----
+.dshwolf/
+.iterate/
+
+# ---- Scratch ----
+tmp/
+*.tmp

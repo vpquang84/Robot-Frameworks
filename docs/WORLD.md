@@ -108,7 +108,7 @@ for d in worlds/models/*/; do gz sdf -k "$d/model.sdf"; done
 gz sim -s -r --iterations 300 <world>
 
 # 3. Đếm entity trong world đang chạy
-gz model --list | wc -l          # 170 entity (169 model + ground)
+gz model --list | wc -l          # 199 <include> thuoc 13 model khac nhau
 
 # 4. Chạy đầy đủ + robot
 ros2 launch claw_robot_description sim_garden.launch.py

@@ -50,7 +50,7 @@ Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết k�
 | `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
 | `…/meshes/*.stl` | 22 mesh (1.4 MB) — **hiện là placeholder hộp/trụ**, chưa export từ VibeCAD | git thường |
 | `…/worlds/orchard_beds.sdf` | World Gazebo — **vườn cây ăn trái dựng lại từ video hiện trường** | LF, sinh bởi script |
-| `…/worlds/models/` | 12 model: cây, mô đất, lưới che nắng, cọc, vạt cỏ, dừa, nhà | |
+| `…/worlds/models/` | 13 model: cây, mô đất, lưới che nắng, cọc, 3 vạt cỏ, dừa, nhà, dải bụi | |
 | `scripts/gen_orchard_world.py` | Sinh world theo tham số bố cục (khoảng cách hàng, số cây…) | |
 | `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
 | `docs/` | Kiến trúc & quy trình | |

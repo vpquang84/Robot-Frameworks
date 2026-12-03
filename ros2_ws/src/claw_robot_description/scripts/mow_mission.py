@@ -325,6 +325,23 @@ class MowMission(Node):
         cmd = Twist()
 
         if typ == "run":
+            # CHỐT AN TOÀN: nếu hướng còn lệch nhiều so với hướng chạy luống thì
+            # TUYỆT ĐỐI không lao đi — xoay chỉnh tại chỗ trước. Không có chốt
+            # này, robot vào luống với hướng lệch ~90° sẽ chạy ngang và đâm vào
+            # hàng cây (đúng triệu chứng gặp ở gốc cây thứ 3, luống 2).
+            herr = wrap(st["target_yaw"] - self.yaw)
+            if abs(herr) > 0.35:
+                cmd.linear.x = 0.0
+                cmd.angular.z = max(-self.turn_speed,
+                                    min(self.turn_speed, 1.5 * herr))
+                self.pub_cmd.publish(cmd)
+                if now - self.last_log > 2_000_000_000:
+                    self.last_log = now
+                    self.get_logger().info(
+                        f"{typ:8s} chờ đúng hướng: lệch {herr:+.2f} rad "
+                        f"(x={self.x:+6.2f} y={self.y:+5.2f} yaw={self.yaw:+.2f})")
+                return
+
             sx = st["_start"][0]
             travelled = (self.x - sx) * st["dir"]
             remaining = st["distance"] - travelled

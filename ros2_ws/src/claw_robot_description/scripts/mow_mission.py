@@ -272,12 +272,32 @@ class MowMission(Node):
         self.get_logger().info(f"KẾT THÚC: {reason}")
 
     def hold(self, y_target: float, yaw_target: float, v: float) -> Twist:
-        err_yaw = wrap(yaw_target - self.yaw)
+        """Bám tim lối đi + giữ hướng chạy.
+
+        TẠI SAO KHÔNG CỘNG THẲNG SAI SỐ NGANG VÀO OMEGA:
+        cách cũ omega = k_yaw*err_yaw - k_y*err_y. Khi lệch tim 1 m (hay xảy ra
+        sau khi chuyển luống), số hạng ngang đủ lớn để omega bão hoà -> robot
+        XOAY NGANG gần 90°, chạy song song hàng cây rồi đâm vào gốc cây thứ 3
+        của luống. Đây đúng là lỗi đã thấy trong thực tế.
+
+        Cách đúng: dựng vector hướng đi = vector chạy + độ lệch ngang ĐÃ GIỚI
+        HẠN, rồi bám hướng đó. Góc lệch tối đa chỉ ~27° nên robot luôn tiến về
+        phía trước, sai số ngang được sửa dần (converging) thay vì xoay ngang.
+        """
         err_y = self.y - y_target
-        omega = self.k_yaw * err_yaw - self.k_y * err_y
+        # vector đơn vị theo hướng chạy
+        tx, ty = math.cos(yaw_target), math.sin(yaw_target)
+        # pháp tuyến trái của hướng chạy = hướng +y
+        nx, ny_ = -math.sin(yaw_target), math.cos(yaw_target)
+        # muốn đi về phía -err_y; giới hạn tan(góc) trong [-0.5, 0.5] (~27°)
+        lat = max(-0.5, min(0.5, -1.6 * err_y))
+        desired = math.atan2(ty + lat * ny_, tx + lat * nx)
+
+        err_yaw = wrap(desired - self.yaw)
         cmd = Twist()
-        cmd.linear.x = v
-        cmd.angular.z = max(-1.0, min(1.0, omega))
+        # chậm lại khi lệch nhiều để kịp bám lại tim luống
+        cmd.linear.x = v * max(0.45, 1.0 - 0.5 * abs(err_y))
+        cmd.angular.z = max(-0.9, min(0.9, 2.0 * err_yaw))
         return cmd
 
     # ==================================================================

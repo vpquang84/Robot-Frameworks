@@ -1,4 +1,5 @@
 import os
+import tempfile
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
@@ -23,6 +24,11 @@ def generate_launch_description():
     # World tham chiếu model bằng model://<name>; Gazebo tìm trong các đường dẫn
     # của GZ_SIM_RESOURCE_PATH, nên phải trỏ tới thư mục CHỨA các thư mục model.
     models_dir = os.path.join(pkg_share, "worlds", "models")
+
+    # Đường dẫn sinh SDF để spawn bằng -file (lý do: xem ghi chú ở generate_sdf).
+    xacro_path = os.path.join(pkg_share, "urdf", "claw_robot.urdf.xacro")
+    urdf_path = os.path.join(tempfile.gettempdir(), "claw_robot.urdf")
+    sdf_path = os.path.join(tempfile.gettempdir(), "claw_robot.sdf")
 
     xacro_file = PathJoinSubstitution([
         FindPackageShare("claw_robot_description"),
@@ -69,7 +75,7 @@ def generate_launch_description():
         arguments=[
             "--world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
             "-name", "claw_robot",
-            "-topic", "robot_description",
+            "-file", sdf_path,               # spawn từ FILE (xem ghi chú bên dưới)
             "-x", LaunchConfiguration("spawn_x"),
             "-y", LaunchConfiguration("spawn_y"),
             "-z", "0.05",
@@ -77,8 +83,28 @@ def generate_launch_description():
     )
 
     delayed_spawn_robot = TimerAction(
-        period=3.0,
+        period=5.0,
         actions=[spawn_robot],
+    )
+
+    # ---------------------------------------------------------------------
+    # Vì sao sinh SDF ra FILE rồi spawn bằng -file (không dùng -topic):
+    #
+    # Đã thử nghiệm trên Gazebo Harmonic: robot tạo bằng
+    # `create -topic robot_description` CÓ trong physics (gz model --list thấy,
+    # pose đúng, lái được) nhưng KHÔNG BAO GIỜ ĐƯỢC RENDER — soi từ trên xuống
+    # cách 1.2 m chỉ thấy cỏ. Robot tạo bằng `create -file <sdf>` với đúng nội
+    # dung đó thì hiện bình thường.
+    #
+    # Kết luận: đường đi qua topic không resolve được mesh `model://...` cho
+    # phần hiển thị. Vì vậy sinh sẵn SDF ra file rồi spawn từ file.
+    # ---------------------------------------------------------------------
+    generate_sdf = ExecuteProcess(
+        cmd=["bash", "-lc",
+             f"xacro '{xacro_path}' > '{urdf_path}' && "
+             f"gz sdf -p '{urdf_path}' > '{sdf_path}' && "
+             f"echo '[spawn] da sinh {sdf_path}'"],
+        output="screen",
     )
 
     bridge = Node(
@@ -125,17 +151,30 @@ def generate_launch_description():
                               description="Toạ độ Y khi spawn (m). 0 = tim lối đi"),
     ]
 
-    focus_cmd = (
-        "for i in $(seq 1 12); do "
-        "  out=$(gz service --service /gui/move_to/pose "
-        "        --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean "
-        "        --timeout 3000 "
-        "        --req 'pose: {position: {x: -2.5, y: 0.0, z: 1.0}, orientation: {x: 0.0, y: 0.1305, z: 0.0, w: 0.9914}}' 2>/dev/null); "
-        "  case \"$out\" in *'data: true'*) echo '[focus_robot] camera đã về phía robot'; exit 0;; esac; "
-        "  sleep 2; "
-        "done; "
-        "echo '[focus_robot] không gọi được service camera (GUI chưa lên?) — bỏ qua'"
-    )
+    # Camera phải nhìn ĐÚNG CHỖ ROBOT ĐANG ĐỨNG, không phải gốc toạ độ.
+    #
+    # Trước đây camera cố định ở (-2.5, 0, 1.0) — đúng khi robot spawn ở gốc,
+    # nhưng nếu spawn_x:=-11.0 (đầu luống) thì robot nằm ngoài khung hình và
+    # người dùng tưởng "robot không spawn". Ở đây đọc pose thật của claw_robot
+    # rồi đặt camera lùi 2.5 m, cao 1.0 m, nghiêng xuống 15°.
+    focus_cmd = r'''
+for i in $(seq 1 15); do
+  pose=$(gz model -m claw_robot -p 2>/dev/null | grep -A1 'Pose' | tail -1 | tr -d '[]')
+  if [ -n "$pose" ]; then
+    set -- $pose
+    cx=$(python3 -c "print(float('$1') - 2.5)" 2>/dev/null)
+    cy=$2
+    out=$(gz service --service /gui/move_to/pose \
+          --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean --timeout 3000 \
+          --req "pose: {position: {x: $cx, y: $cy, z: 1.0}, orientation: {x: 0.0, y: 0.1305, z: 0.0, w: 0.9914}}" 2>/dev/null)
+    case "$out" in
+      *'data: true'*) echo "[focus_robot] camera ve phia robot (x=$cx y=$cy)"; exit 0 ;;
+    esac
+  fi
+  sleep 2
+done
+echo "[focus_robot] khong dat duoc camera (GUI chua len?) - bo qua"
+'''
 
     delayed_focus_camera = TimerAction(
         period=8.0,
@@ -151,6 +190,7 @@ def generate_launch_description():
         *spawn_args,
         gz_resource_path,
         gz_sim,
+        generate_sdf,
         robot_state_pub,
         delayed_spawn_robot,
         bridge,

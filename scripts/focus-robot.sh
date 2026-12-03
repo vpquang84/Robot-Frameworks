@@ -13,10 +13,24 @@
 # =============================================================================
 set +e
 
-X=${1:--2.5}
-Y=${2:-0.0}
-Z=${3:-1.0}
-PITCH_DEG=${4:-15}
+source /opt/ros/jazzy/setup.bash 2>/dev/null
+
+# Không truyền tham số -> tự tìm robot đang ở đâu rồi đặt camera sau lưng nó.
+if [ $# -eq 0 ]; then
+  pose=$(gz model -m claw_robot -p 2>/dev/null | grep -A1 'Pose' | tail -1 | tr -d '[]')
+  if [ -n "$pose" ]; then
+    set -- $pose
+    X=$(python3 -c "print(float('$1') - 2.5)" 2>/dev/null)
+    Y=$2
+    Z=1.0
+    PITCH_DEG=15
+  else
+    echo "Không đọc được vị trí claw_robot — dùng mặc định (-2.5, 0, 1.0)." >&2
+    X=-2.5; Y=0.0; Z=1.0; PITCH_DEG=15
+  fi
+else
+  X=$1; Y=${2:-0.0}; Z=${3:-1.0}; PITCH_DEG=${4:-15}
+fi
 
 source /opt/ros/jazzy/setup.bash 2>/dev/null
 

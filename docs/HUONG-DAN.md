@@ -682,6 +682,57 @@ gz service --service /gui/follow/offset --reqtype gz.msgs.Vector3d \
 
 ![Robot chạy giữa luống, camera bám theo](images/robot_row_run.png)
 
+### 8.6 Mission nhiều luống — trạng thái và giới hạn
+
+```bash
+bash scripts/demo-multirow.sh        # 2 luống y=0 và y=+4
+```
+
+Mỗi luống: **bật module cắt → chạy hết luống → tắt + nâng tay → chuyển luống → lặp lại**.
+
+Trạng thái đã kiểm chứng:
+
+| Việc | Kết quả |
+|---|---|
+| Bật/tắt module cắt theo từng công đoạn | ✅ đúng (log `module cắt: BẬT/TẮT`) |
+| Chạy hết một luống 21 m | ✅ |
+| Chuyển sang luống kế (cấu hình ngắn 2×5 m) | ✅ kết thúc y=3.82 (tim 4.0), hướng đúng, không va chạm |
+| Chuyển luống ở cữ đầy 2×21 m | ⚠️ **chưa ổn định** — xem dưới |
+
+**Giới hạn (đo được, không phải đoán):**
+
+Robot 6 bánh kiểu skid-steer phải **trượt ngang** khi quay. Đo trên máy này:
+
+| Phép thử | Kết quả |
+|---|---|
+| Quay tại chỗ, so odom với góc thật | odom báo **quá 27%** |
+| Thân robot trôi ngang mỗi cú quay tại chỗ | **0.2 – 1.0 m** |
+| Vòng cung hở (U-turn) bán kính 2 m | bán kính thực sai → trôi tới **3 m** |
+
+Lối đi thông thuỷ 2.76 m, robot rộng 0.85 m ⇒ lề an toàn ±0.95 m. Sai số 1 m là
+đủ để chạm mô đất ở hàng cây kế bên, và khi đã chạm thì bánh quay mà thân không
+tiến — mission đứng im.
+
+**Đã áp dụng để giảm (và vẫn giữ trong code):**
+
+- Điều khiển bằng **ground truth** đọc từ Gazebo (không dùng `/odom`) — nếu dùng
+  odom thì sai số tích luỹ còn tệ hơn nhiều.
+- Chuyển luống bằng **pure pursuit** tới một điểm đích thật, không quay theo góc.
+- Can lại tim luống bằng **quay vừa lăn vừa xoay** (0.10 m/s) thay vì xoay tại chỗ.
+
+**Hướng khắc phục triệt để (chọn 1):**
+
+1. **Dùng vật lý xích thật**: plugin `TrackedVehicle` + `gz-sim-track-controller-system`
+   (đã có sẵn trong bản cài). Xe xích quay bằng chênh tốc độ hai dải xích, không
+   cần trượt ngang như 6 bánh rời.
+2. **Thêm cảm biến bám luống** (camera/LiDAR/cảm biến mép cỏ) để hiệu chỉnh vị trí
+   tương đối với hàng cây, thay vì tin hoàn toàn vào quỹ đạo.
+3. **Chấp nhận demo ngắn**: dùng `ROW_LENGTH` vài mét như bảng trên — đủ để quan
+   sát toàn bộ chu trình cắt → quay → luống kế.
+
+Với mục tiêu "quay video minh hoạ", cách 3 dùng ngay được; cách 1–2 là việc của
+bước phát triển tiếp theo.
+
 ### 8.4 Hạn chế đã biết
 
 - **Quay tại chỗ chậm hơn lệnh 40–70%.** Robot có 6 bánh cố định, muốn quay phải

@@ -43,6 +43,7 @@ if [ "$FOLLOW" = "1" ]; then
 fi
 
 echo "Mission: luống tại y=$AISLES, dài $ROW_LENGTH m, tốc độ $SPEED m/s"
+echo "LƯU Ý: chuyển luống ở cữ dài có thể trượt ngang và chạm mô đất — xem docs/HUONG-DAN.md mục 8.6"
 echo
 
 ros2 run claw_robot_description mow_mission --ros-args \

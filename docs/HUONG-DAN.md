@@ -697,8 +697,40 @@ Trạng thái đã kiểm chứng:
 | Bật/tắt module cắt theo từng công đoạn | ✅ đúng (log `module cắt: BẬT/TẮT`) |
 | Chạy hết một luống 21 m | ✅ |
 | Chuyển sang luống kế (cấu hình ngắn 2×5 m) | ✅ kết thúc y=3.82 (tim 4.0), hướng đúng, không va chạm |
-| Chuyển luống ở cữ đầy 2×21 m | ⚠️ **chưa ổn định** — xem dưới |
+| Chuyển luống ở cữ đầy 2×21 m | ✅ (sau khi sửa lỗi dấu) — xem số đo dưới |
 
+**Số đo lần chạy đúng (2 luống × 21 m, 52 m tổng):**
+
+| Công đoạn | Kết quả |
+|---|---|
+| Luống 1 (−11 → +9.9) | y = **0.00 m** suốt 21 m |
+| Chuyển luống (goto) | có vọt ngang tạm thời tới 1.8 m rồi tự về |
+| Căn tim luống | y = 3.95 m |
+| Luống 2 (+9.4 → −11.3) | y = **4.00 m** suốt 21 m, hướng π |
+| Tổng | 51.9 m, kết thúc bình thường |
+
+**Lỗi dấu đã sửa (nguyên nhân luống 2 luôn trôi):** bộ điều khiển hiệu chỉnh
+ngang theo *pháp tuyến thân robot* `(-sin, cos)`. Với luống chạy +X thì đúng,
+nhưng với luống chạy −X thì **ngược dấu** — robot tự đẩy ra xa tim luống cho tới
+khi chạm hàng cây. Sửa thành hiệu chỉnh theo **trục Y của thế giới**:
+
+```python
+lat = clamp(-1.6 * err_y, -0.5, 0.5)          # giới hạn góc bám ~27°
+desired = atan2(ty + lat, tx)                 # ty, tx từ hướng chạy
+```
+
+**Cơ chế theo dõi, không chờ timeout:**
+
+```bash
+# theo dõi trực tiếp: công đoạn, vị trí, quãng đường, tốc độ; tự báo KẸT
+LOG=/tmp/mission.log bash scripts/monitor-run.sh
+```
+
+- `monitor-run.sh` in bảng mỗi 2 s, cảnh báo khi lệch tim luống > 0.9 m, và báo
+  **KẸT** kèm toạ độ khi vị trí đứng yên quá ngưỡng (mặc định 10 s).
+- Bản thân node cũng tự phát hiện kẹt: `stall_timeout` (mặc định 15 s) —
+  đang ra lệnh chạy mà không nhích 6 cm thì **tự kết thúc với mã 2** và ghi rõ
+  toạ độ + công đoạn, thay vì treo tới hết `timeout` 30 phút.
 **Giới hạn (đo được, không phải đoán):**
 
 Robot 6 bánh kiểu skid-steer phải **trượt ngang** khi quay. Đo trên máy này:

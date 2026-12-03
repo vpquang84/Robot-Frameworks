@@ -74,6 +74,10 @@ class MowMission(Node):
         self.declare_parameter("rotor_vel", 60.0)
         self.declare_parameter("arm_work", 0.35)
         self.declare_parameter("timeout", 1800.0)
+        # Phát hiện KẸT: đang ra lệnh chạy mà vị trí không đổi quá stall_timeout giây
+        self.declare_parameter("stall_timeout", 15.0)
+        self.declare_parameter("stall_move", 0.06)     # m
+        self.declare_parameter("stall_yaw", 0.12)      # rad
         self.declare_parameter("ground_truth_topic",
                                "/world/garden_beds_world/pose/info")
 
@@ -92,6 +96,9 @@ class MowMission(Node):
         self.rotor_vel = float(gp("rotor_vel").value)
         self.arm_work = float(gp("arm_work").value)
         self.timeout = float(gp("timeout").value)
+        self.stall_timeout = float(gp("stall_timeout").value)
+        self.stall_move = float(gp("stall_move").value)
+        self.stall_yaw = float(gp("stall_yaw").value)
         gt_topic = str(gp("ground_truth_topic").value)
 
         # ---- giao tiếp ----
@@ -132,6 +139,10 @@ class MowMission(Node):
         self.t0 = self.get_clock().now().nanoseconds
         self.last_log = 0
         self.warned_no_odom = False
+        # theo dõi tiến độ để phát hiện kẹt sớm
+        self._ref = None
+        self._ref_t = 0
+        self._stall_warned = False
 
         self.get_logger().info(
             f"mow_mission: {len(self.aisles)} luống tại y={self.aisles}, "
@@ -264,7 +275,38 @@ class MowMission(Node):
         self.get_logger().info(f"[{k + 1}/{len(self.stages)}] {self.stage['label']}")
         self.mowers(self.stage["type"] == "run")
 
+    def _stall_check(self, now_ns: int) -> None:
+        """Phát hiện KẸT thay vì chờ hết timeout.
+
+        Nếu đang ra lệnh chạy/xoay mà (vị trí, hướng) không đổi quá ngưỡng trong
+        `stall_timeout` giây thì kết luận robot bị chặn (đâm mô đất/gốc cây) và
+        kết thúc ngay với mã 2, kèm toạ độ chính xác. Nhờ vậy test không bao giờ
+        phải "treo" 15 phút mới biết là hỏng.
+        """
+        pos = (self.x, self.y, self.yaw)
+        if self._ref is None:
+            self._ref, self._ref_t = pos, now_ns
+            return
+        moved = math.hypot(pos[0] - self._ref[0], pos[1] - self._ref[1])
+        turned = abs(wrap(pos[2] - self._ref[2]))
+        if moved > self.stall_move or turned > self.stall_yaw:
+            self._ref, self._ref_t = pos, now_ns
+            self._stall_warned = False
+            return
+        idle = (now_ns - self._ref_t) / 1e9
+        if idle > self.stall_timeout:
+            self.finish(2,
+                        f"KẸT tại x={self.x:+.2f} y={self.y:+.2f} yaw={self.yaw:+.2f} "
+                        f"trong công đoạn [{self.idx + 1}/{len(self.stages)}] {self.stage['label']} "
+                        f"— không nhích {self.stall_move} m trong {idle:.0f} s")
+        elif idle > self.stall_timeout * 0.5 and not self._stall_warned:
+            self._stall_warned = True
+            self.get_logger().warn(
+                f"có vẻ đang kẹt: {idle:.0f} s không dịch chuyển "
+                f"(x={self.x:+.2f} y={self.y:+.2f}, {self.stage['label']})")
+
     def finish(self, code: int, reason: str) -> None:
+
         self.pub_cmd.publish(Twist())
         self.mowers(False)
         self.done = True
@@ -287,11 +329,13 @@ class MowMission(Node):
         err_y = self.y - y_target
         # vector đơn vị theo hướng chạy
         tx, ty = math.cos(yaw_target), math.sin(yaw_target)
-        # pháp tuyến trái của hướng chạy = hướng +y
-        nx, ny_ = -math.sin(yaw_target), math.cos(yaw_target)
-        # muốn đi về phía -err_y; giới hạn tan(góc) trong [-0.5, 0.5] (~27°)
+        # SỬA LỖI DẤU: phải hiệu chỉnh theo trục Y CỦA THẾ GIỚI, không phải theo
+        # pháp tuyến thân robot. Bản cũ dùng pháp tuyến (-sin, cos): đúng cho
+        # luống chạy +X nhưng NGƯỢC DẤU cho luống chạy -X, nên robot tự đẩy ra
+        # xa tim luống cho tới khi chạm hàng cây (luống 1 đúng, luống 2 trôi).
+        # Giới hạn tan(góc) trong [-0.5, 0.5] (~27°).
         lat = max(-0.5, min(0.5, -1.6 * err_y))
-        desired = math.atan2(ty + lat * ny_, tx + lat * nx)
+        desired = math.atan2(ty + lat, tx)
 
         err_yaw = wrap(desired - self.yaw)
         cmd = Twist()

@@ -4,7 +4,7 @@
 # module cắt BẬT khi chạy luống, TẮT + nâng tay khi quay đầu.
 #
 #   bash scripts/demo-multirow.sh                      # 2 luống y=0, +4
-#   AISLES="[0.0, 3.0, -3.0]" bash scripts/demo-multirow.sh
+#   AISLES="[0.0, 4.0, -4.0]" bash scripts/demo-multirow.sh
 #   ROW_LENGTH=6 bash scripts/demo-multirow.sh         # thử nhanh
 #   bash scripts/demo-multirow.sh --no-follow
 #

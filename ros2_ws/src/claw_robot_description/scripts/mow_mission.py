@@ -4,9 +4,9 @@
 Trình tự cho mỗi luống:
     RUN      chạy dọc luống, bám tim lối đi, module cắt BẬT
     HEADLAND chạy thêm một đoạn ra khỏi hàng cây (đầu bờ)
-    TURN     quay 90° sang bên luống kế
-    SHIFT    chạy ngang sang luống kế
-    TURN     quay 90° để hướng theo luống mới
+    GOTO     bám điểm để chuyển sang luống kế (pure pursuit)
+    TURN     quay về hướng chạy của luống mới
+    ALIGN    căn lại tim luống (nếu còn lệch)
     (lặp lại, chiều ngược lại — luống 1 đi +X, luống 2 đi -X)
 
     Module cắt chỉ chạy khi RUN; lúc quay đầu thì tắt và nâng tay cắt lên.
@@ -150,22 +150,21 @@ class MowMission(Node):
             if i < len(self.aisles) - 1:
                 ny = self.aisles[i + 1]
                 side = 1.0 if ny > y else -1.0
+                next_dir = -direction
+                row_yaw = 0.0 if next_dir > 0 else math.pi
                 st.append({"type": "headland", "distance": self.headland,
                            "label": "chạy ra đầu bờ"})
-                st.append({"type": "turn", "target_yaw": side * math.pi / 2,
-                           "label": f"quay {'trái' if side > 0 else 'phải'} 90°"})
-                st.append({"type": "shift", "distance": abs(ny - y),
-                           "side": side, "target_yaw": side * math.pi / 2,
-                           "label": f"chạy ngang sang y={ny:+.1f}"})
-                st.append({"type": "turn",
-                           "target_yaw": math.pi if direction > 0 else 0.0,
-                           "label": "quay đầu theo luống kế"})
-                # Quay tại chỗ bằng bánh xích luôn trôi ngang vài chục cm. Nếu
-                # vào luống với sai số đó thì robot chạm mô đất (lề chỉ ~0.88 m).
-                # Bước này căn lại tim luống trước khi chạy.
-                next_dir = -direction
-                st.append({"type": "align", "y": ny,
-                           "target_yaw": 0.0 if next_dir > 0 else math.pi,
+                # CHUYỂN LUỐNG BẰNG "BÁM ĐIỂM" (pure pursuit) tới một điểm đích,
+                # không quay theo góc cố định.
+                #
+                # Vì sao: cả quay tại chỗ lẫn vòng cung hở đều bị trượt bánh làm
+                # sai bán kính, robot trôi 0.5-3 m và đâm vào hàng cây. Bám điểm
+                # dùng toạ độ THẬT (ground truth) nên sai số trượt được sửa liên
+                # tục: robot tự uốn đường cong để tới đúng điểm, rồi mới quay
+                # về hướng chạy luống.
+                st.append({"type": "goto", "rel_x": -3.0, "y": ny,
+                           "label": f"chuyển sang luống y={ny:+.1f}"})
+                st.append({"type": "align", "y": ny, "target_yaw": row_yaw,
                            "label": f"căn lại tim luống y={ny:+.1f}"})
         return st
 
@@ -259,6 +258,9 @@ class MowMission(Node):
         self.idx = k
         self.stage = self.stages[k]
         self.stage["_start"] = (self.x, self.y, self.yaw)
+        if self.stage["type"] == "goto":
+            # đích X tính từ vị trí hiện tại (không biết trước lúc lập kế hoạch)
+            self.stage["x"] = self.x + self.stage["rel_x"]
         self.get_logger().info(f"[{k + 1}/{len(self.stages)}] {self.stage['label']}")
         self.mowers(self.stage["type"] == "run")
 
@@ -342,7 +344,10 @@ class MowMission(Node):
                 if abs(err_yaw) <= self.yaw_tol:
                     self.advance()
                     return
-                cmd.linear.x = 0.0
+                # Vừa lăn vừa xoay: xoay tại chỗ làm 6 bánh trượt ngang, thân
+                # robot trôi ~1 m và đâm vào hàng cây. Lăn chậm khi xoay thì
+                # bánh chủ yếu quay tới, ít trượt hơn nhiều.
+                cmd.linear.x = 0.10
                 cmd.angular.z = max(-self.turn_speed,
                                     min(self.turn_speed, 1.5 * err_yaw))
             else:
@@ -351,12 +356,26 @@ class MowMission(Node):
                 lat_yaw = want * math.pi / 2
                 err_yaw = wrap(lat_yaw - self.yaw)
                 if abs(err_yaw) > 0.10:
-                    cmd.linear.x = 0.0
+                    cmd.linear.x = 0.10
                     cmd.angular.z = max(-self.turn_speed,
                                         min(self.turn_speed, 1.5 * err_yaw))
                 else:
                     v = min(0.30, 0.15 + abs(err_y))
                     cmd = self.hold(self.y, lat_yaw, v)
+
+        elif typ == "goto":
+            # Pure pursuit: hướng về điểm đích, chậm lại khi gần tới.
+            dx = st["x"] - self.x
+            dy = st["y"] - self.y
+            dist = math.hypot(dx, dy)
+            if dist <= 0.20:
+                self.advance()
+                return
+            desired = math.atan2(dy, dx)
+            err = wrap(desired - self.yaw)
+            v = max(0.15, min(self.speed * 0.7, 0.20 + 0.8 * dist))
+            cmd.linear.x = v
+            cmd.angular.z = max(-0.9, min(0.9, 1.8 * err))
 
         elif typ == "turn":
             err = wrap(st["target_yaw"] - self.yaw)

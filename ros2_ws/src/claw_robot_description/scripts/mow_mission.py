@@ -82,8 +82,13 @@ class MowMission(Node):
         # dừng ngay và báo rõ, thay vì chạy lung tung.
         self.declare_parameter("stage_timeout", 150.0)
         # Dịch ngang mỗi lượt về phía hàng cây để lưỡi cắt SÁT thân (m).
-        # 0.11 m đưa mép rotor từ +22 cm xuống còn ~0..2 cm so với mặt thân.
-        self.declare_parameter("trim_offset", 0.11)
+        #
+        # GIÁ TRỊ NÀY PHỤ THUỘC THIẾT KẾ TAY CẮT:
+        #   · thiết kế CŨ (tay xoay, mép rotor 0.465 m): cần 0.11 m
+        #   · thiết kế MỚI (rev 184d1690, tay lồng 3 detent, mép rotor 0.640 m
+        #     ở detent "cắt"): chỉ cần 0.05 m để mép rotor chạm mặt thân cây
+        #     (0.690 m). Đặt 0.11 m sẽ ĐÂM vào thân 6 cm.
+        self.declare_parameter("trim_offset", 0.05)
         # ---- mô hình pin (không phải CAD: đây là mô phỏng năng lượng) ----
         self.declare_parameter("pack_wh", 960.0)      # dung lượng pack (Wh)
         self.declare_parameter("soc_start", 100.0)    # %

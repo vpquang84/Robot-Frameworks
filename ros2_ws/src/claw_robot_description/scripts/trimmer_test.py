@@ -39,11 +39,16 @@ from rclpy.parameter import Parameter
 from sensor_msgs.msg import JointState
 
 TRUNK_R = 0.06        # bán kính thân cây (m) — khớp với gen_orchard_world.py
-ROTOR_R = 0.05        # bán kính đĩa cắt (m) — ước theo mesh placeholder
-ARM_Y = 0.26          # gốc tay cắt (m, trong hệ robot)
-ARM_X = 0.33
-ROTOR_DX = 0.075      # rotor so với gốc tay (hệ tay)
-ROTOR_DY = 0.155
+ROTOR_R = 0.05        # bán kính đĩa cắt (m) — đĩa D80 mới sau khi thu nhỏ
+
+# MÉP ROTOR CÁCH TIM ROBOT — phụ thuộc thiết kế tay cắt:
+#   · thiết kế mới (rev 184d1690): tay lồng 3 detent, đĩa D80
+#       cắt        : +0.640 m   <- đang dùng
+#       vận chuyển : +0.543 m
+#       gập        : +0.455 m
+#   · thiết kế cũ (tay xoay) : +0.465 m
+# Đo trên B-rep nên dùng thẳng số này, không suy từ góc khớp nữa.
+ROTOR_EDGE_CUT = 0.640
 
 
 def wrap(a: float) -> float:
@@ -69,6 +74,8 @@ class TrimmerTest(Node):
         self.declare_parameter("distance", 6.0)
         self.declare_parameter("speed", 0.35)
         self.declare_parameter("gt_topic", "/world/garden_beds_world/pose/info")
+        # Mép rotor theo thiết kế mới (detent "cắt"); đổi nếu B-rep thay đổi
+        self.declare_parameter("rotor_edge_cut", ROTOR_EDGE_CUT)
         gp = self.get_parameter
         self.row_y = float(gp("row_y").value)
         self.aisle_y = float(gp("aisle_y").value)
@@ -76,6 +83,7 @@ class TrimmerTest(Node):
         self.distance = float(gp("distance").value)
         self.speed = float(gp("speed").value)
         gt_topic = str(gp("gt_topic").value)
+        self.rotor_edge_cut = float(gp("rotor_edge_cut").value)
 
         self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.create_subscription(JointState, "/joint_states", self._on_joints, 20)
@@ -123,12 +131,13 @@ class TrimmerTest(Node):
         with self._lock:
             return self._gt
 
+    def rotor_edge(self, side: int) -> float:
+        """MÉP NGOÀI rotor cách tim robot (m), theo detent đang dùng."""
+        return side * self.rotor_edge_cut
+
     def rotor_lateral(self, side: int) -> float:
-        """Khoảng cách ngang từ tim robot tới TÂM rotor (side=+1 trái, -1 phải)."""
-        th = self.arm_l if side > 0 else self.arm_r
-        # rotor quay quanh gốc tay: y' = dx·sinθ + dy·cosθ  (θ đo trong hệ tay)
-        y_arm = ROTOR_DX * math.sin(th) + ROTOR_DY * math.cos(th)
-        return side * (ARM_Y + y_arm)
+        """Giữ tên cũ cho tương thích: trả về mép rotor (không phải tâm)."""
+        return self.rotor_edge(side)
 
     def run(self) -> int:
         self.get_logger().info("chờ ground truth ...")
@@ -166,8 +175,9 @@ class TrimmerTest(Node):
             travelled = p[0] - x0
             max_y_err = max(max_y_err, abs(err))
             for side in (+1, -1):
-                rot_y = p[1] + self.rotor_lateral(side) * math.cos(p[2])
-                clear = abs(rot_y - self.row_y) - TRUNK_R - ROTOR_R
+                # MÉP rotor (đã gồm bán kính đĩa) chiếu theo hướng ngang
+                edge_y = p[1] + self.rotor_edge(side) * math.cos(p[2])
+                clear = abs(edge_y - self.row_y) - TRUNK_R
                 min_clear[side] = min(min_clear[side], clear)
                 if clear <= 0:
                     contacts += 1

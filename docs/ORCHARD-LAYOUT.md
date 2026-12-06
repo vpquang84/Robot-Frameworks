@@ -190,3 +190,57 @@ kế tiếp"; muốn chặt hơn thì giảm `speed` hoặc tăng thời gian l�
 > Ghi chú: mô phỏng **chưa** mô hình pin/thời lượng. Nếu cần kiểm chứng "≥ 2 giờ",
 > có thể thêm ước lượng năng lượng từ công suất 5 motor × thời gian chạy và
 > hiển thị mức pin theo quãng đường — nói để tôi làm tiếp nếu bạn cần.
+---
+
+## 7. Bằng chứng module cắt cỏ hoạt động trong mô phỏng
+
+Bật cả 3 motor cắt và hạ 2 tay cắt:
+
+```bash
+ros2 topic pub -r 10 /blade_spin/cmd_vel            std_msgs/msg/Float64 "{data: 40.0}"
+ros2 topic pub -r 10 /trimmer_rotor_left/cmd_vel    std_msgs/msg/Float64 "{data: 60.0}"
+ros2 topic pub -r 10 /trimmer_rotor_right/cmd_vel   std_msgs/msg/Float64 "{data: -60.0}"
+ros2 topic pub -r 10 /trimmer_arm_left/cmd_pos      std_msgs/msg/Float64 "{data: 0.35}"
+ros2 topic pub -r 10 /trimmer_arm_right/cmd_pos     std_msgs/msg/Float64 "{data: -0.35}"
+```
+
+Đọc lại `/joint_states` (số đo thật, không phải suy đoán):
+
+| khớp | vị trí | **vận tốc** |
+|---|---|---|
+| `blade_spin` | +851.54 rad (đã quay nhiều vòng) | **+40.00 rad/s** |
+| `trimmer_rotor_left_spin` | +1277.82 rad | **+60.00 rad/s** |
+| `trimmer_rotor_right_spin` | −1277.76 rad | **−60.00 rad/s** |
+| `trimmer_arm_left_hinge` | **+0.3504 rad** (đã hạ đúng lệnh) | 0 |
+| `trimmer_arm_right_hinge` | **−0.3504 rad** | 0 |
+
+Ảnh: [images/mower_working.png](images/mower_working.png) — robot trong lối đi
+giữa hai hàng tắc, hai tay cắt đã hạ xuống, mương nước bên phải.
+
+> Lưu ý: mô phỏng **không có cỏ** để cắt — nó chứng minh **cơ cấu chấp hành chạy
+> đúng** (motor quay đúng tốc độ, tay cắt hạ đúng góc). Muốn thấy "cắt cỏ" phải
+> thêm cỏ dạng hạt/miếng và logic cắt, đó là hạng mục khác.
+
+---
+
+## 8. Module cắt gốc hiện cách thân cây bao xa?
+
+Tính từ hình học thật của URDF (gốc tay ở ±0.26 m, rotor lệch 0.075/0.155 m
+trong hệ tay, bán kính rotor 0.05 m, bán kính thân 0.06 m):
+
+| Trạng thái tay cắt | Robot giữa lối (y=0.75) | Robot ở y=0.80 |
+|---|---|---|
+| đóng (0.00 rad) | **+22.5 cm** | +17.5 cm |
+| mở như lệnh (0.35 rad) | **+20.9 cm** | **+15.9 cm** |
+
+⇒ Hiện tại module cắt gốc **còn cách thân cây ~16–22 cm**, **chưa "tì" vào thân**
+như thiết kế. Hai cách để đạt đúng ý đồ:
+
+1. **Dịch robot về phía hàng cây** ~0.10–0.12 m: đã đo được là `clear ≈ 0…+2 cm`
+   (xem mục 4). Cách này dùng được ngay, không đổi cơ khí.
+2. **Tăng tầm với tay cắt** thêm ~0.13 m (kéo dài tay hoặc đặt rotor xa hơn) để
+   ngay giữa lối đi rotor đã sát thân. Cần sửa trong VibeCAD rồi export lại.
+
+Nếu muốn mô hình đúng kiểu "tì vào thân" (tự áp sát và trượt theo thân cây) thì
+cần thêm **cơ cấu đàn hồi** (lò xo/xy-lanh) + điều khiển lực — hiện khớp là điều
+khiển vị trí cứng, chạm thân là bị chặn.

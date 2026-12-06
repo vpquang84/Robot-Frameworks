@@ -123,6 +123,7 @@ class MowMission(Node):
         self._gt = None
         self._gt_lock = threading.Lock()
         self._gt_stamp = 0.0
+        self._gt_z = None
         self._gt_ok = False
         threading.Thread(target=self._gt_thread, args=(gt_topic,), daemon=True).start()
         self.create_timer(0.05, self.loop)
@@ -231,6 +232,7 @@ class MowMission(Node):
             for p in msg.pose:
                 if p.name == "claw_robot":
                     with self._gt_lock:
+                        self._gt_z = p.position.z
                         self._gt = (p.position.x, p.position.y,
                                     p.orientation.x, p.orientation.y,
                                     p.orientation.z, p.orientation.w)
@@ -398,6 +400,14 @@ class MowMission(Node):
 
         if self.idx < 0:
             self.enter_stage(0)
+            return
+
+        # PHÁT HIỆN RƠI XUỐNG MƯƠNG: đáy mương ở z ≈ -0.8 nên z < -0.4 là đã
+        # rơi. Dừng ngay và báo toạ độ, không để robot nằm dưới mương.
+        if self._gt_z is not None and self._gt_z < -0.40:
+            self.finish(4, "robot RƠI xuống mương "
+                           f"(z={self._gt_z:.2f} m) tại "
+                           f"x={self.x:+.2f} y={self.y:+.2f}")
             return
 
         st = self.stage

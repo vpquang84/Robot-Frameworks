@@ -355,14 +355,23 @@ def kq_ground_with_holes(L: list[str], x_lo: float, x_hi: float,
                    (x1 - x0, y1 - y0, depth), "0.42 0.52 0.30 1")
             k += 1
 
-    # Nước dưới đáy mương (visual, ngay dưới mặt cắt nền)
+    # ĐÁY MƯƠNG — có va chạm.
+    #
+    # Thiếu nó thì robot rơi vào mương sẽ rơi mãi (đã gặp: z = -98984 m) và
+    # Gazebo sinh ra trạng thái rác, mọi phép đo sau đó vô nghĩa. Có đáy thì
+    # robot rơi xuống nằm ở z ≈ -0.8: vẫn là "rơi xuống mương" đúng nghĩa, mà
+    # mô phỏng vẫn ổn định và ĐO ĐƯỢC (z < -0.4 = đã rơi).
     for i, cy in enumerate(ditch_y):
-        kq_box(L, f"water_y{i}", (0.0, cy, -KQ_DITCH_DEPTH + 0.05),
-               (x_hi - x_lo, dw * 0.9, 0.04), "0.15 0.28 0.38 1",
+        kq_box(L, f"ditch_floor_y{i}", (0.0, cy, -KQ_DITCH_DEPTH - 0.02),
+               (x_hi - x_lo, dw, 0.04), "0.20 0.24 0.16 1")
+        kq_box(L, f"water_y{i}", (0.0, cy, -KQ_DITCH_DEPTH + 0.02),
+               (x_hi - x_lo, dw * 0.92, 0.02), "0.15 0.28 0.38 1",
                collision=False)
     for i, cx in enumerate(ditch_x):
-        kq_box(L, f"water_x{i}", (cx, 0.0, -KQ_DITCH_DEPTH + 0.05),
-               (dw * 0.9, y_hi - y_lo, 0.04), "0.15 0.28 0.38 1",
+        kq_box(L, f"ditch_floor_x{i}", (cx, 0.0, -KQ_DITCH_DEPTH - 0.02),
+               (dw, y_hi - y_lo, 0.04), "0.20 0.24 0.16 1")
+        kq_box(L, f"water_x{i}", (cx, 0.0, -KQ_DITCH_DEPTH + 0.02),
+               (dw * 0.92, y_hi - y_lo, 0.02), "0.15 0.28 0.38 1",
                collision=False)
 
 

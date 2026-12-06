@@ -54,11 +54,23 @@ Nền được chia thành **12 tấm**, chừa khe đúng chỗ mương (kiểm
 y tâm −2.8 / 3.0 / 11.55 / 18.1, khe ở y = 6.5–7.3 chính là mương). Mặt bên của
 các tấm chính là thành mương. Nước chỉ là visual ở đáy.
 
-**Kết quả đo**: thả robot vào giữa mương (y = 6.9) thì robot **tụt xuống
-z = −0.068 m rồi nằm lại** — tức nó **bắc ngang qua mương** chứ không rơi hẳn.
-Lý do vật lý: mương rộng **0.8 m** còn robot rộng **0.94 m** ⇒ hai bánh vẫn tựa
-lên hai mép. Muốn robot **rơi hẳn** thì mương phải rộng hơn bề rộng robot
-(> ~1.1 m) hoặc phải mô phỏng thân mềm.
+Mương có **đáy va chạm ở z = −0.8 m**. Thiếu đáy thì robot rơi vào sẽ rơi mãi
+(đã gặp: `z = −98 984 m`) và Gazebo sinh trạng thái rác, mọi phép đo sau đó vô
+nghĩa. Có đáy: robot vẫn "rơi xuống mương" đúng nghĩa nhưng mô phỏng ổn định và
+**đo được**.
+
+**Kết quả đo**: thả robot vào giữa mương (y = 6.9) từ z = 0.4:
+
+```
+pose sau 6 s: x = 1.36   y = 6.86   z = −0.470 m
+```
+
+⇒ Robot **tụt xuống mương 45 cm và bị kẹt** giữa hai thành (rộng robot 0.94 m,
+khẩu độ mương 0.8 m nên nó chèn chéo). Với ngưỡng phát hiện `z < −0.40`, node
+báo ngay **"robot RƠI xuống mương"** kèm toạ độ và dừng mission.
+
+Muốn robot rơi hẳn tới đáy: nới mương rộng hơn bề rộng robot (> ~1.1 m) bằng
+`--ditch-width`.
 
 ---
 
@@ -106,15 +118,18 @@ clear ≤ 0  → đã cắt vào thân
 
 **Kết quả đo thật:**
 
-| Độ lệch ngang | Mép rotor gần thân nhất | Kết luận |
-|---|---|---|
-| 0.00 m (giữa lối đi) | **+22 cm** | chưa tới gốc |
-| **+0.18 m** (dí về phía hàng cây) | **−4.7 cm** | **CHẠM THÂN** |
+| Độ lệch ngang | Mép rotor trái gần thân nhất | Lệch ngang max | Kết luận |
+|---|---|---|---|
+| 0.00 m (giữa lối đi) | **+22.5 cm** | 0.0 cm | chưa tới gốc |
+| **+0.12 m** (dí về hàng cây) | **−0.0 cm** (159 lần chạm) | 12.0 cm | **CHẠM THÂN** |
 
-⇒ Tồn tại một dải offset mà `clear → 0+`: rotor **sát gốc** (vài cm) mà **không
-cắt vào thân**. Đó chính là cái cần chứng minh, và công cụ cho biết chính xác
-dải đó. Muốn "sát gốc" hơn nữa thì phải mở rộng tầm với của tay cắt (hiện tâm
-rotor cách tim robot 0.415 m; lối đi 1.5 m chỉ cho phép offset ±0.28 m).
+⇒ Điểm "vừa sát gốc vừa không cắt" nằm giữa hai mức trên, khoảng **offset
+0.10 m → clear ≈ +1…2 cm**. Đó chính là điều cần chứng minh: **có** một dải cho
+rotor sát thân cây vài cm mà không cắt vào thân, và công cụ chỉ ra chính xác
+dải đó (khi vượt qua là nó báo CHẠM THÂN ngay).
+
+Giới hạn hiện tại: tâm rotor cách tim robot 0.415 m; muốn sát gốc hơn nữa phải
+tăng tầm với của tay cắt, vì trong lối 1.5 m chỉ cho phép dịch tối đa ±0.28 m.
 
 ---
 

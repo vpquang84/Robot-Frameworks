@@ -82,6 +82,7 @@ class TrimmerTest(Node):
 
         self.x = self.y = self.yaw = None
         self._gt = None
+        self._gt_z = None
         self._lock = threading.Lock()
         self.arm_l = 0.0
         self.arm_r = 0.0
@@ -102,6 +103,7 @@ class TrimmerTest(Node):
                     with self._lock:
                         self._gt = (p.position.x, p.position.y,
                                     yaw_of(p.orientation))
+                        self._gt_z = p.position.z
                     return
         node.subscribe(Pose_V, topic, cb)
         while rclpy.ok():
@@ -154,6 +156,9 @@ class TrimmerTest(Node):
             p = self.pose()
             if p is None:
                 continue
+            if self._gt_z is not None and self._gt_z < -0.40:
+                print(f"\\n  DỪNG: robot RƠI xuống mương (z={self._gt_z:.2f} m) — số đo không hợp lệ")
+                self.pub.publish(Twist()); return 4
             # giữ y bằng P đơn giản
             err = target_y - p[1]
             cmd.angular.z = max(-0.25, min(0.25, 1.2 * err))

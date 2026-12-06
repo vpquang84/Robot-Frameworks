@@ -83,26 +83,36 @@ YÊU CẦU THAY ĐỔI THIẾT KẾ (làm theo thứ tự)
    - Xuất lại bảng khối lượng; tổng robot kỳ vọng 30–40 kg.
    - Nếu vật liệu chưa rõ, dùng: thép 7850, nhôm 2700 kg/m³.
 
-2. GIỮ BỀ RỘNG NGOÀI CÙNG ≤ 1.10 m
-   - Hiện 0.963 m là gần trần (lối 1.38 m). Không được nới rộng thân hay rotor
-     ra ngoài 1.10 m.
-   - Nếu cần thêm chỗ cho pin: xếp pin theo chiều DỌC hoặc theo chiều CAO,
-     không mở rộng ngang.
+2. BAO HÌNH THEO 3 TRẠNG THÁI (điểm dễ hiểu sai nhất)
+   Khe thông thuỷ giữa hai hàng = 1.38 m; mặt thân cây ở ±0.69 m tính từ tim lối.
+
+   | Trạng thái | Bao hình | Ghi chú |
+   |---|---|---|
+   | Vận chuyển / đưa máy giữa các lối (2 tay GẬP) | **≤ 1.10 m** | lề ±0.14 m |
+   | Đang cắt (1 tay triển khai, tay kia gập) | mép rotor tới **0.66 m** một bên; tay kia vẫn trong 1.10 m | dí 0.11–0.14 m là TÌ đúng hàng đó |
+   | Trần tuyệt đối, không bao giờ vượt | **1.30 m** | quá 1.28 m là hết lề, va chạm |
+
+   - KHÔNG thiết kế để cả hai tay cùng triển khai quá 1.10 m.
+   - Không thể "tì cả hai bên cùng lúc": muốn vậy phải rộng 1.38 m = đúng khe,
+     hết lề → bất khả thi. Kiến trúc là MỘT TAY TRIỂN KHAI mỗi lượt (máy đi
+     2 lượt mỗi lối, mỗi lượt dí về một hàng).
+   - Nếu cần thêm chỗ cho pin: xếp theo chiều DỌC hoặc chiều CAO, không mở ngang.
 
 3. THÊM PACK PIN ~2 kWh VÀO KHUNG
    - Dung lượng mục tiêu ≥ 1941 Wh (ví dụ 48 V / 40 Ah hoặc 60 V / 32 Ah).
-   - Vị trí: thấp, gần tâm, trong khung; không nhô ra ngoài bề rộng 1.10 m và
-     không cao quá 0.30 m.
+   - Vị trí: thấp, gần tâm, trong khung; không nhô ra ngoài bề rộng 1.10 m (trạng
+     thái gập) và không cao quá 0.30 m.
    - Thiết kế ngăn pin có vỏ bảo vệ, có thể tháo để sạc (mô tả bằng body riêng
      tên `battery_pack`, khối lượng ước tính theo 180 Wh/kg).
    - Báo lại khối lượng và toạ độ COM của pack để cập nhật mô phỏng.
 
 4. CẢI THIỆN TAY CẮT GỐC
-   - Mục tiêu: mép rotor phải tới được y = ±0.64 m tính từ tim robot (tức còn
-     ~1–2 cm tới mặt thân cây) mà KHÔNG tăng bề rộng ngoài cùng quá 1.10 m.
-   - Hiện tâm rotor chỉ ở 0.415 m. Cần tăng tầm với ~0.13–0.18 m.
-   - Cách làm hợp lệ: kéo dài tay cắt ra trước và cho rotor chúc vào phía thân
-     cây (đặt rotor lệch về phía trước nhiều hơn), thay vì nới ngang.
+   - Mục tiêu: khi MỘT tay triển khai, mép rotor tới **0.66 m** tính từ tim robot
+     (cách mặt thân ~3 cm; cơ cấu đàn hồi bù nốt 2–3 cm cuối để TÌ).
+   - Hiện tâm rotor 0.415 m ⇒ mép rotor 0.465 m ⇒ **thiếu 0.19 m**.
+   - Cách làm hợp lệ: kéo dài tay ra phía TRƯỚC và cho rotor chúc vào phía thân,
+     KHÔNG nới ngang quá 1.10 m khi gập.
+   - Tay không làm việc phải GẬP hoàn toàn trong bao hình 1.10 m.
    - Thêm cơ cấu đàn hồi (lò xo hoặc xy-lanh khí) để tay cắt TÌ vào thân cây:
      hành trình đàn hồi 20–30 mm, lực đẩy 15–30 N. Mô tả bằng body riêng
      `trimmer_arm_spring_*`.

@@ -47,7 +47,9 @@ from launch_ros.substitutions import FindPackageShare
 def launch_setup(context, *args, **kwargs):
     pkg_share = get_package_share_directory("claw_robot_description")
     models_dir = os.path.join(pkg_share, "worlds", "models")
-    world_file = os.path.join(pkg_share, "worlds", "orchard_beds.sdf")
+    world_arg = LaunchConfiguration("world").perform(context)
+    world_file = (world_arg if world_arg else
+                  os.path.join(pkg_share, "worlds", "orchard_beds.sdf"))
     compose_script = os.path.join(pkg_share, "scripts", "compose_world.py")
 
     # Tài nguyên trung gian sinh ra lúc chạy
@@ -208,6 +210,8 @@ def generate_launch_description():
                               description="Toạ độ X của robot (m). -11.0 = đầu luống"),
         DeclareLaunchArgument("spawn_y", default_value="0.0",
                               description="Toạ độ Y của robot (m). 0 = tim lối đi"),
+        DeclareLaunchArgument("world", default_value="",
+                              description="File world .sdf (để trống = world của package)"),
         DeclareLaunchArgument("focus_robot", default_value="true",
                               description="Đưa camera Gazebo về phía robot"),
     ]

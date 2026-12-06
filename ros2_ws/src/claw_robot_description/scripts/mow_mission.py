@@ -74,6 +74,13 @@ class MowMission(Node):
         self.declare_parameter("rotor_vel", 60.0)
         self.declare_parameter("arm_work", 0.35)
         self.declare_parameter("timeout", 1800.0)
+        # Sau khi cắt hết các luống, tự quay về đúng chỗ xuất phát
+        self.declare_parameter("return_home", True)
+        # Mỗi công đoạn không được kéo dài quá số giây MÔ PHỎNG này. Chốt an
+        # toàn: nếu bộ điều khiển rơi vào vòng lặp (đã từng xảy ra — pure
+        # pursuit bị kẹp omega làm robot quay vòng và trôi khỏi vườn) thì node
+        # dừng ngay và báo rõ, thay vì chạy lung tung.
+        self.declare_parameter("stage_timeout", 150.0)
         # Phát hiện KẸT: đang ra lệnh chạy mà vị trí không đổi quá stall_timeout giây
         self.declare_parameter("stall_timeout", 15.0)
         self.declare_parameter("stall_move", 0.06)     # m
@@ -96,6 +103,8 @@ class MowMission(Node):
         self.rotor_vel = float(gp("rotor_vel").value)
         self.arm_work = float(gp("arm_work").value)
         self.timeout = float(gp("timeout").value)
+        self.return_home = bool(gp("return_home").value)
+        self.stage_timeout = float(gp("stage_timeout").value)
         self.stall_timeout = float(gp("stall_timeout").value)
         self.stall_move = float(gp("stall_move").value)
         self.stall_yaw = float(gp("stall_yaw").value)
@@ -139,6 +148,12 @@ class MowMission(Node):
         self.t0 = self.get_clock().now().nanoseconds
         self.last_log = 0
         self.warned_no_odom = False
+        # vị trí xuất phát để quay về cuối mission
+        self.home = None
+        self.home_done = False
+        # mốc x tuyệt đối của mỗi luống (đặt khi biết vị trí đầu)
+        self.row_x_start = None
+        self.row_x_end = None
         # theo dõi tiến độ để phát hiện kẹt sớm
         self._ref = None
         self._ref_t = 0
@@ -165,7 +180,14 @@ class MowMission(Node):
                 row_yaw = 0.0 if next_dir > 0 else math.pi
                 st.append({"type": "headland", "distance": self.headland,
                            "label": "chạy ra đầu bờ"})
-                # CHUYỂN LUỐNG BẰNG "BÁM ĐIỂM" (pure pursuit) tới một điểm đích,
+                # CHUYỂN LUỐNG: đi NGANG trong đầu bờ, KHÔNG cắt chéo.
+                #
+                # rel_x = 0 là có chủ ý: nếu đích lùi về phía trước (rel_x âm) thì
+                # đường đi là một đường chéo cắt QUA hàng cây (đã gặp: robot kẹt
+                # trong dải tán cây y=+3 và không nhích nổi). Đi ngang trong đầu
+                # bờ rồi mới rẽ vào luống mới là đường hợp lệ duy nhất.
+                #
+                # (pure pursuit tới một điểm đích,
                 # không quay theo góc cố định.
                 #
                 # Vì sao: cả quay tại chỗ lẫn vòng cung hở đều bị trượt bánh làm
@@ -173,7 +195,7 @@ class MowMission(Node):
                 # dùng toạ độ THẬT (ground truth) nên sai số trượt được sửa liên
                 # tục: robot tự uốn đường cong để tới đúng điểm, rồi mới quay
                 # về hướng chạy luống.
-                st.append({"type": "goto", "rel_x": -3.0, "y": ny,
+                st.append({"type": "goto", "rel_x": 0.0, "y": ny,
                            "label": f"chuyển sang luống y={ny:+.1f}"})
                 st.append({"type": "align", "y": ny, "target_yaw": row_yaw,
                            "label": f"căn lại tim luống y={ny:+.1f}"})
@@ -243,6 +265,9 @@ class MowMission(Node):
 
         if self.x0 is None:
             self.x0, self.y0, self.yaw0 = self.x, self.y, self.yaw
+            self.home = (self.x, self.y, self.yaw)
+            self.row_x_start = self.x
+            self.row_x_end = self.x + self.row_length
             self.get_logger().info(
                 f"vị trí đầu: x={self.x:+.2f} y={self.y:+.2f} yaw={self.yaw:+.3f}")
         return True
@@ -269,9 +294,13 @@ class MowMission(Node):
         self.idx = k
         self.stage = self.stages[k]
         self.stage["_start"] = (self.x, self.y, self.yaw)
+        self.stage["_t0"] = self.get_clock().now().nanoseconds / 1e9
         if self.stage["type"] == "goto":
-            # đích X tính từ vị trí hiện tại (không biết trước lúc lập kế hoạch)
-            self.stage["x"] = self.x + self.stage["rel_x"]
+            # đích X: tuyệt đối nếu có "abs_x", ngược lại tính từ vị trí hiện tại
+            if "abs_x" in self.stage:
+                self.stage["x"] = self.stage["abs_x"]
+            else:
+                self.stage["x"] = self.x + self.stage["rel_x"]
         self.get_logger().info(f"[{k + 1}/{len(self.stages)}] {self.stage['label']}")
         self.mowers(self.stage["type"] == "run")
 
@@ -311,6 +340,13 @@ class MowMission(Node):
         self.mowers(False)
         self.done = True
         self.exit_code = code
+        if self.home is not None and self.x is not None:
+            hx, hy, hyaw = self.home
+            derr = math.hypot(self.x - hx, self.y - hy)
+            yerr = abs(wrap(self.yaw - hyaw))
+            self.get_logger().info(
+                f"so với vị trí xuất phát: lệch {derr * 100:.1f} cm, " 
+                f"lệch hướng {math.degrees(yerr):.1f}°")
         self.get_logger().info(f"KẾT THÚC: {reason}")
 
     def hold(self, y_target: float, yaw_target: float, v: float) -> Twist:
@@ -366,6 +402,18 @@ class MowMission(Node):
 
         st = self.stage
         typ = st["type"]
+
+        # CHỐT THỜI GIAN mỗi công đoạn: nếu vượt stage_timeout (giây mô phỏng)
+        # thì dừng hẳn mission và báo toạ độ, thay vì để bộ điều khiển chạy
+        # vòng và trôi khỏi vườn.
+        t0 = st.get("_t0")
+        if t0 is not None and (now / 1e9 - t0) > self.stage_timeout:
+            self.finish(
+                3,
+                f"công đoạn [{self.idx + 1}/{len(self.stages)}] {st['label']} "
+                f"quá {self.stage_timeout:.0f} s mô phỏng "
+                f"(x={self.x:+.2f} y={self.y:+.2f} yaw={self.yaw:+.2f}) — dừng an toàn")
+            return
         cmd = Twist()
 
         if typ == "run":
@@ -386,9 +434,17 @@ class MowMission(Node):
                         f"(x={self.x:+6.2f} y={self.y:+5.2f} yaw={self.yaw:+.2f})")
                 return
 
-            sx = st["_start"][0]
-            travelled = (self.x - sx) * st["dir"]
-            remaining = st["distance"] - travelled
+            # Chạy luống theo MỐC X TUYỆT ĐỐI, không theo quãng đường.
+            #
+            # Vì sao: nếu tính quãng đường thì điểm kết thúc mỗi luống trôi theo
+            # chỗ xuất phát của luống đó -> đầu bờ không cố định -> lúc chuyển
+            # luống robot có thể vẫn nằm trong dải tán cây và bị chặn (đã gặp).
+            # Dùng mốc tuyệt đối thì mỗi luống luôn kết thúc đúng row_x_end
+            # (hoặc row_x_start), nên đầu bờ luôn ở cùng một chỗ.
+            if st["dir"] > 0:
+                remaining = self.row_x_end - self.x
+            else:
+                remaining = self.x - self.row_x_start
             if remaining <= 0:
                 self.advance()
                 return
@@ -445,7 +501,13 @@ class MowMission(Node):
                     cmd = self.hold(self.y, lat_yaw, v)
 
         elif typ == "goto":
-            # Pure pursuit: hướng về điểm đích, chậm lại khi gần tới.
+            # ĐI TỚI MỘT ĐIỂM theo 2 pha: quay tại chỗ cho đúng hướng RỒI mới
+            # đi thẳng.
+            #
+            # KHÔNG dùng pure-pursuit một pha (dxem lịch sử): khi điểm đích nằm
+            # trong vòng quay nhỏ nhất (bán kính v/omega_max ≈ 0.78 m), robot
+            # quay vòng mãi không bao giờ tới và trôi ra khỏi vườn — đã gặp
+            # đúng lỗi này: robot lạc tới y = +54 rồi lăn xuống.
             dx = st["x"] - self.x
             dy = st["y"] - self.y
             dist = math.hypot(dx, dy)
@@ -454,9 +516,14 @@ class MowMission(Node):
                 return
             desired = math.atan2(dy, dx)
             err = wrap(desired - self.yaw)
-            v = max(0.15, min(self.speed * 0.7, 0.20 + 0.8 * dist))
-            cmd.linear.x = v
-            cmd.angular.z = max(-0.9, min(0.9, 1.8 * err))
+            if abs(err) > 0.30:
+                # pha 1: xoay tại chỗ, chậm để bánh ít trượt
+                cmd.linear.x = 0.0
+                cmd.angular.z = max(-0.40, min(0.40, 1.2 * err))
+            else:
+                # pha 2: đi thẳng tới đích, chậm dần khi gần
+                cmd.linear.x = max(0.12, min(self.speed * 0.6, 0.15 + 1.2 * dist))
+                cmd.angular.z = max(-0.60, min(0.60, 2.0 * err))
 
         elif typ == "turn":
             err = wrap(st["target_yaw"] - self.yaw)
@@ -478,6 +545,35 @@ class MowMission(Node):
 
     def advance(self) -> None:
         if self.idx + 1 >= len(self.stages):
+            if self.return_home and not self.home_done and self.home is not None:
+                # Quay về ĐÚNG chỗ xuất phát: bám điểm tới (x0, y0) rồi xoay
+                # lại đúng hướng ban đầu. Dùng ground truth nên sai số cuối
+                # cùng đo được chính xác và in ra khi kết thúc.
+                hx, hy, hyaw = self.home
+                self.home_done = True
+                # KHÔNG đi thẳng từ luống cuối về nhà: hàng cây là dải va chạm
+                # liên tục, đi thẳng sẽ bị chặn (đã gặp: robot kẹt ở y=26.6 và
+                # hết thời gian). Phải đi VÒNG QUA ĐẦU BỜ:
+                #   1) ra đầu bờ gần nhất (theo trục X)
+                #   2) đi dọc đầu bờ tới hàng y của vị trí xuất phát
+                #   3) vào lại đúng vị trí xuất phát
+                #   4) xoay lại đúng hướng ban đầu
+                mid_x = (self.row_x_start + self.row_x_end) / 2.0
+                if self.x >= mid_x:
+                    hl_x = self.row_x_end + self.headland
+                else:
+                    hl_x = self.row_x_start - self.headland
+                self.stages.append({"type": "goto", "abs_x": hl_x, "y": self.y,
+                                    "label": "ra đầu bờ để quay về"})
+                self.stages.append({"type": "goto", "abs_x": hl_x, "y": hy,
+                                    "label": "đi dọc đầu bờ về luống đầu"})
+                self.stages.append({"type": "goto", "abs_x": hx, "y": hy,
+                                    "label": "vào vị trí xuất phát"})
+                self.stages.append({"type": "align", "y": hy,
+                                    "target_yaw": hyaw,
+                                    "label": "xoay lại hướng ban đầu"})
+                self.enter_stage(self.idx + 1)
+                return
             self.finish(0, f"xong {len(self.aisles)} luống")
             return
         self.enter_stage(self.idx + 1)

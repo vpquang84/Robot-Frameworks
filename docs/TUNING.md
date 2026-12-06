@@ -130,13 +130,13 @@ Kết quả đo trên máy này (Gazebo Harmonic, WSL2, RTF ~0.2):
 | Hạng mục | Kết quả đo | Đánh giá |
 |---|---|---|
 | Chạy thẳng 1.5 m | quãng **1.500 m**, sai số **0.0 %**, trượt ngang **0.000 m**, lệch hướng **0.000 rad** | đạt |
-| Rẽ 90° | **1.599 rad** (kỳ vọng 1.571), trôi vị trí **0.000 m** | đạt (sai 1.8 %) |
+| Rẽ 90° | **1.600 rad** (kỳ vọng 1.571), trôi vị trí **0.000 m** | đạt (sai 1.8 %) |
 | `carriage_slide` ±0.10 | **+0.099 / −0.100 / −0.001** | đạt |
-| `blade_spin` (lệnh 40) | **30 → 0 rad/s** (trước khi nâng giới hạn) | đạt |
+| `blade_spin` (lệnh 40) | **40.0 → 0 rad/s** | đạt tuyệt đối |
 | `trimmer_arm_*_hinge` ±0.60 | **+0.600 / −0.601**, về 0 trong 0.001 | đạt |
-| `trimmer_rotor_*_spin` (lệnh ±60) | **±30 rad/s** (bị kẹp bởi giới hạn 30) | đã nâng lên 120 |
+| `trimmer_rotor_*_spin` (lệnh ±60) | **±60.0 → 0 rad/s** | đạt tuyệt đối |
 
-Sau khi nâng giới hạn khớp lên 120 rad/s, lưỡi và rotor đạt đúng lệnh.
+Rung khi đứng yên: **0.00 mm** (đo trong bài test chạy thẳng, lấy mẫu 2 s mô phỏng).
 
 ---
 

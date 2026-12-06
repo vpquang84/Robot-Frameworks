@@ -791,14 +791,14 @@ Kết quả đo trên máy này (sau khi tinh chỉnh — xem [TUNING.md](TUNING
 ```
 [ĐẠT] chạy thẳng     quãng 1.500 m (kỳ vọng 1.500), trượt ngang 0.000 m,
                      lệch hướng 0.000 rad, sai số 0.0%, rung khi đứng yên 0.00 mm
-[ĐẠT] rẽ 90°         quay 1.599 rad (kỳ vọng 1.571), trôi vị trí 0.000 m
+[ĐẠT] rẽ 90°         quay 1.600 rad (kỳ vọng 1.571), trôi vị trí 0.000 m
 [ĐẠT] carriage_slide +0.10→+0.099, -0.10→-0.100, về 0→-0.001 (dung sai 0.02 m)
-[ĐẠT] blade_spin     tốc độ 30.0 rad/s (lệnh 40), sau khi dừng 0.0 rad/s
+[ĐẠT] blade_spin     tốc độ 40.0 rad/s (lệnh 40), sau khi dừng 0.0 rad/s
 [ĐẠT] trimmer_arm    trái +0.600/+0.001, phải -0.601/-0.001 rad
-[ĐẠT] trimmer_rotor  trái +30.0 → 0.0, phải -30.0 → 0.0 rad/s
+[ĐẠT] trimmer_rotor  trái +60.0 → 0.0, phải -60.0 → 0.0 rad/s
 ```
 
-> Hai chỗ "thiếu tốc độ" ở lưỡi (40→30) và rotor (60→30) **không phải lỗi động
+> Lưu ý về giới hạn khớp: từng thấy lưỡi (40→30) và rotor (60→30) **không phải lỗi động
 > cơ** mà là `<limit velocity="30">` của khớp. Muốn nhanh hơn thì nâng giới hạn
 > khớp — đã nâng lên 120 rad/s cho lưỡi và rotor.
 

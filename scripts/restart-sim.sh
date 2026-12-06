@@ -36,22 +36,12 @@ cd /tmp
 nohup bash "$REPO/scripts/launch-wsl.sh" spawn_x:="$SPAWN_X" > /tmp/restart_sim.log 2>&1 &
 disown
 
-echo "== 3. Chờ robot xuất hiện =="
-ok=0
-for i in $(seq 1 60); do
-  sleep 1
-  if gz model --list 2>/dev/null | grep -qx "    - claw_robot"; then
-    echo "   OK: claw_robot có trong world sau ${i}s"
-    ok=1
-    break
-  fi
-done
-
-if [ "$ok" = "0" ]; then
-  echo "   THẤT BẠI: robot không xuất hiện sau 60 s." >&2
+echo "== 3. Kiểm tra thật robot đã sẵn sàng chưa (không sleep mù) =="
+# 5 mục: entity trong world, sim_time tăng, ROS discovery, /odom, /joint_states
+if ! bash "$REPO/scripts/wait-robot.sh"; then
+  echo "   THẤT BẠI: robot/mô phỏng chưa sẵn sàng." >&2
   echo "   --- 15 dòng log cuối ---" >&2
   tail -15 /tmp/restart_sim.log >&2
-  echo "   Gợi ý: xem docs/WORKFLOW.md mục 'Khắc phục sự cố'." >&2
   exit 1
 fi
 

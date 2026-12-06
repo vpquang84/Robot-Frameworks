@@ -765,6 +765,46 @@ tiến — mission đứng im.
 Với mục tiêu "quay video minh hoạ", cách 3 dùng ngay được; cách 1–2 là việc của
 bước phát triển tiếp theo.
 
+### 8.7 Test từng cơ cấu chấp hành (`simulation`)
+
+Sau khi mission chạy được, dùng bộ test riêng để kiểm **từng cơ cấu** và đọc số
+đo thay vì "nhìn bằng mắt":
+
+```bash
+bash scripts/restart-sim.sh -11          # khởi động + kiểm tra sẵn sàng thật
+ros2 run claw_robot_description simulation
+```
+
+Sáu bài test chạy tuần tự, mỗi bài tự kết luận **ĐẠT/TRƯỢT**:
+
+| # | Bài test | Lệnh gửi | Đo bằng |
+|---|---|---|---|
+| 1 | Chạy thẳng trên luống | `/cmd_vel` (v=0.30) | quãng đường, trượt ngang, lệch hướng, **rung khi đứng yên** |
+| 2 | Rẽ tại chỗ | `/cmd_vel` (ω=0.50) | góc quay thực, độ trôi vị trí |
+| 3 | Trượt thanh cắt | `/carriage_slide/cmd_pos` | góc/độ dịch thực của khớp |
+| 4 | Quay lưỡi cắt | `/blade_spin/cmd_vel` | vận tốc khớp, có dừng hẳn không |
+| 5 | Mở/gập tay cắt | `/trimmer_arm_left|right/cmd_pos` | góc hai tay, có về 0 không |
+| 6 | Quay 2 rotor | `/trimmer_rotor_left|right/cmd_vel` | vận tốc hai rotor |
+
+Kết quả đo trên máy này (sau khi tinh chỉnh — xem [TUNING.md](TUNING.md)):
+
+```
+[ĐẠT] chạy thẳng     quãng 1.500 m (kỳ vọng 1.500), trượt ngang 0.000 m,
+                     lệch hướng 0.000 rad, sai số 0.0%, rung khi đứng yên 0.00 mm
+[ĐẠT] rẽ 90°         quay 1.599 rad (kỳ vọng 1.571), trôi vị trí 0.000 m
+[ĐẠT] carriage_slide +0.10→+0.099, -0.10→-0.100, về 0→-0.001 (dung sai 0.02 m)
+[ĐẠT] blade_spin     tốc độ 30.0 rad/s (lệnh 40), sau khi dừng 0.0 rad/s
+[ĐẠT] trimmer_arm    trái +0.600/+0.001, phải -0.601/-0.001 rad
+[ĐẠT] trimmer_rotor  trái +30.0 → 0.0, phải -30.0 → 0.0 rad/s
+```
+
+> Hai chỗ "thiếu tốc độ" ở lưỡi (40→30) và rotor (60→30) **không phải lỗi động
+> cơ** mà là `<limit velocity="30">` của khớp. Muốn nhanh hơn thì nâng giới hạn
+> khớp — đã nâng lên 120 rad/s cho lưỡi và rotor.
+
+Bộ test dùng `use_sim_time` và `/clock`, nên "5 giây" là **5 giây mô phỏng**;
+trên máy RTF ~0.2 việc này mất ~25 giây thực nhưng phép đo vẫn đúng.
+
 ### 8.4 Hạn chế đã biết
 
 - **Quay tại chỗ chậm hơn lệnh 40–70%.** Robot có 6 bánh cố định, muốn quay phải
@@ -799,10 +839,20 @@ bước phát triển tiếp theo.
 | Mesh biến thành file text `version https://git-lfs…` | Máy chưa cài `git-lfs` | `git lfs install && git lfs pull` |
 | PowerShell báo lỗi cú pháp ở dòng có tiếng Việt | PS 5.1 đọc file UTF-8 không BOM thành ANSI | Lưu `.ps1` dưới dạng **UTF-8 có BOM** |
 | `sync.ps1` báo lỗi dù push thành công | PS 5.1 coi stderr của git là lỗi | Bọc lệnh git bằng helper (đã sửa trong repo) |
-| Camera mặc định nhìn lung tung | Camera mặc định của Gazebo | `gz service --service /gui/move_to/pose --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean --req 'pose: {position: {x: -4, y: 0, z: 1.2}, orientation: {w: 1.0}}'` |
+| Camera mặc định nhìn lung tung | Camera mặc định của Gazebo | `bash scripts/look-at.sh claw_robot` (tính quaternion thật) |
+| **Robot có trong `gz model --list` nhưng KHÔNG hiện trên màn hình** | Tạo robot bằng service `create` **sau khi** `gz sim` đã chạy → thua race với lúc GUI dựng scene. Robot có trong physics nhưng không vào scene của GUI. | Ghép robot vào **chính file world** trước khi chạy (`scripts/compose_world.py`) — đã làm trong launch. Kiểm chứng: cùng file SDF đó, xóa rồi tạo lại SAU khi GUI chạy thì hiện ngay. |
+| Camera đặt đúng toạ độ nhưng vẫn không thấy vật | Đặt vị trí mà **quên yaw** → trục nhìn lệch hẳn sang bên | `bash scripts/look-at.sh <entity>` — tính `q = Rz(yaw)·Ry(pitch)` để trục +X hướng đúng đích |
+| `/clock` không có dữ liệu, timer ROS đứng, `/cmd_vel` không phát | Gazebo Harmonic phát giờ ở `/world/<tên>/clock`, **không** phát `/clock` | Bridge `/world/garden_beds_world/clock` rồi remap: `--ros-args -r /world/garden_beds_world/clock:=/clock` (đặt ở **cuối** danh sách tham số) |
+| `parameter_bridge` chết với `UnknownROSArgsError` | `--ros-args` bị đặt giữa danh sách topic | `--ros-args` phải nằm **cuối cùng** |
+| `ros2 topic list` **rỗng hoàn toàn** dù mọi thứ đang chạy | ROS daemon không chạy | `ros2 daemon start` (hoặc `stop` rồi `start`) |
+| Lệnh rotor/lưỡi chỉ đạt ~30 rad/s dù gửi 60 | `<limit velocity="30">` của khớp kẹp trần | Nâng `velocity` trong macro `j_cont` (đã nâng lên 120) |
+| Robot lún / rung / trượt khi chạy | `mu`, `kp`, `kd`, `minDepth` chưa đúng chỗ hoặc sai giá trị | Xem [TUNING.md](TUNING.md) |
 
 ### Quy trình gỡ lỗi chuẩn
 
+0. **Robot có thật sự sẵn sàng?** `bash scripts/wait-robot.sh` — kiểm 5 mục: entity
+   trong world, `sim_time` **đang tăng**, ROS discovery, `/odom`, `/joint_states`.
+   Đây là bước phân biệt "chưa spawn" với "đã spawn nhưng không thấy".
 1. **Đúng môi trường chưa?** `echo $ROS_DISTRO`, `gz sim --versions`.
 2. **URDF có hợp lệ?** `xacro … > /tmp/r.urdf && check_urdf /tmp/r.urdf`.
 3. **Plugin có nạp?** đọc log launch, tìm `Failed to load system plugin`.

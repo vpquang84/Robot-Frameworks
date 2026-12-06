@@ -12,6 +12,12 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+# Script phụ trợ được launch gọi trực tiếp (ghép robot vào world trước khi chạy)
+install(
+  PROGRAMS scripts/compose_world.py
+  DESTINATION share/${PROJECT_NAME}/scripts
+)
+
 # Node Python: chạy bằng `ros2 run claw_robot_description row_drive`
 # RENAME: ros2 run tìm đúng tên file, nên cài thành "row_drive" (không có .py)
 install(
@@ -24,6 +30,12 @@ install(
   PROGRAMS scripts/mow_mission.py
   DESTINATION lib/${PROJECT_NAME}
   RENAME mow_mission
+)
+# Bộ test cơ cấu chấp hành: chạy thẳng/rẽ + 6 khớp, có đo và kết luận ĐẠT/TRƯỢT
+install(
+  PROGRAMS scripts/simulation.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME simulation
 )
 
 ament_package()

@@ -1,63 +1,103 @@
+"""Claw robot — khởi động mô phỏng Gazebo Harmonic.
+
+ĐIỂM QUAN TRỌNG NHẤT CỦA FILE NÀY (đọc trước khi sửa):
+
+    Robot được GHÉP THẲNG vào file world trước khi `gz sim` khởi động, không
+    còn gọi service `create` sau khi sim đã chạy.
+
+    Vì sao: cách cũ là `gz sim` rồi 5 giây sau mới `ros_gz_sim create`. Đó là
+    một RACE với lúc GUI dựng xong scene. Khi thua race, robot CÓ trong physics
+    (gz model --list thấy, pose đúng, /cmd_vel lái được, /odom phát bình thường)
+    nhưng KHÔNG BAO GIỜ hiện trên màn hình — đúng triệu chứng "robot không
+    spawn" đã mất rất nhiều thời gian để tìm. Bằng chứng:
+      · cùng file SDF đó, xóa rồi tạo lại SAU khi GUI chạy -> hiện ngay;
+      · tạo lúc launch -> vô hình, kể cả khi teleport về đúng chỗ camera nhìn.
+    Ghép vào world thì robot nạp cùng world -> không còn phụ thuộc thời điểm.
+
+Cách dùng:
+    ros2 launch claw_robot_description sim_garden.launch.py
+    ros2 launch claw_robot_description sim_garden.launch.py spawn_x:=-11.0
+    ros2 launch claw_robot_description sim_garden.launch.py focus_robot:=false
+"""
 import os
 import tempfile
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
+    OpaqueFunction,
     SetEnvironmentVariable,
     Shutdown,
     TimerAction,
 )
 from launch.conditions import IfCondition
-from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import (
+    Command,
+    FindExecutable,
+    LaunchConfiguration,
+    PathJoinSubstitution,
+)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
-def generate_launch_description():
+def launch_setup(context, *args, **kwargs):
     pkg_share = get_package_share_directory("claw_robot_description")
-    pkg_parent = os.path.dirname(pkg_share)
-    src_parent = os.path.expanduser("~/claw_ws/src")
-    world_file = os.path.join(pkg_share, "worlds", "orchard_beds.sdf")
-    # World tham chiếu model bằng model://<name>; Gazebo tìm trong các đường dẫn
-    # của GZ_SIM_RESOURCE_PATH, nên phải trỏ tới thư mục CHỨA các thư mục model.
     models_dir = os.path.join(pkg_share, "worlds", "models")
+    world_file = os.path.join(pkg_share, "worlds", "orchard_beds.sdf")
+    compose_script = os.path.join(pkg_share, "scripts", "compose_world.py")
 
-    # Đường dẫn sinh SDF để spawn bằng -file (lý do: xem ghi chú ở generate_sdf).
+    # Tài nguyên trung gian sinh ra lúc chạy
+    tmp = tempfile.gettempdir()
+    urdf_path = os.path.join(tmp, "claw_robot.urdf")
+    sdf_path = os.path.join(tmp, "claw_robot.sdf")
+    world_out = os.path.join(tmp, "garden_beds_world_with_robot.sdf")
+
+    spawn_x = LaunchConfiguration("spawn_x").perform(context)
+    spawn_y = LaunchConfiguration("spawn_y").perform(context)
+
     xacro_path = os.path.join(pkg_share, "urdf", "claw_robot.urdf.xacro")
-    urdf_path = os.path.join(tempfile.gettempdir(), "claw_robot.urdf")
-    sdf_path = os.path.join(tempfile.gettempdir(), "claw_robot.sdf")
 
     xacro_file = PathJoinSubstitution([
-        FindPackageShare("claw_robot_description"),
-        "urdf",
+        FindPackageShare("claw_robot_description"), "urdf",
         "claw_robot.urdf.xacro",
     ])
-
-    robot_description_content = Command([
-        FindExecutable(name="xacro"),
-        " ",
-        xacro_file,
-    ])
-
     robot_description = {
-        "robot_description": ParameterValue(robot_description_content, value_type=str),
+        "robot_description": ParameterValue(
+            Command([FindExecutable(name="xacro"), " ", xacro_file]),
+            value_type=str),
         "use_sim_time": True,
     }
 
     gz_resource_path = SetEnvironmentVariable(
         name="GZ_SIM_RESOURCE_PATH",
-        value=f"{models_dir}:{src_parent}:{pkg_parent}:" + os.environ.get("GZ_SIM_RESOURCE_PATH", ""),
+        value=(f"{models_dir}:"
+               f"{os.path.expanduser('~/claw_ws/src')}:"
+               f"{pkg_share}:"
+               + os.environ.get("GZ_SIM_RESOURCE_PATH", "")),
     )
 
-    gz_sim = ExecuteProcess(
-        cmd=["gz", "sim", "-r", world_file],
+    # Một tiến trình duy nhất, tuần tự:
+    #   1. xacro        -> URDF
+    #   2. gz sdf -p    -> SDF robot
+    #   3. compose      -> world có sẵn robot  (đây là bước khử race)
+    #   4. exec gz sim  -> chạy world đã ghép
+    run_sim = ExecuteProcess(
+        cmd=["bash", "-lc",
+             f"set -e; "
+             f"xacro '{xacro_path}' > '{urdf_path}' && "
+             f"gz sdf -p '{urdf_path}' > '{sdf_path}' && "
+             f"python3 '{compose_script}' "
+             f"--world '{world_file}' --robot '{sdf_path}' "
+             f"--name claw_robot --x={spawn_x} --y={spawn_y} --z=0.05 "
+             f"--out '{world_out}' && "
+             f"echo '[sim] chay world da ghep robot' && "
+             f"exec gz sim -r '{world_out}'"],
         output="screen",
-        # Đóng cửa sổ Gazebo (hoặc Ctrl-C) -> tắt luôn robot_state_publisher và
-        # bridge. Không có cái này, launch sẽ treo lại với 2 node mồ côi giữ
-        # tài nguyên DDS, và lần chạy sau dễ sinh phiên chồng nhau.
+        # Đóng cửa sổ Gazebo / Ctrl-C -> tắt luôn các node còn lại.
         on_exit=Shutdown(),
     )
 
@@ -68,50 +108,19 @@ def generate_launch_description():
         parameters=[robot_description],
     )
 
-    spawn_robot = Node(
-        package="ros_gz_sim",
-        executable="create",
-        output="screen",
-        arguments=[
-            "--world", "garden_beds_world",   # ghim đúng world, tránh bắn nhầm world khác
-            "-name", "claw_robot",
-            "-file", sdf_path,               # spawn từ FILE (xem ghi chú bên dưới)
-            "-x", LaunchConfiguration("spawn_x"),
-            "-y", LaunchConfiguration("spawn_y"),
-            "-z", "0.05",
-        ],
-    )
-
-    delayed_spawn_robot = TimerAction(
-        period=5.0,
-        actions=[spawn_robot],
-    )
-
-    # ---------------------------------------------------------------------
-    # Vì sao sinh SDF ra FILE rồi spawn bằng -file (không dùng -topic):
-    #
-    # Đã thử nghiệm trên Gazebo Harmonic: robot tạo bằng
-    # `create -topic robot_description` CÓ trong physics (gz model --list thấy,
-    # pose đúng, lái được) nhưng KHÔNG BAO GIỜ ĐƯỢC RENDER — soi từ trên xuống
-    # cách 1.2 m chỉ thấy cỏ. Robot tạo bằng `create -file <sdf>` với đúng nội
-    # dung đó thì hiện bình thường.
-    #
-    # Kết luận: đường đi qua topic không resolve được mesh `model://...` cho
-    # phần hiển thị. Vì vậy sinh sẵn SDF ra file rồi spawn từ file.
-    # ---------------------------------------------------------------------
-    generate_sdf = ExecuteProcess(
-        cmd=["bash", "-lc",
-             f"xacro '{xacro_path}' > '{urdf_path}' && "
-             f"gz sdf -p '{urdf_path}' > '{sdf_path}' && "
-             f"echo '[spawn] da sinh {sdf_path}'"],
-        output="screen",
-    )
-
     bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
         output="screen",
         arguments=[
+            # /clock BẮT BUỘC để ros2 dùng đúng thời gian mô phỏng (use_sim_time).
+            # Thiếu nó, timer ROS ĐỨNG (giờ sim = 0) nên node không publish nổi
+            # /cmd_vel, và mọi phép đo quãng đường đều bằng 0.
+            #
+            # Gazebo Harmonic phát giờ ở /world/<tên>/clock, KHÔNG phát /clock.
+            # Vì vậy bridge topic của world rồi remap về đúng /clock mà
+            # use_sim_time tìm kiếm.
+            "/world/garden_beds_world/clock@rosgraph_msgs/msg/Clock@gz.msgs.Clock",
             "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
             "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
             "/tf@tf2_msgs/msg/TFMessage@gz.msgs.Pose_V",
@@ -122,53 +131,52 @@ def generate_launch_description():
             "/blade_spin/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
             "/trimmer_rotor_left/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
             "/trimmer_rotor_right/cmd_vel@std_msgs/msg/Float64@gz.msgs.Double",
+            # --ros-args PHẢI nằm CUỐI: mọi thứ sau nó được hiểu là tham số ROS,
+            # nên nếu đặt giữa danh sách thì các topic bridge phía sau bị coi là
+            # "unknown ROS arguments" và parameter_bridge chết ngay.
+            "--ros-args", "-r", "/world/garden_beds_world/clock:=/clock",
         ],
     )
 
-    # ---------------------------------------------------------------------
-    # Đưa camera Gazebo về phía robot.
-    #
-    # Vì sao cần: Gazebo lưu camera của lần chạy trước vào
-    # ~/.gz/sim/8/gui.config và khôi phục lại lần sau. Sau khi thêm khu vườn,
-    # camera hay còn ở chỗ cũ (ví dụ "-6 0 6") nên robot 0.8 m đứng ở gốc toạ độ
-    # nằm ngoài/che khuất khung hình — người dùng tưởng robot không spawn, dù
-    # log đã báo "Entity creation successful".
-    #
-    # Dùng service /gui/move_to/pose, thử lại nhiều lần vì GUI có thể chưa lên.
-    # Tắt bằng: ros2 launch ... focus_robot:=false
-    # ---------------------------------------------------------------------
-    focus_robot_arg = DeclareLaunchArgument(
-        "focus_robot", default_value="true",
-        description="Đưa camera Gazebo về phía robot sau khi spawn",
-    )
-
-    # Điểm xuất phát của robot. Mặc định (0,0) là giữa luống; đặt spawn_x:=-11.0
-    # để robot đứng ở ĐẦU luống và chạy hết cả hàng cây.
-    spawn_args = [
-        DeclareLaunchArgument("spawn_x", default_value="0.0",
-                              description="Toạ độ X khi spawn (m). -11.0 = đầu luống"),
-        DeclareLaunchArgument("spawn_y", default_value="0.0",
-                              description="Toạ độ Y khi spawn (m). 0 = tim lối đi"),
-    ]
-
-    # Camera phải nhìn ĐÚNG CHỖ ROBOT ĐANG ĐỨNG, không phải gốc toạ độ.
-    #
-    # Trước đây camera cố định ở (-2.5, 0, 1.0) — đúng khi robot spawn ở gốc,
-    # nhưng nếu spawn_x:=-11.0 (đầu luống) thì robot nằm ngoài khung hình và
-    # người dùng tưởng "robot không spawn". Ở đây đọc pose thật của claw_robot
-    # rồi đặt camera lùi 2.5 m, cao 1.0 m, nghiêng xuống 15°.
+    # ------------------------------------------------------------------
+    # Camera: đọc pose THẬT của robot rồi tính quaternion để trục nhìn +X
+    # hướng đúng vào robot. Đặt cứng chỉ toạ độ (không có yaw) chính là lỗi
+    # khiến "camera không thấy robot" dù robot vẫn ở đó.
+    # Tắt bằng focus_robot:=false
+    # ------------------------------------------------------------------
     focus_cmd = r'''
-for i in $(seq 1 15); do
+for i in $(seq 1 20); do
   pose=$(gz model -m claw_robot -p 2>/dev/null | grep -A1 'Pose' | tail -1 | tr -d '[]')
   if [ -n "$pose" ]; then
     set -- $pose
-    cx=$(python3 -c "print(float('$1') - 2.5)" 2>/dev/null)
-    cy=$2
+    read QX QY QZ QW < <(python3 - "$1" "$2" "$3" <<'PY'
+import math, sys
+tx, ty, tz = (float(v) for v in sys.argv[1:4])
+cx, cy, cz = tx - 3.0, ty + 1.2, tz + 1.6
+dx, dy, dz = tx - cx, ty - cy, tz - cz
+n = math.sqrt(dx*dx + dy*dy + dz*dz) or 1.0
+yaw = math.atan2(dy/n, dx/n)
+pitch = math.asin(max(-1.0, min(1.0, -(dz/n))))
+cyw, syw = math.cos(yaw/2), math.sin(yaw/2)
+cp, sp = math.cos(pitch/2), math.sin(pitch/2)
+ax, ay, az, aw = 0.0, 0.0, syw, cyw
+bx, by, bz, bw = 0.0, sp, 0.0, cp
+x = aw*bx + ax*bw + ay*bz - az*by
+y = aw*by - ax*bz + ay*bw + az*bx
+z = aw*bz + ax*by - ay*bx + az*bw
+w = aw*bw - ax*bx - ay*by - az*bz
+print(f"{x:.6f} {y:.6f} {z:.6f} {w:.6f}")
+print("", end="")
+PY
+)
+    cx=$(python3 -c "print(float('$1') - 3.0)" 2>/dev/null)
+    cy=$(python3 -c "print(float('$2') + 1.2)" 2>/dev/null)
+    cz=$(python3 -c "print(float('$3') + 1.6)" 2>/dev/null)
     out=$(gz service --service /gui/move_to/pose \
           --reqtype gz.msgs.GUICamera --reptype gz.msgs.Boolean --timeout 3000 \
-          --req "pose: {position: {x: $cx, y: $cy, z: 1.0}, orientation: {x: 0.0, y: 0.1305, z: 0.0, w: 0.9914}}" 2>/dev/null)
+          --req "pose: {position: {x: $cx, y: $cy, z: $cz}, orientation: {x: $QX, y: $QY, z: $QZ, w: $QW}}" 2>/dev/null)
     case "$out" in
-      *'data: true'*) echo "[focus_robot] camera ve phia robot (x=$cx y=$cy)"; exit 0 ;;
+      *'data: true'*) echo "[focus_robot] camera huong ve robot tai ($1, $2)"; exit 0 ;;
     esac
   fi
   sleep 2
@@ -177,7 +185,7 @@ echo "[focus_robot] khong dat duoc camera (GUI chua len?) - bo qua"
 '''
 
     delayed_focus_camera = TimerAction(
-        period=8.0,
+        period=6.0,
         actions=[ExecuteProcess(
             cmd=["bash", "-c", focus_cmd],
             output="screen",
@@ -185,14 +193,22 @@ echo "[focus_robot] khong dat duoc camera (GUI chua len?) - bo qua"
         )],
     )
 
-    return LaunchDescription([
-        focus_robot_arg,
-        *spawn_args,
+    return [
         gz_resource_path,
-        gz_sim,
-        generate_sdf,
+        run_sim,
         robot_state_pub,
-        delayed_spawn_robot,
         bridge,
         delayed_focus_camera,
-    ])
+    ]
+
+
+def generate_launch_description():
+    args = [
+        DeclareLaunchArgument("spawn_x", default_value="0.0",
+                              description="Toạ độ X của robot (m). -11.0 = đầu luống"),
+        DeclareLaunchArgument("spawn_y", default_value="0.0",
+                              description="Toạ độ Y của robot (m). 0 = tim lối đi"),
+        DeclareLaunchArgument("focus_robot", default_value="true",
+                              description="Đưa camera Gazebo về phía robot"),
+    ]
+    return LaunchDescription([*args, OpaqueFunction(function=launch_setup)])

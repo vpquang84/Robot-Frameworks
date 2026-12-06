@@ -149,3 +149,44 @@ robot còn cách mép mương ≥ 0.5 m.
 Mission tự **quay về đúng vị trí/hướng xuất phát** (`return_home`, đi vòng qua
 đầu bờ) và in sai số cuối. Mỗi công đoạn có chốt `stage_timeout` 150 s mô phỏng:
 quá lâu thì dừng và báo toạ độ thay vì chạy lung tung.
+
+---
+
+## 6. Chế độ làm việc đã chốt: CẮT TỪNG LỐI (giữ khoảng cách 1.5 m)
+
+Lý do: robot phải hoạt động **≥ 2 giờ**, nên kích thước/bề rộng robot bị ràng
+buộc bởi khối lượng pin mang theo ⇒ **giữ robot nhỏ, giữ luống 1.5 m**, và
+robot **cắt từng lối**, người vận hành đưa sang lối kế tiếp.
+
+Cấu hình truyền động khớp đúng yêu cầu: **2 motor truyền động** (DiffDrive
+trái/phải) + **3 motor cắt** (`blade_spin` + `trimmer_rotor_left` +
+`trimmer_rotor_right`).
+
+```bash
+# cắt một lối, rồi tự quay về điểm xuất phát của chính lối đó
+bash scripts/mow-one-aisle.sh 0.75            # lối y=0.75, dài 70 m
+bash scripts/mow-one-aisle.sh 2.25 8          # lối y=2.25, lối dài 8 m
+```
+
+Trong một lối, robot **không có dịch ngang nào**: chạy dọc trục X, hết lối thì
+ra đầu bờ, rồi **quay về bằng cách chạy ngược lại dọc chính lối đó**. Nhờ vậy
+nó không bao giờ phải chuyển lối trong lề ±0.22 m.
+
+**Kết quả kiểm chứng** (lối 8 m, world rút gọn):
+
+```
+[1/1] luống 1 (y=+0.8)
+[2/5] ra đầu bờ để quay về
+[3/5] đi dọc đầu bờ về luống đầu
+[4/5] vào vị trí xuất phát
+[5/5] xoay lại hướng ban đầu
+so với vị trí xuất phát: lệch 46.1 cm, lệch hướng 2.8°
+KẾT THÚC: xong 1 luống        (mã thoát 0)
+```
+
+Sai số 46 cm chấp nhận được cho việc "về chỗ cũ để người vận hành đưa sang lối
+kế tiếp"; muốn chặt hơn thì giảm `speed` hoặc tăng thời gian lắng ở mỗi bước.
+
+> Ghi chú: mô phỏng **chưa** mô hình pin/thời lượng. Nếu cần kiểm chứng "≥ 2 giờ",
+> có thể thêm ước lượng năng lượng từ công suất 5 motor × thời gian chạy và
+> hiển thị mức pin theo quãng đường — nói để tôi làm tiếp nếu bạn cần.

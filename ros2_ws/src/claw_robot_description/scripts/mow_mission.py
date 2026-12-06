@@ -491,12 +491,18 @@ class MowMission(Node):
                 if abs(err_yaw) <= self.yaw_tol:
                     self.advance()
                     return
-                # Vừa lăn vừa xoay: xoay tại chỗ làm 6 bánh trượt ngang, thân
-                # robot trôi ~1 m và đâm vào hàng cây. Lăn chậm khi xoay thì
-                # bánh chủ yếu quay tới, ít trượt hơn nhiều.
-                cmd.linear.x = 0.10
-                cmd.angular.z = max(-self.turn_speed,
-                                    min(self.turn_speed, 1.5 * err_yaw))
+                # Xoay theo kiểu VỪA LĂN VỪA XOAY (ít trượt) hay XOAY TẠI CHỖ?
+                #
+                # · Khi đang ở trong lối (cần giữ vị trí ngang) dùng lăn 0.10 m/s.
+                # · Khi đã về ĐÚNG điểm xuất phát thì phải XOAY TẠI CHỖ: lăn
+                #   trong lúc xoay π sẽ đẩy robot đi ~1.2 m khỏi đích.
+                if st.get("roll", True):
+                    cmd.linear.x = 0.10
+                    cmd.angular.z = max(-self.turn_speed,
+                                        min(self.turn_speed, 1.5 * err_yaw))
+                else:
+                    cmd.linear.x = 0.0
+                    cmd.angular.z = max(-0.25, min(0.25, 1.2 * err_yaw))
             else:
                 # err_y > 0 (đang ở phía +y so với tim) -> phải đi về phía -y
                 want = -1.0 if err_y > 0 else 1.0
@@ -584,7 +590,7 @@ class MowMission(Node):
                 self.stages.append({"type": "goto", "abs_x": hx, "y": hy,
                                     "label": "vào vị trí xuất phát"})
                 self.stages.append({"type": "align", "y": hy,
-                                    "target_yaw": hyaw,
+                                    "target_yaw": hyaw, "roll": False,
                                     "label": "xoay lại hướng ban đầu"})
                 self.enter_stage(self.idx + 1)
                 return

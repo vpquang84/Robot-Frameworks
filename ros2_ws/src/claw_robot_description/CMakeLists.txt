@@ -37,5 +37,11 @@ install(
   DESTINATION lib/${PROJECT_NAME}
   RENAME simulation
 )
+# Đo khoảng cách 2 module cắt gốc tới thân cây (cắt sát mà không cắt vào thân)
+install(
+  PROGRAMS scripts/trimmer_test.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME trimmer_test
+)
 
 ament_package()

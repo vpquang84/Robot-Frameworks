@@ -476,7 +476,7 @@ class MowMission(Node):
             err_y = self.y - st["y"]
             # Ngưỡng phải RỘNG hơn y_tol: nếu để sát (0.06) thì khi sai số đúng
             # bằng ngưỡng, node nhảy qua lại giữa "căn ngang" và "quay về hướng" mãi.
-            if abs(err_y) <= 0.12:
+            if abs(err_y) <= 0.08:
                 err_yaw = wrap(st["target_yaw"] - self.yaw)
                 if abs(err_yaw) <= self.yaw_tol:
                     self.advance()
@@ -497,7 +497,8 @@ class MowMission(Node):
                     cmd.angular.z = max(-self.turn_speed,
                                         min(self.turn_speed, 1.5 * err_yaw))
                 else:
-                    v = min(0.30, 0.15 + abs(err_y))
+                    # lối đi 1.5 m chỉ còn lề ±0.22 m -> đi ngang phải CHẬM
+                    v = min(0.18, 0.10 + 0.5 * abs(err_y))
                     cmd = self.hold(self.y, lat_yaw, v)
 
         elif typ == "goto":
@@ -521,8 +522,11 @@ class MowMission(Node):
                 cmd.linear.x = 0.0
                 cmd.angular.z = max(-0.40, min(0.40, 1.2 * err))
             else:
-                # pha 2: đi thẳng tới đích, chậm dần khi gần
-                cmd.linear.x = max(0.12, min(self.speed * 0.6, 0.15 + 1.2 * dist))
+                # pha 2: đi thẳng tới đích, chậm dần khi gần.
+                # Nếu chủ yếu là ĐI NGANG (chuyển lối đi) thì phải chậm hơn: với
+                # khoảng cách luống 1.5 m, lề an toàn chỉ ±0.22 m.
+                vcap = 0.20 if abs(dy) > 2.0 * abs(dx) else self.speed * 0.6
+                cmd.linear.x = max(0.10, min(vcap, 0.10 + 1.2 * dist))
                 cmd.angular.z = max(-0.60, min(0.60, 2.0 * err))
 
         elif typ == "turn":

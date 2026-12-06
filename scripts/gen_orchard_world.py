@@ -245,31 +245,44 @@ def build_full() -> str:
 
 # ====================================================== kumquat (vườn tắc) ====
 # Bố cục theo yêu cầu:
-#   · 10 luống tắc, mỗi luống dài 70 m, cây cách nhau 1 m trong luống
-#   · cứ 5 luống có 1 mương nước rộng 0.8 m, cách luống gần nhất 0.5 m
-#   · cuối mỗi luống, cách cây cuối 2 m, có mương nước ngang
+#   · 10 luống, cách nhau 1.5 m; cây trong cùng luống cách 1.2 m
+#   · luống dài 70 m
+#   · cứ 5 luống có 1 mương rộng 0.8 m, SÂU 0.8 m (hố thật, robot rơi được),
+#     cách luống gần nhất 0.5 m
+#   · mương ngang ở hai đầu luống, cách cây cuối 2 m
 #
-# LƯU Ý VỀ KHOẢNG CÁCH GIỮA CÁC LUỐNG (row_pitch):
-#   Robot rộng ~0.94 m (2 rotor cắt gốc cây ở hai bên). Đo trên máy này, mỗi cú
-#   quay tại chỗ làm thân trôi ngang 0.2-1.0 m. Vì vậy lối đi giữa hai luống
-#   phải còn >= ~1.2 m thông thuỷ, tức row_pitch >= ~1.9 m nếu chỉ tính bề rộng
-#   tán. Mặc định 3.0 m để chạy được; đặt nhỏ hơn thì robot sẽ va hàng cây.
+# HAI QUYẾT ĐỊNH KỸ THUẬT QUAN TRỌNG:
+#
+# 1) Va chạm của hàng cây là THÂN cây (bề rộng ~0.12 m), không phải cả tán.
+#    Robot chỉ cao ~0.30 m nên nó chui DƯỚI tán; nếu cho cả tán va chạm thì với
+#    khoảng cách luống 1.5 m sẽ không còn lối đi nào (1.5 - 2×0.35 = 0.8 m <
+#    bề rộng robot 0.94 m). Tán cây vì vậy chỉ là visual, đặt cao z≈0.85 m.
+#    Thân cây va chạm thật -> 2 module cắt gốc chỉ có thể đi SÁT thân mà không
+#    cắt vào thân: chạm là bị chặn/đo được.
+#
+# 2) Mương là HỐ THẬT sâu 0.8 m: nền được chia thành nhiều tấm, chừa khe đúng
+#    chỗ mương. Nhờ vậy robot có thể RƠI xuống mương -> mô phỏng đúng yêu cầu
+#    "tránh rơi"; bài test sẽ kiểm cả hai chiều (không rơi khi chạy đúng, và
+#    rơi thật nếu cố tình lao vào).
 KQ_ROWS = 10
 KQ_GROUP = 5
-KQ_TREE_PITCH = 1.0
+KQ_TREE_PITCH = 1.2
 KQ_ROW_LEN = 70.0
-KQ_ROW_PITCH = 3.0
+KQ_ROW_PITCH = 1.5
 KQ_DITCH_W = 0.8
+KQ_DITCH_DEPTH = 0.8
 KQ_DITCH_CLEAR = 0.5
 KQ_END_DITCH_GAP = 2.0
-KQ_CANOPY_R = 0.35          # bán kính tán
-KQ_TRUNK_R = 0.05
+KQ_CANOPY_R = 0.35
+KQ_CANOPY_Z = 0.85          # tán nằm TRÊN robot -> không va chạm
+KQ_TRUNK_R = 0.06
+KQ_TRUNK_H = 0.55
 
 
 def kq_row_y(rows: int = KQ_ROWS, pitch: float = KQ_ROW_PITCH,
              group: int = KQ_GROUP, ditch_w: float = KQ_DITCH_W,
              clear: float = KQ_DITCH_CLEAR) -> tuple[list[float], list[float]]:
-    """Trả về (y của các luống, y của các mương ngang giữa các nhóm)."""
+    """(y của các luống, y tâm các mương chia nhóm)."""
     ys: list[float] = []
     ditch: list[float] = []
     y = 0.0
@@ -283,11 +296,7 @@ def kq_row_y(rows: int = KQ_ROWS, pitch: float = KQ_ROW_PITCH,
 
 
 def kq_aisles(ys: list[float], pitch: float = KQ_ROW_PITCH) -> list[float]:
-    """y của các lối đi (giữa hai luống liên tiếp), bỏ qua chỗ có mương.
-
-    Hai luống chỉ có lối đi chung nếu khoảng cách giữa chúng xấp xỉ row_pitch;
-    chỗ có mương thì khoảng cách lớn hơn hẳn nên bị loại.
-    """
+    """y các lối đi BÊN TRONG (giữa hai luống liên tiếp, không giáp mương)."""
     out: list[float] = []
     for a, b in zip(ys, ys[1:]):
         if abs((b - a) - pitch) < 1e-6:
@@ -296,48 +305,90 @@ def kq_aisles(ys: list[float], pitch: float = KQ_ROW_PITCH) -> list[float]:
 
 
 def kq_box(L: list[str], name: str, pose: tuple[float, float, float],
-           size: tuple[float, float, float], rgba: str, collision: bool = True) -> None:
+           size: tuple[float, float, float], rgba: str,
+           collision: bool = True, static: bool = True) -> None:
     x, y, z = pose
     sx, sy, sz = size
-    L.append(f'    <model name="{name}"><static>true</static>')
-    L.append(f"      <pose>{x:.3f} {y:.3f} {z:.3f} 0 0 0</pose>")
+    L.append(f'    <model name="{name}"><static>{"true" if static else "false"}</static>')
+    L.append(f"      <pose>{x:.4f} {y:.4f} {z:.4f} 0 0 0</pose>")
     L.append('      <link name="link">')
     if collision:
         L.append('        <collision name="c"><geometry><box>'
-                 f"<size>{sx:.3f} {sy:.3f} {sz:.3f}</size></box></geometry></collision>")
+                 f"<size>{sx:.4f} {sy:.4f} {sz:.4f}</size></box></geometry></collision>")
     L.append('        <visual name="v"><geometry><box>'
-             f"<size>{sx:.3f} {sy:.3f} {sz:.3f}</size></box></geometry>")
+             f"<size>{sx:.4f} {sy:.4f} {sz:.4f}</size></box></geometry>")
     L.append("          <material>")
     L.append(f"            <ambient>{rgba}</ambient><diffuse>{rgba}</diffuse>")
     L.append("          </material></visual>")
     L.append("      </link></model>")
 
 
-def kq_tree_row(L: list[str], idx: int, y: float, x0: float, n: int,
-                pitch: float, tree_pitch: float) -> None:
-    """Một luống = 1 model: 1 khối va chạm dọc luống + nhiều tán cây (visual).
+def kq_ground_with_holes(L: list[str], x_lo: float, x_hi: float,
+                         y_lo: float, y_hi: float,
+                         ditch_y: list[float], ditch_x: list[float],
+                         dw: float) -> None:
+    """Nền chia tấm, CHỪA KHE đúng chỗ mương -> mương là hố thật sâu 0.8 m.
 
-    Gộp cả luống vào một model để world nhẹ: 10 model thay vì 710. Khối va chạm
-    là một dải dọc theo luống (bề rộng 2 lần bán kính tán) nên robot không thể
-    lấn vào hàng cây, và va chạm cũng rẻ hơn rất nhiều so với 71 khối trụ.
+    Nhờ vậy robot có thể rơi xuống mương như thực tế; các mặt bên của tấm nền
+    chính là thành mương.
     """
+    def spans(lo: float, hi: float, holes: list[float]) -> list[tuple[float, float]]:
+        out = []
+        cur = lo
+        for c in sorted(holes):
+            a, b = c - dw / 2.0, c + dw / 2.0
+            if a > cur:
+                out.append((cur, a))
+            cur = max(cur, b)
+        if hi > cur:
+            out.append((cur, hi))
+        return out
+
+    xs = spans(x_lo, x_hi, ditch_x)
+    ys = spans(y_lo, y_hi, ditch_y)
+    depth = 0.20                      # độ dày tấm nền
+    k = 0
+    for x0, x1 in xs:
+        for y0, y1 in ys:
+            kq_box(L, f"ground_{k}",
+                   ((x0 + x1) / 2.0, (y0 + y1) / 2.0, -depth / 2.0),
+                   (x1 - x0, y1 - y0, depth), "0.42 0.52 0.30 1")
+            k += 1
+
+    # Nước dưới đáy mương (visual, ngay dưới mặt cắt nền)
+    for i, cy in enumerate(ditch_y):
+        kq_box(L, f"water_y{i}", (0.0, cy, -KQ_DITCH_DEPTH + 0.05),
+               (x_hi - x_lo, dw * 0.9, 0.04), "0.15 0.28 0.38 1",
+               collision=False)
+    for i, cx in enumerate(ditch_x):
+        kq_box(L, f"water_x{i}", (cx, 0.0, -KQ_DITCH_DEPTH + 0.05),
+               (dw * 0.9, y_hi - y_lo, 0.04), "0.15 0.28 0.38 1",
+               collision=False)
+
+
+def kq_tree_row(L: list[str], idx: int, y: float, x0: float, n: int,
+                pitch: float) -> None:
+    """Một luống = 1 model: dải va chạm THÂN cây + tán cây (visual, trên cao)."""
     L.append(f'    <model name="kumquat_row_{idx}"><static>true</static>')
-    L.append("      <link name=\"link\">")
-    L.append('        <collision name="canopy_band"><pose>'
-             f"{x0 + (n - 1) * pitch / 2.0:.3f} {y:.3f} 0.35 0 0 0</pose>"
+    L.append(f'      <pose>0 0 0 0 0 0</pose>')
+    L.append('      <link name="link">')
+    cx_band = x0 + (n - 1) * pitch / 2.0
+    L.append('        <collision name="trunk_band"><pose>'
+             f"{cx_band:.4f} {y:.4f} {KQ_TRUNK_H / 2.0:.4f} 0 0 0</pose>"
              "<geometry><box><size>"
-             f"{max(0.1, (n - 1) * pitch + 0.6):.3f} {2 * KQ_CANOPY_R:.3f} 0.7"
+             f"{max(0.1, (n - 1) * pitch + 0.4):.4f} {2 * KQ_TRUNK_R:.4f} {KQ_TRUNK_H:.4f}"
              "</size></box></geometry></collision>")
     for ci in range(n):
         x = x0 + ci * pitch
-        L.append(f'        <visual name="canopy_{ci}"><pose>{x:.3f} {y:.3f} 0.45 0 0 0</pose>')
+        # tán: visual, đặt cao để robot chui dưới
+        L.append(f'        <visual name="canopy_{ci}"><pose>{x:.4f} {y:.4f} {KQ_CANOPY_Z:.4f} 0 0 0</pose>')
         L.append("          <geometry><sphere>"
                  f"<radius>{KQ_CANOPY_R}</radius></sphere></geometry>")
         L.append("          <material><ambient>0.18 0.42 0.16 1</ambient>"
                  "<diffuse>0.22 0.50 0.20 1</diffuse></material></visual>")
-        L.append(f'        <visual name="trunk_{ci}"><pose>{x:.3f} {y:.3f} 0.25 0 0 0</pose>')
+        L.append(f'        <visual name="trunk_{ci}"><pose>{x:.4f} {y:.4f} {KQ_TRUNK_H / 2:.4f} 0 0 0</pose>')
         L.append("          <geometry><cylinder>"
-                 f"<radius>{KQ_TRUNK_R}</radius><length>0.5</length></cylinder></geometry>")
+                 f"<radius>{KQ_TRUNK_R}</radius><length>{KQ_TRUNK_H}</length></cylinder></geometry>")
         L.append("          <material><ambient>0.30 0.22 0.14 1</ambient>"
                  "<diffuse>0.34 0.25 0.16 1</diffuse></material></visual>")
     L.append("      </link></model>")
@@ -351,56 +402,40 @@ def build_kumquat(row_len: float = KQ_ROW_LEN, row_pitch: float = KQ_ROW_PITCH,
     ys, ditch_y = kq_row_y(pitch=row_pitch)
     aisles = kq_aisles(ys, row_pitch)
 
+    d_out_lo = round(ys[0] - KQ_DITCH_CLEAR - KQ_DITCH_W / 2.0, 3)
+    d_out_hi = round(ys[-1] + KQ_DITCH_CLEAR + KQ_DITCH_W / 2.0, 3)
+    all_ditch_y = [d_out_lo] + ditch_y + [d_out_hi]
+    end_x = half + KQ_END_DITCH_GAP + KQ_DITCH_W / 2.0
+    all_ditch_x = [-end_x, end_x]
+
     L: list[str] = []
     a = L.append
-    header(L, "VƯỜN TẮC 10 LUỐNG — MƯƠNG NƯỚC CHIA NHÓM 5 LUỐNG", [
-        f"  · {KQ_ROWS} luống, mỗi luống dài {row_len:.0f} m, cây cách {tree_pitch:.1f} m",
-        f"  · khoảng cách giữa hai luống: {row_pitch:.1f} m (tối thiểu ~1.9 m để robot lọt)",
-        f"  · cứ {KQ_GROUP} luống có 1 mương rộng {KQ_DITCH_W} m, cách luống gần nhất"
-        f" {KQ_DITCH_CLEAR} m",
-        f"  · cuối luống có mương ngang, cách cây cuối {KQ_END_DITCH_GAP} m",
+    header(L, "VƯỜN TẮC 10 LUỐNG — MƯƠNG SÂU 0.8 m CHIA NHÓM 5 LUỐNG", [
+        f"  · {KQ_ROWS} luống dài {row_len:.0f} m, cách nhau {row_pitch:.2f} m,"
+        f" cây cách {tree_pitch:.1f} m",
+        f"  · cứ {KQ_GROUP} luống có 1 mương rộng {KQ_DITCH_W} m, SÂU"
+        f" {KQ_DITCH_DEPTH} m, cách luống gần nhất {KQ_DITCH_CLEAR} m",
+        f"  · mương ngang hai đầu luống, cách cây cuối {KQ_END_DITCH_GAP} m",
+        "  · va chạm = THÂN cây (tán đặt cao 0.85 m để robot chui dưới)",
+        "  · nền chia tấm, chừa khe đúng chỗ mương -> robot rơi được (hố thật)",
         "",
-        "  Lối đi robot dùng được (y):",
-        "    " + ", ".join(f"{v:g}" for v in aisles),
-        "",
-        "  Chạy mission dọc các lối đi này (xem docs/ORCHARD-LAYOUT.md):",
-        "    aisles = [" + ", ".join(f"{v:g}" for v in aisles) + "]",
-        f"    row_length = {row_len:g}   headland = 1.5",
+        "  Lối đi BÊN TRONG (không giáp mương):",
+        "    [" + ", ".join(f"{v:g}" for v in aisles) + "]",
+        f"    row_length = {row_len:g}   headland = 1.0 (giữ cách mương đầu >0.5 m)",
     ])
     world_prelude(L)
 
-    # Nền: phủ cả vườn + 2 đầu bờ + mương
-    a("    <!-- Nền cỏ (phủ cả đầu bờ hai phía) -->")
-    kq_box(L, "orchard_ground", (0.0, (ys[0] + ys[-1]) / 2.0, -0.10),
-           (row_len + 2 * (KQ_END_DITCH_GAP + 2.0),
-            (ys[-1] - ys[0]) + 2 * (row_pitch + 2.0), 0.20),
-           "0.42 0.52 0.30 1")
+    x_lo = -half - KQ_END_DITCH_GAP - 6.0
+    x_hi = half + KQ_END_DITCH_GAP + 6.0
+    y_lo = ys[0] - KQ_DITCH_CLEAR - KQ_DITCH_W - 3.0
+    y_hi = ys[-1] + KQ_DITCH_CLEAR + KQ_DITCH_W + 3.0
+    a("    <!-- Nền chia tấm + mương là HỐ THẬT -->")
+    kq_ground_with_holes(L, x_lo, x_hi, y_lo, y_hi, all_ditch_y, all_ditch_x,
+                         KQ_DITCH_W)
     a("")
-
-    # Mương ngang giữa các nhóm 5 luống (+ 2 mương ngoài cùng)
-    a("    <!-- Mương nước ngang (chia nhóm luống) -->")
-    d_outer_lo = round(ys[0] - KQ_DITCH_CLEAR - KQ_DITCH_W / 2.0, 3)
-    d_outer_hi = round(ys[-1] + KQ_DITCH_CLEAR + KQ_DITCH_W / 2.0, 3)
-    for k, dy in enumerate([d_outer_lo] + ditch_y + [d_outer_hi]):
-        kq_box(L, f"ditch_y{k}", (0.0, dy, -0.06),
-               (row_len + 2 * KQ_END_DITCH_GAP, KQ_DITCH_W, 0.06),
-               "0.15 0.28 0.38 1")
-    a("")
-
-    # Mương ngang ở hai đầu luống, cách cây cuối 2 m
-    a("    <!-- Mương nước ở hai đầu luống -->")
-    for k, sx in enumerate([-1.0, 1.0]):
-        kq_box(L, f"ditch_end{k}",
-               (sx * (half + KQ_END_DITCH_GAP + KQ_DITCH_W / 2.0),
-                (ys[0] + ys[-1]) / 2.0, -0.06),
-               (KQ_DITCH_W, (ys[-1] - ys[0]) + 2 * (row_pitch + 1.0), 0.06),
-               "0.15 0.28 0.38 1")
-    a("")
-
-    # Các luống tắc
     a("    <!-- 10 luống tắc -->")
     for i, y in enumerate(ys):
-        kq_tree_row(L, i, y, x0, n, tree_pitch, tree_pitch)
+        kq_tree_row(L, i, y, x0, n, tree_pitch)
     a("")
     a("  </world>")
     a("</sdf>")
@@ -463,7 +498,7 @@ def main() -> None:
         print("  chạy mission:")
         print(f'    ros2 run claw_robot_description mow_mission --ros-args \\')
         print(f'      -p aisles:="[{", ".join(f"{v:g}" for v in aisles)}]" \\')
-        print(f'      -p row_length:={args.row_length:g} -p headland:=1.5')
+        print(f'      -p row_length:={args.row_length:g} -p headland:=1.0')
     else:
         print(f"wrote {out} ({len(text.splitlines())} dòng, "
               f"{text.count('<include>')} include)")

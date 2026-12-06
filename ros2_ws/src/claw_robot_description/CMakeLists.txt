@@ -43,5 +43,11 @@ install(
   DESTINATION lib/${PROJECT_NAME}
   RENAME trimmer_test
 )
+# Mô phỏng pin cho một ca làm việc (2 giờ) — tích phân công suất, không cần vật lý
+install(
+  PROGRAMS scripts/battery_sim.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME battery_sim
+)
 
 ament_package()

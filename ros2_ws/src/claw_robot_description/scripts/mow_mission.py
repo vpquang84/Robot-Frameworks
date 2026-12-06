@@ -81,6 +81,16 @@ class MowMission(Node):
         # pursuit bị kẹp omega làm robot quay vòng và trôi khỏi vườn) thì node
         # dừng ngay và báo rõ, thay vì chạy lung tung.
         self.declare_parameter("stage_timeout", 150.0)
+        # Dịch ngang mỗi lượt về phía hàng cây để lưỡi cắt SÁT thân (m).
+        # 0.11 m đưa mép rotor từ +22 cm xuống còn ~0..2 cm so với mặt thân.
+        self.declare_parameter("trim_offset", 0.11)
+        # ---- mô hình pin (không phải CAD: đây là mô phỏng năng lượng) ----
+        self.declare_parameter("pack_wh", 960.0)      # dung lượng pack (Wh)
+        self.declare_parameter("soc_start", 100.0)    # %
+        self.declare_parameter("soc_stop", 15.0)      # % -> quay về sạc
+        self.declare_parameter("p_idle_w", 15.0)      # điện tử, cảm biến
+        self.declare_parameter("p_drive_w", 300.0)    # 2 motor truyền động
+        self.declare_parameter("p_mower_w", 600.0)    # 3 motor cắt
         # Phát hiện KẸT: đang ra lệnh chạy mà vị trí không đổi quá stall_timeout giây
         self.declare_parameter("stall_timeout", 15.0)
         self.declare_parameter("stall_move", 0.06)     # m
@@ -105,6 +115,13 @@ class MowMission(Node):
         self.timeout = float(gp("timeout").value)
         self.return_home = bool(gp("return_home").value)
         self.stage_timeout = float(gp("stage_timeout").value)
+        self.trim_offset = float(gp("trim_offset").value)
+        self.pack_wh = float(gp("pack_wh").value)
+        self.soc_start = float(gp("soc_start").value)
+        self.soc_stop = float(gp("soc_stop").value)
+        self.p_idle_w = float(gp("p_idle_w").value)
+        self.p_drive_w = float(gp("p_drive_w").value)
+        self.p_mower_w = float(gp("p_mower_w").value)
         self.stall_timeout = float(gp("stall_timeout").value)
         self.stall_move = float(gp("stall_move").value)
         self.stall_yaw = float(gp("stall_yaw").value)
@@ -154,6 +171,14 @@ class MowMission(Node):
         self.home_done = False
         # mốc x tuyệt đối của mỗi luống (đặt khi biết vị trí đầu)
         self.row_x_start = None
+        # ---- pin ----
+        self.soc = self.soc_start
+        self.e_used_wh = 0.0
+        self._last_e_t = None
+        self._t_first = None
+        self._last_soc_log = 0.0
+        self.mow_dist = 0.0
+        self._last_xy = None
         self.row_x_end = None
         # theo dõi tiến độ để phát hiện kẹt sớm
         self._ref = None
@@ -168,38 +193,38 @@ class MowMission(Node):
 
     # ==================================================================
     def build_stages(self) -> list[dict[str, Any]]:
+        """Lịch cắt: MỖI LỐI ĐI 2 LƯỢT, mỗi lượt dí về một hàng cây.
+
+        VÌ SAO 2 LƯỢT:
+          Robot có 2 module cắt gốc ở hai bên, nhưng lối đi chỉ rộng 1.38 m còn
+          robot 0.94 m. Đứng giữa lối thì MỖI bên còn cách thân cây ~16-22 cm
+          (chưa tới gốc). Muốn lưỡi cắt sát thân thì phải dí robot về phía hàng
+          cây đó. Một lượt chỉ dí được một bên, nên phải đi 2 lượt:
+            lượt A: y = lối + offset, chạy +X  -> cắt hàng phía +y
+            lượt B: y = lối - offset, chạy -X  -> cắt hàng phía -y
+          Nhờ vậy cả hai hàng cây của lối đều được cắt sát gốc, và robot kết
+          thúc lượt B đúng tại đầu xuất phát (đi về là xong).
+        """
         st: list[dict[str, Any]] = []
+        off = self.trim_offset
         for i, y in enumerate(self.aisles):
-            direction = 1 if i % 2 == 0 else -1
-            st.append({"type": "run", "y": y, "dir": direction,
-                       "target_yaw": 0.0 if direction > 0 else math.pi,
-                       "distance": self.row_length, "label": f"luống {i + 1} (y={y:+.1f})"})
+            st.append({"type": "run", "y": y + off, "dir": 1, "target_yaw": 0.0,
+                       "label": f"lối {i + 1}A: cắt hàng +y (tim lối {y:.2f}, "
+                                f"dí {off:+.2f})"})
+            if off > 0.0:
+                st.append({"type": "goto", "rel_x": 0.0, "y": y - off,
+                           "label": f"dịch sang lượt {i + 1}B"})
+            st.append({"type": "run", "y": y - off, "dir": -1,
+                       "target_yaw": math.pi,
+                       "label": f"lối {i + 1}B: cắt hàng -y (tim lối {y:.2f}, "
+                                f"dí {-off:+.2f})"})
             if i < len(self.aisles) - 1:
                 ny = self.aisles[i + 1]
-                side = 1.0 if ny > y else -1.0
-                next_dir = -direction
-                row_yaw = 0.0 if next_dir > 0 else math.pi
-                st.append({"type": "headland", "distance": self.headland,
-                           "label": "chạy ra đầu bờ"})
-                # CHUYỂN LUỐNG: đi NGANG trong đầu bờ, KHÔNG cắt chéo.
-                #
-                # rel_x = 0 là có chủ ý: nếu đích lùi về phía trước (rel_x âm) thì
-                # đường đi là một đường chéo cắt QUA hàng cây (đã gặp: robot kẹt
-                # trong dải tán cây y=+3 và không nhích nổi). Đi ngang trong đầu
-                # bờ rồi mới rẽ vào luống mới là đường hợp lệ duy nhất.
-                #
-                # (pure pursuit tới một điểm đích,
-                # không quay theo góc cố định.
-                #
-                # Vì sao: cả quay tại chỗ lẫn vòng cung hở đều bị trượt bánh làm
-                # sai bán kính, robot trôi 0.5-3 m và đâm vào hàng cây. Bám điểm
-                # dùng toạ độ THẬT (ground truth) nên sai số trượt được sửa liên
-                # tục: robot tự uốn đường cong để tới đúng điểm, rồi mới quay
-                # về hướng chạy luống.
-                st.append({"type": "goto", "rel_x": 0.0, "y": ny,
-                           "label": f"chuyển sang luống y={ny:+.1f}"})
-                st.append({"type": "align", "y": ny, "target_yaw": row_yaw,
-                           "label": f"căn lại tim luống y={ny:+.1f}"})
+                st.append({"type": "goto", "rel_x": 0.0, "y": ny + off,
+                           "label": f"chuyển sang lối y={ny:+.2f}"})
+                st.append({"type": "align", "y": ny + off, "target_yaw": 0.0,
+                           "label": f"căn lại tim lối y={ny:+.2f}"})
+        return st
         return st
 
     # ==================================================================
@@ -349,7 +374,44 @@ class MowMission(Node):
             self.get_logger().info(
                 f"so với vị trí xuất phát: lệch {derr * 100:.1f} cm, " 
                 f"lệch hướng {math.degrees(yerr):.1f}°")
+        # ---- TỔNG KẾT PIN: trả lời trực tiếp "được mấy giờ?" ----
+        if self._last_xy is not None:
+            self.mow_dist += math.hypot(self.x - self._last_xy[0],
+                                        self.y - self._last_xy[1])
+        avg_p = (self.e_used_wh / max(1e-6, self.mow_dist)) if self.mow_dist > 0 else 0.0
         self.get_logger().info(f"KẾT THÚC: {reason}")
+        self.get_logger().info(
+            f"PIN: dùng {self.e_used_wh:.2f} Wh cho {self.mow_dist:.1f} m "
+            f"({avg_p * 1000:.1f} Wh/km), còn SOC {self.soc:.1f}%")
+        if self.mow_dist > 1.0:
+            usable_wh = self.pack_wh * (self.soc_start - self.soc_stop) / 100.0
+            wh_per_m = self.e_used_wh / self.mow_dist
+            if wh_per_m > 0:
+                metres = usable_wh / wh_per_m
+                # Thời gian phải suy từ CÔNG SUẤT TRUNG BÌNH ĐO ĐƯỢC, không phải
+                # từ tốc độ lệnh: mission có nhiều lúc quay/chuyển với tốc độ
+                # thấp, chia cho tốc độ lệnh sẽ cho thời lượng sai nhiều lần.
+                elapsed_h = 0.0
+                if self._t_first is not None and self._last_e_t is not None:
+                    elapsed_h = max(1e-6, (self._last_e_t - self._t_first) / 3600.0)
+                p_avg_w = self.e_used_wh / elapsed_h if elapsed_h > 0 else 0.0
+                hours = (usable_wh / p_avg_w) if p_avg_w > 1.0 else 0.0
+                self.get_logger().info(
+                    f"PIN: công suất trung bình {p_avg_w:.0f} W trong "
+                    f"{elapsed_h * 60:.1f} phút mô phỏng")
+                self.get_logger().info(
+                    f"ƯỚC TÍNH: pack {self.pack_wh:.0f} Wh dùng được "
+                    f"{usable_wh:.0f} Wh -> cắt được {metres:.0f} m "
+                    f"≈ {hours * 60:.0f} phút chạy liên tục")
+                if hours >= 2.0:
+                    self.get_logger().info(
+                        f"ĐẠT yêu cầu >= 2 h (ước tính {hours:.2f} h)")
+                else:
+                    frac = max(1e-6, (self.soc_start - self.soc_stop) / 100.0)
+                    need_wh = wh_per_m * self.speed * 3600.0 * 2.0 / frac
+                    self.get_logger().warn(
+                        f"CHƯA ĐẠT 2 h (ước tính {hours:.2f} h) — cần pack "
+                        f">= {need_wh:.0f} Wh")
 
     def hold(self, y_target: float, yaw_target: float, v: float) -> Twist:
         """Bám tim lối đi + giữ hướng chạy.
@@ -554,6 +616,38 @@ class MowMission(Node):
             cmd.angular.z = max(-self.turn_speed, min(self.turn_speed, 1.5 * err))
 
         self.pub_cmd.publish(cmd)
+
+        # ---- MÔ HÌNH PIN: tích phân công suất theo GIÂY MÔ PHỎNG ----
+        # Đây là mô phỏng năng lượng (không phải CAD). Công suất lấy từ tham số:
+        #   P = idle + drive (khi đang ra lệnh chạy/xoay) + mower (khi module cắt BẬT)
+        now_s = now / 1e9
+        if self._last_e_t is None:
+            self._last_e_t = now_s
+            self._t_first = now_s
+        dt = now_s - self._last_e_t
+        self._last_e_t = now_s
+        if 0.0 < dt < 1.0:
+            p = self.p_idle_w
+            if abs(cmd.linear.x) > 0.05 or abs(cmd.angular.z) > 0.05:
+                p += self.p_drive_w
+            if self.mowers_on:
+                p += self.p_mower_w
+            self.e_used_wh += p * dt / 3600.0
+            self.soc = self.soc_start - self.e_used_wh / self.pack_wh * 100.0
+            if self._last_xy is not None:
+                self.mow_dist += math.hypot(self.x - self._last_xy[0],
+                                            self.y - self._last_xy[1])
+            self._last_xy = (self.x, self.y)
+            if now_s - self._last_soc_log > 30.0:
+                self._last_soc_log = now_s
+                self.get_logger().info(
+                    f"PIN: SOC={self.soc:5.1f}%  đã dùng {self.e_used_wh:7.2f} Wh  "
+                    f"quãng {self.mow_dist:6.1f} m  "
+                    f"({self.e_used_wh / max(0.1, self.mow_dist) * 1000:5.1f} Wh/km)")
+            if self.soc <= self.soc_stop:
+                self.finish(5, f"PIN THẤP {self.soc:.1f}% (ngưỡng "
+                               f"{self.soc_stop:.0f}%) — dừng để về sạc")
+                return
 
         if now - self.last_log > 2_000_000_000:
             self.last_log = now

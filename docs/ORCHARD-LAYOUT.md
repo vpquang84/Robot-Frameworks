@@ -244,3 +244,66 @@ như thiết kế. Hai cách để đạt đúng ý đồ:
 Nếu muốn mô hình đúng kiểu "tì vào thân" (tự áp sát và trượt theo thân cây) thì
 cần thêm **cơ cấu đàn hồi** (lò xo/xy-lanh) + điều khiển lực — hiện khớp là điều
 khiển vị trí cứng, chạm thân là bị chặn.
+---
+
+## 9. Hai lượt mỗi lối + phủ cây đầu + mô hình pin
+
+### 9.1 Vì sao mỗi lối phải đi 2 lượt
+
+Một lượt chỉ dí được robot về **một** hàng cây (lối chỉ rộng 1.38 m, robot
+0.94 m). Vì vậy `mow_mission` giờ chạy **2 lượt cho mỗi lối**:
+
+```
+[1/3] lối 1A: cắt hàng +y  (tim lối 0.75, dí +0.11)
+[2/3] dịch sang lượt 1B
+[3/3] lối 1B: cắt hàng -y  (tim lối 0.75, dí -0.11)
+```
+
+Nhờ vậy **cả hai hàng cây** của lối đều được cắt sát gốc, và robot kết thúc lượt
+B đúng tại đầu xuất phát. Tham số `trim_offset` (mặc định 0.11 m).
+
+### 9.2 Vì sao trước đây mất cây số 1
+
+Cụm cắt gốc nằm **phía trước** robot. Nếu đặt robot đúng toạ độ cây đầu tiên thì
+lưỡi cắt đã ở phía trước cây đó ⇒ cây 1 bị bỏ sót.
+
+Cách sửa: **xuất phát sớm 0.5 m và chạy dài thêm 1 m**:
+
+```bash
+# ví dụ vườn 70 m: cây từ -35..+35
+#   xuất phát x = -35.5, chạy 71 m  -> phủ cả cây đầu và cây cuối
+bash scripts/mow-one-aisle.sh 0.75 70
+```
+
+`mow-one-aisle.sh` đã tự tính: `SPAWN_X = -(ROW_LEN/2 + 0.5)`,
+`row_length = ROW_LEN + 1.0`.
+
+### 9.3 Mô phỏng pin
+
+Pin là **mô phỏng năng lượng**, không phải CAD. Có hai chỗ dùng:
+
+**(a) Trong mission** — tích phân công suất theo giây mô phỏng, in SOC định kỳ:
+
+```
+PIN: SOC=99.2%  đã dùng 7.65 Wh  quãng 7.8 m
+PIN: dùng 31.07 Wh cho 19.9 m (1557.9 Wh/km), còn SOC 96.8%
+```
+
+tự **dừng và quay về khi SOC ≤ `soc_stop`**.
+
+**(b) Công cụ riêng cho cả ca** — `battery_sim` (tích phân 1 s, chạy xong ngay):
+
+```bash
+ros2 run claw_robot_description battery_sim --ros-args -p pack_wh:=960.0
+```
+
+Kết quả đo (P cắt 600 W + P chạy 300 W + idle 15 W, duty cắt 85 %):
+
+| Pack | Kết quả 2 giờ | Quãng | Ghi chú |
+|---|---|---|---|
+| **960 Wh** | ❌ cạn sau **59 phút** | 3161 m | cần **≥ 1941 Wh** |
+| **2000 Wh** | ✅ đủ 2 h, còn SOC 17.5 % | 6390 m (cắt 6120 m) | đạt yêu cầu |
+
+⇒ Với 3 motor cắt (600 W) + 2 motor truyền động (300 W), muốn **≥ 2 giờ** thì
+pack phải **≈ 2 kWh**. Đây là con số thiết kế pin; khối lượng/thể tích pack đó
+nên dựng trong **VibeCAD** để lấy `mass/COM/quán tính`, rồi đưa vào mô phỏng.

@@ -22,8 +22,13 @@ set +e
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WS="${ROBOT_WS:-$HOME/claw_ws}"
 AISLE="${1:-0.75}"
-ROW_LEN="${2:-70}"
-SPAWN_X="${3:--35}"
+ROW_LEN="${2:-70}"          # chiều dài hàng cây (m)
+# Chạy DƯ 0.5 m ở mỗi đầu: cụm cắt nằm PHÍA TRƯỚC robot nên nếu đặt robot đúng
+# cây đầu tiên thì lưỡi đã ở toạ độ cây số 1 -> cây 1 bị bỏ sót. Xuất phát sớm
+# 0.5 m và chạy dài thêm 1 m để phủ hết cây đầu và cây cuối.
+LEAD=0.5
+SPAWN_X="${3:-$(python3 -c "print(-($ROW_LEN/2 + $LEAD))")}"
+MOW_LEN=$(python3 -c "print($ROW_LEN + 2*$LEAD)")
 WORLD_ARG="${WORLD:-}"
 
 source /opt/ros/jazzy/setup.bash 2>/dev/null
@@ -46,9 +51,9 @@ P=$(gz model -m claw_robot -p 2>/dev/null | grep -A1 Pose | tail -1 | tr -d '[]'
 echo "   pose: $P"
 
 echo
-echo "== 2. Cắt lối y=$AISLE (dài $ROW_LEN m), rồi quay về =="
+echo "== 2. Cắt lối y=$AISLE (hàng cây dài $ROW_LEN m, chạy $MOW_LEN m), rồi quay về =="
 ros2 run claw_robot_description mow_mission --ros-args \
-  -p aisles:="[$AISLE]" -p row_length:="$ROW_LEN" -p headland:=1.0 \
+  -p aisles:="[$AISLE]" -p row_length:="$MOW_LEN" -p headland:=1.0 \
   -p speed:=1.0 -p return_home:=true
 rc=$?
 echo

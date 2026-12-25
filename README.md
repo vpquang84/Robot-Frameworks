@@ -1,138 +1,48 @@
-# Robot-Frameworks
+# Robot-Frameworks — Robot cắt cỏ bánh xích v2
 
-Thiết kế khung robot (VibeCAD) → xuất mesh → mô phỏng ROS 2 Jazzy + Gazebo Harmonic (WSL2 Ubuntu 24.04).
+Repo thiết kế **robot cắt cỏ bánh xích mới** (robot-v2). Robot `claw_robot` cũ đã được lưu ở
+nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại trong `sim/`.
 
-Repo này là **một nguồn sự thật duy nhất** cho cả bản thiết kế CAD và mô hình mô phỏng,
-được dùng đồng thời từ Windows (VibeCAD) và WSL (ROS 2 / Gazebo).
+## Trạng thái
 
-> **Mới bắt đầu?** Đọc [docs/HUONG-DAN.md](docs/HUONG-DAN.md) — hướng dẫn toàn tập
-> 9 phase từ cài môi trường → thiết kế VibeCAD → URDF → Gazebo → điều khiển →
-> gỡ lỗi, viết cho người chưa biết ROS 2/Gazebo.
+- **Yêu cầu:** đã chốt baseline ngày 2026-12-25 — xem [docs/requirements.md](docs/requirements.md).
+- **Thiết kế hệ thống:** P0 — xem [docs/system-design.md](docs/system-design.md).
+- **CAD P0:** khối bao robot đã dựng bằng text-to-cad; phủ bì đo được **1 150 × 770 × 950 mm**.
+  Mở model: `cad run cad/assemblies/p0_envelope.py`.
+- **Đang mở (cần chốt trước P1):** bề rộng 0,77 m vs cụm cắt trung tâm 600 mm (C-01); chiều dài
+  cụm track 0,92 m vs vòng xích 2,16 m (C-02); vùng cắt 600 mm vs đĩa Ø300 (C-03); pin 2,56 kWh
+  vs tải 2 h (C-04); tay đòn 250 mm/guard (C-05); chiều cao cột cảm biến (C-06); world mô phỏng
+  còn là bản legacy 4 m/hàng (C-07).
 
----
+## Cấu trúc repo
 
-## 1. Luồng dữ liệu
+| Đường dẫn | Nội dung |
+|---|---|
+| `docs/requirements.md` | Yêu cầu đã chốt, thông số, tiêu chí nghiệm thu, các điểm cần quyết định |
+| `docs/system-design.md` | Kiến trúc, thiết kế hệ, part/link plan, CAD plan, kết quả P0 |
+| `docs/mechanical/`, `docs/electrical/`, `docs/navigation/`, `docs/decisions/` | Tài liệu chi tiết theo nhóm (bổ sung dần) |
+| `cad/assemblies/p0_envelope.py` | Khối bao CAD P0 (text-to-cad/build123d) |
+| `cad/parts/` | Part model theo nhóm (P1–P6, bổ sung dần) |
+| `cad/exports/` | Ảnh/model xuất (STEP/STL/DXF/GLB/PNG) |
+| `sim/` | Môi trường mô phỏng được giữ lại: world, model môi trường, script sinh world, tài liệu |
+| `scripts/` | `sync.ps1`, helper WSL (`build-wsl.sh`, `launch-wsl.sh`, `setup-wsl-link.sh`) |
+| `bom/`, `electrical/`, `firmware/`, `tests/` | BOM, sơ đồ/dây, firmware, kiểm tra (bổ sung dần) |
 
-```
-┌─────────────────────────── Windows ───────────────────────────┐
-│  VibeCAD 26.3 (FreeCAD-based)                                 │
-│      D:\VibeCAD-workspace\*.FCStd                             │
-│                          │                                    │
-│                          │ ① Save thiết kế                    │
-│                          │ ② Export STL (theo tên part)       │
-│                          ▼                                    │
-│  scripts\import-cad.ps1 ──► cad\vibecad\claw_robot.FCStd      │
-│                          └─► ros2_ws\src\...\meshes\*.stl     │
-│                          │                                    │
-│                          │ ③ git commit + push                │
-└──────────────────────────┼────────────────────────────────────┘
-                           ▼
-                  github.com/vpquang84/Robot-Frameworks
-                           │
-┌──────────────────────────┼──────────────────── WSL2 Ubuntu 24.04 ─┐
-│                          ▼                                        │
-│  /mnt/d/DeepSeek-Harness/Robot-Frameworks   ← checkout duy nhất   │
-│      ros2_ws/src/claw_robot_description                           │
-│      │                                                            │
-│      │ symlink  ~/claw_ws/src/claw_robot_description              │
-│      ▼                                                            │
-│  ~/claw_ws  (build/ install/ log/ nằm trên ext4 — KHÔNG vào git)  │
-│      │                                                            │
-│      ▼                                                            │
-│  colcon build  ──►  ros2 launch claw_robot_description            │
-│                     sim_garden.launch.py  ──►  Gazebo             │
-└───────────────────────────────────────────────────────────────────┘
-```
+## Công cụ
 
-## 2. Cấu trúc repo
+- CAD: **text-to-cad** (`cad` CLI 0.11.30, build123d). Xem [cad/README.md](cad/README.md).
+- Mô phỏng (khi dựng lại ROS 2): ROS 2 Jazzy + Gazebo Harmonic, WSL2 Ubuntu 24.04 (các helper WSL
+  được giữ lại; `launch-wsl.sh` sẽ cập nhật cho package mới).
 
-| Đường dẫn | Nội dung | Ghi chú |
-|---|---|---|
-| `cad/vibecad/claw_robot.FCStd` | Bản thiết kế gốc đang dùng | Git LFS |
-| `cad/vibecad/archive/` | Các phiên bản thiết kế trước | Git LFS |
-| `ros2_ws/src/claw_robot_description/` | Package ROS 2 (`package.xml`, `CMakeLists.txt`) | |
-| `…/urdf/claw_robot.urdf.xacro` | Mô hình robot (242 dòng, tham số hoá) | LF |
-| `…/meshes/*.stl` | 22 mesh (1.4 MB) — **hiện là placeholder hộp/trụ**, chưa export từ VibeCAD | git thường |
-| `…/worlds/orchard_beds.sdf` | World **light** (mặc định) — chỉ nền cỏ + hàng cây có mô đất, **41 entity** | sinh bởi script |
-| `…/worlds/models/` | 13 model dùng chung; world light chỉ dùng `orchard_ground` + `orchard_tree` | |
-| `scripts/gen_orchard_world.py` | Sinh world: mặc định light, `--full` cho bản chi tiết để chụp ảnh | |
-| `…/launch/sim_garden.launch.py` | Launch file mô phỏng | LF |
-| `docs/` | Kiến trúc & quy trình | |
-| `scripts/` | Script build / import / sync, và `check-sim.sh` để chẩn đoán phiên chạy | |
+## Nhánh/tag legacy
 
-## 3. Bắt đầu nhanh
+- `legacy-robot` (branch + annotated tag) trỏ tới commit `3a703d7`: toàn bộ robot cũ, URDF/mesh/
+  mô phỏng cũ và tài liệu cũ vẫn xem lại được.
+- `main`: robot-v2; các file robot cũ đã xoá khỏi cây làm việc nhưng còn trong lịch sử/nhánh legacy.
 
-### WSL (một lần)
+## Nguyên tắc
 
-```bash
-# Trỏ workspace colcon hiện có (~/claw_ws/src/...) về repo — không copy file
-bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/setup-wsl-link.sh
-```
-
-### Mỗi ngày
-
-```bash
-# Build + chạy mô phỏng
-bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh
-
-# hoặc dùng đúng thói quen cũ (symlink làm cho lệnh này vẫn chạy y như trước)
-cd ~/claw_ws && colcon build --symlink-install && source install/setup.bash
-ros2 launch claw_robot_description sim_garden.launch.py
-```
-
-### Cho robot chạy hết một luống
-
-Robot đứng ở đầu luống rồi tự bám tim lối đi chạy hết cả hàng cây, camera bám theo:
-
-```bash
-bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/launch-wsl.sh spawn_x:=-11.0
-bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/demo-row.sh
-```
-
-Đo thật: 21.00 m từ x=−11 tới x=+10, lệch ngang **3.8 cm**, lệch hướng **0.0025 rad**.
-Node `row_drive` dùng `/odom` để giữ tim luống — xem [docs/HUONG-DAN.md](docs/HUONG-DAN.md) mục 8.5.
-
-![Robot chạy giữa luống, camera bám theo](docs/images/robot_row_run.png)
-
-Robot **không hiện** trong Gazebo? Chạy script chẩn đoán — nó nói rõ đang tắc ở đâu:
-
-```bash
-bash /mnt/d/DeepSeek-Harness/Robot-Frameworks/scripts/check-sim.sh
-```
-
-```
-=== 3. Robot có trong world không ===
-  CÓ: claw_robot đã spawn.
-=== 5. Số link (mô hình đủ chưa) ===
-  17 link sau khi gộp khớp fixed (URDF có 23 link)
-KẾT LUẬN: OK — Gazebo đang chạy và robot đã trong world.
-```
-
-Windows (sau khi sửa thiết kế trong VibeCAD):
-
-```powershell
-scripts\import-cad.ps1 -MeshesFrom "D:\VibeCAD-workspace\export"
-scripts\sync.ps1 -Message "cad: chỉnh chiều dài tay trimmer"
-```
-
-## 4. Nguyên tắc
-
-1. **Không bao giờ commit `build/`, `install/`, `log/`** — đã ignore, và chúng nằm trên ext4 của WSL.
-2. **Không copy file qua lại giữa Windows và WSL** — cùng một checkout `/mnt/d`, chỉ một bản.
-3. **`.FCStd` vào LFS, `.stl` ở git thường** — xem giải thích trong `.gitattributes`.
-4. **Mesh phải export ở đơn vị mét, gốc toạ độ ở gốc mô hình, không normalize** — URDF đang giả định vậy.
-5. **Commit từ Windows** (đã có Git Credential Manager + git-lfs). WSL chưa có `git-lfs`.
-6. **World chỉ giữ thứ robot cần cắt cỏ** — nền cỏ + hàng cây có mô đất gốc.
-   Lưới che nắng / cọc / nền phông chỉ bật khi muốn chụp ảnh đối chiếu (`--full`),
-   vì chúng chiếm 158/199 entity mà không tham gia bài toán cắt cỏ.
-
-> **Trạng thái mesh (2026-12-02):** 22 file `.stl` trong repo hiện là *placeholder*
-> (hộp/trụ sinh tự động, header `MESH-MESH-…`), không phải hình học thật của VibeCAD.
-> Quy trình thay mesh thật (macro xuất hàng loạt + kiểm tra + cập nhật URDF):
-> [docs/VIBECAD-MESH.md](docs/VIBECAD-MESH.md).
-
-Bắt đầu từ đây: [docs/HUONG-DAN.md](docs/HUONG-DAN.md) ·
-Mesh thật từ VibeCAD: [docs/VIBECAD-MESH.md](docs/VIBECAD-MESH.md) ·
-Kiến trúc đồng bộ: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
-Quy trình hằng ngày: [docs/WORKFLOW.md](docs/WORKFLOW.md) ·
-Môi trường mô phỏng (bố cục vườn, cách đổi hàng cây): [docs/WORLD.md](docs/WORLD.md)
+- Không kế thừa URDF/link/frame/part của robot cũ.
+- Mọi kết luận hình học dựa trên số đo CAD; không suy từ ảnh.
+- Thông số chưa chốt ghi rõ là TBD/giả định; không biến giả định thành yêu cầu.
+- Trước khi thêm part chi tiết, xử lý các điểm C-01…C-07 trong tài liệu yêu cầu.

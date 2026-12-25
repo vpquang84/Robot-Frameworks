@@ -6,13 +6,12 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
 ## Trạng thái
 
 - **Yêu cầu:** đã chốt baseline ngày 2026-12-25 — xem [docs/requirements.md](docs/requirements.md).
-- **Thiết kế hệ thống:** P0 — xem [docs/system-design.md](docs/system-design.md).
-- **CAD P0:** khối bao robot đã dựng bằng text-to-cad; phủ bì đo được **1 150 × 770 × 950 mm**.
-  Mở model: `cad run cad/assemblies/p0_envelope.py`.
-- **Đang mở (cần chốt trước P1):** bề rộng 0,77 m vs cụm cắt trung tâm 600 mm (C-01); chiều dài
-  cụm track 0,92 m vs vòng xích 2,16 m (C-02); vùng cắt 600 mm vs đĩa Ø300 (C-03); pin 2,56 kWh
-  vs tải 2 h (C-04); tay đòn 250 mm/guard (C-05); chiều cao cột cảm biến (C-06); world mô phỏng
-  còn là bản legacy 4 m/hàng (C-07).
+- **Thiết kế hệ thống:** P0–P2 — xem [docs/system-design.md](docs/system-design.md).
+- **CAD P1–P2:** cụm track + khung/pin đã dựng bằng text-to-cad. P1 track unit: **1 017 × 180 × 198,8 mm**
+  (tâm nhông–bánh căng 840 mm). P1+P2 assembly: **1 370 × 770 × 800 mm**, **0 cặp chồng khối**.
+  Lệnh: `cad run cad/assemblies/p1p2_robot.py` (xem `cad/README.md`).
+- **C-01…C-07 đã chốt** (xem `docs/requirements.md` §7). Còn mở: **C-10** — chiều dài tổng thực tế
+  1 370 mm > mục tiêu ~1 200 mm; cần chốt trước P3. C-08/C-09 (thông số chi tiết, mức độ chi tiết CAD).
 
 ## Cấu trúc repo
 

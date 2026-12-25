@@ -26,6 +26,36 @@ mower trung tâm 600 mm, khối lượng mục tiêu 95–105 kg) và **cố ý*
 cụm mower 600 mm chồng vào 2 track 180 mm khi phủ bì chỉ 770 mm. `cad model interference` báo
 2 cặp chồng, 4,75 L mỗi bên; không có cặp chồng ngoài ý muốn khác.
 
+## P1 — cụm track
+
+```powershell
+$env:PYTHONPATH = "$PWD\cad\parts"
+cad run cad/assemblies/track_unit.py
+cad model interference 6ce0e000-2bc5-5503-ada0-c3fab0e6c2d9
+```
+
+- Kết quả: **1 017 × 180 × 198,8 mm**; 10 part; 0 cặp chồng.
+- Khoảng cách tâm nhông 9 răng (Øbước 175,4 mm) – bánh căng Ø130 mm = 840 mm; vòng xích pitch
+  2 160 mm (36 × 60).
+- Xích mô hình gồm đáy phẳng, nhánh trên xiên, 2 vòng ôm; đã fuse thành một solid. Răng nhông,
+  mấu dẫn hướng/dẫn động, ổ bi, cơ cấu căng xích chi tiết còn ở P1.2.
+- Ảnh: `cad/exports/p1_track_unit.png`.
+
+## P2 — khung, pin, mower sau, cảm biến
+
+```powershell
+$env:PYTHONPATH = "$PWD\cad\parts"
+cad run cad/assemblies/p1p2_robot.py
+cad model interference 4c7bb141-7552-5edf-b7aa-bafc4a03bb40
+```
+
+- Kết quả: **1 370 × 770 × 800 mm**, 37 part; **0 cặp chồng khối**.
+- C-01 đã xử lý: mower deck 600 mm nằm sau đuôi xích (X −840…−540 mm; đuôi xích −519,7 mm),
+  không còn chồng với track.
+- Pin khối bao 400 × 300 × 140 mm (8S LFP 100 Ah); LiDAR tâm z = 700 mm; RTK cần gập đỉnh 800 mm.
+- **C-10:** tổng dài thực tế 1 370 mm > mục tiêu ~1 200 mm; cần chốt trước P3.
+- Ảnh: `cad/exports/p1p2_robot.png`, `cad/exports/p1p2_robot_side.png`.
+
 ## Lưu ý trước P1
 
 - Giải C-01 (bề rộng) và C-02 (vòng xích 2 160 mm vs track unit 0,92 m) trước khi dựng track/khung.

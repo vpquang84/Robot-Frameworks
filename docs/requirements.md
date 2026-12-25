@@ -155,22 +155,23 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 | AC-10 | Kết cấu tháo lắp, thay pin, thay lưỡi, thay xích, tháo mower trong thời gian mục tiêu | quy trình + thử |
 | AC-11 | Repo sạch theo cấu trúc mới; tag/nhánh legacy-robot; tài liệu requirements/system-design; P0 envelope có kiểm tra | git + file audit |
 
-## 7. Điểm kiểm tra phát hiện khi dựng P0 — cần quyết định trước P1
+## 7. Các điểm C-01…C-07 đã chốt (2026-12-25) và kết quả P1/P2
 
-Đây là các mâu thuẫn **số học/bao hình** giữa các mục đã chốt; chưa thay đổi yêu cầu mà ghi nhận
-để xử lý. P0 model hiện dùng đúng các giá trị đã chốt và đã báo va chạm tương ứng.
+Ngày 2026-12-25 người dùng đã chốt phương án xử lý C-01 → C-07. Bảng dưới ghi quyết định và
+trạng thái thực hiện; P1/P2 CAD đã dựng theo các quyết định này.
 
-| Mã | Vấn đề | Tính toán / bằng chứng | Phương án |
-|---|---|---|---|
-| C-01 | **Bề rộng 0,77 m không đủ cho cụm cắt trung tâm 600 mm giữa 2 xích 180 mm** | 2 xích chiếm 360 mm → khe giữa 2 xích chỉ 410 mm (nếu xích ở mép ngoài 0,77 m). Cụm 600 mm cần tổng rộng tối thiểu 600 + 2×180 + 2×khe ≥ **980–1 000 mm**. P0: track_left/right ↔ mower_center_deck_600_CONFLICT chồng **4,75 L mỗi bên** | (a) tăng phủ bì lên ~0,98–1,00 m (vẫn lọt lối 1,38 m, còn ~0,19 m mỗi bên); (b) giữ 0,77 m, giảm vùng cắt trung tâm còn ≤~0,39 m hoặc đặt cụm cắt trước/sau xích và tăng chiều dài; (c) thiết kế lại bề rộng xích/gauge. **Khuyến nghị (a)** |
-| C-02 | **Cụm track 0,92 m không chứa hết vòng xích 2,16 m** | Với nhông 9 răng bước 60 mm (Øbước 175,4 mm) + bánh căng Ø130 mm, khoảng cách tâm cần ~840 mm; chiều dài cụm track ~**993 mm** (0,92 m thiếu ~73 mm). Vòng xích 2,16 m chỉ khớp nếu đủ chiều dài hoặc giảm nhông/bánh căng | (a) chấp nhận cụm track ~0,99 m (vẫn trong phủ bì 1,15 m nếu giảm bumper); (b) chọn bánh căng/nhông khác; (c) chọn xích ít mắt hơn — cần chốt với nhà cung cấp xích/nhông |
-| C-03 | **Vùng cắt trung tâm 600 mm nhưng đĩa cắt ~Ø300 mm** | 1 đĩa Ø300 chỉ phủ 300 mm. Muốn 600 mm cần 2 đĩa Ø300, đĩa Ø600, hoặc cơ cấu quét ngang | Chốt trước khi vẽ P3: (a) 2 đĩa Ø300 cùng motor/đai; (b) 1 đĩa Ø600; (c) giữ đĩa Ø300 và giảm vùng cắt công bố; (d) cơ cấu dao quét ngang |
-| C-04 | **Pin 2,56 kWh có thể không đủ 2 h ở tải định mức đồng thời** | 8S×100 Ah = 2,56 kWh; DoD 90% → 2,30 kWh. Tải định mức: 2×500 W cắt + 2×250 W di chuyển = **1 500 W** → ~**1,54 h**; nếu motor cắt 2×400 W → 1 300 W → ~**1,77 h**. Muốn 2 h cần tải trung bình ≤ ~1 150 W | Đo dòng thực tế của motor cắt/di chuyển; nếu vượt, tăng pin hoặc giảm công suất cắt. Ghi rõ 2 h là mục tiêu với tải trung bình, không phải tải định mức đồng thời |
-| C-05 | **Tay đòn 250 mm + đĩa Ø300 + thân cây ở 0,69 m** | Nửa rộng robot 0,385 m; khoảng cách tới mặt thân cây 0,69 − 0,385 = 0,305 m. Tay đòn 250 mm → tâm đầu cắt ~0,635 m; bán kính đĩa 0,15 m → mép ngoài 0,785 m > 0,69 m nếu arm không nhả. Cần con lăn/guard chạm thân trước, arm nhả ~110 mm, lưỡi lùi trong guard | Thiết kế con lăn/guard bán kính ngoài + lò xo nhả; cần chốt đường kính thân cây thực tế và hành trình nhả. P0 mới chỉ là khối bao gập |
-| C-06 | **Chiều cao tổng / cột cảm biến chưa chốt** | Tán cây z = 0,85 m; P0 đặt đỉnh mast 0,95 m (giả định) | Chốt vị trí LiDAR 2D/RTK/camera: dưới tán 0,7–0,8 m hay cột cao trên tán; ảnh hưởng bao hình/va chạm |
-| C-07 | **World mô phỏng hiện tại là legacy 4 m/hàng** | Chưa đúng lưới 1,5 m, mương 0,8×0,8, nền sình | Cập nhật `sim` sang lưới 1,5×1,5, cỏ 15–30 cm, mương 0,8×0,8, nền lún 3–5 cm; không dùng world cũ để nghiệm thu |
-| C-08 | **Thông số chi tiết motor/đĩa/belt/BMS chưa có** | Chưa có mã motor, dòng định mức, tỉ số đai, mã BMS, kích thước cell/holder | Bổ sung datasheet/đề xuất trước P2/P3; không tự đặt thông số bền/nhiệt |
-| C-09 | **P0 chỉ là khối bao** | Chưa phải chi tiết chế tạo; chưa có track path, nhông, ổ bi, mối hàn | P1–P6; mỗi bước có kiểm tra riêng |
+| Mã | Quyết định đã chốt | Trạng thái / bằng chứng |
+|---|---|---|
+| C-01 | Giữ phủ bì **~0,77–0,80 m** (không tăng 1,00 m). Giải va chạm bằng cách treo **toàn bộ cụm mower 600 mm phía sau đuôi xích** (rear-mounted), ngoài vùng track. | **Đã thực hiện trong P1/P2:** phủ bì rộng 770 mm; deck placeholder X −840…−540 mm, sau đuôi xích (−519,7 mm); `cad model interference` P1+P2: **0 cặp chồng**. |
+| C-02 | Chấp nhận cụm track dài ~**0,99 m** (khoảng cách tâm 840 mm, nhông 9 răng Øbước 175,4 mm, bánh căng Ø130 mm); thu gọn bumper trước/sau; tổng chiều dài mục tiêu ~**1,20 m**. | **P1:** center distance 840 mm; chu vi pitch 2 160 mm; cụm track đo **1 017 × 180 × 198,8 mm** (vòng pitch 993 mm; vỏ xích ngoài 1 017 mm). P1 unit: 0 cặp chồng. Tổng chiều dài thực tế P1+P2: **1 370 mm** — xem C-10. |
+| C-03 | Dùng **2 đĩa Ø300 mm** đặt so le/chồng mép **20 mm** trên cùng deck 600 mm; truyền động dây đai từ motor cắt; không dùng đĩa Ø600. | Chốt thiết kế; P3 sẽ dựng đĩa/đai. Vùng cắt hình học 2×300 − 20 = **580 mm** (deck 600 mm). P2 mới có khối bao deck 600 × 300 × 100 mm. |
+| C-04 | Giữ pack **8S LFP 100 Ah (2,56 kWh)** cho khoang pin P2; theo dõi công suất trung bình thực tế (dự kiến **950–1 050 W**) sau khi có mẫu thử. | P2 mới có khối bao pin 400 × 300 × 140 mm; chưa gán cell/BMS. 2,30 kWh khả dụng (DoD 90%) tương ứng **2,19–2,42 h** ở 1 050–950 W; cần đo thực tế. |
+| C-05 | Bổ sung **vòng bảo vệ có con lăn trượt chạm thân cây trước** và **cơ cấu lò xo nhả hành trình** cho tay đòn ở P4. | Chốt thiết kế; chưa dựng CAD (P4). P1/P2 chưa có tay đòn chi tiết. |
+| C-06 | Đặt **LiDAR 2D dưới tán ở z = 0,70 m** để quét thân cây; **RTK trên cần gập đàn hồi** gọn nhẹ. | **Đã dựng P2:** LiDAR tâm z = 700 mm (hộp 90×90×70 → đỉnh 735 mm); cần RTK gập, đỉnh 800 mm; tán cây 850 mm → còn 50 mm. |
+| C-07 | **Tách cập nhật Gazebo world** (lưới 1,5 m, mương 0,8×0,8 m) sang bước riêng sau khi chốt P1/P2. | Ghi nhận; `sim/` vẫn giữ world legacy; không dùng để nghiệm thu robot-v2. |
+| C-08 | (cũ) Thông số chi tiết motor/đĩa/belt/BMS chưa có. | Vẫn mở: cần datasheet motor cắt 24 V 400–500 W, tỉ số đai, BMS, cell/holder. |
+| C-09 | (cũ) P0 chỉ là khối bao. | P1/P2 vẫn là concept/envelope, chưa phải bản vẽ chế tạo. |
+| **C-10** | **Chiều dài tổng P1+P2 thực tế 1 370 mm, vượt mục tiêu ~1 200 mm** | Track ngoài 1 017 mm + deck sau 300 mm + bumper trước 30 mm + khoảng nối → 1 370 mm. Với deck 600 mm (sâu ≥300 mm) treo sau xích, **không thể đạt 1 200 mm** nếu giữ track 0,99 m. Cần chọn: (a) chấp nhận ~1 330–1 370 mm (vẫn lọt lối 1,38 m theo chiều rộng); (b) giảm chiều sâu deck/đổi cách xếp đĩa; (c) giảm cụm track. **Chưa chốt — cần quyết định trước P3.** |
 
 ## 8. Quyết định đã ghi nhận (decision log)
 
@@ -178,4 +179,11 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 |---|---|
 | 2026-12-25 | Chấp nhận toàn bộ 12 mục §12: xích 180×60×36; phủ bì ~1,15×0,77 m; khối lượng 95–105 kg; môi trường lưới 1,5 m; 2 motor cắt BLDC 400–500 W; 1 module 8S LFP 100 Ah; 2 lượt/lối; cụm cắt trung tâm 600 mm + tay đòn trái 250 mm; motor di chuyển 2×250 W + 5GU 1/50 + E-brake; 24 V, 6 AWG, cầu chì 80 A; IP67/IP68; dock trước; khoang pin thấp giữa; SS400/304 cắt laser; dọn repo giữ tag/nhánh legacy-robot |
 | 2026-12-25 | Tạo nhánh `legacy-robot` + tag `legacy-robot` tại commit robot cũ; bắt đầu dọn repo; giữ `scripts/sync.ps1`, helper WSL, README mới, môi trường mô phỏng |
-
+| 2026-12-25 | Chốt C-01: giữ phủ bì 0,77–0,80 m; treo toàn bộ mower 600 mm sau đuôi xích (rear-mounted), bỏ interference với track |
+| 2026-12-25 | Chốt C-02: chấp nhận cụm track ~0,99 m (tâm 840 mm, nhông 9 răng Øbước 175,4, bánh căng Ø130); thu gọn bumper, mục tiêu tổng dài ~1,20 m |
+| 2026-12-25 | Chốt C-03: 2 đĩa Ø300 mm chồng mép 20 mm trên deck 600 mm, truyền đai từ motor cắt; không dùng đĩa Ø600 |
+| 2026-12-25 | Chốt C-04: giữ pack 8S LFP 100 Ah (2,56 kWh); theo dõi công suất trung bình thực tế dự kiến 950–1.050 W sau mẫu thử |
+| 2026-12-25 | Chốt C-05: vòng bảo vệ + con lăn trượt chạm thân cây trước, cơ cấu lò xo nhả hành trình cho tay đòn ở P4 |
+| 2026-12-25 | Chốt C-06: LiDAR 2D dưới tán z = 0,70 m; RTK trên cần gập đàn hồi gọn nhẹ |
+| 2026-12-25 | Chốt C-07: tách cập nhật Gazebo world (lưới 1,5 m, mương 0,8×0,8) sang bước riêng sau P1/P2 |
+| 2026-12-25 | P1/P2 CAD: track unit 1.017×180×198,8 mm, 840 mm tâm; P1+P2 bounds 1.370×770×800 mm; 0 cặp chồng khối; C-10 (tổng dài 1.370 > mục tiêu ~1.200 mm) cần quyết định |

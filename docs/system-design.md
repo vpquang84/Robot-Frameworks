@@ -1,7 +1,8 @@
 # Thiết kế hệ thống — Robot cắt cỏ bánh xích v2 (P0)
 
-Trạng thái: **P0 — khối bao CAD đã dựng và đã kiểm tra va chạm**. Tài liệu này là thiết kế
-khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P1–P6. Yêu cầu gốc nằm ở
+Trạng thái: **P0–P2 — khối bao, cụm track và khung/pin đã dựng và đã kiểm tra va chạm**.
+Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P3–P6.
+Yêu cầu gốc nằm ở
 [requirements.md](requirements.md).
 
 ## 1. Tóm tắt kiến trúc
@@ -266,6 +267,58 @@ kích thước mower trước P1/P3.
 
 **Ảnh:** `cad/exports/p0_envelope.png`, `cad/exports/p0_envelope_top.png`.
 
+**Cập nhật sau khi chốt C-01 → C-07:** P0 dùng đỉnh cột 950 mm làm giả định; C-06 đã chốt
+LiDAR 2D ở z = 0,70 m và RTK trên cần gập (P2 dùng đỉnh RTK 800 mm). P0 giữ nguyên làm mốc
+lịch sử; các mô hình P1/P2 dùng giá trị đã chốt.
+
+### 7.1 P1 — cụm track (đã dựng)
+
+**Model:** `cad/assemblies/track_unit.py::track_unit`
+**ID:** `6ce0e000-2bc5-5503-ada0-c3fab0e6c2d9`
+
+| Hạng mục | Kết quả đo |
+|---|---|
+| Bounds | **1 017 × 180 × 198,8 mm** (X −519,7…+497,0 mm; Z 0…198,8 mm) |
+| Số part | 10 (track belt, track frame, sprocket, idler, 3 road wheels, 2 tensioners) |
+| Khoảng cách tâm nhông–bánh căng | 840 mm |
+| Nhông | 9 răng, đường kính bước 175,4 mm (mô hình dùng đĩa bước Ø175,4 − 0,3 mm khe; răng sẽ chi tiết ở P1.2) |
+| Bánh căng | Ø130 mm |
+| Bánh đỡ | 3 × Ø100 mm, trục Y |
+| Vòng xích | chu vi pitch 2 160 mm (36 × 60 mm); mô hình gồm đáy phẳng, nhánh trên xiên, 2 vòng ôm; đã fuse thành 1 solid |
+| Khe hở nội bộ | `cad model interference`: **OK — không cặp nào chồng khối** (10 part) |
+| Còn thiếu / P1.2 | răng nhông và mấu dẫn hướng/dẫn động thực tế của xích; bạc/ổ bi; ốc; cơ cấu căng xích cụ thể; bản vẽ xích từ nhà cung cấp |
+
+**Ảnh:** `cad/exports/p1_track_unit.png`.
+
+**Ảnh hưởng C-02:** mục tiêu “cụm track ~0,99 m” khớp với vòng pitch (993 mm); vỏ xích ngoài
+đo được 1 017 mm. Cụm track dài hơn mục tiêu 0,92 m cũ ~77 mm; đã chấp nhận trong C-02.
+
+### 7.2 P2 — khung, khoang pin, mower sau, cảm biến (đã dựng)
+
+**Model tổng hợp:** `cad/assemblies/p1p2_robot.py::p1p2_robot`
+**ID:** `4c7bb141-7552-5edf-b7aa-bafc4a03bb40`
+
+| Hạng mục | Kết quả đo |
+|---|---|
+| Bounds | **1 370 × 770 × 800 mm** (X −840…+530 mm; Y ±385 mm; Z 0…800 mm) |
+| Số part | 37 (20 distinct) — hai track unit, chassis frame, battery, rear mower deck placeholder, sensor mast |
+| Track | 2 × track unit (P1), outer width 770 mm, centre distance 590 mm; track trái/phải cách nhau 410 mm ở khe trong |
+| Khung | Side rails Y ±(330…385), Z 200…240; 3 crossmember; battery tray Z 240…250; rear mower mount arms/drops; front bumper X 500…530 |
+| Pin | 400 × 300 × 140 mm; X −250…+150; Y ±150; Z 250…390 (thể tích bao 16,8 L) |
+| Mower sau | deck placeholder 600 × 300 × 100 mm; X −840…−540; Y ±300; Z 60…160; **nằm sau đuôi xích** (track rear −519,7) |
+| Cảm biến | LiDAR tâm z = 700 mm (đỉnh 735); RTK cần gập đỉnh 800 mm |
+| Interference | **OK — 0 cặp chồng khối** (37 part) → C-01 đã được xử lý |
+| Khoảng sáng gầm | đáy khung Z 200 mm (yêu cầu ≥130); sàn skid chưa dựng |
+| Khối lượng | **chưa đánh giá** — part đang là khối bao/khối đặc; chưa gán vật liệu, chưa cóbản vẽ chế tạo. Mục tiêu 95–105 kg cần tính lại khi có chi tiết/độ dày thực. |
+
+**Ảnh:** `cad/exports/p1p2_robot.png`, `cad/exports/p1p2_robot_side.png`.
+
+**C-10 — chiều dài tổng:** 1 370 mm > mục tiêu ~1 200 mm. Nguyên nhân: track ngoài 1 017 mm +
+deck sau cần sâu ≥300 mm + bumper trước 30 mm + nối. Nếu giữ deck 600 mm (2 đĩa Ø300) treo sau
+xích thì không thể đạt 1 200 mm. Cần chọn: (a) chấp nhận ~1 330–1 370 mm (chiều rộng vẫn 770 mm,
+lọt lối 1,38 m; ảnh hưởng chiều dài quay đầu/headland); (b) giảm chiều sâu deck/xếp đĩa khác;
+(c) giảm cụm track. Chưa chốt trước P3.
+
 ## 8. Dọn repo và cấu trúc mới
 
 ### 8.1 Đã thực hiện (2026-12-25)
@@ -315,10 +368,10 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 
 ## 9. Bước tiếp theo
 
-1. Chốt **C-01** (phủ bì 0,77 m hay ~0,98–1,00 m) và **C-02** (chiều dài cụm track 0,92 hay ~0,99 m)
-   trước khi làm P1/P2.
-2. Chốt **C-03** (600 mm trung tâm: 2 đĩa, 1 đĩa lớn hay giảm vùng cắt), **C-04** (đo tải thực tế
-   cho pin 2 h), **C-05** (tay đòn/guard), **C-06** (chiều cao cột cảm biến).
-3. P1 cụm track → P2 khung/pin → P3 mower → P4 tay đòn → P5 dock → P6 assembly/BOM/export.
-4. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình; sau đó xuất URDF/ROS 2.
-
+1. **C-10:** chốt chiều dài tổng 1 370 mm (chấp nhận) hay giảm deck sau/track để tiến gần ~1 200 mm.
+2. **P3** mower trung tâm: dựng 2 đĩa Ø300 chồng mép 20 mm, đai, motor BLDC, vành chắn, điều chỉnh
+   chiều cao; kiểm khe với deck sau/xích/khung. **P4** tay đòn trái: guard/con lăn + lò xo nhả,
+   kiểm hành trình và khe thân cây; **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export.
+3. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07) sau khi chốt P1/P2.
+4. Bổ sung datasheet motor cắt, tỉ số đai, BMS, cell/holder (C-08) và gán vật liệu/khối lượng
+   để kiểm mục tiêu 95–105 kg.

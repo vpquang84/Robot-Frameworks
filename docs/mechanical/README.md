@@ -5,5 +5,7 @@ Bổ sung theo giai đoạn CAD:
 - `track-system.md` (P1): track frame, nhông, bánh căng, căng xích, ổ bi, thay xích.
 - `chassis.md` (P2): khung, sàn skid, khoang pin, hộp điều khiển, lắp ráp.
 - `mower-center.md` (P3): deck, trục, đĩa, vành chắn, điều chỉnh chiều cao.
+- [p3-rear-mower-deck.md](p3-rear-mower-deck.md): **đã có** — báo cáo P3 dàn cắt sau, 2 trạng thái,
+  khối lượng/CoG/mô-men và danh sách file xuất.
 - `mower-arm-left.md` (P4): bản lề, tay đòn 250 mm, gập, lò xo, guard/con lăn, khe thân cây.
 - `dfm-assembly-service.md`: quy trình chế tạo, lắp ráp, bảo dưỡng.

@@ -1,7 +1,7 @@
 # Thiết kế hệ thống — Robot cắt cỏ bánh xích v2 (P0)
 
-Trạng thái: **P0–P2 — khối bao, cụm track và khung/pin đã dựng và đã kiểm tra va chạm**.
-Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P3–P6.
+Trạng thái: **P0–P3 — khối bao, cụm track, khung/pin và dàn cắt sau đã dựng và kiểm tra va chạm**.
+Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P4–P6.
 Yêu cầu gốc nằm ở
 [requirements.md](requirements.md).
 
@@ -319,6 +319,33 @@ xích thì không thể đạt 1 200 mm. Cần chọn: (a) chấp nhận ~1 330�
 lọt lối 1,38 m; ảnh hưởng chiều dài quay đầu/headland); (b) giảm chiều sâu deck/xếp đĩa khác;
 (c) giảm cụm track. Chưa chốt trước P3.
 
+### 7.3 P3 — dàn cắt sau (đã dựng)
+
+Chi tiết đầy đủ ở [mechanical/p3-rear-mower-deck.md](mechanical/p3-rear-mower-deck.md).
+
+| Hạng mục | Kết quả |
+|---|---|
+| Model P3 hạ / nâng | `p3_rear_deck_lower` id `dccffccc-3873-51b9-932d-79dd2466f9d2`; `p3_rear_deck_raised` id `2ab335a4-b586-5eef-8271-79259c4b6e8f` |
+| Context P1+P2 hạ / nâng | `p3_context_lower` id `ec03785e-48fb-5cc0-ba1c-80c353e71651`; `p3_context_raised` id `34acedde-afb4-5016-bbb6-d76d689fbb8f` |
+| Bounds P3 hạ | 480 × 715 × 380 mm; X −840…−360; Y −339…+376; Z 0…380 |
+| Bounds P3 nâng | 482,9 × 715 × 338 mm; X −842,9…−360; Z 110…448 |
+| Bounds context hạ / nâng | 1 370 × 770 × 380 mm / 1 373 × 770 × 448 mm |
+| Interference | P3 hạ/nâng: 0; context hạ/nâng: **0 cặp chồng** (89 part) |
+| Bộ cắt | 2 đĩa Ø300 lệch cao độ 18 mm (Z 55 / 73), chồng mép 20 mm → vùng quét 580 mm; 2 motor BLDC 24 V 400–500 W trên deck; 2 đai răng 1:1; trục dao Ø20 trên housing Ø90 |
+| Nâng hạ | 4 thanh song song dài 200 mm; pivot chassis X −550, Z 170/230; deck dịch (−2,86; 0; +110) mm khi nâng; deck hạ đáy 40, nâng đáy 150 |
+| Actuator | 24 V, chọn 1 000 N, hành trình 120 mm; rút thực 69,7 mm; tháp có rãnh 60 × 14 mm cho floating |
+| Bánh tỳ | 2 × Ø80 × 30 mm ở X −800, Y ±321; đáy 0 khi hạ, 110 khi nâng |
+| Khối lượng CAD | **37,70 kg** tổng P3; nhóm deck **28,88 kg** |
+| CoG nhóm deck | hạ (−674,4; 0; 151,9) mm; nâng (−677,2; 0; 261,9) mm |
+| CoG toàn P3 | (−634,6; 60,6; 184,0) mm |
+| Mô-men tĩnh nhóm deck | 35,2 N·m hạ / 36,1 N·m nâng; lực actuator tĩnh ~299 / 283 N |
+| Xuất | STEP/STL hạ + nâng; 4 DXF flat pattern; 1 DXF section 2:1 (REF/CENTER/NOTE, không phải cut file) |
+
+**Lưu ý P3:** khối lượng là CAD với vật liệu gán (motor/actuator là vỏ thép xấp xỉ); chưa FEA,
+chưa kiểm đường trung gian, chưa kiểm rung/va đập. Vùng quét 2×Ø300 − 20 = 580 mm (deck 600 mm).
+Các góc trước deck được khoét 20 × 50 mm để tránh drop gá P2 khi nâng. P3 giữ tổng dài 1 370 mm
+ở trạng thái hạ; nâng dài 1 372,9 mm do deck dịch sau 2,86 mm.
+
 ## 8. Dọn repo và cấu trúc mới
 
 ### 8.1 Đã thực hiện (2026-12-25)
@@ -368,10 +395,11 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 
 ## 9. Bước tiếp theo
 
-1. **C-10:** chốt chiều dài tổng 1 370 mm (chấp nhận) hay giảm deck sau/track để tiến gần ~1 200 mm.
-2. **P3** mower trung tâm: dựng 2 đĩa Ø300 chồng mép 20 mm, đai, motor BLDC, vành chắn, điều chỉnh
-   chiều cao; kiểm khe với deck sau/xích/khung. **P4** tay đòn trái: guard/con lăn + lò xo nhả,
-   kiểm hành trình và khe thân cây; **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export.
-3. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07) sau khi chốt P1/P2.
-4. Bổ sung datasheet motor cắt, tỉ số đai, BMS, cell/holder (C-08) và gán vật liệu/khối lượng
-   để kiểm mục tiêu 95–105 kg.
+1. **P3 đã dựng** (xem §7.3): 2 đĩa Ø300 chồng mép 20 mm, 2 motor, đai, 4-bar, actuator có slot,
+   2 bánh tỳ, skirt; đã xuất STEP/STL/DXF. Còn mở: datasheet motor/actuator/ổ bi, FEA/động lực,
+   kiểm hành trình trung gian, xác nhận vùng quét 580 mm hay cần đủ 600 mm.
+2. **P4** tay đòn cắt sau-trái: guard/con lăn chạm thân + lò xo nhả, kiểm hành trình/khe thân cây
+   (C-05). **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export.
+3. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07).
+4. Bổ sung datasheet motor cắt, tỉ số đai, BMS, cell/holder (C-08); kiểm tổng khối lượng robot
+   95–105 kg (P3 CAD đã chiếm 37,7 kg).

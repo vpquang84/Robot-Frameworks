@@ -6,12 +6,14 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
 ## Trạng thái
 
 - **Yêu cầu:** đã chốt baseline ngày 2026-12-25 — xem [docs/requirements.md](docs/requirements.md).
-- **Thiết kế hệ thống:** P0–P2 — xem [docs/system-design.md](docs/system-design.md).
-- **CAD P1–P2:** cụm track + khung/pin đã dựng bằng text-to-cad. P1 track unit: **1 017 × 180 × 198,8 mm**
-  (tâm nhông–bánh căng 840 mm). P1+P2 assembly: **1 370 × 770 × 800 mm**, **0 cặp chồng khối**.
-  Lệnh: `cad run cad/assemblies/p1p2_robot.py` (xem `cad/README.md`).
-- **C-01…C-07 đã chốt** (xem `docs/requirements.md` §7). Còn mở: **C-10** — chiều dài tổng thực tế
-  1 370 mm > mục tiêu ~1 200 mm; cần chốt trước P3. C-08/C-09 (thông số chi tiết, mức độ chi tiết CAD).
+- **Thiết kế hệ thống:** P0–P3 — xem [docs/system-design.md](docs/system-design.md).
+- **P1–P2:** track unit 1 017 × 180 × 198,8 mm; assembly P1+P2 1 370 × 770 × 800 mm; 0 cặp chồng.
+- **P3 — dàn cắt sau:** đã dựng 2 trạng thái hạ/nâng; P3 hạ **58 part, 0 cặp chồng**; context
+  P1+P2 hạ/nâng **0 cặp chồng**; bounds robot hạ 1 370 × 770 × 380 mm, nâng 1 373 × 770 × 448 mm.
+  Khối lượng CAD P3 **37,70 kg**; nhóm deck 28,88 kg. Chi tiết:
+  [docs/mechanical/p3-rear-mower-deck.md](docs/mechanical/p3-rear-mower-deck.md).
+- **C-01…C-07 đã chốt.** Còn mở: vùng quét P3 thực 580 mm (2×Ø300 − 20 mm) so với yêu cầu
+  600 mm; datasheet motor/actuator/ổ bi; FEA/động lực; kiểm hành trình trung gian; C-08/C-09.
 
 ## Cấu trúc repo
 

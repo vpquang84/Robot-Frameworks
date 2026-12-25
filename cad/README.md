@@ -56,6 +56,32 @@ cad model interference 4c7bb141-7552-5edf-b7aa-bafc4a03bb40
 - **C-10:** tổng dài thực tế 1 370 mm > mục tiêu ~1 200 mm; cần chốt trước P3.
 - Ảnh: `cad/exports/p1p2_robot.png`, `cad/exports/p1p2_robot_side.png`.
 
+## P3 — dàn cắt sau (Rear Mower Deck)
+
+```powershell
+$env:PYTHONPATH = "$PWD\cad\parts;$PWD\cad\assemblies"
+cad run cad/assemblies/p3_rear_deck.py
+cad model interference dccffccc-3873-51b9-932d-79dd2466f9d2   # P3 hạ
+cad model interference 2ab335a4-b586-5eef-8271-79259c4b6e8f   # P3 nâng
+cad model interference ec03785e-48fb-5cc0-ba1c-80c353e71651   # context hạ
+cad model interference 34acedde-afb4-5016-bbb6-d76d689fbb8f   # context nâng
+cad run cad/checks/p3_mass_cog.py
+cad run cad/parts/p3_drawings.py
+```
+
+- P3 hạ/nâng: 58 part, **0 cặp chồng**; context P1+P2 hạ/nâng: 89 part, **0 cặp chồng**.
+- Bounds P3 hạ 480×715×380 mm; nâng 482,9×715×338 mm (Z 110…448).
+- Context hạ 1 370×770×380 mm; nâng 1 373×770×448 mm.
+- 2 đĩa Ø300 lệch cao độ 18 mm, chồng mép 20 mm → vùng quét 580 mm; deck 600 mm.
+- 4-bar thanh 200 mm, pivot chassis X −550 Z 170/230; deck dịch (−2,86; 0; +110) mm khi nâng.
+- Actuator 24 V, chọn 1 000 N, hành trình 120 mm, rút thực 69,7 mm; tháp có rãnh 60×14 mm.
+- Khối lượng CAD 37,70 kg (deck group 28,88 kg); CoG deck hạ (−674,4; 0; 151,9) mm; nâng
+  (−677,2; 0; 261,9) mm; mô-men tĩnh ~35,2/36,1 N·m; lực actuator tĩnh ~299/283 N.
+- Xuất: `P3_rear_mower_deck_lower.step/.stl`, `P3_rear_mower_deck_raised.step/.stl`,
+  `P3_deck_top_plate.dxf`, `P3_adapter_plate.dxf`, `P3_deck_pivot_bracket.dxf`,
+  `P3_deck_side_skirt.dxf`, `P3_mount_pin_section.dxf` (bản vẽ 2:1, không phải cut file).
+- Chi tiết: `docs/mechanical/p3-rear-mower-deck.md`.
+
 ## Lưu ý trước P1
 
 - Giải C-01 (bề rộng) và C-02 (vòng xích 2 160 mm vs track unit 0,92 m) trước khi dựng track/khung.

@@ -401,15 +401,16 @@ bỏ đối trọng 8 kg.
 
 | Hạng mục | Kết quả |
 |---|---|
-| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (142 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578`; `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (156 part) |
-| Bounds | robot 1 380×1 075×800 mm; dock 329×920×820 mm; docked 1 700×1 150×820 mm |
+| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (142 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (151 part) |
+| Bounds | robot 1 380×1 075×800 mm; dock 289×1 170×325 mm (roofless); docked 1 660×1 410×800 mm |
 | Interference | `p6_robot` **0**; `p6_dock` **0**; `p6_docked` **0** |
 | BOM ngân sách | **140,0 kg**: xích 37, track unit 14, drive 6, khung+cradle 14, P3 24 (1 BLDC, 2 đĩa Ø300), P4 12 (chốt Ø12, nhả 20 mm), pin 23, hộp 3D 4,5, sensor/harness 4, misc 1,5 |
 | Layout mới | Pin X −105…415, Y −325…−85, Z 210…430; hộp 3D X −450…−190, Y −325…−85, Z 210…330; cold plate/heatsink/quạt Ø70 phía trên hộp; bỏ crossmember giữa P2 + khay cũ; cradle đáy Z=200 → sáng gầm ≥130 mm |
 | Cân bằng mục tiêu | CoG (−154,1; **+5,6**; 185,0) mm; chia tải 50,94%/49,06%; nếu P3 còn lệch Y +53 mm → CoG Y ~+11,2 mm |
 | Địa kỹ thuật 140 kg | Áp lực **4,77 kPa**; lực kéo 480,7–686,7 N; dốc 10° cần 408,4 N, dốc 15° cần 525,3 N; phanh giữ dốc 10° 10,46 N·m/xích, 15° 15,59 N·m/xích |
 | Vật liệu | P6 robot 0 leaf nhôm; P3/P4/sensor Alu được gán lại thép; hộp ASA/PETG + tản nhiệt thép riêng |
-| Xuất | `P6_robot.step/.stl`, `P6_docked.step/.stl`; BOM `bom/p6_bom_mass_budget.csv` |
+| Dock | **Bỏ toàn bộ cột + mái**; bệ tiếp điểm thấp Z 0…300; guide sát đất Z 25…70; pogo pin giữ; tủ sạc IP67 220 V bên hông phải X 600…800, Y −720…−460, Z 0…300 (dưới mặt quét LiDAR 700); dock không nhôm |
+| Xuất | `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`; BOM `bom/p6_bom_mass_budget.csv` |
 
 **Lưu ý P6:** P3 24 kg/1 motor, P4 12 kg, track unit 14 kg là **mục tiêu BOM**; P6 CAD vẫn dùng
 geometry envelope P1/P3/P4/P5 (P3 vẫn 2 motor trong geometry cũ). Cần chi tiết hóa P3 một motor,
@@ -465,8 +466,8 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 ## 9. Bước tiếp theo
 
 1. **P3/P4/P5/P6 đã dựng**; P6 mở với mục tiêu **~140 kg**, xích 180×60×36, không nhôm, hộp in 3D
-   ASA/PETG, bỏ đối trọng; 0 interference robot/dock/docked; BOM ngân sách 140,0 kg; CoG mục tiêu
-   (−154,1; +5,6; 185,0) mm.
+   ASA/PETG, bỏ đối trọng; dock P6 đã bỏ cột/mái, hạ bệ tiếp điểm, tủ sạc sang hông; 0 interference
+   robot/dock/docked (9/151 part); BOM ngân sách 140,0 kg; CoG mục tiêu (−154,1; +5,6; 185,0) mm.
 2. **Chi tiết hóa P6:** P3 1 motor kéo 2 trục (24 kg), P4 thép 12 kg (giữ Ø12/nhả 20 mm), track unit
    thép 14 kg, hộp 3D có vách/insert/gioăng/cold plate/fan thực; FEA khung P6 (đã bỏ crossmember giữa)
    và cradle treo pin 23 kg + hộp 4,5 kg mạn phải.

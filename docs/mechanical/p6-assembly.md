@@ -10,15 +10,29 @@ hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track 
 | Hạng mục | Kết quả |
 |---|---|
 | `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — 142 part, bounds **1 380 × 1 075 × 800 mm** |
-| `p6_dock` | id **`70f10c5c-1a10-5fdb-9623-c49ff5353578`** — 14 part, bounds **329 × 920 × 820 mm** |
-| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — 156 part, bounds **1 700 × 1 150 × 820 mm** |
+| `p6_dock` | id **`70f10c5c-1a10-5fdb-9623-c49ff5353578`** — **9 part**, bounds **289 × 1 170 × 325 mm** (đã bỏ cột + mái, charger sang hông) |
+| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **151 part**, bounds **1 660 × 1 410 × 800 mm** |
 | Interference `p6_robot` | **OK — 0 cặp chồng khối** |
 | Interference `p6_dock` | **OK — 0 cặp chồng khối** |
 | Interference `p6_docked` | **OK — 0 cặp chồng khối** |
 | Leaf part nhôm trong P6 robot | **0** (P3/P4/sensor Alu được gán lại thép trong bản P6) |
-| Export | `P6_robot.step/.stl`, `P6_docked.step/.stl` |
+| Export | `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl` |
 
-Ảnh: `cad/exports/p6_robot.png`, `p6_robot_top.png`, `p6_docked.png`, `p6_docked_top.png`.
+Ảnh: `cad/exports/p6_robot.png`, `p6_robot_top.png`, `p6_dock.png`, `p6_docked.png`, `p6_docked_top.png`.
+
+### 1.1 Dock P6 không mái che (cập nhật)
+
+- **Đã tháo bỏ toàn bộ 4 cột + mái che** (Z 25…800/800…820) và các thanh chống.
+- **Bệ tiếp điểm thấp:** `dock_base` X 545…760, Y ±450, Z 0…25; `dock_contact_pedestal`
+  X 545…565, Y −140…+140, Z 25…300 (đỉnh 300, thấp hơn 340 cũ).
+- **Pogo pin:** 2 pin trục X Ø20, X 531…545, Y ±80, Z=260; chạm pad robot tại X=531.
+- **Máng dẫn hướng sát đất:** 2 guide X 565…760, Y ±(400…430), Z 25…70 (thấp 70 mm, không cột).
+- **IR beacon thấp:** X 545…565, Y ±35, Z 300…325.
+- **Tủ sạc IP67 220 V:** đặt bên hông phải, ngoài phủ bì dock/robot:
+  X 600…800, **Y −720…−460**, Z 0…300; đầu vào 220 V ở X 800…820, Y −660…−560, Z 200…270.
+  Tủ nằm dưới mặt quét LiDAR 2D Z=700 (đỉnh tủ 300 mm), không chắn đường robot, không nằm dưới mái.
+- **Vật liệu dock P6:** thép SS400/304 + nhựa/đồng cho beacon/pin; **không nhôm**.
+- `p6_dock` 9 part: 0 interference; `p6_docked` 151 part: **0 interference**.
 
 ## 2. BOM ngân sách 140,0 kg (bỏ đối trọng 8 kg)
 
@@ -145,3 +159,23 @@ File: [bom/p6_traction_check.csv](../../bom/p6_traction_check.csv)
   mạn phải; kiểm dao động khi cắt.
 - Khối lượng 140 kg là **ngân sách BOM**; khi có bản vẽ chi tiết phải cân lại CAD mass thực tế.
 - Chưa kiểm bền khung xích/xe, chưa kiểm nhiệt, chưa test IP, chưa mô phỏng động lực/phanh động.
+
+## 8. Bước tiếp theo trước sản xuất (chưa hoàn tất)
+
+1. **Chi tiết hóa P3 (24 kg, 1 BLDC kéo 2 trục dao):** dựng lại bộ truyền 1 motor + đai răng tới
+   2 pulley trục dao, giữ 2 đĩa Ø300 chồng mép 20 mm; tính lại mô-men khởi động/đai, nhiệt motor,
+   đường kính trục/ổ bi; xác nhận khối lượng CAD ≤24 kg. Hiện P6 chỉ dùng geometry envelope cũ
+   (2 motor) và BOM ghi 1 motor/24 kg.
+2. **Chi tiết hóa P4 (12 kg, chốt Ø12, nhả 20 mm):** giảm thép SS400/304 bằng gân/khoét, giữ
+   vòng guard r158/155 + con lăn, giữ hành trình 20 mm (khe 16 mm tới bánh tỳ P3); FEA tấm trên,
+   tay đòn, chốt Ø12; xác nhận khối lượng ≤12 kg.
+3. **Chi tiết hóa track unit (14 kg/cặp):** giữ xích 180×60×36; thiết kế frame SS400/304 mỏng có
+   gân, nhông/bánh đỡ rỗng hoặc composite lõi thép, giảm số bánh nếu tải cho phép; kiểm tra độ
+   bền, độ võng, độ mòn và khối lượng ≤14 kg/cặp (chưa kể xích 37 kg).
+4. **FEA khung P6 + cradle** (đã bỏ crossmember giữa P2): dựng chassis/cradle dạng thành mỏng trước
+   (geometry hiện tại là hộp đặc, FEA trên hộp đặc sẽ sai độ cứng/khối lượng). Tải trọng: pin 23 kg +
+   hộp 3D 4.5 kg + cradle mạn phải, P3/P4 qua mount, tải cắt/va đập, hệ số động; kiểm ứng suất,
+   võng, mỏi và ổn định. Chưa có FEA cho đến khi có geometry thành mỏng.
+5. **Hoàn thiện hộp ASA/PETG:** vách in 2.5–3 mm + gân, insert ren đồng/thép, rãnh gioăng silicone,
+   vít, van thở kín; cold plate thép + heatsink + 2 quạt Ø70 + ống dẫn khí nóng ra xa cảm biến;
+   kiểm nhiệt driver/ESC ở tải liên tục, chắn bùn/nước cho quạt, test IP67 sau lắp.

@@ -21,7 +21,7 @@ from track_unit import track_unit
 from p6_chassis import p6_chassis_frame
 from p3_rear_deck import p3_rear_deck_lower
 from p4_left_arm import p4_arm_working
-from p5_dock_sensors import _robot_parts as _p5_robot_parts, _dock_parts
+from p5_dock_sensors import _robot_parts as _p5_robot_parts
 
 
 def _finish(shape, label, color=None, material=None):
@@ -42,6 +42,13 @@ def _box(x0, x1, y0, y1, z0, z1, label=None, material=None, color=None):
 
 def _cyl_z(radius, z0, z1, x, y, label=None, material=None, color=None):
     shape = bd.Pos(x, y, (z0 + z1) / 2.0) * bd.Cylinder(radius, z1 - z0)
+    return _finish(shape, label, color, material) if label else shape
+
+
+def _cyl_x(radius, x0, x1, y, z, label=None, material=None, color=None):
+    shape = bd.Pos((x0 + x1) / 2.0, y, z) * (
+        bd.Rot(0, 90, 0) * bd.Cylinder(radius, x1 - x0)
+    )
     return _finish(shape, label, color, material) if label else shape
 
 
@@ -69,6 +76,42 @@ def _sensors_from_p5():
             continue
         _steel_if_alu(p)
         parts.append(p)
+    return parts
+
+
+def _dock_parts():
+    """P6 dock: NO posts, NO roof/canopy over the robot nose.
+
+    Low contact pedestal, low side guide chutes and pogo pins are kept. The
+    IP67 220 V charger is moved sideways/outside the robot path and below the
+    Z=700 mm 2D LiDAR scan plane. All dock materials are steel/stainless/plastic;
+    no aluminium.
+    """
+    mat_ss = metals.stainless()
+    mat_steel = metals.mild_steel()
+    parts = []
+    # low base and contact pedestal (top 300 mm, below LiDAR scan plane 700 mm)
+    parts.append(_box(545, 760, -450, 450, 0, 25, "dock_base", mat_steel, "#4b5563"))
+    parts.append(_box(545, 565, -140, 140, 25, 300,
+                      "dock_contact_pedestal", mat_ss, "#9aa7b4"))
+    for sign, name in ((1.0, "left"), (-1.0, "right")):
+        pin = _cyl_x(10.0, 531.0, 545.0, sign * 80.0, 260.0,
+                     f"dock_pogo_pin_{name}", None, "#d97706")
+        parts.append(pin)
+    # low ground-hugging side guide chutes (no roof posts)
+    for sign, name in ((1.0, "left"), (-1.0, "right")):
+        gy0, gy1 = sorted((sign * 400.0, sign * 430.0))
+        parts.append(_box(565, 760, gy0, gy1, 25, 70,
+                          f"dock_guide_chute_{name}", mat_ss, "#6b7280"))
+    # low status/IR beacon on pedestal; no overhead structure
+    parts.append(_box(545, 565, -35, 35, 300, 325,
+                      "dock_ir_beacon", None, "#f59e0b"))
+    # IP67 220 V charger placed on the right side, clear of robot envelope and
+    # below the 700 mm LiDAR scan plane; top Z=300.
+    parts.append(_box(600, 800, -720, -460, 0, 300,
+                      "dock_charger_ip67_220v", mat_steel, "#374151"))
+    parts.append(_box(800, 820, -660, -560, 200, 270,
+                      "dock_220v_inlet", mat_ss, "#b45309"))
     return parts
 
 

@@ -35,11 +35,11 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   thép tối ưu ~174,5 kg, lower-bound cực đoan ~141 kg; 90 kg chỉ khả thi nếu nới ràng buộc
   xích/pin/mower. Sau đó người dùng chốt nâng mục tiêu lên ~140 kg và mở P6 (mục dưới).
 - **P6 — cấu hình chốt ~140 kg (đã mở):** [docs/mechanical/p6-assembly.md](docs/mechanical/p6-assembly.md).
-  `p6_robot` 142 part / `p6_docked` 156 part — **0 cặp chồng khối**; BOM ngân sách **140,0 kg**
+  `p6_robot` 142 part / `p6_dock` 9 part (bỏ cột+mái, tủ sạc sang hông) / `p6_docked` 151 part — **0 cặp chồng khối**; BOM ngân sách **140,0 kg**
   (bỏ đối trọng); CoG mục tiêu (−154,1; **+5,6**; 185,0) mm; chia tải 50,94/49,06%; áp lực đất
   **4,77 kPa**; lực kéo 480,7–686,7 N; phanh 10,46 N·m/xích ở 10°, 15,59 N·m/xích ở 15°.
   P3/P4/P1 hiện dùng geometry envelope; P3 1 motor/P4 12 kg/track unit 14 kg là mục tiêu BOM cần
-  chi tiết hóa; đã xuất `P6_robot.step/.stl`, `P6_docked.step/.stl`.
+  chi tiết hóa; đã xuất `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`.
 
 ## Cấu trúc repo
 

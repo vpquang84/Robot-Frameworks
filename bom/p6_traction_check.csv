@@ -1,0 +1,13 @@
+﻿item,value,unit,note
+Mass,140.0,kg,target
+Weight,1373.4,N,m*g
+Track contact area (2 x 0.18 x 0.8 m),0.288,m2,"180 mm rubber track, 0.8 m contact"
+Ground pressure,4.768750000000001,kPa,user reference ~4.77 kPa
+Max traction mu=0.35,480.69,N,wet mud/grass lower bound
+Max traction mu=0.50,686.7,N,grass/hard soil upper bound
+Slope 10 deg: grade + rolling + cut,408.36040720776214,N,"grade 238.5, rolling 109.9, cut 60"
+Brake hold 10 deg: force per track,119.24420360388106,N,static hold
+Brake hold 10 deg: sprocket torque per track,10.457716656060368,N.m,r=0.0877 m; E-brake >=1.5-2x
+Slope 15 deg: grade + rolling + cut,525.334076543802,N,"grade 355.5, rolling 109.9, cut 60"
+Brake hold 15 deg: force per track,177.731038271901,N,static hold
+Brake hold 15 deg: sprocket torque per track,15.587012056445719,N.m,r=0.0877 m; E-brake >=1.5-2x

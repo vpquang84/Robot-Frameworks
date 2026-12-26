@@ -8,6 +8,8 @@
   phương án giảm về 70–80 kg, 3 trade-off bắt buộc, cân bằng không đối trọng và phanh/lực kéo.
 - [mass-audit-90kg.md](mass-audit-90kg.md) — kiểm tra cấu hình chốt trước P6: 90 kg, xích
   180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng; kết quả không đạt và các nút chặn.
+- [mechanical/p6-assembly.md](mechanical/p6-assembly.md) — P6 cấu hình ~140 kg: assembly, BOM,
+  layout pin/hộp 3D thấp trên mạn phải, CoG +5,6 mm, áp lực 4,77 kPa, phanh/lực kéo, 0 interference.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

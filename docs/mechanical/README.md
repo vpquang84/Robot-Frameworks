@@ -11,5 +11,7 @@ Bổ sung theo giai đoạn CAD:
   lò xo nhả, hành trình bị giới hạn bởi P3, khối lượng/CoG và cảnh báo cân bằng.
 - [p5-dock-sensors.md](p5-dock-sensors.md): **đã có** — dock sạc mũi trước, LiDAR 2D/RTK, guard,
   layout cân bằng và kiểm tra 0 interference.
+- [p6-assembly.md](p6-assembly.md): **đã có** — P6 cấu hình chốt ~140 kg: assembly/BOM/export,
+  cradle pin/hộp 3D mạn phải, CoG +5,6 mm, áp lực 4,77 kPa, phanh/lực kéo, 0 interference.
 - `mower-arm-left.md` (P4): bản lề, tay đòn 250 mm, gập, lò xo, guard/con lăn, khe thân cây.
 - `dfm-assembly-service.md`: quy trình chế tạo, lắp ráp, bảo dưỡng.

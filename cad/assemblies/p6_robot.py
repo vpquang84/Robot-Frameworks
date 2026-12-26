@@ -1,0 +1,135 @@
+"""P6 assembly — ~140 kg locked configuration (claw_robot).
+
+Constraints:
+  * rubber tracks 180x60x36 (P1 geometry reused; track unit/track mass = BOM target),
+  * battery 8S LFP 100 Ah IP67 23 kg on a low right-side cradle (bottom Z=210, top Z=430),
+  * 3D-printed ASA/PETG control box + separate top-mounted steel cold plate/heatsink/fans
+    on the right-side cradle (box Z=210..330),
+  * no 8 kg ballast; no aluminium material in P6 copies (P3/P4/Sensor alu parts reassigned steel),
+  * P3/P4 geometry envelopes reused (P3 mass target 24 kg with 1 BLDC; P4 12 kg, Ø12 pin, 20 mm release).
+
+Run:
+  $env:PYTHONPATH = "$PWD\\cad\\parts;$PWD\\cad\\assemblies"
+  cad run cad/assemblies/p6_robot.py
+"""
+
+import build123d as bd
+from bd_materials import metals
+from cad import model
+
+from track_unit import track_unit
+from p6_chassis import p6_chassis_frame
+from p3_rear_deck import p3_rear_deck_lower
+from p4_left_arm import p4_arm_working
+from p5_dock_sensors import _robot_parts as _p5_robot_parts, _dock_parts
+
+
+def _finish(shape, label, color=None, material=None):
+    shape.label = label
+    if material is not None:
+        shape.material = material
+    if color:
+        shape.color = color
+    return shape
+
+
+def _box(x0, x1, y0, y1, z0, z1, label=None, material=None, color=None):
+    shape = bd.Pos((x0 + x1) / 2.0, (y0 + y1) / 2.0, (z0 + z1) / 2.0) * bd.Box(
+        x1 - x0, y1 - y0, z1 - z0
+    )
+    return _finish(shape, label, color, material) if label else shape
+
+
+def _cyl_z(radius, z0, z1, x, y, label=None, material=None, color=None):
+    shape = bd.Pos(x, y, (z0 + z1) / 2.0) * bd.Cylinder(radius, z1 - z0)
+    return _finish(shape, label, color, material) if label else shape
+
+
+def _steel_if_alu(shape):
+    """Reassign Alu_G6061_T6 material to mild steel in the P6 copy (no aluminium policy)."""
+    steel = metals.mild_steel()
+    mat = getattr(shape, "material", None)
+    if mat is not None and getattr(mat, "name", "") == "Alu_G6061_T6":
+        shape.material = steel
+    for child in getattr(shape, "children", []):
+        _steel_if_alu(child)
+    return shape
+
+
+def _sensors_from_p5():
+    skip = (
+        "track_left", "track_right", "chassis_frame", "p3_rear_deck", "p4_left_arm",
+        "right_battery_tray", "battery_pack_8s_100ah_ip67", "control_box_ip67_drivers_pc",
+        "right_ballast_8kg",
+    )
+    parts = []
+    for p in _p5_robot_parts():
+        lab = getattr(p, "label", "") or ""
+        if any(lab.startswith(s) for s in skip):
+            continue
+        _steel_if_alu(p)
+        parts.append(p)
+    return parts
+
+
+def _robot_parts():
+    steel = metals.mild_steel()
+    parts = []
+    # P1 tracks (geometry reused from P1; mass target in BOM)
+    for sign, name in ((1.0, "track_left"), (-1.0, "track_right")):
+        s = bd.Pos(0, sign * 295.0, 0) * track_unit().shape
+        parts.append(_finish(s, name, "#2f3437"))
+
+    # P6 chassis with right-side battery/control cradles; no mid crossmember/old tray
+    parts.append(_finish(p6_chassis_frame().shape, "p6_chassis_frame", "#6b7280"))
+
+    # P3/P4 geometry envelopes (no aluminium in P6 copy; mass targets in BOM)
+    p3 = _steel_if_alu(p3_rear_deck_lower().shape)
+    parts.append(_finish(p3, "p3_rear_deck", "#6b7280"))
+    p4 = _steel_if_alu(p4_arm_working().shape)
+    parts.append(_finish(p4, "p4_left_arm", "#6b7280"))
+
+    # Battery 8S LFP 100Ah IP67 on right-side cradle; low Z=210..430, Y=-325..-85
+    battery = _box(-105, 415, -325, -85, 210, 430,
+                   "battery_pack_8s_100ah_ip67", None, "#1d4ed8")
+    parts.append(battery)
+
+    # 3D-printed control box (ASA/PETG envelope) on right-side rear cradle: Z=210..330
+    box = _box(-450, -190, -325, -85, 210, 330,
+               "control_box_3d_printed_asa_petg", None, "#0f766e")
+    parts.append(box)
+    # Separate cooling path on top of the box (steel cold plate + heatsink + 2 fans)
+    cold = _box(-430, -210, -305, -105, 330, 336,
+                "control_cold_plate_steel", steel, "#374151")
+    parts.append(cold)
+    sink = _box(-430, -210, -305, -105, 336, 352,
+                "control_heatsink_steel", steel, "#4b5563")
+    parts.append(sink)
+    for i, (x, y) in enumerate(((-370, -245), (-270, -165)), start=1):
+        fan = _cyl_z(35, 352, 372, x, y, f"control_cooling_fan_{i}", None, "#111827")
+        parts.append(fan)
+
+    # P5 sensor/guard/RTK/charging pad geometry reused, aluminium reassigned to steel
+    parts.extend(_sensors_from_p5())
+    return parts
+
+
+@model
+def p6_robot():
+    return bd.Compound(children=_robot_parts(), label="p6_robot")
+
+
+@model
+def p6_dock():
+    return bd.Compound(children=_dock_parts(), label="p6_dock")
+
+
+@model
+def p6_docked():
+    return bd.Compound(children=_robot_parts() + _dock_parts(), label="p6_docked")
+
+
+if __name__ == "__main__":
+    p6_robot()
+    p6_dock()
+    p6_docked()

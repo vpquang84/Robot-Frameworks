@@ -1,7 +1,7 @@
 # Thiết kế hệ thống — Robot cắt cỏ bánh xích v2 (P0)
 
-Trạng thái: **P0–P5 — khối bao, track, khung/pin, dàn cắt sau, tay đòn gốc trái, dock + cảm biến đã dựng/kiểm tra**.
-Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P6.
+Trạng thái: **P0–P6 — đã mở P6: assembly/BOM/export cấu hình chốt ~140 kg (xích 180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng)**.
+Tài liệu này là thiết kế khái niệm; P6 dùng geometry envelope P1/P3/P4/P5, còn chi tiết giảm khối lượng cần bản vẽ chế tạo.
 Yêu cầu gốc nằm ở
 [requirements.md](requirements.md).
 
@@ -392,6 +392,29 @@ hộp điều khiển 8 kg) và xích 18,5 kg/cái, tổng là **210,8 kg**, vư
 Cân bằng Y đạt +6,8 mm nhờ dịch pin/hộp điện phải + đối trọng 8 kg; nhưng phải chốt lại mục tiêu
 khối lượng hoặc thay đổi xích/P3/P4/pin. Chi tiết nguồn và bảng đầy đủ ở `balance-mass-cog.md`.
 
+### 7.6 P6 — cấu hình chốt ~140 kg, assembly/BOM/export (đã mở)
+
+Chi tiết ở [mechanical/p6-assembly.md](mechanical/p6-assembly.md). Sau khi kiểm tra 70–80 kg
+và 90 kg đều không đạt với xích 180×60×36 + pin 23 kg + thép, người dùng chốt nâng mục tiêu lên
+~140 kg, giữ xích 180×60×36, pin 8S LFP 100 Ah IP67 23 kg, không nhôm, hộp in 3D ASA/PETG,
+bỏ đối trọng 8 kg.
+
+| Hạng mục | Kết quả |
+|---|---|
+| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (142 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578`; `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (156 part) |
+| Bounds | robot 1 380×1 075×800 mm; dock 329×920×820 mm; docked 1 700×1 150×820 mm |
+| Interference | `p6_robot` **0**; `p6_dock` **0**; `p6_docked` **0** |
+| BOM ngân sách | **140,0 kg**: xích 37, track unit 14, drive 6, khung+cradle 14, P3 24 (1 BLDC, 2 đĩa Ø300), P4 12 (chốt Ø12, nhả 20 mm), pin 23, hộp 3D 4,5, sensor/harness 4, misc 1,5 |
+| Layout mới | Pin X −105…415, Y −325…−85, Z 210…430; hộp 3D X −450…−190, Y −325…−85, Z 210…330; cold plate/heatsink/quạt Ø70 phía trên hộp; bỏ crossmember giữa P2 + khay cũ; cradle đáy Z=200 → sáng gầm ≥130 mm |
+| Cân bằng mục tiêu | CoG (−154,1; **+5,6**; 185,0) mm; chia tải 50,94%/49,06%; nếu P3 còn lệch Y +53 mm → CoG Y ~+11,2 mm |
+| Địa kỹ thuật 140 kg | Áp lực **4,77 kPa**; lực kéo 480,7–686,7 N; dốc 10° cần 408,4 N, dốc 15° cần 525,3 N; phanh giữ dốc 10° 10,46 N·m/xích, 15° 15,59 N·m/xích |
+| Vật liệu | P6 robot 0 leaf nhôm; P3/P4/sensor Alu được gán lại thép; hộp ASA/PETG + tản nhiệt thép riêng |
+| Xuất | `P6_robot.step/.stl`, `P6_docked.step/.stl`; BOM `bom/p6_bom_mass_budget.csv` |
+
+**Lưu ý P6:** P3 24 kg/1 motor, P4 12 kg, track unit 14 kg là **mục tiêu BOM**; P6 CAD vẫn dùng
+geometry envelope P1/P3/P4/P5 (P3 vẫn 2 motor trong geometry cũ). Cần chi tiết hóa P3 một motor,
+P4 thép 12 kg, track unit 14 kg và FEA khung (đã bỏ mid crossmember) trước khi sản xuất.
+
 ## 8. Dọn repo và cấu trúc mới
 
 ### 8.1 Đã thực hiện (2026-12-25)
@@ -441,12 +464,14 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 
 ## 9. Bước tiếp theo
 
-1. **P3, P4, P5 đã dựng** (xem §7.3–§7.5); P4 đã nâng chốt pivot Ø12, kiểm quét trung gian
-   0/5/10/15/20 mm, hành trình nhả 20 mm (16 mm khe bùn tới P3).
-2. **Quyết định khối lượng là ưu tiên trước P6:** tổng với datasheet là **210,8 kg**, vượt mục tiêu
-   95–105 kg ~2 lần; CoG Y +6,8 mm nhờ pin/hộp điện phải + đối trọng 8 kg. Cần chốt nâng mục tiêu
-   hay thay đổi xích/P3/P4/pin; chưa nên sản xuất thử theo mục tiêu 105 kg.
-3. **P6** assembly/BOM/export; còn backlog: cơ cấu gập vận chuyển P4 (sau P5), RTK mô hình gập động,
-   kiểm quét trung gian P4 đã xong, FEA, lò xo/ổ bi/đai thực, thiết kế điện dock/sạc, IP tests.
-4. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07); bổ sung datasheet chính
-   thức (C-08) và BOM mechanical/electrical.
+1. **P3/P4/P5/P6 đã dựng**; P6 mở với mục tiêu **~140 kg**, xích 180×60×36, không nhôm, hộp in 3D
+   ASA/PETG, bỏ đối trọng; 0 interference robot/dock/docked; BOM ngân sách 140,0 kg; CoG mục tiêu
+   (−154,1; +5,6; 185,0) mm.
+2. **Chi tiết hóa P6:** P3 1 motor kéo 2 trục (24 kg), P4 thép 12 kg (giữ Ø12/nhả 20 mm), track unit
+   thép 14 kg, hộp 3D có vách/insert/gioăng/cold plate/fan thực; FEA khung P6 (đã bỏ crossmember giữa)
+   và cradle treo pin 23 kg + hộp 4,5 kg mạn phải.
+3. **Kiểm tra kỹ thuật trước sản xuất:** datasheet motor/gearbox/E-brake (mô-men phanh 10,5–15,6 N·m/xích),
+   nhiệt driver/ESC, IP67/IP68, rung/ồn, thử tải cắt và kéo trên sình; cân lại CAD mass thực tế so với
+   ngân sách 140 kg.
+4. Backlog: cơ cấu gập vận chuyển P4, RTK gập động, mạch sạc dock, world mô phỏng lưới 1,5×1,5,
+   mương 0,8×0,8, nền sình (C-07); BOM electrical chính thức.

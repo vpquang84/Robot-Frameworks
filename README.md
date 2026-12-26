@@ -6,7 +6,7 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
 ## Trạng thái
 
 - **Yêu cầu:** đã chốt baseline ngày 2026-12-25 — xem [docs/requirements.md](docs/requirements.md).
-- **Thiết kế hệ thống:** P0–P5 — xem [docs/system-design.md](docs/system-design.md).
+- **Thiết kế hệ thống:** P0–P6 — xem [docs/system-design.md](docs/system-design.md).
 - **P1–P2:** track unit 1 017 × 180 × 198,8 mm; assembly P1+P2 1 370 × 770 × 800 mm; 0 cặp chồng.
 - **P3 — dàn cắt sau:** đã dựng 2 trạng thái hạ/nâng; P3 hạ **58 part, 0 cặp chồng**; context
   P1+P2 hạ/nâng **0 cặp chồng**; bounds robot hạ 1 370 × 770 × 380 mm, nâng 1 373 × 770 × 448 mm.
@@ -33,7 +33,13 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
 - **Kiểm tra cấu hình chốt 90 kg (xích 180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng):**
   [docs/mass-audit-90kg.md](docs/mass-audit-90kg.md) — **KHÔNG ĐẠT**: không nhôm +15,6 kg; kịch bản
   thép tối ưu ~174,5 kg, lower-bound cực đoan ~141 kg; 90 kg chỉ khả thi nếu nới ràng buộc
-  xích/pin/mower. Chưa làm P6.
+  xích/pin/mower. Sau đó người dùng chốt nâng mục tiêu lên ~140 kg và mở P6 (mục dưới).
+- **P6 — cấu hình chốt ~140 kg (đã mở):** [docs/mechanical/p6-assembly.md](docs/mechanical/p6-assembly.md).
+  `p6_robot` 142 part / `p6_docked` 156 part — **0 cặp chồng khối**; BOM ngân sách **140,0 kg**
+  (bỏ đối trọng); CoG mục tiêu (−154,1; **+5,6**; 185,0) mm; chia tải 50,94/49,06%; áp lực đất
+  **4,77 kPa**; lực kéo 480,7–686,7 N; phanh 10,46 N·m/xích ở 10°, 15,59 N·m/xích ở 15°.
+  P3/P4/P1 hiện dùng geometry envelope; P3 1 motor/P4 12 kg/track unit 14 kg là mục tiêu BOM cần
+  chi tiết hóa; đã xuất `P6_robot.step/.stl`, `P6_docked.step/.stl`.
 
 ## Cấu trúc repo
 

@@ -101,6 +101,30 @@ cad run cad/checks/p4_mass_cog.py
 - Xuất: `P4_left_arm_working.step/.stl`, `P4_left_arm_retracted.step/.stl`.
 - Chi tiết: `docs/mechanical/p4-rear-left-arm.md`.
 
+### P4 cập nhật (trước P5)
+
+- Pivot đổi sang chốt tiêu chuẩn **Ø12** (lỗ Ø12,2); tay đòn/tấm trên cập nhật.
+- Hành trình lò xo nhả giảm còn **20 mm**; khe tới bánh tỳ P3 = **16 mm** (loại phương án 6 mm).
+- Quét trung gian 5 mốc 0/5/10/15/20 mm: `p4_context_mid_05/_10/_15` — **0 va chạm**.
+
+## Cân bằng tổng & P5
+
+```powershell
+python cad/checks/balance_calc.py
+$env:PYTHONPATH = "$PWD\cad\parts;$PWD\cad\assemblies"
+cad run cad/assemblies/p5_dock_sensors.py
+cad model interference ded5aa87-9329-5324-bfc5-5932181d9900   # p5_robot
+cad model interference aa34f9f4-0ac7-589b-adc0-aabc8ca05ddd   # p5_dock
+cad model interference 19d60b1c-2594-5951-816f-d72651fff043   # p5_docked
+```
+
+- Tổng **210,77 kg**, CoG (−155,3; +6,8; 199,1) mm; pin 23 kg dịch phải/trước; hộp điều khiển
+  8 kg phải; đối trọng phải 8 kg; khay phải 3,4 kg. Chi tiết: `docs/balance-mass-cog.md`.
+- P5 robot 141 part / dock 14 part / docked 155 part: **0 cặp chồng khối**.
+- LiDAR 2D z=700, guard cage dưới mặt quét, nắp mưa; RTK folding top 800; dock mũi trước có
+  pogo pin, pad sạc, mái che, bộ sạc 220 V.
+- Xuất: `P5_robot.step/.stl`, `P5_dock.step/.stl`, `P5_docked.step/.stl`.
+
 ## Lưu ý trước P1
 
 - Giải C-01 (bề rộng) và C-02 (vòng xích 2 160 mm vs track unit 0,92 m) trước khi dựng track/khung.

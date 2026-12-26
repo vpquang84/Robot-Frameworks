@@ -89,12 +89,14 @@ def _belt_loop(hx, hy, mx, my, material, color):
     return _finish(belt, "timing_belt", material, color)
 
 
-def _build(state, with_context=False):
-    """state: 'working' or 'retracted'."""
-    if state not in ("working", "retracted"):
-        raise ValueError(state)
-    working = state == "working"
-    hx, hy = P.WORK_HEAD if working else P.RET_HEAD
+def _build(retract_mm=0.0, with_context=False):
+    """retract_mm: 0 = working stop, 20 = full spring release."""
+    retract_mm = float(retract_mm)
+    if retract_mm < 0.0 or retract_mm > P.RETRACT_MM + 1e-9:
+        raise ValueError(retract_mm)
+    hy = P.WORK_HEAD_Y - retract_mm
+    dy = hy - P.PIVOT_Y
+    hx = P.PIVOT_X - math.sqrt(P.ARM_LENGTH**2 - dy**2)
     mx, my = hx + P.MOTOR_OFFSET_X, hy
 
     mat_ss = metals.stainless()
@@ -235,7 +237,7 @@ def _build(state, with_context=False):
         parts.append(_finish(chassis_frame().shape, "chassis_frame_ctx", None, "#6b7280"))
         parts.append(_finish(p3_rear_deck_lower().shape, "p3_rear_deck_ctx", None, "#6b7280"))
 
-        trunk_r = P.TRUNK_R_WORK if working else P.TRUNK_R_RET
+        trunk_r = P.TRUNK_R_WORK + retract_mm
         trunk = _cyl_z(trunk_r, 0.0, P.TRUNK_H, hx, P.TRUNK_CENTRE_Y)
         parts.append(_finish(trunk, f"trunk_reference_r{int(trunk_r)}", None, "#8a9a5b"))
 
@@ -244,22 +246,37 @@ def _build(state, with_context=False):
 
 @model
 def p4_arm_working():
-    return _build("working", with_context=False)
+    return _build(0.0, with_context=False)
 
 
 @model
 def p4_arm_retracted():
-    return _build("retracted", with_context=False)
+    return _build(P.RETRACT_MM, with_context=False)
 
 
 @model
 def p4_context_working():
-    return _build("working", with_context=True)
+    return _build(0.0, with_context=True)
 
 
 @model
 def p4_context_retracted():
-    return _build("retracted", with_context=True)
+    return _build(P.RETRACT_MM, with_context=True)
+
+
+@model
+def p4_context_mid_05():
+    return _build(5.0, with_context=True)
+
+
+@model
+def p4_context_mid_10():
+    return _build(10.0, with_context=True)
+
+
+@model
+def p4_context_mid_15():
+    return _build(15.0, with_context=True)
 
 
 if __name__ == "__main__":
@@ -267,3 +284,6 @@ if __name__ == "__main__":
     p4_arm_retracted()
     p4_context_working()
     p4_context_retracted()
+    p4_context_mid_05()
+    p4_context_mid_10()
+    p4_context_mid_15()

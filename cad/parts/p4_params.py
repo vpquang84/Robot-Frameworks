@@ -12,7 +12,7 @@ ARM_Z0, ARM_Z1 = 200.0, 240.0
 ARM_WIDTH = 10.0                 # horizontal width perpendicular to the arm
 ARM_BOSS_R_OUT = 50.0
 ARM_BOSS_R_IN = 20.0
-ARM_PIVOT_HOLE_R = 8.0
+ARM_PIVOT_HOLE_R = 6.1          # Ø12.2 hole for standard Ø12 pivot pin
 
 # working stop: roller outer edge at Y=690 (nominal trunk surface, r=60 at Y=750)
 WORK_HEAD_Y = 530.0
@@ -20,19 +20,21 @@ WORK_DY = WORK_HEAD_Y - PIVOT_Y            # 180
 WORK_DX = -math.sqrt(ARM_LENGTH**2 - WORK_DY**2)  # -173.493
 WORK_HEAD = (PIVOT_X + WORK_DX, WORK_HEAD_Y)
 
-# spring-released state: guard/roller pushed inward 30 mm at the head.
-# P3's left anti-scalp wheel occupies Y up to 336; guard min Y = 500-158 = 342.
-RET_HEAD_Y = 500.0
-RET_DY = RET_HEAD_Y - PIVOT_Y             # 150
-RET_DX = -math.sqrt(ARM_LENGTH**2 - RET_DY**2)    # -200.0
+# spring-released state: guard/roller pushed inward 20 mm at the head.
+# P3's left anti-scalp wheel occupies Y up to 336; guard min Y = 510-158 = 352,
+# i.e. 16 mm mud/debris clearance (30 mm travel / 6 mm gap was rejected).
+RETRACT_MM = 20.0
+RET_HEAD_Y = WORK_HEAD_Y - RETRACT_MM      # 510
+RET_DY = RET_HEAD_Y - PIVOT_Y             # 160
+RET_DX = -math.sqrt(ARM_LENGTH**2 - RET_DY**2)    # -192.094
 RET_HEAD = (PIVOT_X + RET_DX, RET_HEAD_Y)
 
 # ---- pivot top plate / pin / torsion spring ----------------------------
 TOP_X0, TOP_X1 = -540.0, -460.0
 TOP_Y0, TOP_Y1 = 330.0, 385.0
 TOP_Z0, TOP_Z1 = 240.0, 250.0
-TOP_PIVOT_HOLE_R = 8.0
-PIVOT_PIN_R = 5.6
+TOP_PIVOT_HOLE_R = 6.1          # Ø12.2 hole for standard Ø12 pivot pin
+PIVOT_PIN_R = 6.0               # standard Ø12 pin
 PIVOT_PIN_Z0, PIVOT_PIN_Z1 = 200.0, 266.0
 PIVOT_HEAD_Z0, PIVOT_HEAD_Z1 = 266.0, 272.0
 PIVOT_HEAD_R = 9.0
@@ -105,5 +107,5 @@ STANDOFF_R = 6.0
 # ---- context reference trunk -------------------------------------------
 TRUNK_CENTRE_Y = 750.0
 TRUNK_R_WORK = 60.0
-TRUNK_R_RET = 90.0
+TRUNK_R_RET = 80.0
 TRUNK_H = 550.0

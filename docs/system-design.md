@@ -1,7 +1,7 @@
 # Thiết kế hệ thống — Robot cắt cỏ bánh xích v2 (P0)
 
-Trạng thái: **P0–P4 — khối bao, cụm track, khung/pin, dàn cắt sau và tay đòn gốc trái đã dựng/kiểm tra**.
-Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P5–P6.
+Trạng thái: **P0–P5 — khối bao, track, khung/pin, dàn cắt sau, tay đòn gốc trái, dock + cảm biến đã dựng/kiểm tra**.
+Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P6.
 Yêu cầu gốc nằm ở
 [requirements.md](requirements.md).
 
@@ -354,22 +354,43 @@ Chi tiết ở [mechanical/p4-rear-left-arm.md](mechanical/p4-rear-left-arm.md).
 |---|---|
 | Model P4 làm việc / lò xo nhả | `p4_arm_working` id `56f64697-e757-5f8d-a83c-35f60cc2f7a0`; `p4_arm_retracted` id `52eed0dd-756e-5ec0-a3f0-4481d4255c3b` |
 | Context P1+P2+P3+trụ cây | `p4_context_working` id `e01a9cbf-8f4b-5c75-bc5a-21cac2d782ce`; `p4_context_retracted` id `35916602-379c-5416-8ebf-dbe247d9be35` |
-| Bounds P4 làm việc / nhả | 377,5×360×338 mm / 404×330×338 mm |
-| Context làm việc / nhả | 1 370×1 195×550 mm / 1 394×1 225×550 mm (có trụ cây tham chiếu) |
+| Bounds P4 làm việc / nhả | 377,5×360×338 mm / 396,1×340×338 mm |
+| Context làm việc / nhả | 1 370×1 195×550 mm / 1 386×1 215×550 mm (có trụ cây tham chiếu) |
 | Pivot / tay đòn | (−506; +350; 220) mm; tay đòn 250 mm; đầu cắt làm việc H=(−679,5; +530), nhả H=(−706; +500) |
 | Guard / con lăn | Vòng 304 ngoài Ø316, trong Ø310 (r 158/155), Z 40…110; con lăn Ø24×50 đặt lệch 148 mm, mép ngoài 160 mm; lưỡi Ø300 (r 150) ngoài cùng 10 mm trong con lăn |
-| Nhả | Tay đòn quay ~9,2°; đầu cắt vào 30 mm theo Y, lùi 26,5 mm theo X; hành trình nhả bị P3 anti-scalp wheel giới hạn còn 6 mm khe |
+| Nhả | Tay đòn quay ~6,3°; đầu cắt vào 20 mm theo Y, lùi 18,6 mm theo X; khe 16 mm tới bánh tỳ P3; đã kiểm 5 mốc 0/5/10/15/20 mm, 0 va chạm |
 | Lò xo | 5 vòng xoắn quanh pivot (mô hình CAD rất nhẹ, chưa phải lò xo thực) |
 | Motor/đai | BLDC 24 V 400–500 W, flange 86; đai răng 1:1; pulley Ø60; đĩa Ø300 ở Z 60 |
 | Interference | P4 làm việc/nhả: **0**; context P1+P2+P3+trụ cây làm việc/nhả: **0** (119 part) |
-| Khối lượng CAD P4 | **19,96 kg**; CoG làm việc (−658,2; 525,4; 163,5) mm; nhả (−683,7; 496,6; 163,5) mm |
-| P3+P4 | **57,66 kg**, CoG (−642,8; **+221,5**; 176,9) mm — **cảnh báo lệch trái nghiêm trọng** |
+| Khối lượng CAD P4 | **19,98 kg** (datasheet-adjusted 20,845 kg); CoG làm việc (−658,0; 525,3; 163,6) mm; nhả (−675,9; 506,0; 163,6) mm |
+| P3+P4 CAD | **57,68 kg**, CoG (−642,7; **+221,6**; 176,9) mm — sẽ được bù bằng pin/hộp điện phải + đối trọng 8 kg ở P5 |
 | Xuất | `P4_left_arm_working.step/.stl`, `P4_left_arm_retracted.step/.stl` |
 
-**Cảnh báo P4:** P4 chỉ nặng 19,96 kg nhưng treo ở Y≈+525 mm; P3+P4 đã lệch Y +221,5 mm. Cần đối
-trọng/đặt lại pin hoặc giảm khối lượng đầu cắt trước khi vận hành. Hành trình nhả chỉ 30 mm do
-P3 anti-scalp wheel/link giới hạn (không sửa P3). Chưa có cơ cấu gập vận chuyển, chưa FEA, chưa
-chọn lò xo thực/ổ bi/đai, chưa kiểm hành trình trung gian.
+**P4 sau rà soát:** đã chuyển pivot tiêu chuẩn **Ø12** (lỗ Ø12,2), kiểm quét 5 mốc trung gian
+0/5/10/15/20 mm đều 0 va chạm; giảm hành trình nhả còn 20 mm để có **16 mm** khe bùn tới bánh tỳ
+P3 (khe 6 mm cũ bị loại). Chưa có cơ cấu gập vận chuyển (backlog sau P5), chưa FEA, chưa chọn
+lò xo thực/ổ bi/đai.
+
+### 7.5 P5 — dock sạc mũi trước, LiDAR/RTK, bảo vệ cảm biến & layout cân bằng
+
+Chi tiết ở [mechanical/p5-dock-sensors.md](mechanical/p5-dock-sensors.md) và
+[balance-mass-cog.md](balance-mass-cog.md).
+
+| Hạng mục | Kết quả |
+|---|---|
+| Model P5 robot / dock / docked | `p5_robot` id `ded5aa87-9329-5324-bfc5-5932181d9900`; `p5_dock` id `aa34f9f4-0ac7-589b-adc0-aabc8ca05ddd`; `p5_docked` id `19d60b1c-2594-5951-816f-d72651fff043` |
+| Bounds robot / dock / docked | 1 380×1 075×800 mm / 329×920×820 mm / 1 700×1 150×820 mm |
+| Interference | p5_robot 141 part: **0**; p5_dock 14 part: **0**; p5_docked 155 part: **0** |
+| Layout cân bằng | Pin 8S LFP 100 Ah IP67 23 kg: 520×240×220 mm, tâm (235; −240; 363); hộp điều khiển IP67 8 kg: 300×220×150, tâm (−180; −270; 328); khay phải 3,4 kg; đối trọng thép 400×25×102 **8 kg** sát mạn phải |
+| Khối lượng/CoG tổng | **210,77 kg**; CoG **(−155,3; +6,8; 199,1) mm**; chia tải trái/phải 51,2%/48,8% |
+| LiDAR | LiDAR 2D tâm Z=700 (đỉnh 735); guard cage dưới mặt quét, đỉnh 660; nắp mưa Z 738…744 |
+| RTK | Cần gập đàn hồi tại X=−300, Y=0; ống Ø16, khớp gập Z=520, antenna Z 780…800 |
+| Dock | Đế X 545…860; tường tiếp điểm X 545…565, Y ±160; pogo pin X 531…545, Y ±80, Z=260; pad robot X 530…531; mái Z 800…820; sạc IP67 X 650…830 |
+
+**Cảnh báo khối lượng:** với khối lượng datasheet (motor 86 mm 2,9 kg/cái, pin 23 kg, actuator 1,2 kg,
+hộp điều khiển 8 kg) và xích 18,5 kg/cái, tổng là **210,8 kg**, vượt mục tiêu 95–105 kg ~2 lần.
+Cân bằng Y đạt +6,8 mm nhờ dịch pin/hộp điện phải + đối trọng 8 kg; nhưng phải chốt lại mục tiêu
+khối lượng hoặc thay đổi xích/P3/P4/pin. Chi tiết nguồn và bảng đầy đủ ở `balance-mass-cog.md`.
 
 ## 8. Dọn repo và cấu trúc mới
 
@@ -420,12 +441,12 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 
 ## 9. Bước tiếp theo
 
-1. **P3 đã dựng** (xem §7.3) và **P4 đã dựng** (xem §7.4): guard/con lăn + lò xo nhả; đã xuất
-   STEP/STL. Còn mở: datasheet motor/actuator/ổ bi/lò xo thực, FEA/động lực, kiểm hành trình
-   trung gian, xác nhận vùng quét 580 mm.
-2. **Cân bằng là ưu tiên trước P5:** P3+P4 CAD = 57,66 kg, CoG Y +221,5 mm (lệch trái). Cần đối
-   trọng/đặt lại pin hoặc giảm khối lượng P4/đầu cắt; kiểm tấm trên P4/chốt pivot bằng FEA.
-3. **P4 chưa có gập vận chuyển;** hành trình lò xo nhả 30 mm bị P3 anti-scalp wheel/link giới hạn.
-   Nếu cần nhả sâu hơn phải thiết kế lại đường tay đòn/lift hoặc cập nhật P3 (không thuộc P4 này).
-4. **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export; cập nhật world mô phỏng lưới
-   1,5×1,5, mương 0,8×0,8, nền sình (C-07); bổ sung datasheet (C-08) và kiểm tổng khối lượng.
+1. **P3, P4, P5 đã dựng** (xem §7.3–§7.5); P4 đã nâng chốt pivot Ø12, kiểm quét trung gian
+   0/5/10/15/20 mm, hành trình nhả 20 mm (16 mm khe bùn tới P3).
+2. **Quyết định khối lượng là ưu tiên trước P6:** tổng với datasheet là **210,8 kg**, vượt mục tiêu
+   95–105 kg ~2 lần; CoG Y +6,8 mm nhờ pin/hộp điện phải + đối trọng 8 kg. Cần chốt nâng mục tiêu
+   hay thay đổi xích/P3/P4/pin; chưa nên sản xuất thử theo mục tiêu 105 kg.
+3. **P6** assembly/BOM/export; còn backlog: cơ cấu gập vận chuyển P4 (sau P5), RTK mô hình gập động,
+   kiểm quét trung gian P4 đã xong, FEA, lò xo/ổ bi/đai thực, thiết kế điện dock/sạc, IP tests.
+4. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07); bổ sung datasheet chính
+   thức (C-08) và BOM mechanical/electrical.

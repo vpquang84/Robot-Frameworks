@@ -9,5 +9,7 @@ Bổ sung theo giai đoạn CAD:
   khối lượng/CoG/mô-men và danh sách file xuất.
 - [p4-rear-left-arm.md](p4-rear-left-arm.md): **đã có** — báo cáo P4 tay đòn gốc trái, guard/con lăn,
   lò xo nhả, hành trình bị giới hạn bởi P3, khối lượng/CoG và cảnh báo cân bằng.
+- [p5-dock-sensors.md](p5-dock-sensors.md): **đã có** — dock sạc mũi trước, LiDAR 2D/RTK, guard,
+  layout cân bằng và kiểm tra 0 interference.
 - `mower-arm-left.md` (P4): bản lề, tay đòn 250 mm, gập, lò xo, guard/con lăn, khe thân cây.
 - `dfm-assembly-service.md`: quy trình chế tạo, lắp ráp, bảo dưỡng.

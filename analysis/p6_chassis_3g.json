@@ -1,0 +1,37 @@
+{
+  "parts": {
+    "p6_chassis_thin_fused": {
+      "material": {
+        "name": "SS400",
+        "E_MPa": 200000,
+        "nu": 0.30,
+        "yield_MPa": 250,
+        "density_t_per_mm3": 7.85e-9
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "faces": [
+        "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
+        "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248"
+      ],
+      "type": "fixed"
+    }
+  ],
+  "loads": [
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930"], "type": "force", "vector_N": [0, 0, -33.10875]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21"], "type": "force", "vector_N": [0, 0, -33.10875]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864"], "type": "force", "vector_N": [0, 0, -33.10875]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0"], "type": "force", "vector_N": [0, 0, -33.10875]},
+    {"faces": ["p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9"], "type": "force", "vector_N": [0, 0, -112.815]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c"], "type": "force", "vector_N": [0, 0, -112.815]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da"], "type": "force", "vector_N": [0, 0, -112.815]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf"], "type": "force", "vector_N": [0, 0, -112.815]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea"], "type": "force", "vector_N": [0, 0, -112.815]},
+    {"faces": ["p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb"], "type": "force", "vector_N": [0, 0, -112.815]}
+  ],
+  "mesh": {"size_mm": 6.0},
+  "margin": 2,
+  "checks": [{"kind": "stress"}]
+}

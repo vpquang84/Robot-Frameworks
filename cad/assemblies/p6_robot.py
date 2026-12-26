@@ -18,7 +18,7 @@ from bd_materials import metals
 from cad import model
 
 from track_unit import track_unit
-from p6_chassis import p6_chassis_frame
+from p6_chassis_thin import p6_chassis_thin
 from p3_rear_deck import p3_rear_deck_lower
 from p4_left_arm import p4_arm_working
 from p5_dock_sensors import _robot_parts as _p5_robot_parts
@@ -123,8 +123,9 @@ def _robot_parts():
         s = bd.Pos(0, sign * 295.0, 0) * track_unit().shape
         parts.append(_finish(s, name, "#2f3437"))
 
-    # P6 chassis with right-side battery/control cradles; no mid crossmember/old tray
-    parts.append(_finish(p6_chassis_frame().shape, "p6_chassis_frame", "#6b7280"))
+    # P6 thin-walled/ribbed steel chassis with right-side battery/control cradles;
+    # no mid crossmember/old tray. Cradle top = Z202.
+    parts.append(_finish(p6_chassis_thin().shape, "p6_chassis_thin", "#6b7280"))
 
     # P3/P4 geometry envelopes (no aluminium in P6 copy; mass targets in BOM)
     p3 = _steel_if_alu(p3_rear_deck_lower().shape)
@@ -132,24 +133,24 @@ def _robot_parts():
     p4 = _steel_if_alu(p4_arm_working().shape)
     parts.append(_finish(p4, "p4_left_arm", "#6b7280"))
 
-    # Battery 8S LFP 100Ah IP67 on right-side cradle; low Z=210..430, Y=-325..-85
-    battery = _box(-105, 415, -325, -85, 210, 430,
+    # Battery 8S LFP 100Ah IP67 on right-side cradle ribs; bottom Z=232, top Z=452
+    battery = _box(-105, 415, -325, -85, 232, 452,
                    "battery_pack_8s_100ah_ip67", None, "#1d4ed8")
     parts.append(battery)
 
-    # 3D-printed control box (ASA/PETG envelope) on right-side rear cradle: Z=210..330
-    box = _box(-450, -190, -325, -85, 210, 330,
+    # 3D-printed control box (ASA/PETG envelope) on right-side rear cradle: Z=232..352
+    box = _box(-450, -190, -325, -85, 232, 352,
                "control_box_3d_printed_asa_petg", None, "#0f766e")
     parts.append(box)
     # Separate cooling path on top of the box (steel cold plate + heatsink + 2 fans)
-    cold = _box(-430, -210, -305, -105, 330, 336,
+    cold = _box(-430, -210, -305, -105, 352, 358,
                 "control_cold_plate_steel", steel, "#374151")
     parts.append(cold)
-    sink = _box(-430, -210, -305, -105, 336, 352,
+    sink = _box(-430, -210, -305, -105, 358, 374,
                 "control_heatsink_steel", steel, "#4b5563")
     parts.append(sink)
     for i, (x, y) in enumerate(((-370, -245), (-270, -165)), start=1):
-        fan = _cyl_z(35, 352, 372, x, y, f"control_cooling_fan_{i}", None, "#111827")
+        fan = _cyl_z(35, 374, 394, x, y, f"control_cooling_fan_{i}", None, "#111827")
         parts.append(fan)
 
     # P5 sensor/guard/RTK/charging pad geometry reused, aluminium reassigned to steel

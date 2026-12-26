@@ -1,0 +1,438 @@
+{
+ "ok": true,
+ "path": "D:\\DeepSeek-Harness\\Robot-Frameworks\\cad\\exports\\P6_chassis_thin_fused.step",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "low_margin",
+   "message": "'p6_chassis_thin_fused' holds, but only 1.3\u00d7 the load: under the 2\u00d7 margin",
+   "location": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~33d0c39b780c",
+   "hint": "safety factor 1.3, margin 2",
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "859782 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  },
+  {
+   "severity": "warning",
+   "code": "solver_note",
+   "message": "the part's 859,782 degrees of freedom at 6 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "location": null,
+   "hint": null,
+   "items": [],
+   "rule": null,
+   "value": null,
+   "limit": null,
+   "unit": null,
+   "op": null,
+   "source": null,
+   "refs": []
+  }
+ ],
+ "summary": "solved p6_chassis_thin_fused of P6_chassis_thin_fused.step: weakest part 'p6_chassis_thin_fused', peak 185.4539 MPa, safety factor 1.348",
+ "measurements": {
+  "max_von_mises_MPa": 185.4539,
+  "max_von_mises_gauss_MPa": 153.9121,
+  "max_von_mises_at_mm": [
+   222.0,
+   -330.0,
+   232.0
+  ],
+  "yield_MPa": 250.0,
+  "max_displacement_mm": 0.345383,
+  "max_displacement_at_mm": [
+   408.0,
+   -80.0,
+   232.0
+  ],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   -809.325
+  ],
+  "reaction_force_N": [
+   -0.0,
+   0.0,
+   809.325
+  ],
+  "deformation_scale": 190.0,
+  "safety_factor": 1.348,
+  "weakest_part": "p6_chassis_thin_fused",
+  "weakest_part_peak_MPa": 185.4539,
+  "weakest_part_peak_at_mm": [
+   222.0,
+   -330.0,
+   232.0
+  ],
+  "parts": [
+   {
+    "ref": "p6_chassis_thin_fused",
+    "name": "p6_chassis_thin_fused",
+    "material": "SS400",
+    "yield_MPa": 250.0,
+    "peak_MPa": 185.4539,
+    "peak_gauss_MPa": 153.9121,
+    "peak_at_mm": [
+     222.0,
+     -330.0,
+     232.0
+    ],
+    "safety_factor": 1.348,
+    "max_displacement_mm": 0.345383
+   }
+  ],
+  "checks": [
+   {
+    "kind": "stress",
+    "label": "Strength",
+    "value": 185.4539,
+    "limit": 250.0,
+    "unit": "MPa",
+    "ratio": 0.74184,
+    "close_at": 0.5,
+    "margin": 2.0,
+    "status": "close",
+    "where": {
+     "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~33d0c39b780c",
+     "at": [
+      222.0,
+      -330.0,
+      232.0
+     ]
+    },
+    "part": "p6_chassis_thin_fused"
+   }
+  ],
+  "mesh": {
+   "elements": 142295,
+   "straightened": 0,
+   "nodes": 286594,
+   "dofs": 859782,
+   "size_mm": 6.0,
+   "order": 2,
+   "mesher": "netgen",
+   "solver": "calculix 2.23 (C3D10)"
+  },
+  "timings": {
+   "mesh_s": 32.514,
+   "solve_s": 89.724,
+   "stress_s": 0.303
+  },
+  "study": {
+   "parts": {
+    "p6_chassis_thin_fused": {
+     "material": {
+      "name": "SS400",
+      "E_MPa": 200000,
+      "nu": 0.3,
+      "yield_MPa": 250,
+      "density_t_per_mm3": 7.85e-09
+     }
+    }
+   },
+   "fixtures": [
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248"
+     ],
+     "type": "fixed"
+    }
+   ],
+   "loads": [
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -33.10875
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -33.10875
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -33.10875
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -33.10875
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    },
+    {
+     "faces": [
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb"
+     ],
+     "type": "force",
+     "vector_N": [
+      0,
+      0,
+      -112.815
+     ]
+    }
+   ],
+   "mesh": {
+    "size_mm": 6.0
+   },
+   "margin": 2,
+   "checks": [
+    {
+     "kind": "stress"
+    }
+   ]
+  },
+  "material": null,
+  "fixtures": [
+   {
+    "faces": [
+     "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
+     "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248"
+    ],
+    "type": "fixed",
+    "reaction_N": [
+     -0.0,
+     0.0,
+     809.325
+    ]
+   }
+  ],
+  "connections": [],
+  "overlaps": [],
+  "refined": null,
+  "named_faces": {
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
+    "ordinal": 8,
+    "area": 39999.99999999999,
+    "center": [
+     5.6843418860808026e-15,
+     -385.0,
+     220.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248",
+    "ordinal": 14,
+    "area": 39999.99999999999,
+    "center": [
+     5.6843418860808026e-15,
+     385.0,
+     220.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930",
+    "ordinal": 50,
+    "area": 1000.0,
+    "center": [
+     -445.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21",
+    "ordinal": 54,
+    "area": 1000.0,
+    "center": [
+     -355.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864",
+    "ordinal": 58,
+    "area": 1000.0,
+    "center": [
+     -265.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0",
+    "ordinal": 62,
+    "area": 1000.0,
+    "center": [
+     -190.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9": {
+    "ref": "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9",
+    "ordinal": 67,
+    "area": 1000.0,
+    "center": [
+     -80.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c",
+    "ordinal": 71,
+    "area": 1000.0,
+    "center": [
+     20.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da",
+    "ordinal": 75,
+    "area": 1000.0,
+    "center": [
+     120.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf",
+    "ordinal": 79,
+    "area": 1000.0,
+    "center": [
+     220.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea",
+    "ordinal": 83,
+    "area": 1000.0,
+    "center": [
+     320.0,
+     -205.0,
+     232.0
+    ]
+   },
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb",
+    "ordinal": 87,
+    "area": 1000.0,
+    "center": [
+     410.0,
+     -205.0,
+     232.0
+    ]
+   }
+  }
+ },
+ "status": "ok",
+ "reason": null,
+ "occurrence": "p6_chassis_thin_fused",
+ "written": [
+  "D:\\DeepSeek-Harness\\Robot-Frameworks\\analysis\\p6_chassis_3g\\result.json",
+  "D:\\DeepSeek-Harness\\Robot-Frameworks\\analysis\\p6_chassis_3g\\result.glb",
+  "D:\\DeepSeek-Harness\\Robot-Frameworks\\analysis\\p6_chassis_3g\\result.vtu",
+  "D:\\DeepSeek-Harness\\Robot-Frameworks\\analysis\\p6_chassis_3g\\stress.png",
+  "D:\\DeepSeek-Harness\\Robot-Frameworks\\analysis\\p6_chassis_3g\\displacement.png"
+ ],
+ "contact_tolerance_mm": null,
+ "parts": [],
+ "pairs": [],
+ "faces": []
+}

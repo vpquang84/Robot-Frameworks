@@ -19,16 +19,26 @@
 /track_right/road_wheel_3,road_wheel_3,NONE,,CAD envelope / BOM target
 /track_right/tensioner_left/part7,part7,NONE,,CAD envelope / BOM target
 /track_right/tensioner_right/part7,part7,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/side_rail_left,side_rail_left,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/side_rail_right,side_rail_right,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/crossmember_rear,crossmember_rear,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/crossmember_front,crossmember_front,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/mower_mount_arm_left,mower_mount_arm_left,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/mower_mount_drop_left,mower_mount_drop_left,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/mower_mount_arm_right,mower_mount_arm_right,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/mower_mount_drop_right,mower_mount_drop_right,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/battery_side_cradle,battery_side_cradle,NONE,,CAD envelope / BOM target
-/p6_chassis_frame/control_box_side_cradle,control_box_side_cradle,NONE,,CAD envelope / BOM target
+/p6_chassis_thin/side_rail_left_rhs,side_rail_left_rhs,MildSteel_PLAIN_CARBON_GENERIC,2.1528,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/side_rail_right_rhs,side_rail_right_rhs,MildSteel_PLAIN_CARBON_GENERIC,2.1528,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/crossmember_rear_rhs,crossmember_rear_rhs,MildSteel_PLAIN_CARBON_GENERIC,0.4893,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/crossmember_front_rhs,crossmember_front_rhs,MildSteel_PLAIN_CARBON_GENERIC,0.4893,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/mower_mount_arm_left,mower_mount_arm_left,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/mower_mount_drop_left,mower_mount_drop_left,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/mower_mount_arm_right,mower_mount_arm_right,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/mower_mount_drop_right,mower_mount_drop_right,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_plate_2mm,battery_cradle_plate_2mm,MildSteel_PLAIN_CARBON_GENERIC,2.1060,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_1,battery_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_2,battery_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_3,battery_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_4,battery_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_5,battery_cradle_rib_5,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_6,battery_cradle_rib_6,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_plate_2mm,control_box_cradle_plate_2mm,MildSteel_PLAIN_CARBON_GENERIC,1.0920,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_1,control_box_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_2,control_box_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_3,control_box_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_4,control_box_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_top_plate,deck_top_plate,Stainless_G304_ANNEALED,8.3927,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_skirt_left,deck_skirt_left,Stainless_G304_ANNEALED,0.6262,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_skirt_right,deck_skirt_right,Stainless_G304_ANNEALED,0.6262,"CAD material mass (envelope, not BOM target)"

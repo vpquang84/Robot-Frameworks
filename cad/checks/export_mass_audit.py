@@ -61,6 +61,30 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
+    # New configuration precheck: no aluminium for main structure/housing.
+    # Scale each Alu_G6061_T6 leaf to steel density at the same geometry
+    # (7.85 / 2.70 = 2.9074; SS304 is slightly denser at 7.93).
+    steel_ratio = 7.85 / 2.70
+    no_alu_rows = []
+    alu_total = 0.0
+    alu_leaves = 0
+    for r in rows:
+        out = dict(r)
+        if r["material"] == "Alu_G6061_T6" and r["cad_mass_kg"]:
+            m = float(r["cad_mass_kg"])
+            alu_total += m
+            alu_leaves += 1
+            out["steel_equivalent_kg"] = f"{m * steel_ratio:.4f}"
+            out["policy"] = "ALUMINIUM FORBIDDEN: replace with SS400/304, same geometry; re-optimise thickness/ribs"
+        else:
+            out["steel_equivalent_kg"] = r["cad_mass_kg"]
+            out["policy"] = "not aluminium" if r["cad_mass_kg"] else "not weighed"
+        no_alu_rows.append(out)
+    with (OUT / "cad_part_masses_90kg_no_alu.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "part", "material", "cad_mass_kg", "steel_equivalent_kg", "policy", "note"])
+        w.writeheader()
+        w.writerows(no_alu_rows)
+
     key_items = [
         ("P3 mower BLDC left", "P3", "mower_motor_flange_left+body_left+shaft_left", 2.212, 2.9,
          "Datasheet/listing 86 mm 400 W = 2.9 kg; CAD is hollow steel envelope"),
@@ -76,6 +100,8 @@ def main():
          "23 kg class IP67 24 V 100 Ah LiFePO4 pack"),
         ("Control box IP67 + drivers/PC", "P5 balance", "control_box_ip67_drivers_pc (no material)", 0.0, 8.0,
          "Empty aluminium box ~3 kg + internals/connectors ~5 kg"),
+        ("Control box 3D printed ASA/PETG (new config)", "P6 precheck", "not yet modelled", 0.0, 5.8,
+         "ASA/PETG printed shell + inserts/gasket/fasteners + drivers/PC + fan/duct/cold plate; target 5.5-6.5 kg"),
         ("Tracks 180x60x36 (2 pcs)", "P1", "track_belt (no material)", 0.0, 37.0,
          "18.5 kg/pc budget; listings 16.2-21.3 kg/pc"),
         ("Track units excl. rubber track (2)", "P1", "frames/sprockets/idlers/road wheels", 0.0, 28.2,
@@ -128,6 +154,9 @@ def main():
         w.writerows(targets)
 
     print(f"wrote {len(rows)} leaf parts to bom/cad_part_masses_p5.csv")
+    print(f"aluminium leaves: {alu_leaves}, CAD {alu_total:.3f} kg; steel-equivalent penalty at same geometry "
+          f"{alu_total * (steel_ratio - 1.0):.2f} kg")
+    print("wrote bom/cad_part_masses_90kg_no_alu.csv")
     print("wrote bom/mass_audit_key_items.csv and bom/mass_reduction_targets.csv")
 
 

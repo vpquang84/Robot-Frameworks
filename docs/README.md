@@ -6,6 +6,8 @@
   (pin phải/trước, hộp điều khiển phải, đối trọng 8 kg) và cảnh báo vượt mục tiêu khối lượng.
 - [mass-audit-reduction.md](mass-audit-reduction.md) — audit từng part CAD/BOM, kiểm tra trùng,
   phương án giảm về 70–80 kg, 3 trade-off bắt buộc, cân bằng không đối trọng và phanh/lực kéo.
+- [mass-audit-90kg.md](mass-audit-90kg.md) — kiểm tra cấu hình chốt trước P6: 90 kg, xích
+  180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng; kết quả không đạt và các nút chặn.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

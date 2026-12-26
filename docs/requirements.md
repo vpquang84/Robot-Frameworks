@@ -66,7 +66,7 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 | Cụm tăng xích | Có (bánh căng + cơ cấu căng) |
 | Chiều dài cụm track (mục tiêu) | ~**0,92 m** |
 | Phủ bì máy (mục tiêu) | ~**1,15 × 0,77 m** |
-| Khối lượng mục tiêu | **70–80 kg** (mục tiêu mới 2026-12-26; chưa chốt trade-off T1/T2/T3, xem C-11). Mục tiêu cũ 95–105 kg không đạt. |
+| Khối lượng mục tiêu | **~90 kg** (cấu hình mới 2026-12-26: giữ xích 180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng). **Không đạt** — xem C-11/C-12 và `mass-audit-90kg.md`; các mục tiêu cũ 70–80/95–105 kg cũng không đạt. |
 | Số dải xích | 2, độc lập, skid-steer |
 
 ### 4.2 Truyền động
@@ -144,7 +144,7 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 | Mã | Tiêu chí | Cách kiểm |
 |---|---|---|
 | AC-01 | Xích 180×60×36 khớp nhông/bánh căng; vòng xích đúng chu vi 2 160 mm; căng xích có hành trình; tháo/thay được | CAD P1 + đo mẫu xích |
-| AC-02 | Cụm track/robot đạt bao hình mục tiêu (hoặc sai lệch được duyệt); khối lượng mục tiêu 70–80 kg (nếu giữ xích 180×60×36/pin 23 kg thì phải chốt trade-off, xem C-11) | CAD mass properties + BOM mass audit |
+| AC-02 | Cụm track/robot đạt bao hình mục tiêu (hoặc sai lệch được duyệt); khối lượng mục tiêu ~90 kg theo cấu hình mới (C-12) — hiện **không đạt**; nếu giữ xích 180×60×36/pin 23 kg thì phải nới ràng buộc | CAD mass properties + BOM mass audit |
 | AC-03 | Khoảng sáng gầm ≥130 mm tĩnh; dự trù lún 30–50 mm; áp lực đất ≤ mục tiêu | CAD + tính toán |
 | AC-04 | 2 motor cắt 24 V 400–500 W hoạt động; vùng cắt 600 mm + tay đòn trái 250 mm phủ đủ theo phương án đã chốt | CAD P3/P4 + thử |
 | AC-05 | Tay đòn gập/làm việc; lò xo hồi vị; đầu cắt không cắt vào thân cây; không va chạm xích/khung | CAD ranges + interference |
@@ -172,7 +172,8 @@ trạng thái thực hiện; P1/P2 CAD đã dựng theo các quyết định nà
 | C-08 | (cũ) Thông số chi tiết motor/đĩa/belt/BMS chưa có. | Vẫn mở: cần datasheet motor cắt 24 V 400–500 W, tỉ số đai, BMS, cell/holder. |
 | C-09 | (cũ) P0 chỉ là khối bao. | P1/P2 vẫn là concept/envelope, chưa phải bản vẽ chế tạo. |
 | **C-10** | **Chiều dài tổng thực tế 1 370 mm (hạ), vượt mục tiêu ~1 200 mm** | Track ngoài 1 017 mm + deck sau 300 mm + bumper trước 30 mm + khoảng nối → 1 370 mm. P3 giữ 1 370 mm ở trạng thái hạ; **nâng 1 372,9 mm** do deck dịch sau 2,86 mm. P5 robot 1 380 mm do nắp mưa LiDAR tới X+540; docked 1 700 mm. Đã chấp nhận tạm thời; cần xác nhận cuối nếu muốn giảm. |
-| **C-11** | **Mục tiêu mới 70–80 kg (bỏ đối trọng); hiện tại 202,77 kg không đối trọng / 210,77 kg có đối trọng** | Audit: [mass-audit-reduction.md](mass-audit-reduction.md); CSV `bom/cad_part_masses_p5.csv`, `bom/mass_audit_key_items.csv`, `bom/mass_reduction_targets.csv`. **Không thể 70–80 kg nếu giữ xích 180×60×36 + pin 8S LFP 100 Ah 23 kg + P3/P4 59 kg.** Cần chốt 3 trade-off: **T1** đổi xích/track nhẹ (mục tiêu cặp ≤20 kg); **T2** pin nhẹ hơn ~14 kg, thấp/trong khung, chấp nhận <2 h hoặc hóa học khác; **T3** còn 2 BLDC tổng, P3 ≤14 kg/P4 ≤6 kg bằng nhôm/đĩa mỏng. 80 kg là stretch chỉ đạt khi đủ T1+T2+T3; 70 kg không khả thi nếu giữ P4. Cũng phát hiện CAD có **3 mower BLDC** (P3×2 + P4×1), không phải 2. |
+| **C-11** | **Audit khối lượng 70–80 kg (bỏ đối trọng); hiện tại 202,77 kg không đối trọng** | Audit: [mass-audit-reduction.md](mass-audit-reduction.md); CSV `bom/cad_part_masses_p5.csv`, `bom/mass_audit_key_items.csv`, `bom/mass_reduction_targets.csv`. **Không thể 70–80 kg nếu giữ xích 180×60×36 + pin 23 kg + P3/P4 59 kg.** Cần T1 đổi xích nhẹ, T2 pin ~14 kg, T3 còn 2 BLDC + P3/P4 nhôm nhẹ. CAD có **3 mower BLDC** (P3×2 + P4×1), không phải 2. Nay mục tiêu 70–80 kg đã bị thay bởi cấu hình 90 kg ở C-12 nhưng vẫn là tham chiếu. |
+| **C-12** | **Cấu hình mới ~90 kg: giữ xích 180×60×36, không nhôm, hộp điều khiển in 3D ASA/PETG, bỏ đối trọng 8 kg — KHÔNG ĐẠT** | [mass-audit-90kg.md](mass-audit-90kg.md); `bom/cad_part_masses_90kg_no_alu.csv`: 32 part nhôm 8,166 kg → phạt **+15,58 kg** nếu thay thép cùng hình học. Hộp in 3D ASA/PETG ~5,8 kg (tiết kiệm ~2,2 kg so với 8 kg). Kịch bản thép tối ưu thực tế **~174,5 kg**; lower-bound cực đoan **~141 kg** (vẫn >90). Pin 23 kg 520×240×220 không thể đặt thấp/trong khung mà giữ sáng gầm 130 mm nếu không làm lại crossmember/khay. Bỏ đối trọng + pin/hộp vào giữa làm CoG Y xấu (~+50–56 mm) nếu giữ P3/P4. **Chưa dựng CAD layout mới/0 interference; chưa vào P6.** Cần chốt nới ràng buộc. |
 
 ## 8. Quyết định đã ghi nhận (decision log)
 
@@ -189,3 +190,4 @@ trạng thái thực hiện; P1/P2 CAD đã dựng theo các quyết định nà
 | 2026-12-25 | Chốt C-07: tách cập nhật Gazebo world (lưới 1,5 m, mương 0,8×0,8) sang bước riêng sau P1/P2 |
 | 2026-12-25 | P1/P2 CAD: track unit 1.017×180×198,8 mm, 840 mm tâm; P1+P2 bounds 1.370×770×800 mm; 0 cặp chồng khối; C-10 (tổng dài 1.370 > mục tiêu ~1.200 mm) cần quyết định |
 | 2026-12-26 | Audit khối lượng: 141 leaf part, không double-count; phát hiện 3 mower BLDC (P3×2 + P4×1). Mục tiêu mới **70–80 kg, bỏ đối trọng 8 kg**; hiện 202,77 kg không đối trọng. Chưa chốt: T1 đổi xích/track nhẹ, T2 pin ~14 kg thấp/trong khung (<2 h hoặc hóa học khác), T3 còn 2 BLDC + P3/P4 nhôm nhẹ; 80 kg chỉ là stretch khi đủ T1+T2+T3, 70 kg không khả thi nếu giữ P4. |
+| 2026-12-26 | Người dùng chốt cấu hình mới ~90 kg: giữ xích 180×60×36, không nhôm (SS400/304 tối ưu), hộp điều khiển in 3D ASA/PETG có insert/gioăng/tản nhiệt riêng, bỏ đối trọng. Kiểm tra: **không đạt 90 kg** — no-aluminium penalty +15,58 kg trên P5 robot; lower-bound thép cực đoan ~141 kg (pin 23 kg, xích 37 kg). Chưa dựng CAD layout mới, chưa xác nhận 0 interference mới, **chưa vào P6**; cần chốt nới ràng buộc xích/pin/mower hoặc nâng mục tiêu ~140–175 kg. |

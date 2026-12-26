@@ -30,6 +30,10 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   180×60×36, pin 8S LFP 100 Ah 23 kg và P3/P4 59 kg. Cần chốt 3 trade-off: T1 xích/track nhẹ,
   T2 pin ~14 kg thấp/trong khung, T3 còn 2 BLDC + P3/P4 nhôm nhẹ. 80 kg là stretch; 70 kg
   không khả thi nếu giữ P4. CAD hiện có **3 mower BLDC**, không phải 2.
+- **Kiểm tra cấu hình chốt 90 kg (xích 180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng):**
+  [docs/mass-audit-90kg.md](docs/mass-audit-90kg.md) — **KHÔNG ĐẠT**: không nhôm +15,6 kg; kịch bản
+  thép tối ưu ~174,5 kg, lower-bound cực đoan ~141 kg; 90 kg chỉ khả thi nếu nới ràng buộc
+  xích/pin/mower. Chưa làm P6.
 
 ## Cấu trúc repo
 

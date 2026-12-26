@@ -1,0 +1,38 @@
+scenario,item,kg,note
+current_no_alu,Tracks 180x60x36 (2 x 18.5),37.0,keep 180x60x36; minimum listing pair 32.4 kg
+current_no_alu,Track units other parts,28.2,engineering estimate; steel solid CAD not used
+current_no_alu,Battery 8S LFP 100Ah IP67,23.0,keep pack; cannot be low in frame with 130 mm clearance
+current_no_alu,P3 rear deck (steel-equivalent),42.7,CAD 38.33 + aluminium->steel penalty approx 4.35
+current_no_alu,P4 left arm (steel-equivalent),23.6,CAD 20.85 + aluminium->steel penalty approx 2.8
+current_no_alu,Chassis + tray,30.4,current estimate
+current_no_alu,Drive motors/5GU/brakes,8.0,estimate
+current_no_alu,Control box 3D printed ASA/PETG,5.8,target 5.5-6.5; separate fan/duct/cold plate
+current_no_alu,P5 sensor/guard (steel-equivalent),8.0,current BOM estimate 6 kg plus no-aluminium penalty
+current_no_alu,Harness/connectors,3.0,estimate
+current_no_alu,Misc fasteners,2.0,allowance
+current_no_alu,TOTAL,211.7,approx; actual P5 CAD all-aluminium->steel penalty on robot 15.58 kg
+realistic_steel_optimised,Tracks 180x60x36 (2 x 18.5),37.0,fixed
+realistic_steel_optimised,Track units other parts (steel optimised),22.0,thin SS400 plates, hollow wheels, fewer road wheels
+realistic_steel_optimised,Battery 8S LFP 100Ah IP67,23.0,kept
+realistic_steel_optimised,P3 steel optimised,32.0,thinner SS304/SS400 ribs; aluminum removed
+realistic_steel_optimised,P4 steel optimised,18.0,thin guard/arm; aluminum removed
+realistic_steel_optimised,Chassis + tray,20.0,steel optimised
+realistic_steel_optimised,Drive motors/5GU/brakes,7.0,estimate
+realistic_steel_optimised,Control box 3D printed ASA/PETG,5.5,target
+realistic_steel_optimised,P5 sensor/guard (steel),6.0,estimate
+realistic_steel_optimised,Harness/connectors,2.0,estimate
+realistic_steel_optimised,Misc fasteners,2.0,allowance
+realistic_steel_optimised,TOTAL,174.5,estimate; still 84.5 kg over target
+aggressive_lower_bound,Tracks 180x60x36 (2 x 18.5),37.0,fixed
+aggressive_lower_bound,Track units other parts,14.0,very aggressive steel design
+aggressive_lower_bound,Battery 8S LFP 100Ah IP67,23.0,kept
+aggressive_lower_bound,P3 steel,24.0,very aggressive; 1 motor possibility
+aggressive_lower_bound,P4 steel,12.0,very aggressive
+aggressive_lower_bound,Chassis + tray,14.0,very aggressive
+aggressive_lower_bound,Drive motors/5GU/brakes,5.0,estimate
+aggressive_lower_bound,Control box 3D printed ASA/PETG,4.5,stretch
+aggressive_lower_bound,P5 sensor/guard (steel),4.0,stretch
+aggressive_lower_bound,Harness/connectors,1.5,stretch
+aggressive_lower_bound,Misc fasteners,2.0,allowance
+aggressive_lower_bound,TOTAL,141.0,lower bound estimate; still 51 kg over 90 kg
+target,Target total,90.0,not achievable with fixed 180x60x36 + 23 kg pack + steel

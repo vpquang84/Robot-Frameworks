@@ -1,0 +1,142 @@
+﻿path,part,material,cad_mass_kg,note
+/track_left/track_belt,track_belt,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/track_frame/track_frame_plate_left,track_frame_plate_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/track_frame/track_frame_plate_right,track_frame_plate_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/sprocket_9T,sprocket_9T,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/idler_130,idler_130,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/road_wheel_1,road_wheel_1,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/road_wheel_2,road_wheel_2,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/road_wheel_3,road_wheel_3,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/tensioner_left/part7,part7,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_left/tensioner_right/part7,part7,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/track_belt,track_belt,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/track_frame/track_frame_plate_left,track_frame_plate_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/track_frame/track_frame_plate_right,track_frame_plate_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/sprocket_9T,sprocket_9T,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/idler_130,idler_130,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/road_wheel_1,road_wheel_1,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/road_wheel_2,road_wheel_2,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/road_wheel_3,road_wheel_3,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/tensioner_left/part7,part7,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/track_right/tensioner_right/part7,part7,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/side_rail_left,side_rail_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/side_rail_right,side_rail_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/crossmember_rear,crossmember_rear,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/crossmember_mid,crossmember_mid,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/crossmember_front,crossmember_front,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/battery_tray,battery_tray,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/mower_mount_arm_left,mower_mount_arm_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/mower_mount_drop_left,mower_mount_drop_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/mower_mount_arm_right,mower_mount_arm_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/mower_mount_drop_right,mower_mount_drop_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/chassis_frame/bumper_front,bumper_front,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/p3_rear_deck/deck_top_plate,deck_top_plate,Stainless_G304_ANNEALED,8.3927,CAD material mass as modeled
+/p3_rear_deck/deck_skirt_left,deck_skirt_left,Stainless_G304_ANNEALED,0.6262,CAD material mass as modeled
+/p3_rear_deck/deck_skirt_right,deck_skirt_right,Stainless_G304_ANNEALED,0.6262,CAD material mass as modeled
+/p3_rear_deck/deck_front_lip,deck_front_lip,Stainless_G304_ANNEALED,0.3093,CAD material mass as modeled
+/p3_rear_deck/deck_rear_lip,deck_rear_lip,Stainless_G304_ANNEALED,0.3674,CAD material mass as modeled
+/p3_rear_deck/spindle_housing_left,spindle_housing_left,Alu_G6061_T6,0.8703,CAD material mass as modeled
+/p3_rear_deck/spindle_shaft_left,spindle_shaft_left,MildSteel_PLAIN_CARBON_GENERIC,0.4117,CAD material mass as modeled
+/p3_rear_deck/spindle_pulley_left,spindle_pulley_left,Alu_G6061_T6,0.1018,CAD material mass as modeled
+/p3_rear_deck/cutting_disc_left,cutting_disc_left,MildSteel_PLAIN_CARBON_GENERIC,2.7445,CAD material mass as modeled
+/p3_rear_deck/swing_blade_left_1,swing_blade_left_1,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p3_rear_deck/swing_blade_left_2,swing_blade_left_2,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p3_rear_deck/spindle_housing_right,spindle_housing_right,Alu_G6061_T6,0.8703,CAD material mass as modeled
+/p3_rear_deck/spindle_shaft_right,spindle_shaft_right,MildSteel_PLAIN_CARBON_GENERIC,0.4117,CAD material mass as modeled
+/p3_rear_deck/spindle_pulley_right,spindle_pulley_right,Alu_G6061_T6,0.1018,CAD material mass as modeled
+/p3_rear_deck/cutting_disc_right,cutting_disc_right,MildSteel_PLAIN_CARBON_GENERIC,2.7445,CAD material mass as modeled
+/p3_rear_deck/swing_blade_right_1,swing_blade_right_1,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p3_rear_deck/swing_blade_right_2,swing_blade_right_2,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p3_rear_deck/mower_motor_flange_left,mower_motor_flange_left,MildSteel_PLAIN_CARBON_GENERIC,0.4615,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/mower_motor_body_left,mower_motor_body_left,MildSteel_PLAIN_CARBON_GENERIC,1.7153,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/mower_motor_shaft_left,mower_motor_shaft_left,MildSteel_PLAIN_CARBON_GENERIC,0.0353,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/motor_pulley_left,motor_pulley_left,Alu_G6061_T6,0.1099,CAD material mass as modeled
+/p3_rear_deck/timing_belt_left,timing_belt_left,Rubber_GENERIC,0.0228,CAD material mass as modeled
+/p3_rear_deck/mower_motor_flange_right,mower_motor_flange_right,MildSteel_PLAIN_CARBON_GENERIC,0.4615,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/mower_motor_body_right,mower_motor_body_right,MildSteel_PLAIN_CARBON_GENERIC,1.7153,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/mower_motor_shaft_right,mower_motor_shaft_right,MildSteel_PLAIN_CARBON_GENERIC,0.0353,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p3_rear_deck/motor_pulley_right,motor_pulley_right,Alu_G6061_T6,0.1099,CAD material mass as modeled
+/p3_rear_deck/timing_belt_right,timing_belt_right,Rubber_GENERIC,0.0228,CAD material mass as modeled
+/p3_rear_deck/belt_guard,belt_guard,Stainless_G304_ANNEALED,3.0440,CAD material mass as modeled
+/p3_rear_deck/belt_guard_standoff_00,belt_guard_standoff_00,Alu_G6061_T6,0.0244,CAD material mass as modeled
+/p3_rear_deck/belt_guard_standoff_01,belt_guard_standoff_01,Alu_G6061_T6,0.0244,CAD material mass as modeled
+/p3_rear_deck/belt_guard_standoff_10,belt_guard_standoff_10,Alu_G6061_T6,0.0244,CAD material mass as modeled
+/p3_rear_deck/belt_guard_standoff_11,belt_guard_standoff_11,Alu_G6061_T6,0.0244,CAD material mass as modeled
+/p3_rear_deck/anti_scalp_wheel_left,anti_scalp_wheel_left,Rubber_GENERIC,0.1810,CAD material mass as modeled
+/p3_rear_deck/anti_scalp_bracket_left,anti_scalp_bracket_left,Stainless_G304_ANNEALED,0.2041,CAD material mass as modeled
+/p3_rear_deck/anti_scalp_wheel_right,anti_scalp_wheel_right,Rubber_GENERIC,0.1810,CAD material mass as modeled
+/p3_rear_deck/anti_scalp_bracket_right,anti_scalp_bracket_right,Stainless_G304_ANNEALED,0.2041,CAD material mass as modeled
+/p3_rear_deck/deck_pivot_bracket_left,deck_pivot_bracket_left,Stainless_G304_ANNEALED,0.4460,CAD material mass as modeled
+/p3_rear_deck/deck_lower_pivot_pin_left,deck_lower_pivot_pin_left,Stainless_G304_ANNEALED,0.0355,CAD material mass as modeled
+/p3_rear_deck/deck_pivot_bracket_right,deck_pivot_bracket_right,Stainless_G304_ANNEALED,0.4460,CAD material mass as modeled
+/p3_rear_deck/deck_lower_pivot_pin_right,deck_lower_pivot_pin_right,Stainless_G304_ANNEALED,0.0355,CAD material mass as modeled
+/p3_rear_deck/upper_pivot_shaft,upper_pivot_shaft,Stainless_G304_ANNEALED,0.5156,CAD material mass as modeled
+/p3_rear_deck/adapter_plate_left,adapter_plate_left,Stainless_G304_ANNEALED,0.3223,CAD material mass as modeled
+/p3_rear_deck/chassis_pivot_pin_upper_left,chassis_pivot_pin_upper_left,Stainless_G304_ANNEALED,0.0245,CAD material mass as modeled
+/p3_rear_deck/chassis_pivot_pin_lower_left,chassis_pivot_pin_lower_left,Stainless_G304_ANNEALED,0.0354,CAD material mass as modeled
+/p3_rear_deck/adapter_plate_right,adapter_plate_right,Stainless_G304_ANNEALED,0.3223,CAD material mass as modeled
+/p3_rear_deck/chassis_pivot_pin_upper_right,chassis_pivot_pin_upper_right,Stainless_G304_ANNEALED,0.0245,CAD material mass as modeled
+/p3_rear_deck/chassis_pivot_pin_lower_right,chassis_pivot_pin_lower_right,Stainless_G304_ANNEALED,0.0354,CAD material mass as modeled
+/p3_rear_deck/actuator_tower_post,actuator_tower_post,Stainless_G304_ANNEALED,1.3917,CAD material mass as modeled
+/p3_rear_deck/actuator_tower_plate,actuator_tower_plate,Stainless_G304_ANNEALED,2.2562,CAD material mass as modeled
+/p3_rear_deck/actuator_tower_bridge,actuator_tower_bridge,Stainless_G304_ANNEALED,0.9635,CAD material mass as modeled
+/p3_rear_deck/upper_link_left,upper_link_left,MildSteel_PLAIN_CARBON_GENERIC,0.3189,CAD material mass as modeled
+/p3_rear_deck/lower_link_left,lower_link_left,MildSteel_PLAIN_CARBON_GENERIC,0.3189,CAD material mass as modeled
+/p3_rear_deck/upper_link_right,upper_link_right,MildSteel_PLAIN_CARBON_GENERIC,0.3189,CAD material mass as modeled
+/p3_rear_deck/lower_link_right,lower_link_right,MildSteel_PLAIN_CARBON_GENERIC,0.3189,CAD material mass as modeled
+/p3_rear_deck/actuator_lever,actuator_lever,MildSteel_PLAIN_CARBON_GENERIC,0.1515,CAD material mass as modeled
+/p3_rear_deck/linear_actuator_24v,linear_actuator_24v,MildSteel_PLAIN_CARBON_GENERIC,1.9506,TEMP CAD actuator envelope; replace with datasheet ~1.2 kg
+/p3_rear_deck/actuator_anchor_pin,actuator_anchor_pin,Stainless_G304_ANNEALED,0.0480,CAD material mass as modeled
+/p3_rear_deck/actuator_clevis_pin,actuator_clevis_pin,Stainless_G304_ANNEALED,0.0188,CAD material mass as modeled
+/p4_left_arm/pivot_top_plate,pivot_top_plate,Stainless_G304_ANNEALED,0.3396,CAD material mass as modeled
+/p4_left_arm/arm_pivot_pin,arm_pivot_pin,MildSteel_PLAIN_CARBON_GENERIC,0.0701,CAD material mass as modeled
+/p4_left_arm/torsion_spring_turn_1,torsion_spring_turn_1,SpringSteel_GENERIC_QUENCHED_TEMPERED,0.0018,TEMP tiny CAD coil; replace with real spring ~0.15 kg
+/p4_left_arm/torsion_spring_turn_2,torsion_spring_turn_2,SpringSteel_GENERIC_QUENCHED_TEMPERED,0.0018,TEMP tiny CAD coil; replace with real spring ~0.15 kg
+/p4_left_arm/torsion_spring_turn_3,torsion_spring_turn_3,SpringSteel_GENERIC_QUENCHED_TEMPERED,0.0018,TEMP tiny CAD coil; replace with real spring ~0.15 kg
+/p4_left_arm/torsion_spring_turn_4,torsion_spring_turn_4,SpringSteel_GENERIC_QUENCHED_TEMPERED,0.0018,TEMP tiny CAD coil; replace with real spring ~0.15 kg
+/p4_left_arm/torsion_spring_turn_5,torsion_spring_turn_5,SpringSteel_GENERIC_QUENCHED_TEMPERED,0.0018,TEMP tiny CAD coil; replace with real spring ~0.15 kg
+/p4_left_arm/left_root_arm,left_root_arm,MildSteel_PLAIN_CARBON_GENERIC,2.6660,CAD material mass as modeled
+/p4_left_arm/head_carrier_plate,head_carrier_plate,Stainless_G304_ANNEALED,1.6648,CAD material mass as modeled
+/p4_left_arm/spindle_bearing_housing,spindle_bearing_housing,Alu_G6061_T6,1.2215,CAD material mass as modeled
+/p4_left_arm/spindle_shaft,spindle_shaft,MildSteel_PLAIN_CARBON_GENERIC,0.5342,CAD material mass as modeled
+/p4_left_arm/cutting_disc_300,cutting_disc_300,MildSteel_PLAIN_CARBON_GENERIC,2.7445,CAD material mass as modeled
+/p4_left_arm/swing_blade_1,swing_blade_1,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p4_left_arm/swing_blade_2,swing_blade_2,MildSteel_PLAIN_CARBON_GENERIC,0.0562,CAD material mass as modeled
+/p4_left_arm/trunk_guard_ring,trunk_guard_ring,Stainless_G304_ANNEALED,1.6375,CAD material mass as modeled
+/p4_left_arm/trunk_guard_top_plate,trunk_guard_top_plate,Stainless_G304_ANNEALED,5.7148,CAD material mass as modeled
+/p4_left_arm/trunk_contact_roller,trunk_contact_roller,Stainless_G304_ANNEALED,0.1794,CAD material mass as modeled
+/p4_left_arm/roller_bracket,roller_bracket,Stainless_G304_ANNEALED,0.1634,CAD material mass as modeled
+/p4_left_arm/spindle_pulley,spindle_pulley,Alu_G6061_T6,0.1018,CAD material mass as modeled
+/p4_left_arm/motor_pulley,motor_pulley,Alu_G6061_T6,0.1099,CAD material mass as modeled
+/p4_left_arm/timing_belt,timing_belt,Rubber_GENERIC,0.0208,CAD material mass as modeled
+/p4_left_arm/motor_shaft,motor_shaft,MildSteel_PLAIN_CARBON_GENERIC,0.0221,CAD material mass as modeled
+/p4_left_arm/mower_motor_flange,mower_motor_flange,MildSteel_PLAIN_CARBON_GENERIC,0.4615,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p4_left_arm/mower_motor_body,mower_motor_body,MildSteel_PLAIN_CARBON_GENERIC,1.7153,TEMP CAD motor envelope; replace total motor with datasheet 2.9 kg
+/p4_left_arm/motor_mount_plate,motor_mount_plate,Stainless_G304_ANNEALED,0.4737,CAD material mass as modeled
+/p4_left_arm/motor_standoff_00,motor_standoff_00,Alu_G6061_T6,0.0046,CAD material mass as modeled
+/p4_left_arm/motor_standoff_01,motor_standoff_01,Alu_G6061_T6,0.0046,CAD material mass as modeled
+/p4_left_arm/motor_standoff_10,motor_standoff_10,Alu_G6061_T6,0.0046,CAD material mass as modeled
+/p4_left_arm/motor_standoff_11,motor_standoff_11,Alu_G6061_T6,0.0046,CAD material mass as modeled
+/right_battery_tray,right_battery_tray,MildSteel_PLAIN_CARBON_GENERIC,3.4105,CAD material mass as modeled
+/battery_pack_8s_100ah_ip67,battery_pack_8s_100ah_ip67,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/control_box_ip67_drivers_pc,control_box_ip67_drivers_pc,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/right_ballast_8kg,right_ballast_8kg,MildSteel_PLAIN_CARBON_GENERIC,7.9560,CAD material mass as modeled
+/sensor_guard_base,sensor_guard_base,Alu_G6061_T6,0.4147,CAD material mass as modeled
+/lidar_mast,lidar_mast,Alu_G6061_T6,1.0085,CAD material mass as modeled
+/lidar_2d_z700,lidar_2d_z700,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/lidar_guard_post_1,lidar_guard_post_1,Alu_G6061_T6,0.1547,CAD material mass as modeled
+/lidar_guard_post_2,lidar_guard_post_2,Alu_G6061_T6,0.1547,CAD material mass as modeled
+/lidar_guard_post_3,lidar_guard_post_3,Alu_G6061_T6,0.1547,CAD material mass as modeled
+/lidar_guard_post_4,lidar_guard_post_4,Alu_G6061_T6,0.1547,CAD material mass as modeled
+/guard_top_rail_left,guard_top_rail_left,Alu_G6061_T6,0.0311,CAD material mass as modeled
+/guard_top_rail_right,guard_top_rail_right,Alu_G6061_T6,0.0311,CAD material mass as modeled
+/guard_top_cross_rear,guard_top_cross_rear,Alu_G6061_T6,0.0653,CAD material mass as modeled
+/guard_top_cross_front_right,guard_top_cross_front_right,Alu_G6061_T6,0.0249,CAD material mass as modeled
+/guard_top_cross_front_left,guard_top_cross_front_left,Alu_G6061_T6,0.0249,CAD material mass as modeled
+/sensor_front_guard_bar,sensor_front_guard_bar,Alu_G6061_T6,1.3997,CAD material mass as modeled
+/lidar_rain_cap,lidar_rain_cap,Alu_G6061_T6,0.3110,CAD material mass as modeled
+/rtk_mast_base,rtk_mast_base,Alu_G6061_T6,0.1620,CAD material mass as modeled
+/rtk_folding_mast,rtk_folding_mast,Alu_G6061_T6,0.3608,CAD material mass as modeled
+/rtk_antenna,rtk_antenna,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/charging_pad_left,charging_pad_left,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv
+/charging_pad_right,charging_pad_right,NONE,,No CAD material (not weighed); BOM estimate in mass_audit_key_items.csv

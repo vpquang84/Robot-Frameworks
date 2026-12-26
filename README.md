@@ -25,6 +25,11 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   `p5_docked` 155 part — **0 cặp chồng khối**. LiDAR z=700, guard cage dưới mặt quét, nắp mưa;
   RTK cần gập đỉnh 800; dock có pogo pin, pad sạc, mái che, bộ sạc 220 V. Chi tiết:
   [docs/mechanical/p5-dock-sensors.md](docs/mechanical/p5-dock-sensors.md).
+- **Audit khối lượng & mục tiêu 70–80 kg:** [docs/mass-audit-reduction.md](docs/mass-audit-reduction.md)
+  + CSV trong `bom/`. Hiện 202,77 kg không đối trọng; **không thể 70–80 kg** nếu giữ xích
+  180×60×36, pin 8S LFP 100 Ah 23 kg và P3/P4 59 kg. Cần chốt 3 trade-off: T1 xích/track nhẹ,
+  T2 pin ~14 kg thấp/trong khung, T3 còn 2 BLDC + P3/P4 nhôm nhẹ. 80 kg là stretch; 70 kg
+  không khả thi nếu giữ P4. CAD hiện có **3 mower BLDC**, không phải 2.
 
 ## Cấu trúc repo
 

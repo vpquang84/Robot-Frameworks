@@ -1,0 +1,21 @@
+﻿item,assembly,cad_part(s),cad_mass_kg,bom_or_datasheet_kg,basis
+P3 mower BLDC left,P3,mower_motor_flange_left+body_left+shaft_left,2.212,2.9,Datasheet/listing 86 mm 400 W = 2.9 kg; CAD is hollow steel envelope
+P3 mower BLDC right,P3,mower_motor_flange_right+body_right+shaft_right,2.212,2.9,Datasheet/listing 86 mm 400 W = 2.9 kg
+P4 mower BLDC,P4,mower_motor_flange+body+shaft,2.212,2.9,Datasheet/listing 86 mm 400 W = 2.9 kg
+P3 linear actuator,P3,linear_actuator_24v,1.951,1.2,CAD steel envelope; selected 24 V 1000 N actuator ~1.2 kg
+P4 torsion spring,P4,torsion_spring_turn_1..5,0.0089,0.15,CAD 5 tiny tori; real spring mass/rate to be selected
+Battery 8S LFP 100 Ah IP67,P5 balance,battery_pack_8s_100ah_ip67 (no material),0.0,23.0,23 kg class IP67 24 V 100 Ah LiFePO4 pack
+Control box IP67 + drivers/PC,P5 balance,control_box_ip67_drivers_pc (no material),0.0,8.0,Empty aluminium box ~3 kg + internals/connectors ~5 kg
+Tracks 180x60x36 (2 pcs),P1,track_belt (no material),0.0,37.0,18.5 kg/pc budget; listings 16.2-21.3 kg/pc
+Track units excl. rubber track (2),P1,frames/sprockets/idlers/road wheels,0.0,28.2,Engineering estimate; CAD solids are not realistic weights
+Drive motors/5GU/brakes (2),P1/P2,not modelled,0.0,8.0,Engineering estimate; need datasheet
+Chassis frame/old tray/skid/fasteners,P2,chassis_frame (no material),0.0,27.0,Engineering estimate; solid CAD envelope not used as weight
+P3 deck top plate,P3,deck_top_plate,8.393,8.393,CAD stainless 304 mass; candidate for aluminium/lightening
+P3 belt guard,P3,belt_guard,3.044,3.044,CAD stainless 304 mass; candidate for aluminium
+P3 actuator tower total,P3,actuator_tower_plate+post+bridge,4.611,4.611,CAD stainless 304 mass; candidate for aluminium
+P3 cutting discs (2),P3,cutting_disc_left+right,5.488,5.488,CAD steel 5 mm discs; 3 mm candidate saves ~2.2 kg
+P4 trunk guard top plate,P4,trunk_guard_top_plate,5.715,5.715,CAD stainless 304; lightening/aluminium candidate
+P4 arm,P4,left_root_arm,2.666,2.666,CAD steel arm + boss; aluminium/lightening candidate
+P5 sensor/guard,P5,lidar/rtk/guard/rain cap group,0.0,6.0,CAD material mass partly aluminium; 6 kg BOM estimate
+Right battery tray,P5,right_battery_tray,3.411,3.4,CAD steel 3 mm; matches BOM
+Right ballast (to remove),P5,right_ballast_8kg,7.956,8.0,Budget item to delete for target 70-80 kg

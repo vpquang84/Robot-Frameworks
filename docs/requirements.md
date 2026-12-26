@@ -66,7 +66,7 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 | Cụm tăng xích | Có (bánh căng + cơ cấu căng) |
 | Chiều dài cụm track (mục tiêu) | ~**0,92 m** |
 | Phủ bì máy (mục tiêu) | ~**1,15 × 0,77 m** |
-| Khối lượng mục tiêu | **95–105 kg** |
+| Khối lượng mục tiêu | **70–80 kg** (mục tiêu mới 2026-12-26; chưa chốt trade-off T1/T2/T3, xem C-11). Mục tiêu cũ 95–105 kg không đạt. |
 | Số dải xích | 2, độc lập, skid-steer |
 
 ### 4.2 Truyền động
@@ -144,7 +144,7 @@ và mương theo lưới 1,5 m). **Cần sinh lại world** theo bảng này tr�
 | Mã | Tiêu chí | Cách kiểm |
 |---|---|---|
 | AC-01 | Xích 180×60×36 khớp nhông/bánh căng; vòng xích đúng chu vi 2 160 mm; căng xích có hành trình; tháo/thay được | CAD P1 + đo mẫu xích |
-| AC-02 | Cụm track/robot đạt bao hình mục tiêu (hoặc sai lệch được duyệt); khối lượng CAD 95–105 kg | CAD mass properties |
+| AC-02 | Cụm track/robot đạt bao hình mục tiêu (hoặc sai lệch được duyệt); khối lượng mục tiêu 70–80 kg (nếu giữ xích 180×60×36/pin 23 kg thì phải chốt trade-off, xem C-11) | CAD mass properties + BOM mass audit |
 | AC-03 | Khoảng sáng gầm ≥130 mm tĩnh; dự trù lún 30–50 mm; áp lực đất ≤ mục tiêu | CAD + tính toán |
 | AC-04 | 2 motor cắt 24 V 400–500 W hoạt động; vùng cắt 600 mm + tay đòn trái 250 mm phủ đủ theo phương án đã chốt | CAD P3/P4 + thử |
 | AC-05 | Tay đòn gập/làm việc; lò xo hồi vị; đầu cắt không cắt vào thân cây; không va chạm xích/khung | CAD ranges + interference |
@@ -172,7 +172,7 @@ trạng thái thực hiện; P1/P2 CAD đã dựng theo các quyết định nà
 | C-08 | (cũ) Thông số chi tiết motor/đĩa/belt/BMS chưa có. | Vẫn mở: cần datasheet motor cắt 24 V 400–500 W, tỉ số đai, BMS, cell/holder. |
 | C-09 | (cũ) P0 chỉ là khối bao. | P1/P2 vẫn là concept/envelope, chưa phải bản vẽ chế tạo. |
 | **C-10** | **Chiều dài tổng thực tế 1 370 mm (hạ), vượt mục tiêu ~1 200 mm** | Track ngoài 1 017 mm + deck sau 300 mm + bumper trước 30 mm + khoảng nối → 1 370 mm. P3 giữ 1 370 mm ở trạng thái hạ; **nâng 1 372,9 mm** do deck dịch sau 2,86 mm. P5 robot 1 380 mm do nắp mưa LiDAR tới X+540; docked 1 700 mm. Đã chấp nhận tạm thời; cần xác nhận cuối nếu muốn giảm. |
-| **C-11** | **Khối lượng tổng với datasheet là 210,8 kg, vượt xa mục tiêu 95–105 kg** | Bảng đầy đủ ở `docs/balance-mass-cog.md`: xích+track unit 65,2 kg; P3 38,33; P4 20,85; pin 23; khung 27; motor/drive 8; điện tử 8; sensor/guard 6; harness 3; tray 3,4; đối trọng 8. CoG (−155,3; +6,8; 199,1) mm. **Cần chốt nâng mục tiêu khối lượng hoặc thay đổi xích/P3/P4/pin trước P6.** |
+| **C-11** | **Mục tiêu mới 70–80 kg (bỏ đối trọng); hiện tại 202,77 kg không đối trọng / 210,77 kg có đối trọng** | Audit: [mass-audit-reduction.md](mass-audit-reduction.md); CSV `bom/cad_part_masses_p5.csv`, `bom/mass_audit_key_items.csv`, `bom/mass_reduction_targets.csv`. **Không thể 70–80 kg nếu giữ xích 180×60×36 + pin 8S LFP 100 Ah 23 kg + P3/P4 59 kg.** Cần chốt 3 trade-off: **T1** đổi xích/track nhẹ (mục tiêu cặp ≤20 kg); **T2** pin nhẹ hơn ~14 kg, thấp/trong khung, chấp nhận <2 h hoặc hóa học khác; **T3** còn 2 BLDC tổng, P3 ≤14 kg/P4 ≤6 kg bằng nhôm/đĩa mỏng. 80 kg là stretch chỉ đạt khi đủ T1+T2+T3; 70 kg không khả thi nếu giữ P4. Cũng phát hiện CAD có **3 mower BLDC** (P3×2 + P4×1), không phải 2. |
 
 ## 8. Quyết định đã ghi nhận (decision log)
 
@@ -188,3 +188,4 @@ trạng thái thực hiện; P1/P2 CAD đã dựng theo các quyết định nà
 | 2026-12-25 | Chốt C-06: LiDAR 2D dưới tán z = 0,70 m; RTK trên cần gập đàn hồi gọn nhẹ |
 | 2026-12-25 | Chốt C-07: tách cập nhật Gazebo world (lưới 1,5 m, mương 0,8×0,8) sang bước riêng sau P1/P2 |
 | 2026-12-25 | P1/P2 CAD: track unit 1.017×180×198,8 mm, 840 mm tâm; P1+P2 bounds 1.370×770×800 mm; 0 cặp chồng khối; C-10 (tổng dài 1.370 > mục tiêu ~1.200 mm) cần quyết định |
+| 2026-12-26 | Audit khối lượng: 141 leaf part, không double-count; phát hiện 3 mower BLDC (P3×2 + P4×1). Mục tiêu mới **70–80 kg, bỏ đối trọng 8 kg**; hiện 202,77 kg không đối trọng. Chưa chốt: T1 đổi xích/track nhẹ, T2 pin ~14 kg thấp/trong khung (<2 h hoặc hóa học khác), T3 còn 2 BLDC + P3/P4 nhôm nhẹ; 80 kg chỉ là stretch khi đủ T1+T2+T3, 70 kg không khả thi nếu giữ P4. |

@@ -1,7 +1,7 @@
 # Thiết kế hệ thống — Robot cắt cỏ bánh xích v2 (P0)
 
-Trạng thái: **P0–P3 — khối bao, cụm track, khung/pin và dàn cắt sau đã dựng và kiểm tra va chạm**.
-Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P4–P6.
+Trạng thái: **P0–P4 — khối bao, cụm track, khung/pin, dàn cắt sau và tay đòn gốc trái đã dựng/kiểm tra**.
+Tài liệu này là thiết kế khái niệm; các thông số chi tiết phải được chốt/kiểm tra ở P5–P6.
 Yêu cầu gốc nằm ở
 [requirements.md](requirements.md).
 
@@ -346,6 +346,31 @@ chưa kiểm đường trung gian, chưa kiểm rung/va đập. Vùng quét 2×�
 Các góc trước deck được khoét 20 × 50 mm để tránh drop gá P2 khi nâng. P3 giữ tổng dài 1 370 mm
 ở trạng thái hạ; nâng dài 1 372,9 mm do deck dịch sau 2,86 mm.
 
+### 7.4 P4 — tay đòn cắt gốc sau-trái (đã dựng)
+
+Chi tiết ở [mechanical/p4-rear-left-arm.md](mechanical/p4-rear-left-arm.md).
+
+| Hạng mục | Kết quả |
+|---|---|
+| Model P4 làm việc / lò xo nhả | `p4_arm_working` id `56f64697-e757-5f8d-a83c-35f60cc2f7a0`; `p4_arm_retracted` id `52eed0dd-756e-5ec0-a3f0-4481d4255c3b` |
+| Context P1+P2+P3+trụ cây | `p4_context_working` id `e01a9cbf-8f4b-5c75-bc5a-21cac2d782ce`; `p4_context_retracted` id `35916602-379c-5416-8ebf-dbe247d9be35` |
+| Bounds P4 làm việc / nhả | 377,5×360×338 mm / 404×330×338 mm |
+| Context làm việc / nhả | 1 370×1 195×550 mm / 1 394×1 225×550 mm (có trụ cây tham chiếu) |
+| Pivot / tay đòn | (−506; +350; 220) mm; tay đòn 250 mm; đầu cắt làm việc H=(−679,5; +530), nhả H=(−706; +500) |
+| Guard / con lăn | Vòng 304 ngoài Ø316, trong Ø310 (r 158/155), Z 40…110; con lăn Ø24×50 đặt lệch 148 mm, mép ngoài 160 mm; lưỡi Ø300 (r 150) ngoài cùng 10 mm trong con lăn |
+| Nhả | Tay đòn quay ~9,2°; đầu cắt vào 30 mm theo Y, lùi 26,5 mm theo X; hành trình nhả bị P3 anti-scalp wheel giới hạn còn 6 mm khe |
+| Lò xo | 5 vòng xoắn quanh pivot (mô hình CAD rất nhẹ, chưa phải lò xo thực) |
+| Motor/đai | BLDC 24 V 400–500 W, flange 86; đai răng 1:1; pulley Ø60; đĩa Ø300 ở Z 60 |
+| Interference | P4 làm việc/nhả: **0**; context P1+P2+P3+trụ cây làm việc/nhả: **0** (119 part) |
+| Khối lượng CAD P4 | **19,96 kg**; CoG làm việc (−658,2; 525,4; 163,5) mm; nhả (−683,7; 496,6; 163,5) mm |
+| P3+P4 | **57,66 kg**, CoG (−642,8; **+221,5**; 176,9) mm — **cảnh báo lệch trái nghiêm trọng** |
+| Xuất | `P4_left_arm_working.step/.stl`, `P4_left_arm_retracted.step/.stl` |
+
+**Cảnh báo P4:** P4 chỉ nặng 19,96 kg nhưng treo ở Y≈+525 mm; P3+P4 đã lệch Y +221,5 mm. Cần đối
+trọng/đặt lại pin hoặc giảm khối lượng đầu cắt trước khi vận hành. Hành trình nhả chỉ 30 mm do
+P3 anti-scalp wheel/link giới hạn (không sửa P3). Chưa có cơ cấu gập vận chuyển, chưa FEA, chưa
+chọn lò xo thực/ổ bi/đai, chưa kiểm hành trình trung gian.
+
 ## 8. Dọn repo và cấu trúc mới
 
 ### 8.1 Đã thực hiện (2026-12-25)
@@ -395,11 +420,12 @@ nhật `sim` trong bước riêng (C-07) để khớp yêu cầu mới. Không d
 
 ## 9. Bước tiếp theo
 
-1. **P3 đã dựng** (xem §7.3): 2 đĩa Ø300 chồng mép 20 mm, 2 motor, đai, 4-bar, actuator có slot,
-   2 bánh tỳ, skirt; đã xuất STEP/STL/DXF. Còn mở: datasheet motor/actuator/ổ bi, FEA/động lực,
-   kiểm hành trình trung gian, xác nhận vùng quét 580 mm hay cần đủ 600 mm.
-2. **P4** tay đòn cắt sau-trái: guard/con lăn chạm thân + lò xo nhả, kiểm hành trình/khe thân cây
-   (C-05). **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export.
-3. Cập nhật world mô phỏng lưới 1,5×1,5, mương 0,8×0,8, nền sình (C-07).
-4. Bổ sung datasheet motor cắt, tỉ số đai, BMS, cell/holder (C-08); kiểm tổng khối lượng robot
-   95–105 kg (P3 CAD đã chiếm 37,7 kg).
+1. **P3 đã dựng** (xem §7.3) và **P4 đã dựng** (xem §7.4): guard/con lăn + lò xo nhả; đã xuất
+   STEP/STL. Còn mở: datasheet motor/actuator/ổ bi/lò xo thực, FEA/động lực, kiểm hành trình
+   trung gian, xác nhận vùng quét 580 mm.
+2. **Cân bằng là ưu tiên trước P5:** P3+P4 CAD = 57,66 kg, CoG Y +221,5 mm (lệch trái). Cần đối
+   trọng/đặt lại pin hoặc giảm khối lượng P4/đầu cắt; kiểm tấm trên P4/chốt pivot bằng FEA.
+3. **P4 chưa có gập vận chuyển;** hành trình lò xo nhả 30 mm bị P3 anti-scalp wheel/link giới hạn.
+   Nếu cần nhả sâu hơn phải thiết kế lại đường tay đòn/lift hoặc cập nhật P3 (không thuộc P4 này).
+4. **P5** dock/cảm biến (RTK cần gập); **P6** assembly/BOM/export; cập nhật world mô phỏng lưới
+   1,5×1,5, mương 0,8×0,8, nền sình (C-07); bổ sung datasheet (C-08) và kiểm tổng khối lượng.

@@ -82,6 +82,25 @@ cad run cad/parts/p3_drawings.py
   `P3_deck_side_skirt.dxf`, `P3_mount_pin_section.dxf` (bản vẽ 2:1, không phải cut file).
 - Chi tiết: `docs/mechanical/p3-rear-mower-deck.md`.
 
+## P4 — tay đòn cắt gốc sau-trái
+
+```powershell
+$env:PYTHONPATH = "$PWD\cad\parts;$PWD\cad\assemblies"
+cad run cad/assemblies/p4_left_arm.py
+cad model interference 56f64697-e757-5f8d-a83c-35f60cc2f7a0   # P4 làm việc
+cad model interference 52eed0dd-756e-5ec0-a3f0-4481d4255c3b   # P4 lò xo nhả
+cad model interference e01a9cbf-8f4b-5c75-bc5a-21cac2d782ce   # context làm việc
+cad model interference 35916602-379c-5416-8ebf-dbe247d9be35   # context nhả
+cad run cad/checks/p4_mass_cog.py
+```
+
+- Pivot (−506; 350; 220) mm; tay đòn 250 mm; đầu cắt làm việc (−679,5; 530), nhả (−706; 500).
+- Vòng chắn r158/155; con lăn Ø24 lệch 148 mm → mép ngoài 160 mm; lưỡi Ø300 r150 ngoài cùng 680 mm.
+- Lò xo xoắn 5 vòng quanh pivot; hành trình nhả 30 mm (bị P3 anti-scalp wheel/link giới hạn).
+- P4 19,96 kg; CoG làm việc (−658,2; 525,4; 163,5) mm; P3+P4 57,66 kg, Y +221,5 mm.
+- Xuất: `P4_left_arm_working.step/.stl`, `P4_left_arm_retracted.step/.stl`.
+- Chi tiết: `docs/mechanical/p4-rear-left-arm.md`.
+
 ## Lưu ý trước P1
 
 - Giải C-01 (bề rộng) và C-02 (vòng xích 2 160 mm vs track unit 0,92 m) trước khi dựng track/khung.

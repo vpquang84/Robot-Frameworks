@@ -6,7 +6,7 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
 ## Trạng thái
 
 - **Yêu cầu:** đã chốt baseline ngày 2026-12-25 — xem [docs/requirements.md](docs/requirements.md).
-- **Thiết kế hệ thống:** P0–P3 — xem [docs/system-design.md](docs/system-design.md).
+- **Thiết kế hệ thống:** P0–P4 — xem [docs/system-design.md](docs/system-design.md).
 - **P1–P2:** track unit 1 017 × 180 × 198,8 mm; assembly P1+P2 1 370 × 770 × 800 mm; 0 cặp chồng.
 - **P3 — dàn cắt sau:** đã dựng 2 trạng thái hạ/nâng; P3 hạ **58 part, 0 cặp chồng**; context
   P1+P2 hạ/nâng **0 cặp chồng**; bounds robot hạ 1 370 × 770 × 380 mm, nâng 1 373 × 770 × 448 mm.
@@ -14,6 +14,10 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   [docs/mechanical/p3-rear-mower-deck.md](docs/mechanical/p3-rear-mower-deck.md).
 - **C-01…C-07 đã chốt.** Còn mở: vùng quét P3 thực 580 mm (2×Ø300 − 20 mm) so với yêu cầu
   600 mm; datasheet motor/actuator/ổ bi; FEA/động lực; kiểm hành trình trung gian; C-08/C-09.
+- **P4 — tay đòn cắt gốc sau-trái:** đã dựng 2 trạng thái làm việc/lò xo nhả; P4 + context
+  P1+P2+P3+trụ cây: **0 cặp chồng khối**. P4 nặng 19,96 kg; P3+P4 57,66 kg, CoG Y +221,5 mm —
+  **cảnh báo lệch trái**. Hành trình nhả 30 mm (giới hạn bởi P3). Chi tiết:
+  [docs/mechanical/p4-rear-left-arm.md](docs/mechanical/p4-rear-left-arm.md).
 
 ## Cấu trúc repo
 

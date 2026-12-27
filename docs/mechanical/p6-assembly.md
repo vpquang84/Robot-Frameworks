@@ -1,17 +1,15 @@
 # P6 — Assembly/BOM/export cho cấu hình ~140 kg (claw_robot)
 
-Trạng thái: **đã dựng assembly P6, cân lại khối lượng/CoG 140,53 kg, kiểm tra 0 interference, tính CoG và
-phanh/lực kéo; đã xuất STEP/STL.** Đây là cấu hình đã chốt để mở P6; P3/P4/P1 vẫn tái sử dụng
-hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track unit 14 kg, P4 12 kg) là
-**mục tiêu BOM**, chưa phải bản vẽ chế tạo chi tiết.
+Trạng thái: **đã dựng P4 light và track unit light chi tiết; P3 vẫn là envelope 2 motor;
+cân lại 134,72 kg (P3 tạm dùng mục tiêu 24 kg), 0 interference; chưa mở khóa sản xuất.**
 
 ## 1. Model & kiểm tra
 
 | Hạng mục | Kết quả |
 |---|---|
-| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **214 part**, bounds **1 380 × 1 075 × 800 mm** (khung thành mỏng + gusset + hộp 3D chi tiết) |
+| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **232 part**, bounds **1 380 × 1 075 × 800 mm** (khung+weld pad+gusset, hộp 3D, P4 light, track light) |
 | `p6_dock` | id **`70f10c5c-1a10-5fdb-9623-c49ff5353578`** — **9 part**, bounds **289 × 1 170 × 325 mm** (đã bỏ cột + mái, charger sang hông) |
-| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **223 part**, bounds **1 660 × 1 410 × 800 mm** |
+| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **241 part**, bounds **1 660 × 1 410 × 800 mm** |
 | Interference `p6_robot` | **OK — 0 cặp chồng khối** |
 | Interference `p6_dock` | **OK — 0 cặp chồng khối** |
 | Interference `p6_docked` | **OK — 0 cặp chồng khối** |
@@ -32,7 +30,7 @@ hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track 
   X 600…800, **Y −720…−460**, Z 0…300; đầu vào 220 V ở X 800…820, Y −660…−560, Z 200…270.
   Tủ nằm dưới mặt quét LiDAR 2D Z=700 (đỉnh tủ 300 mm), không chắn đường robot, không nằm dưới mái.
 - **Vật liệu dock P6:** thép SS400/304 + nhựa/đồng cho beacon/pin; **không nhôm**.
-- `p6_dock` 9 part: 0 interference; `p6_docked` 223 part: **0 interference**.
+- `p6_dock` 9 part: 0 interference; `p6_docked` 241 part: **0 interference**.
 - **Kiểm tra 220 V / khe 75 mm:** thân tủ sạc Y −720…−460; robot tới Y −385 → khe 75 mm. Đầu vào
   220 V nằm trên mặt +X (X 800…820, Y −660…−560, Z 200…270), tức phía **ngoài xa robot**, không nằm
   trong khe 75 mm. Tuyến cáp nên đi ra mạn phải/ngoài tủ, hạ xuống tạo drip loop ngoài phủ bì
@@ -41,7 +39,7 @@ hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track 
 
 ### 1.2 Khung P6 thành mỏng/gân (Priority 1 đã dựng)
 
-Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (**40 part, 12,63 kg CAD**, ≤14 kg ngân sách):
+Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (**50 part, 12,68 kg CAD**, ≤14 kg ngân sách):
 
 - 2 side rails RHS 55×40×1,5 mm, dài 1000 mm; 2 crossmember trước/sau RHS 30×40×1,5 mm;
   **bỏ crossmember giữa**.
@@ -50,9 +48,11 @@ Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (**40 part, 12,
   bước 100 mm; cradle hộp 2 mm (X −460…−180) + **4 gân ngang 5×30 mm**.
 - **20 tấm gusset/doubler chân gân** 3,5×12×30 mm hai bên mỗi gân tại side rail phải (Y −330…−318)
   để giảm tập trung ứng suất chân gân.
+- **10 weld pad 3 mm** (12×30 mm) trên thành rail 1,5 mm tại mỗi chân gân; rib/doubler bắt đầu từ
+  Y=−327 thay vì −330 — đáp ứng yêu cầu tăng dày cục bộ ≥2,5–3 mm.
 - Đáy cradle Z=200; gân đỉnh Z=232; đáy thấp nhất của khung mới: mower drop Z=160 (sau/xích),
   cradle Z=200 → đều ≥130 mm sáng gầm. Pin/hộp đặt đáy **Z=232**.
-- CAD P6 `p6_chassis_thin`: **12,63 kg** thép; còn ~1,37 kg ngân sách 14 kg cho gusset/keo.
+- CAD P6 `p6_chassis_thin` (kể cả weld pad): **12,68 kg** thép; còn ~1,32 kg ngân sách 14 kg.
 - FEA 3g: xem §1.3; kết quả **đạt dưới yield nhưng SF 1,35 < 2** — cần tăng cường root.
 
 ### 1.3 FEA khung + cradle (3g, SS400)
@@ -76,37 +76,35 @@ study `analysis/p6_chassis_3g.json`; geometry `P6_chassis_thin_fused.step`.
   yield ~8,2g; mỏi mối hàn cần đánh giá notch/FAT riêng; chưa có modal/rung. Chưa chốt sản xuất
   dù đạt SF 2,75 ở 3g.
 
-## 2. BOM/cân lại khối lượng 140,53 kg (bỏ đối trọng 8 kg)
+## 2. BOM/cân lại khối lượng 134,72 kg (bỏ đối trọng 8 kg; P3 tạm dùng 24 kg mục tiêu)
 
 File: [bom/p6_bom_mass_budget.csv](../../bom/p6_bom_mass_budget.csv)
 
 | Assembly | Hạng mục | SL | Đơn vị (kg) | Tổng (kg) |
 |---|---|---:|---:|---:|
 | P1 | Xích cao su 180×60×36 | 2 | 18,5 | **37,0** |
-| P1 | Track unit kết cấu/bánh/nhông (SS400/304 tối ưu) | 2 | 7,0 | **14,0** |
+| P1 | Track unit light: SS304/POM/thép, 2×4,47 kg CAD (chưa kể xích) | 2 | 4,47 | **8,94** |
 | P1 | Motor 250 W + 5GU 1/50 + E-brake | 2 | 3,0 | **6,0** |
-| P2 | Khung P6 + cradle pin + cradle hộp (CAD thực 12,63; 40 part) | 1 | 12,63 | **12,63** |
+| P2 | Khung P6 + cradle pin + cradle hộp + weld pad (CAD thực 12,68; 50 part) | 1 | 12,68 | **12,68** |
 | P3 | Dàn cắt sau: 1 BLDC kéo 2 trục, 2 đĩa Ø300 chồng mép 20 mm, vỏ thép | 1 | 24,0 | **24,0** |
-| P4 | Tay đòn trái thép, chốt Ø12, nhả 20 mm | 1 | 12,0 | **12,0** |
+| P4 | Tay đòn trái light: thép, chốt Ø12, nhả 20 mm (CAD 10,37 + motor/spring 0,83) | 1 | 11,2 | **11,2** |
 | Battery | Pin 8S LFP 100 Ah IP67 | 1 | 23,0 | **23,0** |
 | Control | Hộp in 3D ASA/PETG + insert/gioăng + tản nhiệt + điện tử (ước thực 6,4) | 1 | 6,40 | **6,40** |
 | P5 | LiDAR/RTK/guard + harness (thép) | 1 | 4,0 | **4,0** |
 | Misc | Fastener/gioăng/insert/connector | 1 | 1,5 | **1,5** |
-| **TỔNG** | **Không đối trọng** |  |  | **140,53** |
+| **TỔNG** | **Không đối trọng** |  |  | **134,72** |
 
-**Cân lại:** tổng 140,53 kg, **vượt trần 140 kg 0,53 kg**; phần tăng chủ yếu do hộp 3D thực tế 6,4 kg
-(+1,9 kg so với 4,5 kg) được bù một phần nhờ khung thành mỏng 12,63 kg (giảm 1,37 kg). P3/P4/track
-vẫn dùng khối lượng mục tiêu BOM (24/12/14 kg), chưa phải CAD mass chi tiết.
+**Cân lại:** tổng **134,72 kg**, dưới trần 140 kg **5,28 kg** (P4/track đã chi tiết; P3 vẫn tạm dùng
+24 kg mục tiêu). Nếu P3 chi tiết vượt 24 kg, còn 5,28 kg margin trước khi chạm 140.
 
 **Phân biệt nguồn số:**
 - Xích 37 kg, pin 23 kg: datasheet/BOM class (xích listing 16,2–21,3 kg/cái; chọn 18,5).
-- Khung+cradle **12,63 kg** (CAD thực), hộp 3D **6,4 kg** (ước từ CAD+vật liệu), là hai số đã cân lại.
-- Track unit 14, P3 24, P4 12, sensor/harness 4, drive 6, misc 1,5: vẫn là **mục tiêu BOM**; P3/P4/track
-  còn dùng geometry envelope, chưa phải khối lượng CAD chi tiết.
-- P6 CAD vẫn dùng hình học P1/P3/P4/P5 envelope. P3 **vẫn có 2 motor trong geometry cũ**, còn
-  BOM chốt **1 motor**; P4 geometry vẫn là bản 19,98 kg CAD, BOM chốt 12 kg; track unit CAD cũ,
-  BOM chốt 14 kg. Cần cập nhật CAD chi tiết P3/P4/track unit theo các mục tiêu này ở bản khảo sát
-  chế tạo (chưa phải nội dung đã được dựng tới từng chi tiết ở P6).
+- Khung+weld pad **12,68 kg** (CAD thực), hộp 3D **6,4 kg** (ước từ CAD+vật liệu), là hai số đã cân lại.
+- Track unit **8,94 kg/cặp** (CAD thực), P4 **11,2 kg** (CAD 10,37 + datasheet motor/spring), khung **12,68 kg**
+  (CAD thực), hộp **6,4 kg** (ước thực); P3 **24 kg** vẫn là mục tiêu BOM; sensor/harness 4, drive 6, misc 1,5.
+- P4 dùng `p4_light_working` (CAD 10,37 kg, chốt Ø12, nhả 20 mm, 0 interference), track dùng
+  `track_unit_light` (4,47 kg/unit, 0 interference). **P3 vẫn dùng geometry envelope cũ 2 motor**,
+  BOM tạm 24 kg / 1 motor — chưa có bản vẽ chi tiết P3.
 
 ## 3. Layout pin/hộp mới & lý do chọn mạn phải
 
@@ -146,21 +144,21 @@ File: [bom/p6_balance_check.csv](../../bom/p6_balance_check.csv)
 | Thành phần | Khối lượng (kg) | X (mm) | Y (mm) | Z (mm) |
 |---|---:|---:|---:|---:|
 | Xích 180×60×36 (2) | 37,0 | −20 | 0 | 95 |
-| Track unit (2) | 14,0 | −20 | 0 | 95 |
+| Track unit light (2) | 8,94 | −90,5 | 0 | 81 |
 | Drive 2×250 W + 5GU + E-brake | 6,0 | −80 | 0 | 160 |
-| Khung P6 + cradle (CAD thực) | 12,627 | −51,4 | −104,4 | 213,5 |
+| Khung P6 + weld pad + cradle (CAD thực) | 12,676 | −51,3 | −105,3 | 213,6 |
 | P3 (1 BLDC, 2 đĩa) | 24,0 | −630 | +20 | 180 |
-| P4 (thép, 12 kg) | 12,0 | −650 | +524 | 170 |
+| P4 light (CAD + motor/spring 11,2 kg) | 11,2 | −649,1 | +526,8 | 189,6 |
 | Pin 23 kg | 23,0 | +155 | −205 | 342 |
 | Hộp 3D + cooling + electronics (ước thực) | 6,4 | −320 | −205 | 344 |
 | Sensor/guard + harness | 4,0 | +250 | 0 | 450 |
 | Misc | 1,5 | 0 | 0 | 200 |
-| **TỔNG** | **140,53** | **−160,5** | **−4,1** | **192,3** |
+| **TỔNG** | **134,72** | **−167,4** | **−7,3** | **196,8** |
 
-- **CoG Y ≈ −4,1 mm** (không đối trọng; hơi lệch phải); chia tải trái/phải ≈ **49,30% / 50,70%**.
+- **CoG Y ≈ −7,3 mm** (không đối trọng; hơi lệch phải); chia tải trái/phải ≈ **48,76% / 51,24%**.
 - Giả định P3 CoG Y=+20 mm (bản 1 motor đặt gần tâm). Nếu P3 còn lệch Y≈+53 mm như bản cũ,
   CoG Y tăng lên khoảng **+1,5 mm** (vẫn gần tâm); khuyến nghị đặt motor/actuator P3 gần tâm.
-- CoG X ≈ **−160,5 mm**, Z ≈ **192,3 mm**; nằm trong footprint xích; chưa kiểm ổn định động/phanh dốc động.
+- CoG X ≈ **−167,4 mm**, Z ≈ **196,8 mm**; nằm trong footprint xích; chưa kiểm ổn định động/phanh dốc động.
 
 ## 5. Áp lực đất, lực kéo, phanh cho 140 kg
 
@@ -206,37 +204,38 @@ Model `p6_control_box_detailed` ID `3fd0fc3b-6808-5a81-8495-f01370803f04` — **
 - **Khối lượng thực tế ước 6,4 kg** (PETG, bảo thủ): vỏ in PETG 1,26 kg (ASA ~1,06 kg); thép cold plate
   3 mm + heatsink base 3 mm + 15 fins 10 mm + guard =2,96 kg; silicone/brass/vent ~0,04 kg; 2 quạt
   Ø70 ~0,18 kg; driver/ESC/PC + wiring ước 2,0 kg. BOM được nâng từ 4,5 kg lên **6,4 kg**; đây là
-  lý do tổng cân lại thành 140,53 kg. Cần cân mẫu in thực tế để chốt.
+  lý do tổng tăng so với ngân sách 4,5 kg. Cần cân mẫu in thực tế để chốt.
 
 ## 7. Giới hạn & việc còn mở
 
-- P6 CAD **không phải bản vẽ chế tạo chi tiết** cho P3 1 motor, P4 12 kg, track unit 14 kg; đây là
-  thiết kế envelope + BOM mục tiêu. Cần dựng lại chi tiết P3 (bố trí 1 motor + đai sang 2 trục),
-  P4 (giảm thép, giữ Ø12/nhả 20 mm), track unit (nhôm? **không**; thép tối ưu) và tính bền.
+- P4 light và track unit light đã dựng chi tiết, 0 interference; **P3 vẫn là geometry envelope cũ
+  2 motor** (BOM tạm dùng 24 kg/1 motor). Cần dựng chi tiết P3 1 motor + đai sang 2 trục.
 - Không nhôm trong P6 robot; hộp điều khiển in 3D; **đối trọng 8 kg đã bỏ**.
-- P6 có dock riêng không mái (9 part); `p6_docked` 188 part, 0 interference. P6 robot có 0 leaf nhôm.
-- Bỏ crossmember giữa P2: đã dựng khung thành mỏng và FEA 3g (§1.2–1.3); đạt dưới yield nhưng
-  SF 1,35 < 2; còn phải tăng cường chân gân, kiểm dao động khi cắt và chạy lại mesh mịn.
-- Khối lượng 140 kg là **ngân sách BOM**; khi có bản vẽ chi tiết phải cân lại CAD mass thực tế.
+- P6 có dock riêng không mái (9 part); `p6_docked` 241 part, 0 interference. P6 robot 232 part, 0 leaf nhôm.
+- Bỏ crossmember giữa P2: đã dựng khung thành mỏng + doublers + weld pad 3 mm và FEA 3g
+  (§1.2–1.5); đạt SF 2,757 ở 3g; còn modal/rung/fatigue/impact và kiểm tra weld toe.
+- Khối lượng 134,72 kg là **cân lại với P4/track CAD thực nhẹ, khung/hộp thực; P3 tạm 24 kg mục tiêu**.
 - Chưa kiểm bền khung xích/xe, chưa kiểm nhiệt, chưa test IP, chưa mô phỏng động lực/phanh động.
 
 ## 8. Bước tiếp theo trước sản xuất (chưa hoàn tất)
 
-1. **Chi tiết hóa P3 (24 kg, 1 BLDC kéo 2 trục dao):** dựng lại bộ truyền 1 motor + đai răng tới
+1. **Chi tiết hóa P3 (24 kg, 1 BLDC kéo 2 trục dao) — CHƯA LÀM:** dựng lại bộ truyền 1 motor + đai răng tới
    2 pulley trục dao, giữ 2 đĩa Ø300 chồng mép 20 mm; tính lại mô-men khởi động/đai, nhiệt motor,
    đường kính trục/ổ bi; xác nhận khối lượng CAD ≤24 kg. Hiện P6 chỉ dùng geometry envelope cũ
    (2 motor) và BOM ghi 1 motor/24 kg.
-2. **Chi tiết hóa P4 (12 kg, chốt Ø12, nhả 20 mm):** giảm thép SS400/304 bằng gân/khoét, giữ
-   vòng guard r158/155 + con lăn, giữ hành trình 20 mm (khe 16 mm tới bánh tỳ P3); FEA tấm trên,
-   tay đòn, chốt Ø12; xác nhận khối lượng ≤12 kg.
-3. **Chi tiết hóa track unit (14 kg/cặp):** giữ xích 180×60×36; thiết kế frame SS400/304 mỏng có
-   gân, nhông/bánh đỡ rỗng hoặc composite lõi thép, giảm số bánh nếu tải cho phép; kiểm tra độ
-   bền, độ võng, độ mòn và khối lượng ≤14 kg/cặp (chưa kể xích 37 kg).
+2. **P4 light — ĐÃ LÀM:** `p4_light_working/retracted` — CAD **10,37 kg** (BOM motor/spring 11,2 kg),
+   chốt Ø12, nhả 20 mm, guard r158/156,5, đĩa 2,5 mm, arm 8×25 mm; 0 self-interference; cần FEA tấm
+   trên/tay đòn/chốt Ø12.
+3. **Track unit light — ĐÃ LÀM:** `track_unit_light` — **4,47 kg/unit → 8,94 kg/cặp** (chưa kể xích
+   37 kg), 2 mm SS304 plate có khoét, sprocket thép rỗng, idler/road wheels POM + hub thép, 0 self-interference;
+   cần kiểm mòn/độ bền bánh POM và tải va đập.
 4. **FEA khung P6 + cradle** (đã chạy 3g trên khung thành mỏng, xem §1.3): kết quả đạt dưới yield
    (5,5 mm mesh, gân 5 mm + 20 root doublers + mount rỗng, tải hộp 6,4 kg): **90,68 MPa, SF 2,757,
    võng 0,248 mm** — đạt SF ≥2,0 tại 3g. Chưa gồm self-weight/P3/P4,
    fatigue/impact/vibration/buckling; 5g surrogate ~151,6 MPa (SF 1,65); chưa có modal. Hiện
    **chưa đủ điều kiện chốt sản xuất** dù đạt yield margin 2,75 ở 3g.
+   *Lưu ý:* FEA 90,68 MPa/SF 2,757 chạy trên khung 40 part **trước khi thêm 10 weld pad 3 mm**;
+   weld pad đã được thêm vào CAD (50 part, 12,68 kg) theo yêu cầu sản xuất nhưng chưa chạy lại FEA.
 5. **Hộp ASA/PETG (đã dựng chi tiết, còn kiểm):** `p6_control_box_detailed` 47 part — vách 3 mm,
    insert ren, gioăng, van thở, cold plate 3 mm + heatsink base 3 mm + 15 fins 10 mm + 2 quạt Ø70
    + nắp chắn Ø90 với khe hướng tâm 10 mm; cân thực ~6,4 kg; cần kiểm nhiệt driver/ESC, lưu lượng

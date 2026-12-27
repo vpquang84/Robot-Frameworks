@@ -17,10 +17,10 @@ import build123d as bd
 from bd_materials import metals
 from cad import model
 
-from track_unit import track_unit
+from track_unit_light import track_unit_light
 from p6_chassis_thin import p6_chassis_thin
 from p3_rear_deck import p3_rear_deck_lower
-from p4_left_arm import p4_arm_working
+from p4_light import p4_light_working
 from p5_dock_sensors import _robot_parts as _p5_robot_parts
 from p6_control_box import control_box_parts
 
@@ -121,7 +121,7 @@ def _robot_parts():
     parts = []
     # P1 tracks (geometry reused from P1; mass target in BOM)
     for sign, name in ((1.0, "track_left"), (-1.0, "track_right")):
-        s = bd.Pos(0, sign * 295.0, 0) * track_unit().shape
+        s = bd.Pos(0, sign * 295.0, 0) * track_unit_light().shape
         parts.append(_finish(s, name, "#2f3437"))
 
     # P6 thin-walled/ribbed steel chassis with right-side battery/control cradles;
@@ -131,7 +131,7 @@ def _robot_parts():
     # P3/P4 geometry envelopes (no aluminium in P6 copy; mass targets in BOM)
     p3 = _steel_if_alu(p3_rear_deck_lower().shape)
     parts.append(_finish(p3, "p3_rear_deck", "#6b7280"))
-    p4 = _steel_if_alu(p4_arm_working().shape)
+    p4 = _steel_if_alu(p4_light_working().shape)
     parts.append(_finish(p4, "p4_left_arm", "#6b7280"))
 
     # Battery 8S LFP 100Ah IP67 on right-side cradle ribs; bottom Z=232, top Z=452

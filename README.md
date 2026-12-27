@@ -35,14 +35,14 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   thép tối ưu ~174,5 kg, lower-bound cực đoan ~141 kg; 90 kg chỉ khả thi nếu nới ràng buộc
   xích/pin/mower. Sau đó người dùng chốt nâng mục tiêu lên ~140 kg và mở P6 (mục dưới).
 - **P6 — cấu hình chốt ~140 kg (đã mở):** [docs/mechanical/p6-assembly.md](docs/mechanical/p6-assembly.md).
-  `p6_robot` 214 part / `p6_dock` 9 part (bỏ cột+mái, tủ sạc sang hông) / `p6_docked` 223 part — **0 cặp chồng khối**; BOM/cân lại **140,53 kg**
-  (bỏ đối trọng); CoG mục tiêu (−160,5; **−4,1**; 192,3) mm; chia tải 49,30/50,70%; áp lực đất
-  **4,77 kPa**; lực kéo 480,7–686,7 N; phanh 10,46 N·m/xích ở 10°, 15,59 N·m/xích ở 15°.
-  Khung P6 đã thành mỏng/gân 12,63 kg CAD (40 part, root doublers); **FEA 3g 5,5 mm: 90,68 MPa,
-  SF 2,76, võng 0,248 mm** — đạt SF ≥2 tại 3g; chưa fatigue/impact/self-weight/modal. P3/P4/P1 vẫn
-  dùng geometry envelope; hộp ASA/PETG chi tiết 47 part, ước thực 6,4 kg (vách 3 mm, insert, gioăng,
-  van thở, cold plate 3 mm, heatsink fin, 2 quạt + nắp chắn Ø90); P3 1 motor/P4 12 kg/track unit
-  14 kg vẫn là mục tiêu BOM cần chi tiết hóa; đã xuất
+  `p6_robot` 232 part / `p6_dock` 9 part (bỏ cột+mái, tủ sạc sang hông) / `p6_docked` 241 part — **0 cặp chồng khối**; BOM/cân lại **134,72 kg**
+  (bỏ đối trọng, P3 tạm 24 kg); CoG mục tiêu (−167,4; **−7,3**; 196,8) mm; chia tải 48,76/51,24%;
+  áp lực đất **4,59 kPa**; lực kéo 462,6–660,8 N; phanh 10,06 N·m/xích ở 10°, 15,00 N·m/xích ở 15°.
+  Khung P6 thành mỏng/gân 12,68 kg CAD (50 part, root doublers + 10 weld pad 3 mm); **FEA 3g 5,5 mm:
+  90,68 MPa, SF 2,76, võng 0,248 mm** (chạy trước weld pad; cần re-run) — đạt SF ≥2 tại 3g; chưa
+  fatigue/impact/self-weight/modal. **P4 light 10,37 kg CAD / 11,2 BOM; track unit light 4,47 kg/unit,
+  8,94 kg/cặp — 0 interference**; P3 vẫn envelope cũ 2 motor, tạm 24 kg. Hộp ASA/PETG chi tiết 47 part,
+  ước thực 6,4 kg (vách 3 mm, insert, gioăng, van thở, cold plate 3 mm, heatsink fin, 2 quạt + nắp chắn Ø90); đã xuất
   `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`.
 
 ## Cấu trúc repo

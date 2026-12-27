@@ -53,11 +53,11 @@ def export_parts():
 # target P6 components: name, mass kg, x, y, z (mm)
 TARGET = [
     ("Rubber tracks 180x60x36 (2)", 37.0, -20.0, 0.0, 95.0),
-    ("Track units (2, steel optimised)", 14.0, -20.0, 0.0, 95.0),
+    ("Track units (2, light steel/POM, 2x4.47)", 8.94, -90.5, 0.0, 81.0),
     ("Drive motors 2x250W + 5GU + E-brake", 6.0, -80.0, 0.0, 160.0),
-    ("P6 thin chassis + side cradles (CAD actual)", 12.627, -51.4, -104.4, 213.5),
+    ("P6 thin chassis + weld pads + side cradles (CAD actual)", 12.676, -51.3, -105.3, 213.6),
     ("P3 rear deck (1 BLDC, 2 discs, steel)", 24.0, -630.0, 20.0, 180.0),
-    ("P4 left arm (steel, pin Ø12, 20 mm)", 12.0, -650.0, 524.0, 170.0),
+    ("P4 left arm light (CAD 10.37 + motor/spring 11.2)", 11.2, -649.1, 526.8, 189.6),
     ("Battery 8S LFP 100Ah IP67", 23.0, 155.0, -205.0, 342.0),
     ("3D ASA/PETG box + cooling + electronics (re-estimated)", 6.4, -320.0, -205.0, 344.0),
     ("Sensor/guard + harness (steel)", 4.0, 250.0, 0.0, 450.0),
@@ -83,7 +83,7 @@ def export_balance():
 
 
 def export_traction():
-    m = 140.0
+    m = sum(v[1] for v in TARGET)
     mg = m * G
     area = 2 * 0.18 * 0.8
     pressure = mg / area / 1000.0
@@ -118,11 +118,11 @@ def export_traction():
 def export_bom():
     rows = [
         ("P1", "Rubber track 180x60x36", 2, 18.5, 37.0, "Listing range 16.2-21.3 kg/pc; budget 18.5"),
-        ("P1", "Track unit structural/running gear (SS400/304 optimised)", 2, 7.0, 14.0, "Target 7 kg/unit; hollow wheels/thin plates"),
+        ("P1", "Track unit structural/running gear (light steel/POM, excl. rubber track)", 2, 4.47, 8.94, "CAD actual 4.47 kg/unit; 14 parts; 2 mm SS304 plates, steel sprocket/hubs, POM idler/road wheels"),
         ("P1", "Drive motor 250W + 5GU 1/50 + E-brake", 2, 3.0, 6.0, "Target 3 kg/unit; verify datasheet/brake torque"),
         ("P2", "P6 chassis + right-side battery/control cradles", 1, 12.63, 12.63, "CAD actual thin-walled steel; 40 parts; no mid crossmember/old tray"),
         ("P3", "Rear deck: 1 BLDC + 2 discs Ø300 (20 mm overlap), steel guards", 1, 24.0, 24.0, "Target; 1 motor drives 2 spindles; steel 304/SS400"),
-        ("P4", "Left arm: steel, Ø12 pin, 20 mm release, guard/roller", 1, 12.0, 12.0, "Target; geometry envelope P4 reused; mass reduced"),
+        ("P4", "Left arm light: steel, Ø12 pin, 20 mm release, guard/roller", 1, 11.2, 11.2, "CAD 10.37 kg + datasheet motor/spring 0.83 = 11.2; <=12 target"),
         ("Battery", "8S LFP 100Ah IP67 pack", 1, 23.0, 23.0, "Datasheet class 23 kg; 520x240x220"),
         ("Control", "3D-printed ASA/PETG box + inserts/gasket + cooling + electronics", 1, 6.4, 6.4, "Re-estimated from CAD volumes: steel 2.96 + PETG shell 1.26 + fans 0.18 + electronics ~2.0"),
         ("P5", "LiDAR/RTK/guard + harness/connectors (steel)", 1, 4.0, 4.0, "Target; no aluminium; P5 geometry envelope reused"),

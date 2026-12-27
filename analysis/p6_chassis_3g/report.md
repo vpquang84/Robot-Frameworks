@@ -67,3 +67,8 @@ crashed; it was not used.
 - `analysis/p6_chassis_3g_5p5mm_actual.json` — study
 - `cad/exports/P6_chassis_thin_fused.step` — FEA geometry
 - `analysis/modal_and_weld_note.md` — hand modal screening (no modal solver in CAD fea) and weld/doubler detail at peak
+
+**Post-FEA CAD change:** 10 local 3 mm weld pads were added on the 1.5 mm right side-rail wall at the
+rib roots (CAD chassis now 50 parts / 12.68 kg). The FEA result above is for the 40-part geometry
+before those pads; it has not been re-solved for the final padded geometry. The pads add material
+and should not lower the static 3g margin, but this must be confirmed by a re-run before production.

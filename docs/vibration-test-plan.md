@@ -1,6 +1,7 @@
 # Kế hoạch đo rung / cộng hưởng 50–100 Hz (trước khi chạy dài)
 
 Trạng thái: **chưa đo**; tài liệu lập kế hoạch cho mẫu P6 sau khi có bản vẽ chi tiết.
+Biên bản trống & tiêu chí gate: [../test-records/GATE_STATUS.md](../test-records/GATE_STATUS.md).
 
 ## Mục tiêu
 

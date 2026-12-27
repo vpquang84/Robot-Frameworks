@@ -1,0 +1,7 @@
+item,nominal_mm,tolerance_mm,effect_on_gap_mm,note
+Belt inner surface Z,12.0,0.3,0.3,Rubber track 180x60x36 thickness/wear variation assumed
+Scraper POM bottom Z,12.5,0.1,0.1,Scraper height 7.5 mm; bottom 12.5
+Mount/frame datum Z,24.0,0.2,0.2,Frame plate 2 mm; POM mount 4 mm
+Frame flatness/bend,,0.2,0.2,SS304 2 mm plate
+Worst-case stack,,,0.8,Nominal gap 0.5 mm can close to negative; do not hard-mount at 0.5
+Assembly target gap,0.8 to 1.2,,,Use slotted POM mounts +/-0.5 mm or shims; absolute minimum 0.5 mm no contact

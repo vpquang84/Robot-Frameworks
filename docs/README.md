@@ -12,6 +12,8 @@
   layout pin/hộp 3D thấp trên mạn phải, CoG +5,6 mm, áp lực 4,77 kPa, phanh/lực kéo, 0 interference.
 - [production-gate-checklist.md](production-gate-checklist.md) — checklist BOM/STEP/DXF, weld/FAT,
   khe bùn track, rung 50/100 Hz; [vibration-test-plan.md](vibration-test-plan.md) — kế hoạch đo.
+- [../DFM/README.md](../DFM/README.md) — gói DFM 5 DXF gửi xưởng (kerf/bù uốn/dung sai scraper);
+  [../test-records/GATE_STATUS.md](../test-records/GATE_STATUS.md) — gate đang CLOSED, biểu mẫu biên bản.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

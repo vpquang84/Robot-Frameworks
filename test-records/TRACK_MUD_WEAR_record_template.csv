@@ -1,0 +1,1 @@
+record_id,date,sample_id,operator,mud_mix,test_duration_min,spray_pressure_bar,sprocket_relief_condition,scraper_gap_left_mm,scraper_gap_center_mm,scraper_gap_right_mm,idler_wear_mm,road_wheel_wear_mm,belt_wear_mm,stall_or_jam,post_test_condition,acceptance,result_pass_fail,notes,reviewer

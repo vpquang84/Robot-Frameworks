@@ -1,0 +1,7 @@
+﻿file,part,material,thickness_mm,qty,nominal_size_mm,key_features,kerf_bend_note,dfm_status,notes
+p3_deck_top_2p5mm.dxf,P3 deck top,SS304,2.5,1,600x600,2x dia40 holes at (0; +/-140),No kerf compensation; flat,DFM_OK,Outline +/-0.2; holes +/-0.15; flatness 0.3
+track_frame_plate_2mm.dxf,track_unit_light side plate,SS304,2.0,4,890x106 blank; 716.4x106 cut,R100.7 at local(-405;22.7); R78 at (435;0); 2 windows 225x52,No kerf compensation; flat,DFM_OK_WARNING,Warning: neck 0.203 mm < 2 mm at ARC #30; shop to review before cutting
+p4_guard_top_2mm.dxf,P4 light guard top,SS304,2.0,1,316x316,Annulus R158/R45,Polygonal 360/180 sides; true circles may be substituted in CAM,DFM_OK_WARNING,Chord error ~0.006 mm; shop to confirm
+p4_guard_ring_blank_1p5mm.dxf,P4 light guard ring blank,SS304,1.5,1,988.03x70,Rolled ring R157.25 mean; height 70,No bend lines; K=0.5 used; shop to confirm K and springback,DFM_OK,K=0.33 gives length ~986.4 mm; weld seam after rolling
+p4_head_carrier_4mm.dxf,P4 light head carrier,SS304,4.0,1,180x120,R12 at head centre; R7 motor hole at +80,No kerf compensation; flat,DFM_OK,Outline +/-0.2; holes +/-0.15; flatness 0.2
+

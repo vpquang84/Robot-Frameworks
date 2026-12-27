@@ -1,0 +1,1 @@
+record_id,date,sample_id,operator,daq_model,calibration_due,test_type,sensor_channel,sensor_location,axis,rpm_or_excitation_hz,peak_frequency_hz,damping_pct,amplitude_mps2,strain_ue,acceptance,result_pass_fail,notes,reviewer

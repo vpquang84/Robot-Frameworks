@@ -35,7 +35,12 @@ def track_frame_plate_2mm_dxf():
 @model
 def p4_guard_top_2mm_dxf():
     # annulus R158 / R45, local origin at P4 head centre
-    return bd.Circle(158.0) - bd.Circle(45.0)
+    # Build the annulus as one face with an outer wire and an inner wire (a
+    # single closed profile plus one hole), rather than two loose circles.
+    # 360/180-sided closed polylines avoid the CAD exporter's tiny seam gap on
+    # the R158 circle (chord error ~0.006 mm); shop may replace with true R158/R45
+    # circles in its CAM if preferred.
+    return bd.RegularPolygon(158.0, 360) - bd.RegularPolygon(45.0, 180)
 
 
 @model

@@ -8,5 +8,6 @@ P4,"Left arm light: steel, Ø12 pin, 20 mm release, guard/roller",1,11.2,11.2,CA
 Battery,8S LFP 100Ah IP67 pack,1,23.0,23.0,Datasheet class 23 kg; 520x240x220
 Control,"3D-printed ASA/PETG box + compression stops, baffles, gland + cooling + electronics",1,6.47,6.47,Re-estimated: steel 2.98 + PETG shell/stops 1.26 + fans 0.18 + electronics ~2.0 + gland/baffles ~0.05
 P5,LiDAR/RTK/guard + harness/connectors (steel),1,4.0,4.0,Target; no aluminium; P5 geometry envelope reused
-Misc,"Fasteners, seals, threaded inserts, cable gland",1,1.5,1.5,Allowance
+Fasteners,"Fasteners, threadlock, locknuts, POM mount screws (separate BOM)",1,0.9,0.9,See bom/p6_fasteners_threadlock.csv
+Misc,"Seals, inserts, cable gland, consumables (ex-fasteners)",1,0.6,0.6,Allowance
 TOTAL,P6 robot (no ballast),,,127.6,

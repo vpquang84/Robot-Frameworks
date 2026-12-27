@@ -24,3 +24,19 @@ Please review the five DXF files in this package for manufacturability and quote
    Report if this is feasible; do not hard-fix the scraper at 0.5 mm.
 8. Return marked-up DFM drawings, quotation, lead time, and any deviation request. This is a
    prototype/DFM package only; production gate is not yet released.
+
+## Industry Benchmark / Target Spec — 3 điểm chặn (BENCHMARK_REFERENCE / PENDING_SHOP_CONFIRM)
+
+9. **Track frame neck 0,203 mm (ARC #30) — `BENCHMARK_REFERENCE`:** với SS304 2–3 mm cắt laser fiber,
+   kerf thực tế thường **0,15–0,25 mm**; cổ hẹp tối thiểu nên **≥1,0× độ dày** (tốt nhất **≥1,5–2,0 mm**).
+   Neck 0,203 mm dưới ngưỡng này. **`PENDING_SHOP_CONFIRM`:** xưởng xác nhận có cắt được không; nếu không,
+   đề xuất bo cung **R1,5–2,0 mm** hoặc cắt mở rãnh **≥2 mm** tại vùng neck (local ≈ −338,43; −52,85 mm)
+   gửi thiết kế duyệt. Không tự sửa geometry baseline `eb1f63d`.
+10. **Guard ring K-factor/springback — `BENCHMARK_REFERENCE`:** uốn nguội SS304 thực tế **K = 0,33–0,42**;
+    DXF hiện 988,03 mm ở K=0,5 so với ≈986,4 mm ở K=0,33. **`PENDING_SHOP_CONFIRM`:** đề xuất tạm
+    **K = 0,33–0,38**; xưởng xác nhận K/springback và **bắt buộc uốn thử bend coupon dài 100 mm trên đúng
+    cuộn tôn SS304 1,5 mm** trước khi cắt loạt; đo đường kính/khe hàn và ghi chiều dài phôi thực dùng.
+11. **Scraper revB & POM fasteners — `BENCHMARK_REFERENCE`:** slot Z ±0,5 mm + shim 0,5/1,0 mm để đạt khe
+    thực tế **0,8–1,2 mm** (min 0,5 mm, không chạm; worst-case stack ±0,8 mm). **Cấm Loctite 243/threadlock
+    trên POM/PA6-GF** (ESC/nứt); bắt buộc nyloc hoặc khóa cơ khí, ren kim loại. **`PENDING_SHOP_CONFIRM`:**
+    xưởng xác nhận làm slot/shim POM và vật tư khóa ren phi threadlock; không đổi khe CAD baseline 0,5 mm.

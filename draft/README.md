@@ -12,7 +12,7 @@ Mọi kích thước/khối lượng trong các draft là **`PROVISIONAL_DFM`**;
 |---|---|---:|---|
 | Sensor / harness / E-stop / lifting anchors | [sensor-harness-estop/DESIGN.md](sensor-harness-estop/DESIGN.md) | **+1,90 kg** (E-stop/guard 0,80 + 4 anchor 0,90 + harness 0,20) ngoài gói P5 4,0 kg baseline; nếu tính 4,0 kg là phát sinh mới thì +5,90 kg | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST`; anchors `UNVERIFIED_CERT` |
 | Underbody mud drainage / P3 & scraper shields | [underbody-mud-drainage/DESIGN.md](underbody-mud-drainage/DESIGN.md) | **+2,30 kg** | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST` |
-| Modular battery tray & CoG trim | [modular-battery-cog/DESIGN.md](modular-battery-cog/DESIGN.md) | **+2,50 kg** khay; cần **+1,55 kg trim trái tại y=+300** nếu chỉ thêm khay để trả CoG về −11,6 mm | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST`; retention `UNVERIFIED_CERT` |
+| Modular battery tray & CoG trim | [modular-battery-cog/DESIGN.md](modular-battery-cog/DESIGN.md); **CAD draft:** [CAD_REPORT.md](modular-battery-cog/CAD_REPORT.md) | **+2,485 kg** khay CAD; cần **+1,55 kg trim trái tại y=+300** nếu chỉ thêm khay để trả CoG về −11,6 mm | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST`; retention `UNVERIFIED_CERT` |
 
 ## Ngân sách khối lượng (baseline 127,67 kg; trần 140 kg; dư **12,33 kg**)
 

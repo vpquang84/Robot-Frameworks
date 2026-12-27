@@ -33,5 +33,13 @@ Gói gồm 5 DXF SS304 (tất cả kích thước danh nghĩa, **chưa bù kerf*
 Xin gửi lại: (a) DFM markup/nesting đã bù kerf; (b) xác nhận K-factor + chiều dài phôi; (c) trả lời
 điểm neck 0,203 mm; (d) báo giá/thời gian/chứng chỉ SS304; (e) xác nhận làm slot POM.
 
+**Industry benchmark / target tham khảo (`BENCHMARK_REFERENCE` / `PENDING_SHOP_CONFIRM`):** (i) SS304
+2–3 mm laser fiber kerf thường 0,15–0,25 mm; cổ hẹp tối thiểu ≥1,0× độ dày (tốt nhất ≥1,5–2,0 mm) —
+neck 0,203 mm dưới ngưỡng; đề xuất bo R1,5–2,0 mm hoặc cắt mở rãnh ≥2 mm, chờ xưởng xác nhận.
+(ii) Uốn nguội SS304 thực tế K=0,33–0,42; đề xuất tạm K=0,33–0,38; bắt buộc uốn thử bend coupon
+100 mm trên đúng cuộn tôn SS304 1,5 mm trước khi cắt loạt. (iii) Scraper POM: slot Z ±0,5 mm +
+shim 0,5/1,0 mm để đạt khe thực 0,8–1,2 mm (min 0,5 mm); **cấm Loctite 243/threadlock trên POM/PA6-GF**
+(ESC/nứt), dùng nyloc hoặc khóa cơ khí/ren kim loại. Đây chỉ là benchmark/đề xuất, không phải sửa CAD.
+
 Trân trọng,
 [tên/điện thoại/email người gửi]

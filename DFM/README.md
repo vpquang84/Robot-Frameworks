@@ -3,6 +3,21 @@
 Ngày gói: 2026-12-27. Trạng thái: **YÊU CẦU XƯỞNG DUYỆT DFM — chưa phải lệnh sản xuất**.
 P3 light trong bản mẫu là fixed deck (P3 lift ở backlog). Gate sản xuất vẫn CHƯA mở.
 
+## Industry Benchmark / Target Spec cho 3 điểm chặn xưởng
+
+Nhãn trạng thái: **`BENCHMARK_REFERENCE`** = giá trị tham khảo tiêu chuẩn/thị trường/công nghiệp,
+**`PENDING_SHOP_CONFIRM`** = xưởng phải xác nhận bằng văn bản/bend coupon trước khi cắt loạt.
+Không thay đổi geometry CAD baseline `eb1f63d`; các đề xuất chỉ để xưởng phản hồi.
+
+| Điểm | Industry Benchmark / Target Spec (`BENCHMARK_REFERENCE`) | Trạng thái | Đề xuất gửi xưởng (`PENDING_SHOP_CONFIRM`) |
+|---|---|---|---|
+| **(i) Track frame neck 0,203 mm (ARC #30)** | SS304 dày 2–3 mm cắt laser fiber: kerf thường **0,15–0,25 mm**; guideline cổ hẹp tối thiểu **≥1,0× độ dày tấm** (2–3 mm), tốt nhất **≥1,5–2,0 mm**. 0,203 mm thấp hơn nhiều ngưỡng này. | `BENCHMARK_REFERENCE` cho kerf/guideline; `PENDING_SHOP_CONFIRM` cho khả năng cắt thực tế | Xưởng xác nhận có cắt được không; nếu không, đề xuất **bo cung R1,5–2,0 mm** hoặc **cắt mở rãnh ≥2 mm** tại vùng neck (local ≈ −338,43; −52,85 mm) kèm bản vẽ đánh dấu để thiết kế duyệt; **không tự sửa geometry eb1f63d**. |
+| **(ii) Guard ring K-factor / springback** | Uốn nguội SS304 thực tế **K = 0,33–0,42** (tùy R/t, khuôn, cuộn tôn, springback); bán kính uốn lớn R/t≈104 nên K có thể gần giữa dày, nhưng phải đo trên cuộn thật. Hiện DXF 988,03 mm (K=0,5) vs 986,4 mm (K=0,33). | `BENCHMARK_REFERENCE` cho dải K; `PENDING_SHOP_CONFIRM` cho K/chiều dài phôi thực tế | Đề xuất tạm **K = 0,33–0,38**; xưởng xác nhận K/springback; **bắt buộc uốn thử bend coupon dài 100 mm trên đúng cuộn tôn SS304 1,5 mm** trước khi cắt loạt; đo đường kính/khe hàn, chọn chiều dài phôi (988,03 mm hoặc hiệu chỉnh) và ghi vào phiếu phản hồi. |
+| **(iii) Scraper revB & POM fasteners** | Khe danh nghĩa CAD baseline 0,5 mm; hướng dẫn lắp slot Z ±0,5 mm + shim 0,5/1,0 mm đạt thực tế **0,8–1,2 mm** (min 0,5 mm, không chạm; worst-case stack ±0,8 mm). **Cấm Loctite 243/threadlock trên POM/PA6-GF** — nguy cơ environmental stress cracking (ESC)/nứt; dùng nyloc hoặc khóa cơ khí, ren kim loại. | `BENCHMARK_REFERENCE` cho khe/threadlock; `PENDING_SHOP_CONFIRM` cho slot/shim và vật tư thay thế | Xưởng xác nhận làm **4 mount POM 10×10×4 có slot Z ±0,5 mm** (hoặc cung cấp shim POM 0,5/1,0 mm), không dùng threadlock trên POM/PA6-GF, dùng nyloc/bu lông/khóa cơ khí; ghi phương án vào DFM. **Không đổi khe CAD baseline 0,5 mm**. |
+
+Các nhãn này chỉ là benchmark/đề xuất, không phải kết quả đo hay sự chấp thuận của xưởng. Gate vẫn **CLOSED**;
+Lô mẫu 001 vẫn **HOLD**.
+
 ## 1. Danh mục file gửi
 
 | # | File DXF (trong gói này) | Chi tiết | Vật liệu / dày | SL | Kích thước danh nghĩa |

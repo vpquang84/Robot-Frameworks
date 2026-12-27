@@ -7,7 +7,7 @@ Biên bản trống & tiêu chí gate: [../test-records/GATE_STATUS.md](../test-
 
 - Xác định các mode của khung P6, cradle pin/hộp, deck P3 và tay đòn P4 trong dải 0–150 Hz.
 - Kiểm tra kích thích 50 Hz (trục BLDC 3.000 rpm) và 100 Hz (blade-pass 2 lưỡi) không gần mode
-  tự nhiên trong ±20%, hoặc có biện pháp giảm chấn/cách ly.
+  tự nhiên trong ±15% (BENCHMARK_TARGET cập nhật), hoặc có biện pháp giảm chấn/cách ly.
 - Đo biên độ rung, transmissibility từ track/motor tới khung/deck, và ứng suất động tại chân gân
   (weld pad/doubler) trước khi chạy dài.
 
@@ -34,7 +34,7 @@ Biên bản trống & tiêu chí gate: [../test-records/GATE_STATUS.md](../test-
 
 ## Tiêu chí tạm
 
-- Mode gần nhất không nằm trong ±20% của 50 Hz hoặc 100 Hz; nếu nằm, phải thay đổi gusset/cradle,
+- Mode gần nhất không nằm trong ±15% của 50 Hz hoặc 100 Hz; nếu nằm, phải thay đổi gusset/cradle,
   thêm cao su/đệm cách ly hoặc giới hạn dải tốc độ.
 - Gia tốc RMS tại side rail/cradle không vượt giới hạn thiết bị/khung đã chọn (chốt theo datasheet
   thiết bị và thử nghiệm); không có dấu hiệu nứt/ồn bất thường.

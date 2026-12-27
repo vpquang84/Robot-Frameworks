@@ -12,7 +12,7 @@ E-Stop/điểm cẩu = **`UNVERIFIED_CERT`**. Không có dữ liệu đo vật l
 ## 1. File CAD & model ID
 
 - Script: `draft/sensor-harness-estop/cad/sensor_estop_draft.py`
-- `sensor_estop_draft` ID **`af9dfecb-c861-59a1-812e-ed579c3ec02b`** — 63 part, bounds 1.035×764×363 mm, **0,909 kg CAD** (phần mới).
+- `sensor_estop_draft` ID **`af9dfecb-c861-59a1-812e-ed579c3ec02b`** — 63 part, bounds 1.035×764×363 mm, **0,916 kg CAD** (phần mới).
 - `p6_robot_with_battery_tray_and_sensor_draft` ID **`a6f13480-10c6-5eea-8a3b-6c90cd1fff47`** — **335 part**, bounds 1.382×1.075×800 mm, **0 interference**.
 - `p6_docked_draft` ID **`161f908d-7585-53af-9574-2dd02d6e2f4f`** — **348 part**, bounds 1.736×1.410×800 mm, **0 interference**.
 - Export draft (chỉ trong thư mục draft): `draft/sensor-harness-estop/exports/{sensor_estop_draft,p6_robot_with_battery_tray_and_sensor_draft,p6_docked_draft}.step/.stl`.
@@ -38,15 +38,15 @@ E-Stop/điểm cẩu = **`UNVERIFIED_CERT`**. Không có dữ liệu đo vật l
 | Nhóm | CAD mass (kg) | Ghi chú |
 |---|---:|---|
 | IMU + camera pad (IMU pad/module/grommets/screws + camera pad) | **0,135** | Thuộc gói cảm biến P5 4,0 kg tái phân bổ |
-| Harness + M12 + clamp (gồm branch/RTK connector, clamps/trụ) | **0,285** | Một phần thuộc harness P5 baseline; không cộng trùng toàn bộ |
+| Harness + M12 + clamp (gồm branch/RTK connector, clamps/trụ) | **0,292** | Một phần thuộc harness P5 baseline; không cộng trùng toàn bộ |
 | E-Stop đôi (mushroom, base, U-guard, connector POM) | **0,264** | Geometry đơn giản; thiếu tiếp điểm/đèn/nhãn |
 | LIFT-A1…A4 (4 pad + 4 M8 eye) | **0,225** | Chưa gồm bu lông/backing/certified eye |
-| **Tổng CAD model mới** | **0,909** | `PROVISIONAL_DFM` |
+| **Tổng CAD model mới** | **0,916** | `PROVISIONAL_DFM` |
 
 ### Ngân sách thiết kế để tính tổng dự kiến
 
 Theo `DESIGN.md`/yêu cầu: E-stop **0,80 kg**, 4 điểm cẩu **0,90 kg**, harness/kẹp phát sinh **0,20 kg**
-→ **+1,90 kg ngoài gói P5 4,0 kg baseline**. Phần chênh CAD 0,909 kg so với 1,90 kg là **allowance**
+→ **+1,90 kg ngoài gói P5 4,0 kg baseline**. Phần chênh CAD 0,916 kg so với 1,90 kg là **allowance**
 cho E-stop công nghiệp/tiếp điểm, eye bolt/D-ring có chứng nhận, bu lông/nyloc, kẹp/harness, tem nhãn chưa mô hình.
 
 | Hạng mục | Khối lượng dự kiến (kg) | Nhãn |
@@ -58,7 +58,7 @@ cho E-stop công nghiệp/tiếp điểm, eye bolt/D-ring có chứng nhận, bu
 | **Tổng mới dự kiến** | **132,055** | Còn **7,945 kg** dưới trần 140 kg |
 
 - Gói P5 baseline **4,0 kg** được **tái phân bổ** (LiDAR/RTK/guard/harness), **không cộng trùng** vào 132,055 kg.
-- Nếu chỉ tính CAD solid đã dựng: **130,155 + 0,909 = 131,064 kg**; còn **8,936 kg** dư. Con số dự kiến
+- Nếu chỉ tính CAD solid đã dựng: **130,155 + 0,916 = 131,071 kg**; còn **8,929 kg** dư. Con số dự kiến
   chính thức theo yêu cầu là **132,055 kg** với allowance nêu trên; cần cân mẫu thực tế trước khi chốt.
 
 ## 4. CoG & tỷ lệ chia tải
@@ -67,8 +67,8 @@ cho E-stop công nghiệp/tiếp điểm, eye bolt/D-ring có chứng nhận, bu
 |---|---:|---|---|---:|
 | Baseline `eb1f63d` (234 part) | 127,67 | (−145,6; −11,6; 194,7) | **48,04 / 51,96** | Đối chiếu gốc |
 | P6 + khay pin draft (`284d73f`) | 130,155 | (−139,87; −15,39; 197,68) | **47,39 / 52,61** | Không trim CoG |
-| + sensor/E-stop/harness CAD model (0,909 kg) | **131,064** | **(−138,77; −15,28; 198,15)** | **47,41 / 52,59** | CAD solid thực đo; CoG sensor model (18,71;0,64;265,18) |
-| + sensor/E-stop/harness **dự kiến +1,90 kg** | **132,055** | **(−137,59; −15,16; 198,65)** | **47,43 / 52,57** | Dùng CoG sensor model xấp xỉ; allowance; `PROVISIONAL_DFM` |
+| + sensor/E-stop/harness CAD model (0,916 kg) | **131,071** | **(−138,77; −15,30; 198,16)** | **47,41 / 52,59** | CAD solid thực đo; CoG sensor model (18,17;−2,03;265,68) |
+| + sensor/E-stop/harness **dự kiến +1,90 kg** | **132,055** | **(−137,60; −15,20; 198,66)** | **47,42 / 52,58** | Dùng CoG sensor model xấp xỉ; allowance; `PROVISIONAL_DFM` |
 
 → So baseline: bản có khay pin lệch phải (−15,39 mm); thêm sensor/E-stop/harness gần trục giữa/trước làm
 CoG x dịch về phía trước một chút (từ −139,87 → −137,59 mm) và Y bớt lệch phải nhẹ (−15,39 → −15,16 mm);
@@ -86,7 +86,7 @@ DESIGN) hoặc dùng khối lượng sensor/underbody bên trái; **chưa thêm 
 | **Pin nâng Z243,5…463,5 vs tuyến cáp 24V** | Cáp trái X−482/Z290, cáp phải X−492/Z282, cáp hai bên Y±360; pin X−105…415,Y−325…−85 → **cáp nằm ngoài footprint pin**; không chồng; 0 interference | `PROVISIONAL_DFM`; kẹp rung `PENDING_TEST` |
 | **Pin vs pad IMU** | IMU ở X−515…−455,Y±30,Z240…265; pin X≥−105 → cách xa; không chồng | `PROVISIONAL_DFM` |
 | **Pin vs vỏ hộp** | Hộp X−450…−190,Y−325…−85; bulkhead M12 ở X−464…−450,Y−170/−130,Z300 nằm ngoài mặt sau; cáp X−482/−492 ngoài hộp; 0 interference | `PROVISIONAL_DFM` |
-| **E-Stop (X490,Y±360,Z~265) vs điểm cẩu trước (X+430,Y±360,Z240)** | Tâm cách **60 mm**; pad cẩu X410…450, guard/base E-stop bắt đầu X461 → khe hở mép **11 mm**; eye/D-ring ngoài cùng X≈444 → cách guard rear X461 **17 mm**; cáp trái Z290/trái đáy286 cách eye đỉnh277 **9 mm**; cáp phải Z282/đáy279 cách eye đỉnh277 **2 mm**. Thao tác tay/móc cẩu bị giới hạn ~11–17 mm giữa pad và guard → **PENDING_TEST** (cần thử găng tay/móc/khóa; có thể dịch E-stop thêm +5 mm hoặc giảm pad nếu chưa đạt) | `PENDING_TEST` |
+| **E-Stop (X490,Y±360,Z~265) vs điểm cẩu trước (X+430,Y±360,Z240)** | Tâm cách **60 mm**; pad cẩu X410…450, guard/base E-stop bắt đầu X461 → khe hở mép **11 mm**; eye/D-ring ngoài cùng X≈444 → cách guard rear X461 **17 mm**; cáp trái Z290/đáy286 cách eye đỉnh277 **9 mm**; cáp phải đã auto-fix lên Z290/đáy287 cách eye đỉnh277 **10 mm** (trước đó 2 mm). Thao tác tay/móc cẩu vẫn bị giới hạn ~11–17 mm giữa pad và guard → **PENDING_TEST** | `PENDING_TEST` |
 | **E-Stop / cẩu vs P4 top plate** | P4 top plate X−540…−460,Y330…385,Z240…244; pad cẩu sau X−450…−410 → khe X **10 mm**; eye ngoài X≈−444 → khe **16 mm**; cáp trái Y360,Z290 đi trên vùng P4 nhưng đáy cáp286 > đỉnh P4 pivot ~268 (18 mm) và > top plate244; 0 interference | `PROVISIONAL_DFM`; thao tác sau `PENDING_TEST` |
 | **LiDAR/RTK FOV** | LiDAR giữ Z665…735, mặt quét Z700; mọi part mới cao nhất ~Z277 (trừ hook? eye top277) và camera pad Z600…603 < Z665; RTK giữ Z780…800; không nằm trên mặt quét; LiDAR guard base/posts không bị che; 0 interference. FOV quang học/camera (nếu lắp) chưa kiểm → `PENDING_TEST` | `PENDING_TEST` |
 | **LiDAR guard** | Guard base X420…500,Y±96,Z240…250; E-stop base Y±340…382, hook pad Y±340…380 → không chạm; camera pad X508…520,Y±25,Z600…603 bắt đầu sau front bar X508; 0 interference | `PROVISIONAL_DFM` |
@@ -109,8 +109,8 @@ DESIGN) hoặc dùng khối lượng sensor/underbody bên trái; **chưa thêm 
 - Draft CAD riêng đã dựng trên nền khay pin draft; **0 interference** cho sensor parts (63), robot tổng hợp
   (335 part) và docked draft (348 part).
 - Tổng dự kiến **132,055 kg** (E-stop0,80 + cẩu0,90 + harness/kẹp0,20; P5 4,0 kg thay thế không cộng trùng),
-  còn **7,945 kg** dưới trần 140 kg. CAD solid đo được **0,909 kg** (tổng CAD 131,064 kg); allowance chưa mô hình
+  còn **7,945 kg** dưới trần 140 kg. CAD solid đo được **0,916 kg** (tổng CAD 131,071 kg); allowance chưa mô hình
   là `PROVISIONAL_DFM`.
-- CoG dự kiến **(−137,59; −15,16; 198,65) mm**, split **47,43/52,57%**; CAD solid **(−138,77; −15,28; 198,15)**,
+- CoG dự kiến **(−137,60; −15,20; 198,66) mm**, split **47,42/52,58%**; CAD solid **(−138,77; −15,30; 198,16)**,
   split **47,41/52,59%**; chưa bằng baseline 48,04/51,96%.
 - **Gate sản xuất vẫn CLOSED; Lô mẫu 001 HOLD; không sửa CAD/STEP/STL gốc; `git diff eb1f63d -- cad` rỗng.**

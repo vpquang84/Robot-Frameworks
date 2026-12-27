@@ -14,6 +14,10 @@ Mọi kích thước/khối lượng trong các draft là **`PROVISIONAL_DFM`**;
 | Underbody mud drainage / P3 & scraper shields | [underbody-mud-drainage/DESIGN.md](underbody-mud-drainage/DESIGN.md) | **+2,30 kg** | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST` |
 | Modular battery tray & CoG trim | [modular-battery-cog/DESIGN.md](modular-battery-cog/DESIGN.md); **CAD draft:** [CAD_REPORT.md](modular-battery-cog/CAD_REPORT.md) | **+2,485 kg** khay CAD; cần **+1,55 kg trim trái tại y=+300** nếu chỉ thêm khay để trả CoG về −11,6 mm | `DRAFT_BRANCH`; `PROVISIONAL_DFM`; `PENDING_TEST`; retention `UNVERIFIED_CERT` |
 
+**Tích hợp 3 draft:** [INTEGRATED_CAD_REPORT.md](INTEGRATED_CAD_REPORT.md) — `p6_robot_full_3drafts` 364 part,
+`p6_docked_full_3drafts` 377 part, 0 interference; CAD 132,559 kg / dự kiến 134,356 kg; gate CLOSED/HOLD.
+Gate-check: [gate_check_p6.py](gate_check_p6.py).
+
 ## Ngân sách khối lượng (baseline 127,67 kg; trần 140 kg; dư **12,33 kg**)
 
 | Tổ hợp | Khối lượng thêm | Tổng dự kiến | Còn dư tới 140 kg | Ghi chú |

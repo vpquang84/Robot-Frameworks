@@ -112,8 +112,8 @@ def sensor_parts():
     # ---------------- harness routes (radius4=24V OD8; radius3=signal OD6)
     left_pts = [(-464, -170, 300), (-482, -170, 300), (-482, -170, 290),
                 (-482, 360, 290), (455, 360, 290), (455, 360, 264)]
-    right_pts = [(-464, -130, 300), (-492, -130, 300), (-492, -130, 282),
-                 (-492, -360, 282), (455, -360, 282), (455, -360, 264)]
+    right_pts = [(-464, -130, 300), (-492, -130, 300), (-492, -130, 290),
+                 (-492, -360, 290), (455, -360, 290), (455, -360, 264)]
     # branches: IMU and RTK from left main at X=-482,Y=0,Z=290
     imu_pts = [(-482, 0, 290), (-482, 0, 265)]
     rtk_pts = [(-482, 0, 290), (-330, 0, 290), (-330, 0, 264)]
@@ -131,10 +131,10 @@ def sensor_parts():
         parts.append(_ring_x(4.2, 7.0, xc - 4, xc + 4, 360.0, 290.0,
                              f"clamp_left_{i}_POM", pom, "#f59e0b"))
         parts.append(_cyl_z(3.0, 240, 283, xc, 360.0, f"clamp_left_{i}_SS304_post", ss, "#6b7280"))
-        parts.append(_ring_x(3.2, 6.0, xc - 4, xc + 4, -360.0, 282.0,
+        parts.append(_ring_x(3.2, 6.0, xc - 4, xc + 4, -360.0, 290.0,
                              f"clamp_right_{i}_POM", pom, "#f59e0b"))
-        parts.append(_cyl_z(3.0, 240, 276, xc, -360.0, f"clamp_right_{i}_SS304_post", ss, "#6b7280"))
-    for i, (yc, r_in, r_out, rc_z, top, xc) in enumerate(((100.0, 4.2, 7.0, 290.0, 283, -482.0), (-250.0, 3.2, 6.0, 282.0, 276, -492.0)), start=1):
+        parts.append(_cyl_z(3.0, 240, 284, xc, -360.0, f"clamp_right_{i}_SS304_post", ss, "#6b7280"))
+    for i, (yc, r_in, r_out, rc_z, top, xc) in enumerate(((100.0, 4.2, 7.0, 290.0, 283, -482.0), (-250.0, 3.2, 6.0, 290.0, 284, -492.0)), start=1):
         parts.append(_ring_y(r_in, r_out, yc - 4, yc + 4, xc, rc_z,
                              f"clamp_rear_{i}_POM", pom, "#f59e0b"))
         parts.append(_cyl_z(3.0, 240, top, xc, yc, f"clamp_rear_{i}_SS304_post", ss, "#6b7280"))

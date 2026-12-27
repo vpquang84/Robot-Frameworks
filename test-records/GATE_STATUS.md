@@ -1,6 +1,6 @@
 # GATE STATUS — P6 claw_robot
 
-**Trạng thái hiện tại: CHƯA CẤP GATE SẢN XUẤT (CLOSED).** Không có biên bản đo vật lý nào
+**Trạng thái hiện tại: CHƯA CẤP GATE SẢN XUẤT (CLOSED); Lô mẫu 001: HOLD.** Không có biên bản đo vật lý nào
 trong thư mục này tại thời điểm 2026-12-27. Các file `*_template.csv` chỉ là biểu mẫu trống.
 
 P3 light fixed deck được chấp nhận cho bản mẫu; P3 lift ở backlog. Việc mở gate chỉ xảy ra sau khi

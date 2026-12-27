@@ -23,6 +23,11 @@ Gate-check: [gate_check_p6.py](gate_check_p6.py).
 `p6_docked_compact_draft` 379 part, **0 interference**; active contact Z265 do pad baseline Z250–280;
 cone receiver robot-side còn thiếu; PENDING_TEST.
 
+**Compact post/wall dock draft:** [compact-post-dock/DESIGN.md](compact-post-dock/DESIGN.md) ·
+[CAD_REPORT.md](compact-post-dock/CAD_REPORT.md) — `p6_compact_post_dock_draft` 16 part,
+**184×170×225 mm**, `p6_docked_post_dock_draft` 380 part, **0 interference**;
+active contact Z265 do pad baseline Z250–280; cone receiver/cột đỡ còn thiếu; PENDING_TEST.
+
 ## Ngân sách khối lượng (baseline 127,67 kg; trần 140 kg; dư **12,33 kg**)
 
 | Tổ hợp | Khối lượng thêm | Tổng dự kiến | Còn dư tới 140 kg | Ghi chú |

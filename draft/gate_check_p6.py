@@ -28,6 +28,8 @@ MODELS = {
     "p6_docked_full_3drafts": "fcfb1ce2-0d7b-5558-8111-93228dc8dd5b",
     "p6_compact_dock_draft": "2906d626-03ac-5a6a-98f0-1d44fbea8a8a",
     "p6_docked_compact_draft": "9521cb17-2759-518c-bfef-128d4334b039",
+    "p6_compact_post_dock_draft": "5f65ff85-0174-5840-ba0d-728ff0de795d",
+    "p6_docked_post_dock_draft": "f161d3e0-8aaf-59b7-9402-7eb39f59c72c",
 }
 
 

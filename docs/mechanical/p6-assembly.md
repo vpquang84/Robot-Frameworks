@@ -58,6 +58,7 @@ Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (**40 part, 12,
 ### 1.3 FEA khung + cradle (3g, SS400)
 
 Chi tiết: [analysis/p6_chassis_3g/report.md](../../analysis/p6_chassis_3g/report.md);
+[modal/weld note](../../analysis/modal_and_weld_note.md);
 study `analysis/p6_chassis_3g.json`; geometry `P6_chassis_thin_fused.step`.
 
 - Fused weldment 20 part; SS400 E=200 GPa, ν=0,30, yield 250 MPa, ρ=7,85e-9 t/mm³.

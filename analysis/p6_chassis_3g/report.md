@@ -66,3 +66,4 @@ crashed; it was not used.
 - `analysis/p6_chassis_3g_5p5mm_actual/result.json`, `result.vtu`, `result.glb`, `stress.png`, `displacement.png`
 - `analysis/p6_chassis_3g_5p5mm_actual.json` — study
 - `cad/exports/P6_chassis_thin_fused.step` — FEA geometry
+- `analysis/modal_and_weld_note.md` — hand modal screening (no modal solver in CAD fea) and weld/doubler detail at peak

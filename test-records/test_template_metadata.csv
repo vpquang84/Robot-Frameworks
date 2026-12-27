@@ -1,0 +1,5 @@
+gate_group,template_file,test_id,required_metadata,pass_fail_criteria_summary,status
+a,FRF_RUNUP_record_template.csv,A-FRF-RUNUP-STRAIN,"commit_sha;part_id;test_env;torque_nm;sensor_calib;pass_fail_criteria","No mode within +/-20% of 50/100 Hz; run-up 0-3600 rpm; strain gauge stable/no crack",EMPTY_TEMPLATE
+b,P3_THERMAL_BELT_ESC_record_template.csv,B-P3-THERMAL-BELT-ESC,"commit_sha;part_id;test_env;torque_nm;sensor_calib;pass_fail_criteria","30-60 min load; current/temp within rating; belt slip <=2-3%; no thermal/overcurrent trip",EMPTY_TEMPLATE
+c,IP67_BOX_record_template.csv,C-IP67-BOX-THERMAL,"commit_sha;part_id;test_env;torque_nm;sensor_calib;pass_fail_criteria","1 m / 30 min no water ingress; insulation/function pass; box temp within limits; M4 torque recorded",EMPTY_TEMPLATE
+d,TRACK_MUD_WEAR_record_template.csv,D-TRACK-MUD-WEAR,"commit_sha;part_id;test_env;torque_nm;sensor_calib;pass_fail_criteria","Scraper gap 0.8-1.2 mm at 3 points (min 0.5, no contact); no jam; POM/scraper wear within limit",EMPTY_TEMPLATE

@@ -14,6 +14,8 @@
   khe bùn track, rung 50/100 Hz; [vibration-test-plan.md](vibration-test-plan.md) — kế hoạch đo.
 - [../DFM/README.md](../DFM/README.md) — gói DFM 5 DXF gửi xưởng (kerf/bù uốn/dung sai scraper);
   [../test-records/GATE_STATUS.md](../test-records/GATE_STATUS.md) — gate đang CLOSED, biểu mẫu biên bản.
+- [dfm-verification-status.md](dfm-verification-status.md) — bảng trạng thái DFM/verification theo 6 cụm;
+  [../test-records/METADATA_STANDARD.md](../test-records/METADATA_STANDARD.md) — metadata chuẩn 4 CSV.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

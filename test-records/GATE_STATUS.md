@@ -16,3 +16,7 @@ có đủ 4 nhóm biên bản **đạt** dưới đây, có chữ ký người t
 Điều kiện bổ sung trước khi mở gate: DFM xưởng ký duyệt; FAT-class/notch fatigue mối hàn được
 đánh giá; các mục mass/CoG được chốt với motor/pin thực tế. Ghi ngày/người/kết quả vào đây khi có
 biên bản.
+
+Xem thêm: [bảng trạng thái DFM/verification theo cụm](../docs/dfm-verification-status.md) và
+[metadata chuẩn cho 4 CSV](METADATA_STANDARD.md). Các file `*_template.csv` hiện chỉ có header,
+chưa có dữ liệu đo.

@@ -14,7 +14,8 @@ P3 light trong bản mẫu là fixed deck (P3 lift ở backlog). Gate sản xu�
 | 5 | `p4_head_carrier_4mm.dxf` | Head carrier P4 light | SS304 / 4,0 mm | 1 | 180×120; lỗ R12 và R7 |
 
 Gói gồm 5 DXF trên và các file `01_DFM_checklist.csv`, `02_tolerance_stack_scraper.csv`,
-`03_DFM_request.md`, `04_cover_email.md`, `05_mandatory_responses.md`.
+`03_DFM_request.md`, `04_cover_email.md`, `05_mandatory_responses.md`,
+`06_HOLD_CLOSED_Gate_Brief.md`.
 Tất cả DXF là toạ độ mm, 1:1, 2D, lớp CUT; **chưa bù kerf**, **chưa có đường gấp** (trừ phôi uốn guard ring).
 
 **Trạng thái gửi duyệt:** gói đã sẵn sàng; chưa có phản hồi xưởng. Hai câu hỏi bắt buộc (neck 0,203 mm

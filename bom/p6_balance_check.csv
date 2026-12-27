@@ -1,6 +1,6 @@
 ﻿component,mass_kg,x_mm,y_mm,z_mm
 Rubber tracks 180x60x36 (2),37.0,-20.0,0.0,95.0
-"Track units (2, light steel/POM, 2x4.47)",8.94,-90.5,0.0,81.0
+"Track units (2, light steel/POM + scraper, 2x4.473)",8.946,-90.5,0.0,81.0
 Drive motors 2x250W + 5GU + E-brake,6.0,-80.0,0.0,160.0
 P6 thin chassis + weld pads + side cradles (CAD actual),12.676,-51.3,-105.3,213.6
 "P3 light fixed deck (1 BLDC, 2 discs; CAD 16.03 + motor 0.688)",16.715,-660.4,0.0,155.9
@@ -9,4 +9,4 @@ Battery 8S LFP 100Ah IP67,23.0,155.0,-205.0,342.0
 3D ASA/PETG box + cooling + electronics (re-estimated),6.4,-320.0,-205.0,344.0
 Sensor/guard + harness (steel),4.0,250.0,0.0,450.0
 Misc fasteners/seals/inserts,1.5,0.0,0.0,200.0
-TOTAL,127.431,-144.95,-11.47,194.64
+TOTAL,127.437,-144.95,-11.47,194.64

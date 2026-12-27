@@ -103,6 +103,16 @@ def track_unit_light():
             bd.Rot(0, -math.degrees(ang), 0) * bd.Box(58.0, 8.0, 10.0)
         )
         spr = spr + spoke
+    # Mud-relief flutes in the sprocket rim: 12 axial notches, 4 mm tangential x
+    # 4 mm radial centred at r=87 (cuts the outer ring down to r=85, a 1.9 mm
+    # local relief over the 0.3 mm running gap to the belt inner surface).
+    for k in range(12):
+        ang = math.radians(k * 30.0)
+        cutter = bd.Pos(SPROCKET_X + 87.0 * math.cos(ang), 0,
+                        SPROCKET_Z + 87.0 * math.sin(ang)) * (
+            bd.Rot(0, math.degrees(ang), 0) * bd.Box(4.0, 22.0, 4.0)
+        )
+        spr = spr - cutter
     parts.append(_finish(spr, "sprocket_steel_light", steel, "#9ca3af"))
 
     # POM idler 65 mm radius x 20 mm, 5 lightening holes, steel hub.
@@ -134,6 +144,15 @@ def track_unit_light():
     for sign, name in ((1.0, "left"), (-1.0, "right")):
         blk = bd.Pos(460.0, sign * 80.0, 80.0) * bd.Box(20.0, 20.0, 20.0)
         parts.append(_finish(blk, f"tensioner_pom_{name}", pom, "#374151"))
+
+    # POM mud scraper just after the sprocket, 0.5 mm above the belt inner bottom
+    # run (belt inner Z=12; scraper Z 12.5..20), plus two POM mounts to the
+    # 2 mm frame plates (frame bottom Z=24).
+    scraper = bd.Pos(-351.5, 0.0, 16.25) * bd.Box(14.0, 140.0, 7.5)
+    parts.append(_finish(scraper, "sprocket_mud_scraper_pom", pom, "#374151"))
+    for sign, name in ((1.0, "left"), (-1.0, "right")):
+        mount = bd.Pos(-340.0, sign * 65.0, 22.0) * bd.Box(10.0, 10.0, 4.0)
+        parts.append(_finish(mount, f"scraper_mount_pom_{name}", pom, "#374151"))
 
     return bd.Compound(children=parts, label="track_unit_light")
 

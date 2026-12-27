@@ -35,14 +35,14 @@ nhánh/tag `legacy-robot`; chỉ môi trường mô phỏng được giữ lại
   thép tối ưu ~174,5 kg, lower-bound cực đoan ~141 kg; 90 kg chỉ khả thi nếu nới ràng buộc
   xích/pin/mower. Sau đó người dùng chốt nâng mục tiêu lên ~140 kg và mở P6 (mục dưới).
 - **P6 — cấu hình chốt ~140 kg (đã mở):** [docs/mechanical/p6-assembly.md](docs/mechanical/p6-assembly.md).
-  `p6_robot` 209 part / `p6_dock` 9 part (bỏ cột+mái, tủ sạc sang hông) / `p6_docked` 218 part — **0 cặp chồng khối**; BOM/cân lại **127,43 kg**
+  `p6_robot` 215 part / `p6_dock` 9 part (bỏ cột+mái, tủ sạc sang hông) / `p6_docked` 224 part — **0 cặp chồng khối**; BOM/cân lại **127,44 kg**
   (bỏ đối trọng); CoG mục tiêu (−144,9; **−11,5**; 194,6) mm; chia tải 48,06/51,94%;
   áp lực đất **4,34 kPa**; lực kéo 437,5–625,1 N; phanh 9,52 N·m/xích ở 10°, 14,19 N·m/xích ở 15°.
   Khung P6 thành mỏng/gân 12,68 kg CAD (50 part, root doublers + 10 weld pad 3 mm); **FEA 3g hậu-pad
   6 mm: 90,43 MPa, SF 2,764, võng 0,243 mm** (trước pad 5,5 mm: 90,68 MPa/SF 2,757) — đạt SF ≥2 tại 3g;
   chưa fatigue/impact/self-weight/modal. **P3 light fixed deck 16,03 kg CAD / 16,72 BOM (1 BLDC, 2 discs,
-  2 belts; bỏ lift/actuator/anti-scalp); P4 light 10,37 kg CAD / 11,2 BOM; track unit light 4,47 kg/unit,
-  8,94 kg/cặp — 0 interference**. Hộp ASA/PETG chi tiết 47 part,
+  2 belts; bỏ lift/actuator/anti-scalp); P4 light 10,37 kg CAD / 11,2 BOM; track unit light 4,473 kg/unit,
+  17 part (12 rãnh relief + POM scraper), 8,946 kg/cặp — 0 interference**. Hộp ASA/PETG chi tiết 47 part,
   ước thực 6,4 kg (vách 3 mm, insert, gioăng, van thở, cold plate 3 mm, heatsink fin, 2 quạt + nắp chắn Ø90); đã xuất
   `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`.
 

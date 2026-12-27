@@ -1,14 +1,15 @@
 # Checklist xưởng / test rig trước khi cấp gate sản xuất (P6)
 
-Trạng thái: **CHƯA CẤP GATE**. Tài liệu tổng hợp các hạng mục đã có và còn thiếu.
+Trạng thái: **CHƯA CẤP GATE**. P3 light fixed deck đã được chấp nhận tạm thời; P3 lift vào backlog.
+Tài liệu tổng hợp các hạng mục đã có và còn thiếu.
 
 ## 1. BOM / STEP / DXF
 
 | Hạng mục | Trạng thái |
 |---|---|
-| BOM mass/CoG | `bom/p6_bom_mass_budget.csv`, `p6_balance_check.csv`, `p6_traction_check.csv` — cập nhật P3/P4/track light; tổng 127,43 kg, CoG (-144,9; -11,5; 194,6) mm |
+| BOM mass/CoG | `bom/p6_bom_mass_budget.csv`, `p6_balance_check.csv`, `p6_traction_check.csv` — P3/P4/track light; tổng 127,44 kg, CoG (-144,9; -11,5; 194,6) mm |
+| DXF cắt phẳng | **ĐÃ XUẤT** (`DXF/`): `p3_deck_top_2p5mm.dxf`, `track_frame_plate_2mm.dxf`, `p4_guard_top_2mm.dxf`, `p4_guard_ring_blank_1p5mm.dxf`, `p4_head_carrier_4mm.dxf`; nguồn `cad/parts/p6_cut_drawings.py`. Chưa chạy DFM theo kerf/nhà cung cấp. |
 | STEP | `P6_robot.step`, `P6_docked.step`, `P6_dock.step`, `P3_light.step`, `P4_light_working.step`, `track_unit_light.step`, `P6_control_box_detailed.step`, `P6_chassis_thin_fused.step` |
-| DXF | **CHƯA XUẤT** cho các chi tiết cắt phẳng mới (deck top P3 2,5 mm, track frame 2 mm, guard/carrier P4). Cần xuất trước khi đặt laser. |
 | Bản vẽ lắp | `p6-assembly.md`, `p3-light.md`, `p4-rear-left-arm.md` (P4 light bổ sung), `p6-control-box` trong `p6-assembly.md` |
 
 ## 2. Mối hàn / FAT-class
@@ -25,21 +26,22 @@ Trạng thái: **CHƯA CẤP GATE**. Tài liệu tổng hợp các hạng mục 
 - Khe bên bánh/idler tới tâm tấm side plate 2 mm: từ |Y|=10 mm tới mặt trong tấm Y≈66,5 mm ≈ **56,5 mm**
   mỗi bên — đủ thoát bùn.
 - Lỗ cut-out idler trên tấm: R78 so với idler R65 → **13 mm radial**; lỗ giảm nhẹ tạo đường thoát bùn.
-- **Điểm sát:** sprocket thép R87,4 so với mặt trong đai R87,7 → khe hướng kính **0,3 mm** (giống P1);
-  nên thêm rãnh/relief 0,5–1 mm hoặc scraper tại nhông, và thử bùn thực tế. Xích 180×60×36 vẫn dùng.
+- **Đã sửa khe sprocket:** sprocket thép có **12 rãnh relief dọc trục** (4×4 mm, cắt vành ngoài từ R87,4 xuống R85 → khe hướng kính cục bộ ~2,7 mm tại rãnh), giữ bán kính làm việc R87,4; thêm **POM mud scraper** 14×140×7,5 mm sau nhông (cách mặt trong đai 0,5 mm, gắn 2 mount POM vào side plate 2 mm). Track unit 17 part/unit, 4,473 kg; 0 interference. Xích 180×60×36 vẫn dùng.
 - Chưa thử nghiệm bùn/rửa áp lực; chưa kiểm mài mòn POM ở tải cát/sỏi.
 
 ## 4. Rung / cộng hưởng 50–100 Hz
 
 - Kế hoạch: [vibration-test-plan.md](vibration-test-plan.md). **Chưa đo**; chưa có modal FEA (CAD fea chỉ
   tĩnh tuyến tính). Không chạy dài trước khi đo run-up 50/100 Hz.
+- Quy trình test nhiệt/đai/ESC P3 và IP67 hộp: [test-rig-procedures.md](test-rig-procedures.md).
+  **Chưa thực hiện**; cần biên bản đo và mẫu thực tế trước khi xét gate.
 
 ## 5. Hạng mục còn chặn gate
 
-1. Xác nhận **P3 fixed deck** (bỏ lift/actuator/anti-scalp) hay làm lại P3 lift.
-2. Xuất DXF cho các chi tiết cắt phẳng mới.
-3. Kiểm tra modal/rung 50/100 Hz và fatigue/FAT-class mối hàn; FEA hậu-pad mới ở 6 mm (chưa finer).
-4. Thử bùn/mòn POM track unit, đặc biệt sprocket radial 0,3 mm.
-5. Kiểm nhiệt motor P3 một động cơ kéo 2 đĩa, belt slip, current/ESC.
-6. Thử mẫu in ASA/PETG + gioăng + quạt Ø70 + cold plate (nhiệt/IP67).
-7. Chốt lại mass/CoG với nhà cung cấp motor/pin thực tế; hiện 127,43 kg là CAD/ước thực.
+1. P3 lift đã đưa backlog; xác nhận vận hành thực địa với fixed deck trước khi đánh giá lift.
+2. Kiểm tra modal/rung 50/100 Hz và fatigue/FAT-class mối hàn; FEA hậu-pad mới ở 6 mm (chưa finer).
+3. Thử bùn/mòn POM track unit sau khi thêm 12 rãnh relief + POM scraper.
+4. Thử nhiệt motor P3 một động cơ kéo 2 đĩa, belt slip, current/ESC.
+5. Thử mẫu in ASA/PETG + gioăng + quạt Ø70 + cold plate (nhiệt/IP67).
+6. Chốt lại mass/CoG với nhà cung cấp motor/pin thực tế; hiện 127,44 kg là CAD/ước thực.
+7. Chạy DFM DXF theo kerf/vật liệu của nhà cung cấp trước khi đặt laser.

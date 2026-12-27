@@ -53,7 +53,7 @@ def export_parts():
 # target P6 components: name, mass kg, x, y, z (mm)
 TARGET = [
     ("Rubber tracks 180x60x36 (2)", 37.0, -20.0, 0.0, 95.0),
-    ("Track units (2, light steel/POM, 2x4.47)", 8.94, -90.5, 0.0, 81.0),
+    ("Track units (2, light steel/POM + scraper, 2x4.473)", 8.946, -90.5, 0.0, 81.0),
     ("Drive motors 2x250W + 5GU + E-brake", 6.0, -80.0, 0.0, 160.0),
     ("P6 thin chassis + weld pads + side cradles (CAD actual)", 12.676, -51.3, -105.3, 213.6),
     ("P3 light fixed deck (1 BLDC, 2 discs; CAD 16.03 + motor 0.688)", 16.715, -660.4, 0.0, 155.9),
@@ -118,7 +118,7 @@ def export_traction():
 def export_bom():
     rows = [
         ("P1", "Rubber track 180x60x36", 2, 18.5, 37.0, "Listing range 16.2-21.3 kg/pc; budget 18.5"),
-        ("P1", "Track unit structural/running gear (light steel/POM, excl. rubber track)", 2, 4.47, 8.94, "CAD actual 4.47 kg/unit; 14 parts; 2 mm SS304 plates, steel sprocket/hubs, POM idler/road wheels"),
+        ("P1", "Track unit structural/running gear (light steel/POM + relief/scraper, excl. rubber track)", 2, 4.473, 8.946, "CAD actual 4.473 kg/unit; 17 parts; 2 mm SS304 plates, relieved steel sprocket, POM idler/road wheels, POM scraper"),
         ("P1", "Drive motor 250W + 5GU 1/50 + E-brake", 2, 3.0, 6.0, "Target 3 kg/unit; verify datasheet/brake torque"),
         ("P2", "P6 chassis + right-side battery/control cradles", 1, 12.63, 12.63, "CAD actual thin-walled steel; 40 parts; no mid crossmember/old tray"),
         ("P3", "P3 light fixed deck: 1 BLDC + 2 discs Ø300 (20 mm overlap), 2 belts, steel deck", 1, 16.72, 16.72, "CAD 16.03 kg + datasheet motor/spring adjustment 0.69 = 16.72; fixed deck (no lift/actuator/anti-scalp)"),

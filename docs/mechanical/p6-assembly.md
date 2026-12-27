@@ -1,15 +1,15 @@
 # P6 — Assembly/BOM/export cho cấu hình ~140 kg (claw_robot)
 
 Trạng thái: **đã dựng P3 light (1 BLDC, 2 đĩa, fixed deck), P4 light và track unit light chi tiết;
-cân lại 127,43 kg, 0 interference; chưa mở khóa sản xuất (P3 fixed deck mất lift/anti-scalp; modal/fatigue chưa làm).**
+cân lại 127,44 kg, 0 interference; chưa mở khóa sản xuất (P3 fixed deck mất lift/anti-scalp; test vật lý/modal/fatigue chưa làm).**
 
 ## 1. Model & kiểm tra
 
 | Hạng mục | Kết quả |
 |---|---|
-| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **209 part**, bounds **1 382 × 1 075 × 800 mm** (khung+weld pad+gusset, hộp 3D, P3/P4/track light) |
+| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **215 part**, bounds **1 382 × 1 075 × 800 mm** (khung+weld pad+gusset, hộp 3D, P3/P4/track light + relief/scraper) |
 | `p6_dock` | id **`70f10c5c-1a10-5fdb-9623-c49ff5353578`** — **9 part**, bounds **289 × 1 170 × 325 mm** (đã bỏ cột + mái, charger sang hông) |
-| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **218 part**, bounds **1 660 × 1 410 × 800 mm** |
+| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **224 part**, bounds **1 660 × 1 410 × 800 mm** |
 | Interference `p6_robot` | **OK — 0 cặp chồng khối** |
 | Interference `p6_dock` | **OK — 0 cặp chồng khối** |
 | Interference `p6_docked` | **OK — 0 cặp chồng khối** |
@@ -30,7 +30,7 @@ cân lại 127,43 kg, 0 interference; chưa mở khóa sản xuất (P3 fixed de
   X 600…800, **Y −720…−460**, Z 0…300; đầu vào 220 V ở X 800…820, Y −660…−560, Z 200…270.
   Tủ nằm dưới mặt quét LiDAR 2D Z=700 (đỉnh tủ 300 mm), không chắn đường robot, không nằm dưới mái.
 - **Vật liệu dock P6:** thép SS400/304 + nhựa/đồng cho beacon/pin; **không nhôm**.
-- `p6_dock` 9 part: 0 interference; `p6_docked` 218 part: **0 interference**.
+- `p6_dock` 9 part: 0 interference; `p6_docked` 224 part: **0 interference**.
 - **Kiểm tra 220 V / khe 75 mm:** thân tủ sạc Y −720…−460; robot tới Y −385 → khe 75 mm. Đầu vào
   220 V nằm trên mặt +X (X 800…820, Y −660…−560, Z 200…270), tức phía **ngoài xa robot**, không nằm
   trong khe 75 mm. Tuyến cáp nên đi ra mạn phải/ngoài tủ, hạ xuống tạo drip loop ngoài phủ bì
@@ -76,14 +76,14 @@ study `analysis/p6_chassis_3g.json`; geometry `P6_chassis_thin_fused.step`.
   yield ~8,2g; mỏi mối hàn cần đánh giá notch/FAT riêng; chưa có modal/rung. Chưa chốt sản xuất
   dù đạt SF 2,75 ở 3g.
 
-## 2. BOM/cân lại khối lượng 127,43 kg (bỏ đối trọng 8 kg; P3 light fixed deck)
+## 2. BOM/cân lại khối lượng 127,44 kg (bỏ đối trọng 8 kg; P3 light fixed deck)
 
 File: [bom/p6_bom_mass_budget.csv](../../bom/p6_bom_mass_budget.csv)
 
 | Assembly | Hạng mục | SL | Đơn vị (kg) | Tổng (kg) |
 |---|---|---:|---:|---:|
 | P1 | Xích cao su 180×60×36 | 2 | 18,5 | **37,0** |
-| P1 | Track unit light: SS304/POM/thép, 2×4,47 kg CAD (chưa kể xích) | 2 | 4,47 | **8,94** |
+| P1 | Track unit light: SS304/POM/thép + relief/scraper, 2×4,473 kg CAD (chưa kể xích) | 2 | 4,473 | **8,946** |
 | P1 | Motor 250 W + 5GU 1/50 + E-brake | 2 | 3,0 | **6,0** |
 | P2 | Khung P6 + cradle pin + cradle hộp + weld pad (CAD thực 12,68; 50 part) | 1 | 12,68 | **12,68** |
 | P3 | P3 light fixed deck: 1 BLDC kéo 2 trục bằng 2 đai, 2 đĩa Ø300 chồng mép 20 mm (CAD 16,03 + motor 0,69) | 1 | 16,72 | **16,72** |
@@ -92,18 +92,18 @@ File: [bom/p6_bom_mass_budget.csv](../../bom/p6_bom_mass_budget.csv)
 | Control | Hộp in 3D ASA/PETG + insert/gioăng + tản nhiệt + điện tử (ước thực 6,4) | 1 | 6,40 | **6,40** |
 | P5 | LiDAR/RTK/guard + harness (thép) | 1 | 4,0 | **4,0** |
 | Misc | Fastener/gioăng/insert/connector | 1 | 1,5 | **1,5** |
-| **TỔNG** | **Không đối trọng** |  |  | **127,43** |
+| **TỔNG** | **Không đối trọng** |  |  | **127,44** |
 
-**Cân lại:** tổng **127,43 kg**, dưới trần 140 kg **12,57 kg**. P3 light CAD 16,03 kg + 0,69 kg
+**Cân lại:** tổng **127,44 kg**, dưới trần 140 kg **12,56 kg**. P3 light CAD 16,03 kg + 0,69 kg
 datasheet motor = 16,72 kg; P3 đã bỏ lift/4-bar/actuator tower/anti-scalp (xem §7).
 
 **Phân biệt nguồn số:**
 - Xích 37 kg, pin 23 kg: datasheet/BOM class (xích listing 16,2–21,3 kg/cái; chọn 18,5).
 - Khung+weld pad **12,68 kg** (CAD thực), hộp 3D **6,4 kg** (ước từ CAD+vật liệu), là hai số đã cân lại.
-- Track unit **8,94 kg/cặp** (CAD thực), P4 **11,2 kg** (CAD 10,37 + datasheet motor/spring), khung **12,68 kg**
+- Track unit **8,95 kg/cặp** (CAD thực), P4 **11,2 kg** (CAD 10,37 + datasheet motor/spring), khung **12,68 kg**
   (CAD thực), hộp **6,4 kg** (ước thực); P3 light **16,72 kg** (CAD 16,03 + motor 0,69); sensor/harness 4, drive 6, misc 1,5.
 - P4 dùng `p4_light_working` (CAD 10,37 kg, chốt Ø12, nhả 20 mm, 0 interference), track dùng
-  `track_unit_light` (4,47 kg/unit, 0 interference). **P3 dùng `p3_light` (CAD 16,03 kg, 35 part,
+  `track_unit_light` (4,473 kg/unit, 17 part, 0 interference, sprocket relief 12 flutes + POM scraper). **P3 dùng `p3_light` (CAD 16,03 kg, 35 part,
   fixed deck, 1 BLDC, 2 đĩa, 2 đai, 0 self-interference)** — đã bỏ lift/4-bar/actuator tower/anti-scalp.
 
 ## 3. Layout pin/hộp mới & lý do chọn mạn phải
@@ -144,7 +144,7 @@ File: [bom/p6_balance_check.csv](../../bom/p6_balance_check.csv)
 | Thành phần | Khối lượng (kg) | X (mm) | Y (mm) | Z (mm) |
 |---|---:|---:|---:|---:|
 | Xích 180×60×36 (2) | 37,0 | −20 | 0 | 95 |
-| Track unit light (2) | 8,94 | −90,5 | 0 | 81 |
+| Track unit light (2) | 8,946 | −90,5 | 0 | 81 |
 | Drive 2×250 W + 5GU + E-brake | 6,0 | −80 | 0 | 160 |
 | Khung P6 + weld pad + cradle (CAD thực) | 12,676 | −51,3 | −105,3 | 213,6 |
 | P3 light fixed deck (CAD+0,69) | 16,715 | −660,4 | 0 | 155,9 |
@@ -153,7 +153,7 @@ File: [bom/p6_balance_check.csv](../../bom/p6_balance_check.csv)
 | Hộp 3D + cooling + electronics (ước thực) | 6,4 | −320 | −205 | 344 |
 | Sensor/guard + harness | 4,0 | +250 | 0 | 450 |
 | Misc | 1,5 | 0 | 0 | 200 |
-| **TỔNG** | **127,43** | **−144,9** | **−11,5** | **194,6** |
+| **TỔNG** | **127,44** | **−144,9** | **−11,5** | **194,6** |
 
 - **CoG Y ≈ −11,5 mm** (không đối trọng; lệch phải); chia tải trái/phải ≈ **48,06% / 51,94%**.
 - Giả định P3 CoG Y=+20 mm (bản 1 motor đặt gần tâm). Nếu P3 còn lệch Y≈+53 mm như bản cũ,
@@ -211,10 +211,10 @@ Model `p6_control_box_detailed` ID `3fd0fc3b-6808-5a81-8495-f01370803f04` — **
 - P3 light, P4 light và track unit light đã dựng chi tiết, 0 interference; P3 light là **fixed deck**
   (bỏ lift/4-bar/actuator tower/anti-scalp) — nếu cần lift phải làm lại P3 lift, khối lượng sẽ tăng.
 - Không nhôm trong P6 robot; hộp điều khiển in 3D; **đối trọng 8 kg đã bỏ**.
-- P6 có dock riêng không mái (9 part); `p6_docked` 218 part, 0 interference. P6 robot 209 part, 0 leaf nhôm.
+- P6 có dock riêng không mái (9 part); `p6_docked` 224 part, 0 interference. P6 robot 215 part, 0 leaf nhôm.
 - Bỏ crossmember giữa P2: đã dựng khung thành mỏng + doublers + weld pad 3 mm và FEA 3g
   (§1.2–1.5); đạt SF 2,757 ở 3g; còn modal/rung/fatigue/impact và kiểm tra weld toe.
-- Khối lượng **127,43 kg** là cân lại với P3/P4/track CAD thực nhẹ, khung/hộp thực.
+- Khối lượng **127,44 kg** là cân lại với P3/P4/track CAD thực nhẹ, khung/hộp thực.
 - Chưa kiểm bền khung xích/xe, chưa kiểm nhiệt, chưa test IP, chưa mô phỏng động lực/phanh động.
 
 ## 8. Bước tiếp theo trước sản xuất (chưa hoàn tất)

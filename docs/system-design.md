@@ -401,10 +401,10 @@ bỏ đối trọng 8 kg.
 
 | Hạng mục | Kết quả |
 |---|---|
-| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (209 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (218 part) |
+| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (215 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (224 part) |
 | Bounds | robot 1 380×1 075×800 mm; dock 289×1 170×325 mm (roofless); docked 1 660×1 410×800 mm |
 | Interference | `p6_robot` **0**; `p6_dock` **0**; `p6_docked` **0** |
-| BOM/cân lại | **127,43 kg** (dưới trần 12,57): xích 37, **track light 8,94**, drive 6, **khung+weld pad 12,68**, **P3 light fixed deck 16,72 (CAD 16,03 + motor 0,69)**, **P4 light 11,2**, pin 23, **hộp 3D 6,4**, sensor/harness 4, misc 1,5 |
+| BOM/cân lại | **127,44 kg** (dưới trần 12,56): xích 37, **track light 8,946**, drive 6, **khung+weld pad 12,68**, **P3 light fixed deck 16,72 (CAD 16,03 + motor 0,69)**, **P4 light 11,2**, pin 23, **hộp 3D 6,4**, sensor/harness 4, misc 1,5 |
 | Layout mới | Pin X −105…415, Y −325…−85, **Z 232…452**; hộp 3D chi tiết X −450…−190, Y −325…−85, Z 232…352 + cold plate 3 mm/heatsink base 3 mm + 15 fins + 2 quạt Ø70 + nắp chắn Ø90 tới Z 402; bỏ crossmember giữa P2 + khay cũ; **khung `p6_chassis_thin` 50 part / 12,68 kg** (RHS 1,5 mm + 10 gân ngang 5×30 mm + 20 root doublers + 10 weld pad 3 mm + mount rỗng); P4 light 10,37 CAD; track light 4,47/unit |
 | Cân bằng mục tiêu | CoG (−144,9; **−11,5**; **194,6**) mm; chia tải 48,06%/51,94% |
 | FEA 3g khung+cradle | **Hậu-weld-pad (50 part):** 6 mm mesh, 144.313 tét; tải pin 23 kg + hộp 6,4 kg (865,242 N); peak **90,43 MPa** tại (223; −330; 232), **SF 2,764**; võng **0,243 mm**; stress check passes. Trước pad: 5,5 mm 90,68 MPa/SF 2,757 (võng 0,248); 6 mm/4,5 kg 90,89 MPa; 5 mm crash. Chưa fatigue/vibration/impact/self-weight; sơ bộ 5g ~151 MPa (SF 1,65); chưa modal. [report](../analysis/p6_chassis_3g/report.md) |
@@ -415,7 +415,7 @@ bỏ đối trọng 8 kg.
 | Xuất | `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`; BOM `bom/p6_bom_mass_budget.csv` |
 
 **Lưu ý P6:** P3 light (fixed deck, CAD 16,03 kg/BOM 16,72 kg), P4 light (CAD 10,37/BOM 11,2 kg) và
-track unit light (4,47 kg/unit → 8,94 kg/cặp) đã dựng chi tiết và tích hợp 0 interference.
+track unit light (4,473 kg/unit → 8,946 kg/cặp, 17 part/unit, có 12 rãnh relief + POM scraper) đã dựng chi tiết và tích hợp 0 interference.
 **P3 light đã bỏ 4-bar lift/actuator tower/actuator/anti-scalp wheels** — cần xác nhận có chấp nhận
 fixed deck; nếu cần lift phải làm lại P3 lift. FEA hậu-weld-pad/modal vẫn còn mở.
 

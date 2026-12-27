@@ -250,3 +250,36 @@ pull-out neo và chứng nhận kết cấu → **`PENDING_TEST`/`UNVERIFIED_CER
   CoG **(−136,65; −15,11; 197,35) mm**, split **47,44/52,56%**, dư **6,669 kg**.
   P6 dự kiến **135,128 kg**, CoG **(−135,32; −14,92; 197,43) mm**, split **47,47/52,53%**, dư **4,872 kg**
   (đạt trần cứng; dưới mục tiêu ưu tiên 5 kg 0,128 kg). Tất cả 24 model gate-check **0 interference**.
+
+## 10. CHỐT PHƯƠNG ÁN — inner L carrier & Cọc A chuẩn (bản mới nhất)
+
+### 10.1 Cọc A chuẩn
+
+- **Cọc A** là phương án hạ tầng sạc chuẩn trong draft; Tường B chỉ còn tham chiếu. Bản ghép chuẩn:
+  `p6_docked_post_a_full_drafts` (Cọc A + đầu dock 4,057 kg + full robot flail; **0 interference**).
+- Ghi chú neo bê tông & bollard bảo vệ tách rời: xem `POST_A_ANCHOR_BOLLARD_NOTES.md`.
+  Khối lượng cọc A **5,9539 kg** không cộng vào P6.
+
+### 10.2 Inner L carrier thay thế outer bracket
+
+- **4 cụm L bracket SS304** tại X=0 và X=+250 (2 mỗi track), bắt từ **mặt trong frame plate**
+  (`track_unit_light` inner plate Y=±226,5) lên **mặt dưới side rail Z200** qua đường vòng mép trong belt.
+- Pad trên frame: X±15,Y±(220,5…226,5),Z108…134; **2× M6/bracket Ø6,5** tại X=xc±7,Z118; 8× weld-nut M6
+  trên mặt ngoài frame Y±228,5…233,5, vùng vật liệu đặc Z108…130.
+- Lower link Y±(198,5…226,5),Z128…134; riser Y±(198,5…203,5),Z130…200 — cách U2 (Y±194…197) **1,5 mm**,
+  cách belt inner edge Y205 **1,5 mm**. Gusset web Y±(203,5…220,5),Z134…145 dưới nhánh belt.
+- Top arm X=xc±10,Y±(198,5…366),Z188…194; adapter riser X=xc±10,Y±(341…366),Z193,5…200 bắt **side rail
+  mặt dưới Z200**; **2× M8/bracket Ø9** trục Z tại X=xc,Y=±346/362; backing plate SS304 **3 mm** trong hộp
+  Y±342…366,Z201,5…204,5 + 8× nyloc M8 phía trên. Vách RHS1,5 mm được khoan Ø9 khi chế tạo (baseline
+  chưa cắt lỗ); không siết quá lực, dùng long đen/nyloc/khóa cơ khí.
+- **Khe 1,2 mm Z198,8…200 giữ nguyên**; top arm nằm trên belt với khe **11,3 mm tại X=0**, **24,8 mm
+  tại X=+250**; không chèn vào vệt belt.
+- **Weld pad:** top arm Z188…194 so pad bottom Z202 → hở **8,0 mm**; adapter/backing tránh Y; nyloc gần
+  nhất mép Y−338,5 so pad −330 → **8,5 mm**. U1/U9 ngoài không còn bị bracket vòng ngoài quấn; U3/U4
+  center bay Y±168…192 so riser min |Y|198,5 → **6,5 mm**. ARC #30/K-factor/scraper0,5 không đổi.
+- Carrier mới: **32 part**, mass **1,4935 kg**, CoG(125;0;171,79), bounds 310×739×102,5 mm, **0 interference**
+  với robot; so carrier cũ0,5327 kg tăng **+0,9608 kg** do gusset/backing/nyloc; đã giảm top arm còn6 mm
+  dày, X20 mm. Kết quả tổng P6 với rear flail: xem `draft/rear-cutter-flail/CAD_REPORT.md` và
+  `draft/INTEGRATED_CAD_REPORT.md` §13 (full flail dự kiến **134,926 kg**, dư **5,074 kg**).
+- Pull-out/torque/rung của liên kết mặt trong (M6 trên frame2 mm, M8 xuyên vách RHS1,5 mm/backing3 mm)
+  chưa thử → `PENDING_TEST`; geometry mới `PROVISIONAL_DFM`.

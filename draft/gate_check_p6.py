@@ -44,6 +44,11 @@ MODELS = {
     "p6_docked_post_dock_with_robot_dock_interface_draft": "a28dff7c-cd28-59e6-8882-65f7f05c6589",
     "p6_docked_post_dock_with_post_mount_and_receiver_draft": "749d72b8-43b6-52e0-90f4-6732df5827ca",
     "p6_docked_post_dock_with_wall_mount_and_receiver_draft": "5d9ed9a0-0914-5885-8ed0-ce95924bd95b",
+    "rear_cutter_flail_draft": "088e711c-ccfb-5b60-ba3b-419401228b45",
+    "rear_cutter_single_bar_draft": "cc3b49ee-4e22-516d-b36e-0f6df6077507",
+    "p6_robot_full_drafts": "3c8b0f4c-1308-5221-aef1-b7e47834ad3b",
+    "p6_docked_post_a_full_drafts": "bf62274f-d034-5e94-ba51-ff45d5883c22",
+    "p6_robot_full_single_bar_alt_draft": "66090f5d-0a9b-50d3-a234-c0494a6b67f0",
 }
 
 

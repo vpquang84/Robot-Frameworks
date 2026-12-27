@@ -19,7 +19,7 @@ from cad import model
 
 from track_unit_light import track_unit_light
 from p6_chassis_thin import p6_chassis_thin
-from p3_rear_deck import p3_rear_deck_lower
+from p3_light import p3_light
 from p4_light import p4_light_working
 from p5_dock_sensors import _robot_parts as _p5_robot_parts
 from p6_control_box import control_box_parts
@@ -128,8 +128,8 @@ def _robot_parts():
     # no mid crossmember/old tray. Cradle top = Z202.
     parts.append(_finish(p6_chassis_thin().shape, "p6_chassis_thin", "#6b7280"))
 
-    # P3/P4 geometry envelopes (no aluminium in P6 copy; mass targets in BOM)
-    p3 = _steel_if_alu(p3_rear_deck_lower().shape)
+    # P3 light (1 BLDC/2 spindles, fixed deck) + P4 light (no aluminium)
+    p3 = _steel_if_alu(p3_light().shape)
     parts.append(_finish(p3, "p3_rear_deck", "#6b7280"))
     p4 = _steel_if_alu(p4_light_working().shape)
     parts.append(_finish(p4, "p4_left_arm", "#6b7280"))

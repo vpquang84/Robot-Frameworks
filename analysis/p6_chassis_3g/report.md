@@ -68,6 +68,15 @@ crashed; it was not used.
 - `cad/exports/P6_chassis_thin_fused.step` — FEA geometry
 - `analysis/modal_and_weld_note.md` — hand modal screening (no modal solver in CAD fea) and weld/doubler detail at peak
 
+## Post-weld-pad verification (final CAD, 50 parts)
+
+After adding 10 local 3 mm weld pads at the 1.5 mm right side-rail roots, the fused geometry
+(50 source parts, 12.68 kg) was re-solved at 6 mm mesh with the same 3g load (865.242 N):
+**90.43 MPa peak at (223; −330; 232), SF = 2.764, max displacement 0.243 mm** — stress check passes.
+Mesh: 144,313 tets / 291,733 nodes / 875,199 DOF; solve 92.5 s. This confirms the 3g SF ≥2
+target is retained with the weld pads. A finer post-pad solve was not run (the earlier 5.5 mm
+pre-pad run gave 90.68 MPa / SF 2.757; 5.0 mm crashed). Result: `analysis/p6_chassis_3g_postpad/result.json`.
+
 **Post-FEA CAD change:** 10 local 3 mm weld pads were added on the 1.5 mm right side-rail wall at the
 rib roots (CAD chassis now 50 parts / 12.68 kg). The FEA result above is for the 40-part geometry
 before those pads; it has not been re-solved for the final padded geometry. The pads add material

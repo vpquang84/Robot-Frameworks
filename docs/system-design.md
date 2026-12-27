@@ -401,22 +401,23 @@ bỏ đối trọng 8 kg.
 
 | Hạng mục | Kết quả |
 |---|---|
-| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (232 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (241 part) |
+| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (209 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (218 part) |
 | Bounds | robot 1 380×1 075×800 mm; dock 289×1 170×325 mm (roofless); docked 1 660×1 410×800 mm |
 | Interference | `p6_robot` **0**; `p6_dock` **0**; `p6_docked` **0** |
-| BOM/cân lại | **134,72 kg** (dưới trần 5,28): xích 37, **track unit light 8,94 (2×4,47 CAD thực)**, drive 6, **khung+weld pad+cradle 12,68 (CAD thực)**, P3 24 (còn tạm mục tiêu), **P4 light 11,2 (CAD 10,37 + motor/spring 0,83)**, pin 23, **hộp 3D 6,4 (ước thực)**, sensor/harness 4, misc 1,5 |
+| BOM/cân lại | **127,43 kg** (dưới trần 12,57): xích 37, **track light 8,94**, drive 6, **khung+weld pad 12,68**, **P3 light fixed deck 16,72 (CAD 16,03 + motor 0,69)**, **P4 light 11,2**, pin 23, **hộp 3D 6,4**, sensor/harness 4, misc 1,5 |
 | Layout mới | Pin X −105…415, Y −325…−85, **Z 232…452**; hộp 3D chi tiết X −450…−190, Y −325…−85, Z 232…352 + cold plate 3 mm/heatsink base 3 mm + 15 fins + 2 quạt Ø70 + nắp chắn Ø90 tới Z 402; bỏ crossmember giữa P2 + khay cũ; **khung `p6_chassis_thin` 50 part / 12,68 kg** (RHS 1,5 mm + 10 gân ngang 5×30 mm + 20 root doublers + 10 weld pad 3 mm + mount rỗng); P4 light 10,37 CAD; track light 4,47/unit |
-| Cân bằng mục tiêu | CoG (−167,4; **−7,3**; **196,8**) mm; chia tải 48,76%/51,24% |
-| FEA 3g khung+cradle | SS400; 5,5 mm mesh, 168.972 tét; tải pin 23 kg + hộp **6,4 kg** (865,242 N); peak **90,68 MPa** tại chân gân (217; −330; 232), **SF 2,757**; võng **0,248 mm**; stress check passes. 6 mm/4,5 kg trước đó 90,89 MPa; 5 mm solver crash; chưa fatigue/vibration/impact/self-weight; sơ bộ 5g ~151 MPa (SF 1,65). **FEA này chưa gồm 10 weld pad 3 mm thêm sau; cần re-run.** [report](../analysis/p6_chassis_3g/report.md) |
+| Cân bằng mục tiêu | CoG (−144,9; **−11,5**; **194,6**) mm; chia tải 48,06%/51,94% |
+| FEA 3g khung+cradle | **Hậu-weld-pad (50 part):** 6 mm mesh, 144.313 tét; tải pin 23 kg + hộp 6,4 kg (865,242 N); peak **90,43 MPa** tại (223; −330; 232), **SF 2,764**; võng **0,243 mm**; stress check passes. Trước pad: 5,5 mm 90,68 MPa/SF 2,757 (võng 0,248); 6 mm/4,5 kg 90,89 MPa; 5 mm crash. Chưa fatigue/vibration/impact/self-weight; sơ bộ 5g ~151 MPa (SF 1,65); chưa modal. [report](../analysis/p6_chassis_3g/report.md) |
 | Hộp ASA/PETG | `p6_control_box_detailed` **47 part**, 0 interference: vách 3 mm, 4 insert, gioăng, cold plate 3 mm, driver áp trực tiếp, heatsink base 3 mm + 15 fins 10 mm, 2 quạt Ø70, nắp chắn Ø90/khe hướng tâm 10 mm (~2 200 mm²/quạt), van thở; ước thực **6,4 kg** |
 | Địa kỹ thuật 140 kg | Áp lực **4,77 kPa**; lực kéo 480,7–686,7 N; dốc 10° cần 408,4 N, dốc 15° cần 525,3 N; phanh giữ dốc 10° 10,46 N·m/xích, 15° 15,59 N·m/xích |
 | Vật liệu | P6 robot 0 leaf nhôm; P3/P4/sensor Alu được gán lại thép; hộp ASA/PETG + tản nhiệt thép riêng |
 | Dock | **Bỏ toàn bộ cột + mái**; bệ tiếp điểm thấp Z 0…300; guide sát đất Z 25…70; pogo pin giữ; tủ sạc IP67 220 V bên hông phải X 600…800, Y −720…−460, Z 0…300 (dưới mặt quét LiDAR 700); dock không nhôm |
 | Xuất | `P6_robot.step/.stl`, `P6_dock.step/.stl`, `P6_docked.step/.stl`; BOM `bom/p6_bom_mass_budget.csv` |
 
-**Lưu ý P6:** P3 24 kg/1 motor, P4 12 kg, track unit 14 kg là **mục tiêu BOM**; P6 CAD vẫn dùng
-geometry envelope P1/P3/P4/P5 (P3 vẫn 2 motor trong geometry cũ). Cần chi tiết hóa P3 một motor,
-P4 thép 12 kg, track unit 14 kg và FEA khung (đã bỏ mid crossmember) trước khi sản xuất.
+**Lưu ý P6:** P3 light (fixed deck, CAD 16,03 kg/BOM 16,72 kg), P4 light (CAD 10,37/BOM 11,2 kg) và
+track unit light (4,47 kg/unit → 8,94 kg/cặp) đã dựng chi tiết và tích hợp 0 interference.
+**P3 light đã bỏ 4-bar lift/actuator tower/actuator/anti-scalp wheels** — cần xác nhận có chấp nhận
+fixed deck; nếu cần lift phải làm lại P3 lift. FEA hậu-weld-pad/modal vẫn còn mở.
 
 ## 8. Dọn repo và cấu trúc mới
 

@@ -10,6 +10,8 @@
   180×60×36, không nhôm, hộp in 3D ASA/PETG, bỏ đối trọng; kết quả không đạt và các nút chặn.
 - [mechanical/p6-assembly.md](mechanical/p6-assembly.md) — P6 cấu hình ~140 kg: assembly, BOM,
   layout pin/hộp 3D thấp trên mạn phải, CoG +5,6 mm, áp lực 4,77 kPa, phanh/lực kéo, 0 interference.
+- [production-gate-checklist.md](production-gate-checklist.md) — checklist BOM/STEP/DXF, weld/FAT,
+  khe bùn track, rung 50/100 Hz; [vibration-test-plan.md](vibration-test-plan.md) — kế hoạch đo.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

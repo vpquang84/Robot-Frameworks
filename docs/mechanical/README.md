@@ -13,5 +13,7 @@ Bổ sung theo giai đoạn CAD:
   layout cân bằng và kiểm tra 0 interference.
 - [p6-assembly.md](p6-assembly.md): **đã có** — P6 cấu hình chốt ~140 kg: assembly/BOM/export,
   cradle pin/hộp 3D mạn phải, CoG +5,6 mm, áp lực 4,77 kPa, phanh/lực kéo, 0 interference.
+- [p3-light.md](p3-light.md): **đã có (fixed deck)** — P3 1 BLDC/2 đĩa, CAD 16,03 kg, bỏ lift/anti-scalp;
+  tính toán sơ bộ đai/nhiệt, các điểm còn mở.
 - `mower-arm-left.md` (P4): bản lề, tay đòn 250 mm, gập, lò xo, guard/con lăn, khe thân cây.
 - `dfm-assembly-service.md`: quy trình chế tạo, lắp ráp, bảo dưỡng.

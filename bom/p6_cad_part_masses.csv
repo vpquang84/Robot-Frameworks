@@ -28,17 +28,17 @@
 /p6_chassis_thin/mower_mount_arm_right,mower_mount_arm_right,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
 /p6_chassis_thin/mower_mount_drop_right,mower_mount_drop_right,MildSteel_PLAIN_CARBON_GENERIC,0.6240,"CAD material mass (envelope, not BOM target)"
 /p6_chassis_thin/battery_cradle_plate_2mm,battery_cradle_plate_2mm,MildSteel_PLAIN_CARBON_GENERIC,2.1060,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_1,battery_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_2,battery_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_3,battery_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_4,battery_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_5,battery_cradle_rib_5,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/battery_cradle_rib_6,battery_cradle_rib_6,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_1,battery_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_2,battery_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_3,battery_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_4,battery_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_5,battery_cradle_rib_5,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/battery_cradle_rib_6,battery_cradle_rib_6,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
 /p6_chassis_thin/control_box_cradle_plate_2mm,control_box_cradle_plate_2mm,MildSteel_PLAIN_CARBON_GENERIC,1.0920,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/control_box_cradle_rib_1,control_box_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/control_box_cradle_rib_2,control_box_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/control_box_cradle_rib_3,control_box_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
-/p6_chassis_thin/control_box_cradle_rib_4,control_box_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2340,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_1,control_box_cradle_rib_1,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_2,control_box_cradle_rib_2,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_3,control_box_cradle_rib_3,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
+/p6_chassis_thin/control_box_cradle_rib_4,control_box_cradle_rib_4,MildSteel_PLAIN_CARBON_GENERIC,0.2925,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_top_plate,deck_top_plate,Stainless_G304_ANNEALED,8.3927,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_skirt_left,deck_skirt_left,Stainless_G304_ANNEALED,0.6262,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_skirt_right,deck_skirt_right,Stainless_G304_ANNEALED,0.6262,"CAD material mass (envelope, not BOM target)"
@@ -127,11 +127,38 @@
 /p4_left_arm/motor_standoff_10,motor_standoff_10,MildSteel_PLAIN_CARBON_GENERIC,0.0132,"CAD material mass (envelope, not BOM target)"
 /p4_left_arm/motor_standoff_11,motor_standoff_11,MildSteel_PLAIN_CARBON_GENERIC,0.0132,"CAD material mass (envelope, not BOM target)"
 /battery_pack_8s_100ah_ip67,battery_pack_8s_100ah_ip67,NONE,,CAD envelope / BOM target
-/control_box_3d_printed_asa_petg,control_box_3d_printed_asa_petg,NONE,,CAD envelope / BOM target
-/control_cold_plate_steel,control_cold_plate_steel,MildSteel_PLAIN_CARBON_GENERIC,2.0592,"CAD material mass (envelope, not BOM target)"
-/control_heatsink_steel,control_heatsink_steel,MildSteel_PLAIN_CARBON_GENERIC,5.4912,"CAD material mass (envelope, not BOM target)"
-/control_cooling_fan_1,control_cooling_fan_1,NONE,,CAD envelope / BOM target
-/control_cooling_fan_2,control_cooling_fan_2,NONE,,CAD envelope / BOM target
+/box_shell_bottom_3mm,box_shell_bottom_3mm,NONE,,CAD envelope / BOM target
+/box_shell_wall_x_minus,box_shell_wall_x_minus,NONE,,CAD envelope / BOM target
+/box_shell_wall_x_plus,box_shell_wall_x_plus,NONE,,CAD envelope / BOM target
+/box_shell_wall_y_minus,box_shell_wall_y_minus,NONE,,CAD envelope / BOM target
+/box_shell_wall_y_plus,box_shell_wall_y_plus,NONE,,CAD envelope / BOM target
+/gasket_x_minus,gasket_x_minus,NONE,,CAD envelope / BOM target
+/gasket_x_plus,gasket_x_plus,NONE,,CAD envelope / BOM target
+/gasket_y_minus,gasket_y_minus,NONE,,CAD envelope / BOM target
+/gasket_y_plus,gasket_y_plus,NONE,,CAD envelope / BOM target
+/cold_plate_steel_6mm,cold_plate_steel_6mm,MildSteel_PLAIN_CARBON_GENERIC,2.6910,"CAD material mass (envelope, not BOM target)"
+/heatsink_steel_16mm,heatsink_steel_16mm,MildSteel_PLAIN_CARBON_GENERIC,4.9795,"CAD material mass (envelope, not BOM target)"
+/fan_70_1,fan_70_1,NONE,,CAD envelope / BOM target
+/fan_guard_post_1_1,fan_guard_post_1_1,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_guard_post_1_2,fan_guard_post_1_2,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_guard_post_1_3,fan_guard_post_1_3,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_mud_water_shield_1,fan_mud_water_shield_1,MildSteel_PLAIN_CARBON_GENERIC,0.0824,"CAD material mass (envelope, not BOM target)"
+/fan_70_2,fan_70_2,NONE,,CAD envelope / BOM target
+/fan_guard_post_2_1,fan_guard_post_2_1,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_guard_post_2_2,fan_guard_post_2_2,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_guard_post_2_3,fan_guard_post_2_3,MildSteel_PLAIN_CARBON_GENERIC,0.0049,"CAD material mass (envelope, not BOM target)"
+/fan_mud_water_shield_2,fan_mud_water_shield_2,MildSteel_PLAIN_CARBON_GENERIC,0.0824,"CAD material mass (envelope, not BOM target)"
+/box_insert_boss_1,box_insert_boss_1,NONE,,CAD envelope / BOM target
+/brass_threaded_insert_1,brass_threaded_insert_1,NONE,,CAD envelope / BOM target
+/box_insert_boss_2,box_insert_boss_2,NONE,,CAD envelope / BOM target
+/brass_threaded_insert_2,brass_threaded_insert_2,NONE,,CAD envelope / BOM target
+/box_insert_boss_3,box_insert_boss_3,NONE,,CAD envelope / BOM target
+/brass_threaded_insert_3,brass_threaded_insert_3,NONE,,CAD envelope / BOM target
+/box_insert_boss_4,box_insert_boss_4,NONE,,CAD envelope / BOM target
+/brass_threaded_insert_4,brass_threaded_insert_4,NONE,,CAD envelope / BOM target
+/breather_vent_body,breather_vent_body,NONE,,CAD envelope / BOM target
+/breather_vent_splash_cap,breather_vent_splash_cap,NONE,,CAD envelope / BOM target
+/driver_esc_module,driver_esc_module,NONE,,CAD envelope / BOM target
 /sensor_guard_base,sensor_guard_base,MildSteel_PLAIN_CARBON_GENERIC,1.1981,"CAD material mass (envelope, not BOM target)"
 /lidar_mast,lidar_mast,MildSteel_PLAIN_CARBON_GENERIC,2.9133,"CAD material mass (envelope, not BOM target)"
 /lidar_2d_z700,lidar_2d_z700,NONE,,CAD envelope / BOM target

@@ -9,9 +9,9 @@ hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track 
 
 | Hạng mục | Kết quả |
 |---|---|
-| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **152 part**, bounds **1 380 × 1 075 × 800 mm** (khung thành mỏng) |
+| `p6_robot` | id **`1dd71836-ae33-519f-b86b-38218ee273d3`** — **179 part**, bounds **1 380 × 1 075 × 800 mm** (khung thành mỏng + hộp 3D chi tiết) |
 | `p6_dock` | id **`70f10c5c-1a10-5fdb-9623-c49ff5353578`** — **9 part**, bounds **289 × 1 170 × 325 mm** (đã bỏ cột + mái, charger sang hông) |
-| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **161 part**, bounds **1 660 × 1 410 × 800 mm** |
+| `p6_docked` | id **`2fdf1fad-5be9-5ced-8a39-3c31f4a436a5`** — **188 part**, bounds **1 660 × 1 410 × 800 mm** |
 | Interference `p6_robot` | **OK — 0 cặp chồng khối** |
 | Interference `p6_dock` | **OK — 0 cặp chồng khối** |
 | Interference `p6_docked` | **OK — 0 cặp chồng khối** |
@@ -32,20 +32,20 @@ hình học envelope, còn chi tiết giảm khối lượng (1 motor P3, track 
   X 600…800, **Y −720…−460**, Z 0…300; đầu vào 220 V ở X 800…820, Y −660…−560, Z 200…270.
   Tủ nằm dưới mặt quét LiDAR 2D Z=700 (đỉnh tủ 300 mm), không chắn đường robot, không nằm dưới mái.
 - **Vật liệu dock P6:** thép SS400/304 + nhựa/đồng cho beacon/pin; **không nhôm**.
-- `p6_dock` 9 part: 0 interference; `p6_docked` 161 part: **0 interference**.
+- `p6_dock` 9 part: 0 interference; `p6_docked` 188 part: **0 interference**.
 
 ### 1.2 Khung P6 thành mỏng/gân (Priority 1 đã dựng)
 
-Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (20 part, 13,32 kg CAD, ≤14 kg ngân sách):
+Thay envelope đặc `p6_chassis_frame` bằng `p6_chassis_thin` (20 part, **13,9 kg CAD**, ≤14 kg ngân sách):
 
 - 2 side rails RHS 55×40×1,5 mm, dài 1000 mm; 2 crossmember trước/sau RHS 30×40×1,5 mm;
   **bỏ crossmember giữa**.
 - 4 mower mount arms/drops thép 4 mm (giữ P3 mount).
-- Cradle pin 2 mm (X −115…+425, Y −330…−80) + **6 gân ngang 4×30 mm** gắn vào side rail phải,
-  bước 100 mm; cradle hộp 2 mm (X −460…−180) + **4 gân ngang 4×30 mm**.
+- Cradle pin 2 mm (X −115…+425, Y −330…−80) + **6 gân ngang 5×30 mm** gắn vào side rail phải,
+  bước 100 mm; cradle hộp 2 mm (X −460…−180) + **4 gân ngang 5×30 mm**.
 - Đáy cradle Z=200; gân đỉnh Z=232; đáy thấp nhất của khung mới: mower drop Z=160 (sau/xích),
   cradle Z=200 → đều ≥130 mm sáng gầm. Pin/hộp đặt đáy **Z=232**.
-- CAD P6 `p6_chassis_thin`: 13,32 kg thép; còn ~0,68 kg ngân sách 14 kg cho keo/gân/gusset.
+- CAD P6 `p6_chassis_thin`: **13,9 kg** thép; còn ~0,1 kg ngân sách 14 kg cho gusset/keo.
 - FEA 3g: xem §1.3; kết quả **đạt dưới yield nhưng SF 1,35 < 2** — cần tăng cường root.
 
 ### 1.3 FEA khung + cradle (3g, SS400)
@@ -57,10 +57,10 @@ study `analysis/p6_chassis_3g.json`; geometry `P6_chassis_thin_fused.step`.
 - Fixture: mặt ngoài 2 side rail (Y=±385); tải 3g: pin 23 kg →676,89 N trên 6 gân; hộp 4,5 kg →
   132,435 N trên 4 gân; tổng 809,325 N; phản lực cân bằng.
 - Mesh 6 mm: 142.295 tứ diện C3D10, 286.594 node, 859.782 DOF; không có finer solve (giới hạn DOF).
-- **Kết quả:** peak von Mises **185,45 MPa** tại (222; −330; 232) — chân gân trên side rail phải;
-  **SF = 1,348** (yield 250 MPa); **displacement max 0,345 mm** tại (408; −80; 232). Không yield,
-  nhưng warning `low_margin` so với mục tiêu 2×. Bản đầu (2 gân dọc + gân ngang nhỏ) fail:
-  452,4 MPa / SF 0,552 / 15,4 mm; đã thay bằng gân ngang cantilever.
+- **Kết quả cuối (gân 5 mm):** peak von Mises **156,10 MPa** tại (222,5; −330; 232) — chân gân trên
+  side rail phải; **SF = 1,601** (yield 250 MPa); **displacement max 0,315 mm** tại (322,5; −80; 232).
+  Không yield, nhưng vẫn warning `low_margin` so với mục tiêu 2×. Lịch sử: bản đầu fail 452,4 MPa /
+  SF 0,552 / 15,4 mm; gân 4 mm còn 185,45 MPa / SF 1,348 / 0,345 mm; gân 5 mm → 156,10 MPa / SF 1,601.
 - FEA là **tĩnh tuyến tính**; chưa gồm fatigue/impact/vibration/buckling, chưa gồm self-weight;
   fixture lý tưởng hoá; 3g chỉ là tải động tương đương. Cần tăng gân 4→5 mm/gusset chân gân và
   chạy lại với mesh mịn hơn trước khi chốt sản xuất.
@@ -132,7 +132,7 @@ File: [bom/p6_balance_check.csv](../../bom/p6_balance_check.csv)
 | Xích 180×60×36 (2) | 37,0 | −20 | 0 | 95 |
 | Track unit (2) | 14,0 | −20 | 0 | 95 |
 | Drive 2×250 W + 5GU + E-brake | 6,0 | −80 | 0 | 160 |
-| Khung P6 + cradle (ngân sách 14,0; CAD 13,32) | 14,0 | −20 | −25 | 212 |
+| Khung P6 + cradle (ngân sách 14,0; CAD 13,9) | 14,0 | −20 | −25 | 212 |
 | P3 (1 BLDC, 2 đĩa) | 24,0 | −630 | +20 | 180 |
 | P4 (thép, 12 kg) | 12,0 | −650 | +524 | 170 |
 | Pin 23 kg | 23,0 | +155 | −205 | 342 |
@@ -167,17 +167,27 @@ File: [bom/p6_traction_check.csv](../../bom/p6_traction_check.csv)
 - Khuyến nghị: dốc ≤10° trên sình ướt/cỏ; dốc 15° chỉ nền khô/cỏ ngắn, không cắt; kiểm tra nhiệt
   và datasheet E-brake 5GU trước khi sản xuất.
 
-## 6. Tản nhiệt hộp in 3D ASA/PETG
+## 6. Hộp in 3D ASA/PETG chi tiết (Priority 3 đã dựng)
 
-- Hộp in 3D ASA/PETG kích thước 260×240×120 mm, có insert ren + gioăng; CAD chỉ là envelope đặc,
-  chưa model thành vách in/lỗ insert.
-- **Tản nhiệt riêng:** cold plate thép 220×200×6 mm trên nắp hộp → heatsink thép 220×200×16 mm →
-  2 quạt Ø70 mm thổi lên trên, Z 352…394. Driver/ESC gắn vào cold plate qua đệm dẫn nhiệt; nhiệt
-  được dẫn ra ngoài vỏ nhựa, không om trong khoang in.
-- Cần thiết kế thêm: rãnh gioăng, vít/insert, van thở kín, ống dẫn khí nóng ra xa cảm biến, chắn
-  bùn/nước cho quạt, kiểm nhiệt độ driver/ESC ở tải liên tục.
-- ASA/PETG in thường chưa đạt IP67; cần gioăng + insert + vít + làm kín; nếu quạt thổi qua khoang
-  cần lọc hoặc tách kênh khí sạch/bẩn.
+Model `p6_control_box_detailed` ID `3fd0fc3b-6808-5a81-8495-f01370803f04` — 32 part, 0 interference:
+
+- **Vách in 3 mm:** đáy Z 232…235 + 4 vách X/Y tới Z 352, mở nắp; khoang trong 254×226×117 mm
+  (không còn envelope đặc). Vật liệu in ASA/PETG (chỉ gán màu/label, chưa có material CAD).
+- **Gioăng silicone:** khung 4 thanh trên đỉnh vách, Z 352…354, rộng 5 mm, bao quanh miệng hộp.
+- **Cold plate thép 6 mm:** X −445…−195, Y −320…−90, Z 354…360, ép lên gioăng; driver/ESC
+  `driver_esc_module` (Z 328…354) áp trực tiếp mặt dưới cold plate — không có nhựa in chen giữa.
+- **Heatsink thép 16 mm:** X −425…−215, Y −300…−110, Z 360…376; **2 quạt Ø70** Z 376…396.
+- **Chắn bùn/nước cho quạt:** mỗi quạt có 3 trụ Ø6 (Z 376…398) + nắp che Ø82 (Z 398…400), khí
+  thoát hướng tâm dưới nắp; nắp che trên quạt, không bít kín.
+- **4 insert ren đồng:** Ø6.4 ngoài, trong lỗ Ø5 ở 4 boss in góc (Z 330…352); boss đã khoét lỗ
+  trước khi đặt insert, không chồng khối.
+- **Van thở:** thân Ø12 trên vách phải Y −325, tâm Z 300 + nắp chắn nước Ø17; hướng ra ngoài, trên
+  vùng tương đối khô (Z 300 so với đáy hộp 232).
+- **Gioăng/insert/van/cold plate/fan guard đã có hình học;** còn cần kiểm tra bền/vít siết, lực ép
+  gioăng, IP67 thực tế, lưu lượng khí và nhiệt driver/ESC ở tải liên tục.
+- Khối lượng CAD của hộp chi tiết chưa phải BOM; BOM ngân sách vẫn 4,5 kg (vỏ in + insert/gioăng +
+  quạt/heatsink/cold plate + điện tử). Với vách 3 mm, cần cân lại ASA/PETG mass thực tế khi có
+  material density.
 
 ## 7. Giới hạn & việc còn mở
 
@@ -185,7 +195,7 @@ File: [bom/p6_traction_check.csv](../../bom/p6_traction_check.csv)
   thiết kế envelope + BOM mục tiêu. Cần dựng lại chi tiết P3 (bố trí 1 motor + đai sang 2 trục),
   P4 (giảm thép, giữ Ø12/nhả 20 mm), track unit (nhôm? **không**; thép tối ưu) và tính bền.
 - Không nhôm trong P6 robot; hộp điều khiển in 3D; **đối trọng 8 kg đã bỏ**.
-- P6 có dock riêng không mái (9 part); `p6_docked` 161 part, 0 interference. P6 robot có 0 leaf nhôm.
+- P6 có dock riêng không mái (9 part); `p6_docked` 188 part, 0 interference. P6 robot có 0 leaf nhôm.
 - Bỏ crossmember giữa P2: đã dựng khung thành mỏng và FEA 3g (§1.2–1.3); đạt dưới yield nhưng
   SF 1,35 < 2; còn phải tăng cường chân gân, kiểm dao động khi cắt và chạy lại mesh mịn.
 - Khối lượng 140 kg là **ngân sách BOM**; khi có bản vẽ chi tiết phải cân lại CAD mass thực tế.
@@ -204,9 +214,9 @@ File: [bom/p6_traction_check.csv](../../bom/p6_traction_check.csv)
    gân, nhông/bánh đỡ rỗng hoặc composite lõi thép, giảm số bánh nếu tải cho phép; kiểm tra độ
    bền, độ võng, độ mòn và khối lượng ≤14 kg/cặp (chưa kể xích 37 kg).
 4. **FEA khung P6 + cradle** (đã chạy 3g trên khung thành mỏng, xem §1.3): kết quả đạt dưới yield
-   (185,45 MPa, SF 1,35; võng 0,345 mm) nhưng chưa đạt margin 2×; mesh 6 mm coarse, chưa kiểm
+   (156,10 MPa, SF 1,60; võng 0,315 mm) nhưng chưa đạt margin 2×; mesh 6 mm coarse, chưa kiểm
    fatigue/impact/vibration/buckling, chưa gồm self-weight/P3/P4. Cần tăng gân 4→5 mm/gusset chân gân,
    thêm gravity, mesh mịn cục bộ và chạy lại; hiện **chưa đủ điều kiện chốt sản xuất**.
-5. **Hoàn thiện hộp ASA/PETG:** vách in 2.5–3 mm + gân, insert ren đồng/thép, rãnh gioăng silicone,
-   vít, van thở kín; cold plate thép + heatsink + 2 quạt Ø70 + ống dẫn khí nóng ra xa cảm biến;
-   kiểm nhiệt driver/ESC ở tải liên tục, chắn bùn/nước cho quạt, test IP67 sau lắp.
+5. **Hộp ASA/PETG (đã dựng chi tiết, còn kiểm):** `p6_control_box_detailed` 32 part — vách 3 mm,
+   insert ren, gioăng, van thở, cold plate + heatsink + 2 quạt Ø70 + nắp chắn bùn/nước; cần kiểm
+   nhiệt driver/ESC, lưu lượng khí, lực siết/insert và test IP67 sau lắp.

@@ -22,6 +22,7 @@ from p6_chassis_thin import p6_chassis_thin
 from p3_rear_deck import p3_rear_deck_lower
 from p4_left_arm import p4_arm_working
 from p5_dock_sensors import _robot_parts as _p5_robot_parts
+from p6_control_box import control_box_parts
 
 
 def _finish(shape, label, color=None, material=None):
@@ -138,20 +139,9 @@ def _robot_parts():
                    "battery_pack_8s_100ah_ip67", None, "#1d4ed8")
     parts.append(battery)
 
-    # 3D-printed control box (ASA/PETG envelope) on right-side rear cradle: Z=232..352
-    box = _box(-450, -190, -325, -85, 232, 352,
-               "control_box_3d_printed_asa_petg", None, "#0f766e")
-    parts.append(box)
-    # Separate cooling path on top of the box (steel cold plate + heatsink + 2 fans)
-    cold = _box(-430, -210, -305, -105, 352, 358,
-                "control_cold_plate_steel", steel, "#374151")
-    parts.append(cold)
-    sink = _box(-430, -210, -305, -105, 358, 374,
-                "control_heatsink_steel", steel, "#4b5563")
-    parts.append(sink)
-    for i, (x, y) in enumerate(((-370, -245), (-270, -165)), start=1):
-        fan = _cyl_z(35, 374, 394, x, y, f"control_cooling_fan_{i}", None, "#111827")
-        parts.append(fan)
+    # Detailed 3D-printed ASA/PETG box with 3 mm walls, inserts, gasket, vent,
+    # cold plate, heatsink, two Ø70 fans and mud/water guards.
+    parts.extend(control_box_parts())
 
     # P5 sensor/guard/RTK/charging pad geometry reused, aluminium reassigned to steel
     parts.extend(_sensors_from_p5())

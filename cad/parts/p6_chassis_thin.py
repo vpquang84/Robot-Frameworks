@@ -54,17 +54,17 @@ def _parts():
                           f"mower_mount_drop_{side}", steel))
     # Battery side cradle: 2 mm plate Z200..202 + 6 transverse cantilever ribs
     # running from the right side rail (Y=-330) to the inboard edge (Y=-80).
-    # Ribs Z202..232, 4 mm thick; battery bottom is Z=232.
+    # Ribs Z202..232, 5 mm thick; battery bottom is Z=232.
     parts.append(_box(-115, 425, -330, -80, 200, 202,
                       "battery_cradle_plate_2mm", steel, "#6b7280"))
     for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1):
-        parts.append(_box(xc - 2, xc + 2, -330, -80, 202, 232,
+        parts.append(_box(xc - 2.5, xc + 2.5, -330, -80, 202, 232,
                           f"battery_cradle_rib_{i}", steel, "#4b5563"))
     # Control-box side cradle: 2 mm plate Z200..202 + 4 transverse cantilever ribs
     parts.append(_box(-460, -180, -330, -80, 200, 202,
                       "control_box_cradle_plate_2mm", steel, "#6b7280"))
     for i, xc in enumerate((-445, -355, -265, -190), start=1):
-        parts.append(_box(xc - 2, xc + 2, -330, -80, 202, 232,
+        parts.append(_box(xc - 2.5, xc + 2.5, -330, -80, 202, 232,
                           f"control_box_cradle_rib_{i}", steel, "#4b5563"))
     return parts
 

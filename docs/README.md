@@ -16,6 +16,8 @@
   [../test-records/GATE_STATUS.md](../test-records/GATE_STATUS.md) — gate đang CLOSED, biểu mẫu biên bản.
 - [dfm-verification-status.md](dfm-verification-status.md) — bảng trạng thái DFM/verification theo 6 cụm;
   [../test-records/METADATA_STANDARD.md](../test-records/METADATA_STANDARD.md) — metadata chuẩn 4 CSV.
+- [status-label-register.md](status-label-register.md) — nhãn BASELINE_CAD / PROVISIONAL_DFM /
+  PENDING_TEST / UNVERIFIED_CERT; [cad-systems-review-eb1f63d.md](cad-systems-review-eb1f63d.md) — biên bản rà soát.
 - `mechanical/`, `electrical/`, `navigation/`, `decisions/` — tài liệu chi tiết bổ sung theo giai đoạn.
 
 Trạng thái hiện tại: P0 (khối bao CAD) đã dựng; trước khi làm P1 phải chốt C-01…C-06 trong

@@ -3,6 +3,8 @@
 Baseline: commit **`eb1f63d`**; P6 robot **234 part / 127,67 kg**; dock **13 part**; docked **247 part**; 0 interference.
 Lô mẫu 001: **HOLD**; gate sản xuất: **CLOSED**. Không có CAD/STEP/STL nào bị chỉnh sửa trong lần lập bảng này.
 Không có biên bản test vật lý nào; mọi trạng thái dưới đây là trạng thái *hồ sơ*, không phải kết quả đo.
+Nhãn trạng thái tham số chi tiết: [status-label-register.md](status-label-register.md) — `BASELINE_CAD`,
+`PROVISIONAL_DFM`, `PENDING_TEST`, `UNVERIFIED_CERT`.
 
 | Cụm / child status | Status Flag | Baseline Reference | Assumption / Risk | Required Evidence to Clear HOLD |
 |---|---|---|---|---|

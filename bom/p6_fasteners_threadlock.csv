@@ -2,12 +2,12 @@ item,spec,qty,material,finish,threadlock_or_lock,mass_each_g,total_g,notes
 Cold plate / gasket screw,M4x16 socket head cap,4,A2-70 stainless,passivated,Loctite 243,6.0,24.0,Into brass heat-set inserts in ASA/PETG box
 Cable gland locknut,M16 nickel-plated brass,1,Brass,nickel,Loctite 243,12.0,12.0,Box right wall Y=-325 at X=-225 Z=270
 Fan guard/shield screw,M3x10 pan head,6,A2-70 stainless,passivated,Loctite 243,2.0,12.0,Fan shield/posts; recheck thermal stack
-POM scraper mount screw M3,"M3x14 SHCS + washer, Z-slot mount",4,A2-70 stainless,passivated,Loctite 243 + nyloc whereaccessible,5.0,20.0,4 POM mounts (2 per track unit); slot Z +/-0.5 or shim 0.5/1.0
+POM scraper mount screw M3,"M3x14 SHCS + washer, Z-slot mount",4,A2-70 stainless,passivated,Nyloc nut/bu long or metal insert only; NO threadlock on POM,5.0,20.0,4 POM mounts (2 per track unit); slot Z +/-0.5 or shim 0.5/1.0
 P3 tensioner pivot bolt,M5x20 SHCS + washer,2,A2-70 stainless,passivated,Loctite 243,9.0,18.0,2 belt tensioners; slotted base +/-3 mm
 P3 tensioner idler stud/nut,M5 stud + M5 nyloc nut,2,A2-70 stainless,passivated,nyloc nut,14.0,28.0,POM idler R18; keep free rotation
 P3 motor mount screw,M5x20 SHCS,4,A2-70 stainless,passivated,Loctite 243,9.0,36.0,Central BLDC mount
 P4 pivot/guard screw,M5x20 SHCS + washer,6,A2-70 stainless,passivated,Loctite 243,9.0,54.0,P4 pivot and guard/carrier
 Chassis/bracket fastener set,M5/M6 bolts/washers/nyloc,1 set,A2-70 stainless,passivated,Loctite 243 on non-pivot threads,250.0,250.0,Battery/box/chassis brackets; detailed count by assembly
-Track unit fastener set,M5/M6 bolts/washers/nyloc,1 set,A2-70 stainless,passivated,Loctite 243 on non-pivot threads,180.0,180.0,4 frame plates per robot + POM hubs; check track fixings
+Track unit fastener set,M5/M6 bolts/washers/nyloc,1 set,A2-70 stainless,passivated,Loctite 243 on metal non-pivot threads only; NO threadlock on POM,180.0,180.0,4 frame plates per robot + POM hubs; check track fixings
 Threadlock compound,Loctite 243 10 ml bottle,1,Anaerobic threadlocker,,-,80.0,80.0,Medium strength; do not use on POM threads
 Misc washers/spring washers,M3/M4/M5,1 set,A2-70 stainless,passivated,-,90.0,90.0,Washer stack; mass allowance

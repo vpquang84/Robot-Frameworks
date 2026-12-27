@@ -1,0 +1,210 @@
+# DRAFT `track-chassis-interface` — CAD / interference / structural review
+
+**Baseline CAD gốc:** `eb1f63d`; **DFM/CSV:** `f785ed7`; **draft robot:** `p6_robot_full_3drafts`
+(364 part, 0 interference, từ `47b2821`); **compact post dock:** `386a096` (đầu dock 4,057 kg,
+184×170×225 mm, bản mã sau 4 lỗ M8 tại Y±62, Z270/385).
+
+**Trạng thái:** Lô mẫu 001 **HOLD**, Gate sản xuất **CLOSED**. Không sửa CAD/STEP/STL gốc;
+không sửa 2 điểm DFM (`ARC #30` neck 0,203 mm; guard-ring K-factor) hoặc khe scraper baseline 0,5 mm.
+Mọi file mới chỉ nằm trong `draft/track-chassis-interface/`.
+
+**Nhãn:** geometry mới = **`PROVISIONAL_DFM`**; độ võng/độ lắc thực tế, rung, mài mòn tiếp điểm =
+**`PENDING_TEST`**; chứng nhận kết cấu cọc/tường, neo bê tông, tải trọng pogo/dock = **`UNVERIFIED_CERT`**.
+
+## 1. Model / artifact / interference
+
+| Model | ID | Part | Bounds (mm) | Interference |
+|---|---|---:|---|---:|
+| `track_chassis_carrier_draft` | `191ac170-ebc0-5ee9-aac7-ba3c4faa081f` | 4 | 508×810×130 | **0** |
+| `p6_robot_full_3drafts_with_carrier_draft` | `d8ce61d6-38c1-54c7-bd58-5715376be7aa` | **368** | 1.382×**1.095**×800 | **0** |
+| `dock_post_mount_draft` — **Phương án A cọc đứng** | `af74c0b7-b65c-5ac3-9a6f-ef64064f7459` | 4 | 136×170×450 | **0** |
+| `dock_wall_mount_draft` — **Phương án B gắn tường** | `3cf56645-8458-570a-ac14-9d9169fa55de` | 5 | 153×300×285 | **0** |
+| `dock_post_mount_with_dock_draft` (dock A + cọc A) | `8fa1e728-d1df-5316-91f8-ef5648e4b995` | 20 | 275×170×450 | **0** |
+| `p6_docked_post_dock_with_post_mount_draft` (robot + dock + cọc A) | `800e8093-d38e-5489-9b99-2f3c8e4b9f2e` | **384** | 1.648×1.088×800 | **0** |
+| `dock_wall_mount_with_dock_draft` (dock A + tường B) | `7ac13f87-4e3a-5c46-90ce-21215635c208` | 21 | 292×300×285 | **0** |
+| `p6_docked_post_dock_with_wall_mount_draft` (robot + dock + tường B) | `49db3788-45f3-5324-902f-3be52b9d7cc0` | **385** | 1.664×1.088×800 | **0** |
+| `p6_robot_full_3drafts` (tham chiếu) | `0e740f46-6c21-5021-aafb-870bda03351a` | 364 | 1.382×1.088×800 | **0** |
+
+Script: `draft/track-chassis-interface/cad/track_chassis_interface_draft.py`.
+Export STEP/STL cùng thư mục `draft/track-chassis-interface/exports/` cho cả 8 model trên.
+
+## 2. Liên kết khung gầm – bánh xích (`track_chassis_carrier_draft`)
+
+### Geometry
+
+4 bracket SS304 dày 8 mm (2 mỗi track tại X=−250 và X=+250), mỗi bracket là một part hợp nhất:
+
+- **Bản ốp mặt ngoài side rail:** X±4, Y±(385…391), Z202…238 — áp vào mặt ngoài side rail
+  `p6_chassis_thin` (Y±385), bắt 2× M8 qua thân RHS 1,5 mm (cần rivet-nut/backing, xem dưới).
+- **Tay trên:** X±4, Y±(385…405), Z230…240 — vươn ra ngoài U1, nối bản ốp với strap ngoài.
+- **Strap đứng ngoài:** X±4, Y±(399…405), Z130…240 — nằm **ngoài belt** (belt max |Y|385) và
+  **ngoài U1** (U1 |Y|393…396) / U9 (|Y|396…398).
+- **Tay trong dưới chạy đai:** X±4, Y±(362.5…399), Z130…142 — đi từ ngoài belt vào trong vòng belt
+  **dưới nhánh trên belt**, chạm đỉnh frame plate track (Z130).
+- **Chân kẹp frame plate:** X±4, Y±(363.5…369), Z110…142 — áp mặt ngoài frame plate track
+  (`track_unit_light` frame plate Y≈±363.5), bắt 2× M6 vào vùng vật liệu frame phía trên window.
+
+**Không đặt phần tử nào trong khe 1,2 mm Z198,8…200 giữa belt/track và side rail** — đó là vùng belt
+chuyển động; liên kết đi vòng ngoài belt xuống frame plate, nên **khe 1,2 mm hình học giữ nguyên**.
+
+### Tôn trọng vùng cấm
+
+| Vùng | Khoảng cách / kết quả |
+|---|---|
+| 10 weld pad (`battery_rib_weld_pad_1..6`, `control_rib_weld_pad_1..4`) | Tất cả pad ở Y−330…−327; bracket phải ở Y−391…−385 → **cách ≥54 mm** theo Y (>8 mm); bracket trái còn xa hơn. Không sửa pad/rib/doubler. |
+| Khe 1,2 mm side rail (Z200) ↔ track (Z198,8) | Không có part mới trong khe; **giữ nguyên 1,2 mm**. Liên kết qua bản ốp side rail + frame plate. |
+| U1/U9 ngoài | Strap ngoài |Y|399…405: U1 |Y|393…396 → hở **3 mm**; U9 |Y|396…398, Z105…112 → hở **1 mm Y**, strap Z≥130 → hở **18 mm Z**; tay trong Z130…142 trên U1 top125 → **5 mm**. Không làm hẹp khe U1–belt 8 mm. |
+| U3/U4 máng bùn center bay | U3/U4 ở Y±168…192; carrier trong cùng |Y|≥362.5 → **cách ≥170 mm**; không chạm/không thu hẹp máng. |
+| Track belt/wrap | CAD interference **0**; tay trong Z130…142 nằm dưới nhánh trên belt tại X±250; không chạm wrap sprocket/idler/belt. |
+| P3_light / ARC #30 neck / guard R20 / scraper revB | Carrier X=−250/+250; P3 rear X−840…−540; U7/U8 vùng scraper X−340…−330 → không giao, không che lỗ R20, không đổi khe scraper 0,5 mm. |
+| Tháo/lắp xích, vệ sinh | 4 bracket rời, bắt bulông; không hàn vào belt/frame plate. Cần kiểm thao tác cờ lê/tay khi thay xích → `PENDING_TEST`. |
+
+**Lưu ý kết cấu:** bracket được mô hình là part rời tiếp xúc bề mặt frame/side rail; **chưa có lỗ
+bulông, backing plate, rivet-nut trong CAD**. Khi sản xuất phải khoan theo bản vẽ gia công, dùng
+M8 A2/SS304 + backing/locknut cho side rail RHS 1,5 mm và M6 + đai ốc hàn/rivet-nut cho frame plate
+2 mm; không bắt bulông vào vùng window rỗng hoặc belt. Chưa có FEA/load test → `PROVISIONAL_DFM`,
+`PENDING_TEST`.
+
+## 3. Khối lượng carrier & cập nhật P6
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Carrier CAD (4 bracket SS304 8 mm) | **0,3847 kg** (≈0,0962 kg/bracket) |
+| Fastener/backing allowance chưa mô hình (M8/M6/nyloc/backing) | +0,10 kg tạm tính `PROVISIONAL_DFM` |
+| P6 full 3 drafts CAD trước carrier | 132,559 kg |
+| **P6 + carrier CAD** | **132,944 kg**; CoG **(−137,97; −15,09; 197,29) mm**; split **47,44/52,56%**; còn **7,056 kg** dưới 140 kg |
+| P6 full 3 drafts dự kiến trước carrier (allowance) | 134,356 kg |
+| **P6 + carrier dự kiến** (carrier CAD 0,385) | **134,741 kg**; CoG **(−136,62; −14,90; 197,37) mm**; split **47,48/52,52%**; còn **5,259 kg** dưới 140 kg |
+| Nếu cộng thêm fastener allowance 0,10 kg | ≈134,84 kg; còn ≈5,16 kg → vẫn ≥5 kg biên |
+
+Carrier đối xứng X/Y nên CoG carrier=(0,0;174,18) mm; thêm carrier làm CoG X nhích về trước
+(−138,37→−137,97 mm CAD) và Y bớt lệch phải nhẹ (−15,13→−15,09 mm CAD), đúng chiều mong đợi.
+Split CAD 47,44/52,56%, dự kiến 47,48/52,52%. Không thêm trim; chưa về baseline 48,04/51,96%.
+
+**Phân bổ tải sơ bộ (không thay thế FEA):** 140 kg×9,81=1.373 N; chia 4 bracket → **343 N/bracket**
+tĩnh; với hệ số động 2,0 → 686 N/bracket. Bracket 8 mm SS304, bản ốp 8×36 mm, tay 8×10/12 mm,
+chân kẹp 8×32 mm; nên kiểm buckling/bolt bearing/rivet-nut pull-out và mỏi rung thực tế →
+`PENDING_TEST`; nếu chưa có chứng nhận thì không dùng để nâng/cẩu.
+
+## 4. Cọc/tường đỡ đầu dock — 2 phương án tham chiếu độc lập
+
+**Không cộng khối lượng cọc/tường vào P6.** Cả hai đều nằm sau mặt sau đầu dock X=715, không giao
+với đầu dock, robot, E-stop hoặc móng tay cẩu.
+
+### Phương án A — Cọc đứng (`dock_post_mount_draft`)
+
+| Part | Geometry |
+|---|---|
+| Flange sau dock | SS304 8 mm, X715…723, Y−85…85, Z230…425; **4 lỗ M8 Ø9** tại Y±62, Z270/385 — khớp đúng bản mã sau đầu dock 4,057 kg |
+| Cột thép hộp | SS304 60×60×3 mm, X723…783, Y±30, Z10…450; rỗng, hàn/khớp vào flange |
+| Bản mã đế | SS304 10 mm, X700…806, Y±80, Z0…10; **4 lỗ Ø14 (M12)** tại X712/794, Y±64 — neo nền cứng/bê tông (neo chưa model) |
+| Máng cáp | Open U-channel SS304, X670…723, Y±45, Z175…185, 2 slot thoát nước; nằm **dưới 30 mm** so với đáy locknut R12 (Z220…226), tránh cấn ren và không tạo điểm đọng nước (thực tế cần dốc/kiểm xả) |
+
+- Khối lượng CAD **5,9539 kg** (flange + cột + base + máng). Tổng riêng cọc + đầu dock = **10,011 kg**;
+  **không cộng vào P6**.
+- Bounds 136×170×450 mm.
+
+### Phương án B — Gắn tường (`dock_wall_mount_draft`)
+
+| Part | Geometry |
+|---|---|
+| Flange sau dock | SS304 8 mm, X715…723, Y−85…85, Z230…425; cùng pattern **4 lỗ M8 Ø9** Y±62, Z270/385 |
+| 2 tay U/L rỗng | SS304 40×30×3 mm, X723…815, Y±20, tại Z250…280 và Z390…420 — console 100 mm từ tường |
+| Bản mã tường | SS304 8 mm, X815…823, Y±150, Z170…455; **4 lỗ Ø12 (M10/M12)** tại Y±110, Z220/420 — neo tường gạch/bê tông (neo chưa model) |
+| Máng cáp | Open U-channel SS304, X670…815, Y±45, Z175…185, 2 slot thoát nước; dưới locknut R12 **≥30 mm**, tránh cấn và đọng nước |
+
+- Khối lượng CAD **8,2596 kg** (flange + 2 tay + bản mã tường + máng). Tổng riêng tay + đầu dock = **12,317 kg**;
+  **không cộng vào P6**.
+- Bounds 153×300×285 mm.
+
+### Đường cáp DC 29,2 V / tín hiệu-IR
+
+- Đầu dock có 2 gland dưới tại X670, Y=−25 (DC 29,2 V) và Y=+25 (signal/IR), locknut R12 Z220…226.
+- Máng hứng/xả của cả A và B bắt đầu dưới gland tại Z175…185, mở đáy có 2 slot thoát nước; cáp đi
+  xuống dưới locknut rồi mới ôm vào máng; **không bẻ ngang qua locknut R12**, không tạo vòng trũng
+  dưới đầu dock. Cần dốc thực tế ≥3°, đầu thoát thấp, kiểm nước đọng/rò → `PENDING_TEST`.
+- **Tuyệt đối không có dây 220 V trên đầu dock/cọc/tường này**; 220→29,2 V DC đặt rời tủ điện cố định.
+  Cách ly, nối đất, dòng rò, cấp bảo vệ → **`UNVERIFIED_CERT`**.
+
+## 5. Ước tính mô-men uốn / độ võng sơ bộ (PROVISIONAL_DFM, không phải FEA)
+
+### Giả thiết
+
+- Đầu dock 4,057 kg; CoG CAD phần vật liệu **(X=652,3; Y=0; Z=320,2) mm**; trọng lượng W=39,8 N.
+- Lực pogo: giả thiết **4×10 N = 40 N** dọc trục X tại Z=265 (tác động theo +X vào dock; lò xo thực
+  chưa đo). Va chạm nhẹ khi đỗ: **100 N** ngang theo X tại Z=320 (CoG đầu dock); đây là load-case
+  giả định, không phải số đo.
+- Thép SS304 E≈**193 GPa**, yield tham khảo ≥205 MPa; dầm công-xôn ngàm cứng tại chân; bỏ qua độ
+  mềm bản mã, biến dạng neo, khe bulông, preload, nước/ăn mòn, rung và tải động.
+
+### Phương án A — cọc 60×60×3
+
+- Mô-men quán tính cột: `I=(60^4−54^4)/12 = 371.412 mm^4`; EI≈71,7 kN·m².
+- **Mô-men tại chân cọc** (cao Z=10→265/320): do trọng lượng lệch so với tâm cọc
+  W×(753−652,3 mm)=**4,02 N·m**; pogo 40 N×0,255 m=**10,20 N·m**; va chạm 100 N×0,310 m=**31,0 N·m**
+  → tổng xấu nhất khoảng **45,2 N·m**.
+- Ứng suất uốn danh nghĩa chân cột: `σ=M/(I/30)` ≈ **3,65 MPa** → SF hình học ≈**56** so yield 205 MPa.
+- **Độ võng đàn hồi tại cao độ pogo (Z=265)** do pogo 40 N + va chạm 100 N: **≈0,013 mm**
+  (pogo riêng ~0,003 mm; va chạm ~0,010 mm). Đây là chuyển vị lý thuyết ngàm cứng; độ lắc thực
+  tế sẽ bị chi phối bởi bản mã/neo bê tông.
+- **Bản mã M8:** mô-men do trọng lượng đầu dock quanh flange ≈W×62,7 mm=**2,50 N·m** → cặp
+  bulông trên/dưới (cánh tay Z115 mm) chịu ≈**21,7 N** cộng thêm (≈10,9 N/bulông); lực pogo/va chạm
+  chủ yếu ép dock vào bản mã. 4×M8 A2/SS304 với long đen/nyloc có biên hình học rất lớn, nhưng
+  preload, rung, ăn mòn galvanic và prying chưa kiểm → `PENDING_TEST`.
+- **Neo đế M12:** mô-men chân cọc 45,2 N·m / khoảng cách neo X 82 mm → cặp neo chịu ≈**551 N**
+  (≈276 N/neo) + lực cắt ≈35 N/neo; bê tông/keo neo và pull-out chưa kiểm → `UNVERIFIED_CERT`.
+
+### Phương án B — 2 tay 40×30×3, console 100 mm
+
+- Mỗi tay rỗng: `I=(40×30^3−34×24^3)/12 = 50.832 mm^4`; hai tay: `I_total≈101.664 mm^4`.
+- Tải ngang tổng 40+100=140 N tại flange; **độ võng đàn hồi tại flange ≈0,0024 mm** (rất nhỏ trong
+  mô hình ngàm cứng; thực tế phụ thuộc tường/neo).
+- Mô-men tổng tại tường: va chạm 140 N×0,100 m=**14,0 N·m** + trọng lượng W×(815−652,3 mm)=**6,47 N·m**
+  → **≈20,5 N·m**; mỗi tay ≈10,2 N·m; ứng suất uốn danh nghĩa ≈**3,0 MPa** (SF hình học rất cao).
+- Bản mã tường 8 mm, 4 neo M10/M12 Ø12: tải đứng 39,8 N + mô-men; neo tường gạch/bê tông, pull-out,
+  nứt tường và độ võng thực tế **chưa kiểm** → `PENDING_TEST` / `UNVERIFIED_CERT`.
+
+### Kết luận tải
+
+Theo mô hình ngàm cứng lý tưởng, **cả A và B đều rất cứng và thấp ứng suất** (độ võng <0,02 mm;
+ứng suất <4 MPa trong thép). Tuy nhiên đây chỉ là **ước tính sơ bộ `PROVISIONAL_DFM`**: chưa có FEA,
+chưa kể độ mềm của neo bê tông/tường, khe/nhão bulông, preload M8, ăn mòn, rung và lực pogo thực.
+Không được dùng kết quả này để kết luận an toàn tải; phải thử lắc/độ võng tĩnh–động, torque kiểm tra,
+pull-out neo và chứng nhận kết cấu → **`PENDING_TEST`/`UNVERIFIED_CERT`**.
+
+## 6. Kiểm tra vùng nhạy cảm & thao tác
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Khe 1,2 mm Z198,8…200 | Không part mới nào trong khe; bracket đi ngoài belt xuống frame plate, CAD 0 interference. |
+| 6 weld pad pin + 4 control pad | Pad Y−330…−327; bracket phải Y−391…−385 → hở **≥54 mm**; không sửa weld pad/rib. |
+| Máng U3/U4 | Center bay Y±168…192; bracket |Y|≥362.5 → cách **≥170 mm**; không che/thu hẹp. |
+| Đường truyền lực dọc trục pogo → charging_pad Z250…280 | Robot pads X530…531; dock pogo Z265; lực pogo đi qua vỏ/flange → 4×M8 → cọc/tường. Đã có mô-men sơ bộ; đường truyền lực track → khung trước đây thiếu, nay bổ sung 4 carrier; vẫn cần kiểm bulông/rivet-nut/FAT → `PENDING_TEST`. |
+| E-Stop đôi X≈490,Y±360,Z265 | Support A/B X≥715, dock head Y±85; E-stop X490,Y±360 hoàn toàn trước/ngoài; không bị che, không va; thao tác khi sạc `PENDING_TEST`. |
+| LIFT-A1..A4 X±430,Y±360 | Carrier X±250 (không trùng X), dock support X≥715,Y±85 → không cản móc cẩu/không chạm; robot rời dock vẫn cẩu được. |
+| Độ lùi đỗ robot | Dock tips X531 chạm pad X531; không có ray sàn; support A/B ở sau X≥715; robot lùi/tiến không vướng support. Phần tiếp cận cone ±30 Y/±15 Z vẫn chưa có receiver robot (finding cũ) → `PENDING_TEST`. |
+| U1–U9 | Carrier không chạm U1/U9; U3/U4 không bị thay đổi; 0 interference toàn robot+carrier. |
+
+## 7. Vật tư / ren
+
+- SS304/A2 cho carrier, flange, cột, tay, bản mã; thép hộp/cột có thể thay thép sơn/mạ phù hợp môi
+  trường ngoài trời nếu neo/chống ăn mòn được duyệt; CAD dùng SS304.
+- **CẤM threadlock (Loctite 243) trên ren/chi tiết POM/PA6-GF**; dùng nyloc/chốt/khóa cơ khí.
+  Bulông bản mã/carrier dùng long đen + nyloc hoặc khóa cơ khí; có thể dùng threadlock trên ren kim
+  loại nếu quy trình duyệt (không áp dụng cho POM/PA6).
+
+## 8. Kết luận / việc còn mở
+
+- Đã có CAD carrier 4 bracket nối side rail ↔ track frame qua đường vòng ngoài belt; **0 interference**
+  với `p6_robot_full_3drafts`, U1–U9, P3, weld pad. Mass carrier **0,3847 kg** → P6 CAD **132,944 kg**
+  (CoG −137,97;−15,09;197,29; split 47,44/52,56%; dư 7,056 kg). Dự kiến có allowance **134,741 kg**
+  (dư 5,259 kg). **Không cộng dock/post vào P6.**
+- Phương án A: cọc SS304 60×60×3 + flange 4×M8 + base 4×M12; **5,9539 kg**; 0 interference với dock
+  và docked post dock. Phương án B: tường + 2 tay + flange 4×M8 + 4 neo Ø12; **8,2596 kg**; 0 interference.
+- Ước tính sơ bộ: post A M_chân≈45,2 N·m, δ≈0,013 mm, σ≈3,65 MPa; wall B M≈20,5 N·m, δ≈0,0024 mm,
+  σ≈3,0 MPa (giả thiết ngàm cứng, pogo 40 N + va chạm 100 N; không phải FEA/chứng nhận).
+- **PENDING_TEST:** độ võng/lắc thực tế, neo bê tông/tường, pull-out, rung, mài mòn pogo/tiếp điểm,
+  IP/nước, thao tác xích/E-stop, cone receiver robot. **UNVERIFIED_CERT:** kết cấu cọc/tường/neo, cách ly
+  220 V/DC, tải trọng pogo/dock.
+- **Gate sản xuất CLOSED; Lô mẫu 001 HOLD**; 2 điểm DFM & scraper baseline không đổi.
+- **`git diff eb1f63d -- cad`: RỖNG** (xác nhận cuối trước commit/push).

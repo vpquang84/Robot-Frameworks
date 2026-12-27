@@ -63,7 +63,19 @@ def _receiver(sy, side):
 
 
 def receiver_parts():
-    return [_receiver(1.0, "left"), _receiver(-1.0, "right")]
+    ss = metals.stainless()
+    parts = [_receiver(1.0, "left"), _receiver(-1.0, "right")]
+    # SS304 2 mm backing plates inside the front RHS crossmember, behind its
+    # 1.5 mm front wall (X500); 2 x M6 clearance holes per plate align with
+    # the receiver flange holes at Y=yc+/-10, Z222.
+    for side, sy in (("left", 1.0), ("right", -1.0)):
+        yc = sy * 75.0
+        y0, y1 = sorted((yc - 18.0, yc + 18.0))
+        plate = _box(496.5, 498.5, y0, y1, 207, 235)
+        for dy in (-10.0, 10.0):
+            plate = plate - _cyl_x(3.2, 495, 500, yc + dy, 222.0)
+        parts.append(_finish(plate, f"receiver_backing_plate_{side}_SS304_2mm", ss, "#94a3b8"))
+    return parts
 
 
 @model

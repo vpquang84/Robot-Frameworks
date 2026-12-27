@@ -208,3 +208,35 @@ pull-out neo và chứng nhận kết cấu → **`PENDING_TEST`/`UNVERIFIED_CER
   220 V/DC, tải trọng pogo/dock.
 - **Gate sản xuất CLOSED; Lô mẫu 001 HOLD**; 2 điểm DFM & scraper baseline không đổi.
 - **`git diff eb1f63d -- cad`: RỖNG** (xác nhận cuối trước commit/push).
+
+## 9. BỔ SUNG — lỗ gia công, rivet-nut / weld-nut & backing (bản mới nhất)
+
+### 9.1 Carrier bracket (4 cái) — cập nhật hình học
+
+- Bản ốp side rail nay đúng **SS304 dày 8 mm**: Y=±385…393, X=±250±10 (rộng20 mm), Z202…238.
+- **2× M8/bracket** (tổng **8× M8 A2**): lỗ clearance **Ø9,0 mm**, trục Y, tại **X=±250, Z=211 và Z=225**
+  xuyên bản ốp8 mm. Đã mô hình **8× rivet-nut M8** bên trong hộp RHS (vòng R6,5 ngoài/R4,0 trong,
+  dài6 mm, Y=±377,5…383,5) để bắt vào vách side rail1,5 mm; vách RHS **chưa cắt lỗ Ø9 trong baseline**,
+  phải khoan khi chế tạo (hoặc thay rivet-nut bằng backing SS3042–3 mm + nyloc bên trong hộp).
+- **2× M6/bracket** (tổng **8× M6 A2**): lỗ **Ø6,5 mm**, trục Y, tại **X=±250, Z=113 và Z=125** xuyên chân
+  kẹp; đã mô hình **8× weld-nut M6** (R5,0 ngoài/R3,2 trong, dài5 mm) mặt trong frame plate tại
+  Y=±(356,5…361,5). Lỗ nằm trong dải vật liệu Z108…130 của frame (Z109,75…128,25), không vào window
+  Z56…108; frame plate **chưa cắt lỗ trong baseline** → phải khoan/đai ốc hàn khi chế tạo.
+- Carrier CAD: **20 part** = 4 bracket + 8 rivet-nut M8 + 8 weld-nut M6; mass **0,5327 kg**;
+  bounds 520×810×132 mm; **0 interference** với robot full (384 part tổng).
+- Lưu ý lắp: rivet-nut M8 cho vách mỏng1,5 mm cần đúng quy trình đinh tán ren + kiểm torque/pull-out;
+  weld-nut M6 hàn/chống xoay vào frame2 mm; không siết quá lực làm biến dạng RHS/frame; kiểm tra lại
+  khe belt/wrap sau khi siết. Các lỗ/ren đều là `PROVISIONAL_DFM`; pull-out/torque/rung `PENDING_TEST`.
+
+### 9.2 Receiver funnel & dock flange — đối chiếu
+
+- Receiver (thuộc `draft/robot-dock-interface`): mỗi funnel có flange SS3046 mm X500…506,
+  Y=±(57…93), Z=207…235 với **2× M6 Ø6,4** tại Y=±(75±10), Z=222. Bổ sung **2× backing plate SS3042 mm**
+  trong crossmember RHS tại X496,5…498,5, Y tâm±18, Z207…235, 2× Ø6,4 khớp flange; phải khoan vách trước
+  crossmember Ø6,4 khi chế tạo (baseline chưa có lỗ). Receiver CAD: **4 part**, mass **0,2553 kg**.
+- Bản mã đầu dock (4 mm) / cọc A hoặc tường B (8 mm): **4× M8 Ø9** đã có, tọa độ Y=±62, Z270/385 khớp
+  flange; dùng M8 A2 + long đen phẳng + nyloc; kiểm độ đồng phẳng hai mặt flange trước khi siết.
+- **Khối lượng/cập nhật P6 mới nhất:** P6 CAD **133,347 kg**, CoG **(−136,57; −15,10; 197,35) mm**,
+  split **47,44/52,56%**, dư **6,653 kg**. P6 dự kiến (allowance) **135,144 kg**,
+  CoG **(−135,24; −14,91; 197,43) mm**, split **47,47/52,53%**, dư **4,856 kg** — đạt trần cứng ≤140 kg,
+  thấp hơn mục tiêu ưu tiên5 kg 0,144 kg. Dock/cọc/tường vẫn không cộng vào P6.

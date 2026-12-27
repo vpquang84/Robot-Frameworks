@@ -1,9 +1,10 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-27, §10):** đã bổ sung `draft/robot-dock-interface/` — 2 receiver
-> funnel SS304 + cập nhật carrier/dock post/wall; toàn bộ ma trận **0 interference**; P6 CAD
-> **133,169 kg** / dự kiến **134,966 kg** (dư **5,034 kg**); gate **CLOSED / HOLD**. Số liệu cũ
-> §1–§9 giữ làm lịch sử phát triển.
+> **CẬP NHẬT MỚI NHẤT (2026-12-27, §11):** đã bổ sung lỗ gia công + rivet-nut M8/M6,
+> weld-nut M6, backing plate receiver SS304 2 mm; carrier 20 part, receiver 4 part; toàn bộ ma trận
+> **0 interference**; P6 CAD **133,347 kg** / dự kiến **135,144 kg** (dư **4,856 kg** — đạt trần cứng
+> ≤140 kg, thấp hơn mục tiêu ưu tiên 5 kg 0,144 kg); gate **CLOSED / HOLD**. §10 là mốc trước bổ sung
+> lỗ gia công; §1–§9 giữ làm lịch sử phát triển.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -303,3 +304,61 @@ preload/rung/ăn mòn.
 - `draft/gate_check_p6.py` đã mở rộng kiểm tra baseline, full 3 drafts, compact dock, compact post dock,
   carrier, post A, wall B và toàn bộ assembly receiver; chạy lại **ALL CHECKS PASSED**.
 - **Không đóng HOLD/CLOSED; không giả mạo CSV; không threadlock trên POM/PA6-GF; không sửa CAD gốc.**
+
+## 11. CẬP NHẬT LỖ GIA CÔNG & BACKING / RIVET-NUT (mới nhất)
+
+### 11.1 Danh sách lỗ & liên kết đã mô hình hóa trong draft
+
+| Cụm | Vị trí / tọa độ (mm) | Lỗ & bulông | Backing / rivet-nut & lưu ý |
+|---|---|---|---|
+| 4 Carrier bracket → side rail khung `p6_chassis_thin` | X=±250; bản ốp SS304 8 mm, Y=±385…393, Z=202…238 | **2× M8/bracket (tổng 8), lỗ Ø9,0 mm** tại X=±250, **Z=211 & 225**, trục Y xuyên bản ốp | Thành RHS dày 1,5 mm; draft đã mô hình **8× rivet-nut M8** (vòng đồng thau/thép SS304 R6,5 ngoài/R4,0 trong, dài6 mm) bên trong hộp tại Y=±377,5…383,5. Phải khoan thủng vách RHS Ø9,0 khi chế tạo; dùng rivet-nut M8 A2 hoặc thay bằng backing SS304 2–3 mm + nyloc bên trong hộp; tránh vặn quá lực làm móp vách1,5 mm. |
+| 4 Carrier bracket → frame plate xích `track_unit_light` | X=±250; chân kẹp Y=±363,5…369, Z=110…142 | **2× M6/bracket (tổng 8), lỗ Ø6,5 mm** tại X=±250, **Z=113 & 125**, trục Y | Frame plate dày2 mm; draft mô hình **8× weld-nut M6** (R5,0 ngoài/R3,2 trong, dài5 mm) trên mặt trong frame tại Y=±(356,5…361,5). Vùng vật liệu frame tại X±250 là dải trên Z108…130 (lỗ nằm trọn Z109,75…128,25, không vào window Z56…108). Không khoan rỗng/không sát belt; kiểm tra ren/đai ốc hàn trước khi siết. |
+| 2 Receiver funnel → front crossmember | Flange X=500…506, Y=±(57…93), Z=207…235 | **2× M6/funnel (tổng 4), lỗ Ø6,4 mm** tại Y=±(75±10), **Z=222**, trục X | Draft đã có lỗ trên flange; bổ sung **2× backing plate SS304 2 mm** bên trong crossmember RHS tại X=496,5…498,5, Y tâm±18, Z=207…235, có 2 lỗ Ø6,4 khớp flange. Phải khoan vách trước crossmember Ø6,4 (chưa cắt trong baseline); dùng rivet-nut M6 hoặc backing+nyloc phía sau để chịu mô-men dẫn hướng khi cone tỳ lệch tâm ±30 mm Y/±15 mm Z. |
+| Bản mã đầu dock ↔ Cọc A / Tường B | Dock plate 4 mm X=711…715; post/wall flange 8 mm X=715…723; Y=±62, Z=270/385 | **4× M8 Ø9,0 mm** trên mỗi flange (đã có trong CAD); Cọc A base **4× Ø14 (M12)** tại X=712/794,Y=±64; Tường B plate **4× Ø12** tại Y=±110,Z=220/420 | Dùng bu-lông A2 + vòng đệm phẳng + nyloc; kiểm tra độ đồng phẳng/độ phẳng bề mặt flange 4 mm đầu dock (X=711…715) và flange 8 mm cọc/tường (X=715…723) trước khi siết; khe ghép phải khít, không vênh/bavia. Neo bê tông/tường vẫn `UNVERIFIED_CERT`. |
+
+### 11.2 Model, part count & interference sau bổ sung
+
+| Model | ID | Part | Bounds (mm) | Interference |
+|---|---|---:|---|---:|
+| `track_chassis_carrier_draft` | `191ac170-ebc0-5ee9-aac7-ba3c4faa081f` | **20** | 520×810×132 | **0** |
+| `p6_robot_full_3drafts_with_carrier_draft` | `d8ce61d6-38c1-54c7-bd58-5715376be7aa` | **384** | 1.382×1.095×800 | **0** |
+| `robot_dock_interface_draft` | `8594db11-2997-5fe3-ba55-840ce63d4561` | **4** | 48×225×47 | **0** |
+| `p6_robot_full_3drafts_with_robot_dock_interface_draft` | `24290a3e-e536-5c7b-b488-725b5f27b0f7` | **368** | 1.386×1.088×800 | **0** |
+| `p6_robot_full_3drafts_with_carrier_and_receiver_draft` | `157504ca-938e-5674-b4ac-2dac4fa508fa` | **388** | 1.386×1.095×800 | **0** |
+| `p6_docked_post_dock_with_robot_dock_interface_draft` | `a28dff7c-cd28-59e6-8882-65f7f05c6589` | **384** | 1.556×1.088×800 | **0** |
+| `p6_docked_post_dock_with_post_mount_and_receiver_draft` | `749d72b8-43b6-52e0-90f4-6732df5827ca` | **388** | 1.648×1.088×800 | **0** |
+| `p6_docked_post_dock_with_wall_mount_and_receiver_draft` | `5d9ed9a0-0914-5885-8ed0-ce95924bd95b` | **389** | 1.664×1.088×800 | **0** |
+
+- Carrier gồm: 4 bracket SS304 8 mm + 8 rivet-nut M8 + 8 weld-nut M6 = **20 part**.
+- Receiver gồm: 2 funnel SS304 1,5 mm + 2 backing plate SS304 2 mm = **4 part**.
+- Auto-fix trong đợt bổ sung: tách weld-nut M6 khỏi chồng (Z113/125, R5,0) và tách rivet-nut M8
+  (Z211/225, R6,5) — sau đó **toàn bộ 24 model gate-check PASS, 0 interference**.
+
+### 11.3 Khối lượng & CoG mới nhất
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Carrier CAD (4 bracket + 8 rivet-nut M8 + 8 weld-nut M6) | **0,5327 kg** (trước bổ sung 0,3847 kg) |
+| Receiver CAD (2 funnel + 2 backing plate SS304 2 mm) | **0,2553 kg** (trước bổ sung 0,2254 kg) |
+| P6 full 3 drafts trước carrier/receiver | 132,559 kg |
+| **P6 CAD hiện tại (có carrier + receiver + hardware)** | **133,347 kg** |
+| **CoG CAD** | **(−136,57; −15,10; 197,35) mm** |
+| **Split CAD trái/phải** | **47,44 / 52,56%** |
+| **Còn dư tới 140 kg (CAD)** | **6,653 kg** |
+| **P6 dự kiến (allowance sensor 1,90 + underbody 2,30)** | **135,144 kg** |
+| **CoG dự kiến** | **(−135,24; −14,91; 197,43) mm** |
+| **Split dự kiến** | **47,47 / 52,53%** |
+| **Còn dư dự kiến tới 140 kg** | **4,856 kg** |
+
+- Dự kiến **135,144 kg ≤140 kg** — đạt trần cứng; dư **4,856 kg**, thấp hơn mục tiêu ưu tiên ≥5 kg
+  **0,144 kg** do bổ sung retained hardware (rivet-nut/weld-nut/backing). Không có escalation vì không
+  vượt 140 kg; nếu muốn khôi phục dư ≥5 kg phải giảm allowance hoặc tối ưu lại bracket/funnel ở vòng sau.
+- Dock/cọc/tường **không cộng vào P6**; khối lượng riêng: đầu dock 4,057 kg; cọc A 5,9539 kg; tường B 8,2596 kg.
+- Mô-men/độ võng/neo giữ như §10.6 (`PROVISIONAL_DFM`, không phải FEA; `PENDING_TEST`/`UNVERIFIED_CERT`).
+  Rivet-nut M8 trên vách RHS 1,5 mm và weld-nut M6 trên frame 2 mm chưa có pull-out/torque test → `PENDING_TEST`.
+
+### 11.4 Gate-check
+
+- `draft/gate_check_p6.py` — **ALL CHECKS PASSED**: baseline CAD diff rỗng; 4 CSV header-only;
+  HOLD/CLOSED; **24 model 0 interference**, kể cả carrier20/receiver4 và các assembly mới.
+- **Không tự đóng HOLD/CLOSED; không sửa baseline; không threadlock trên POM/PA6-GF; không fake CSV.**

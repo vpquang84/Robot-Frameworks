@@ -39,6 +39,11 @@ def _cyl_z(r, z0, z1, x, y, label=None, material=None, color="#6b7280"):
     return _finish(s, label, material, color) if label else s
 
 
+def _cyl_y(r, y0, y1, x, z, label=None, material=None, color="#6b7280"):
+    s = bd.Pos(x, (y0 + y1) / 2, z) * (bd.Rot(90, 0, 0) * bd.Cylinder(r, y1 - y0))
+    return _finish(s, label, material, color) if label else s
+
+
 def carrier_parts():
     ss = metals.stainless()
     parts = []
@@ -47,19 +52,36 @@ def carrier_parts():
             # all shapes in local/left-hand Y; mirror by sy through coordinate
             def yy(a, b):
                 return sorted((sy * a, sy * b))
-            x0, x1 = xc - 4.0, xc + 4.0
+            x0, x1 = xc - 10.0, xc + 10.0
             shape = None
             for box in (
-                (x0, x1, *yy(385, 391), 202, 238),      # side-rail outer face plate
-                (x0, x1, *yy(385, 405), 230, 240),      # top arm over U1
-                (x0, x1, *yy(399, 405), 130, 240),      # vertical strap outside U1/U9
-                (x0, x1, *yy(362.5, 399), 130, 142),    # inner arm under belt top run
-                (x0, x1, *yy(363.5, 369), 110, 142),    # clamp leg against frame plate
+                (x0, x1, *yy(385, 393), 202, 238),      # 8 mm plate on side rail outer face
+                (xc - 4, xc + 4, *yy(385, 405), 230, 240),  # top arm over U1
+                (xc - 4, xc + 4, *yy(399, 405), 130, 240),  # vertical strap outside U1/U9
+                (xc - 4, xc + 4, *yy(362.5, 399), 130, 142),  # inner arm under belt top run
+                (xc - 4, xc + 4, *yy(363.5, 369), 110, 142),  # clamp leg against frame plate
             ):
                 b = _box(*box)
                 shape = b if shape is None else shape + b
+            # 2 x M8 clearance holes per bracket through the 8 mm side-rail plate
+            for zc in (211.0, 225.0):
+                shape = shape - _cyl_y(4.5, 384, 394, xc, zc)
+            # 2 x M6 clearance holes per bracket through the frame clamp leg
+            for zc in (113.0, 125.0):
+                shape = shape - _cyl_y(3.25, 362, 370, xc, zc)
             label = f"carrier_{side}_{xi}_SS304_8mm"
             parts.append(_finish(shape, label, ss, "#64748b"))
+            # 2 x M8 rivet-nut bodies inside the RHS hollow, behind the 1.5 mm wall.
+            ry0, ry1 = yy(377.5, 383.5)
+            for j, zc in enumerate((211.0, 225.0), start=1):
+                rivnut = _cyl_y(6.5, ry0, ry1, xc, zc) - _cyl_y(4.0, ry0 - 1, ry1 + 1, xc, zc)
+                parts.append(_finish(rivnut, f"side_rail_rivnut_M8_{side}_{xi}_{j}",
+                                     ss, "#94a3b8"))
+            # M6 weld-nut/weld-nut ring on the inside face of the 2 mm frame plate.
+            ny0, ny1 = yy(356.5, 361.5)
+            for j, zc in enumerate((113.0, 125.0), start=1):
+                nut = _cyl_y(5.0, ny0, ny1, xc, zc) - _cyl_y(3.2, ny0 - 1, ny1 + 1, xc, zc)
+                parts.append(_finish(nut, f"frame_weldnut_M6_{side}_{xi}_{j}", ss, "#94a3b8"))
     return parts
 
 

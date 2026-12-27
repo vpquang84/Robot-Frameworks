@@ -401,14 +401,14 @@ bỏ đối trọng 8 kg.
 
 | Hạng mục | Kết quả |
 |---|---|
-| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (179 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (188 part) |
+| Model | `p6_robot` id `1dd71836-ae33-519f-b86b-38218ee273d3` (214 part); `p6_dock` id `70f10c5c-1a10-5fdb-9623-c49ff5353578` (9 part); `p6_docked` id `2fdf1fad-5be9-5ced-8a39-3c31f4a436a5` (223 part) |
 | Bounds | robot 1 380×1 075×800 mm; dock 289×1 170×325 mm (roofless); docked 1 660×1 410×800 mm |
 | Interference | `p6_robot` **0**; `p6_dock` **0**; `p6_docked` **0** |
-| BOM ngân sách | **140,0 kg**: xích 37, track unit 14, drive 6, khung+cradle 14, P3 24 (1 BLDC, 2 đĩa Ø300), P4 12 (chốt Ø12, nhả 20 mm), pin 23, hộp 3D 4,5, sensor/harness 4, misc 1,5 |
-| Layout mới | Pin X −105…415, Y −325…−85, **Z 232…452**; hộp 3D chi tiết X −450…−190, Y −325…−85, Z 232…352 + cold plate/heatsink/2 quạt Ø70 + nắp chắn Z 352…400; bỏ crossmember giữa P2 + khay cũ; **khung thành mỏng `p6_chassis_thin` 20 part / 13,9 kg** (RHS 1,5 mm + 10 gân ngang 5×30 mm), cradle đáy 200, gân đỉnh 232, mower drop 160 → sáng gầm ≥130 mm |
-| Cân bằng mục tiêu | CoG (−154,1; **+5,6**; **188,7**) mm; chia tải 50,94%/49,06%; nếu P3 còn lệch Y +53 mm → CoG Y ~+11,2 mm |
-| FEA 3g khung+cradle | SS400; 6 mm mesh, 141.015 tét; peak **156,10 MPa** tại chân gân (222,5; −330; 232), **SF 1,601**; võng **0,315 mm**; không yield nhưng **low_margin** so với 2×; chưa fatigue/impact/self-weight; bản đầu fail 452,4 MPa/SF 0,552; gân 4 mm 185,45 MPa/SF 1,348; gân 5 mm 156,10 MPa/SF 1,601. [report](../analysis/p6_chassis_3g/report.md) |
-| Hộp ASA/PETG | `p6_control_box_detailed` 32 part, 0 interference: vách 3 mm, 4 insert ren, gioăng silicone, cold plate thép 6 mm + driver áp trực tiếp, heatsink 16 mm + 2 quạt Ø70 + nắp chắn bùn/nước, van thở vách phải |
+| BOM/cân lại | **140,53 kg** (vượt trần 140 kg 0,53): xích 37, track unit 14, drive 6, **khung+cradle 12,63 (CAD thực)**, P3 24, P4 12, pin 23, **hộp 3D 6,4 (ước thực)**, sensor/harness 4, misc 1,5; P3/P4/track vẫn mục tiêu BOM |
+| Layout mới | Pin X −105…415, Y −325…−85, **Z 232…452**; hộp 3D chi tiết X −450…−190, Y −325…−85, Z 232…352 + cold plate 3 mm/heatsink base 3 mm + 15 fins + 2 quạt Ø70 + nắp chắn Ø90 tới Z 402; bỏ crossmember giữa P2 + khay cũ; **khung `p6_chassis_thin` 40 part / 12,63 kg** (RHS 1,5 mm + 10 gân ngang 5×30 mm + 20 root doublers + mount rỗng), cradle đáy 200, gân đỉnh 232 → sáng gầm ≥130 mm |
+| Cân bằng mục tiêu | CoG (−160,5; **−4,1**; **192,3**) mm; chia tải 49,30%/50,70%; nếu P3 lệch Y +53 mm → CoG Y ~+1,5 mm |
+| FEA 3g khung+cradle | SS400; 5,5 mm mesh, 168.972 tét; tải pin 23 kg + hộp **6,4 kg** (865,242 N); peak **90,68 MPa** tại chân gân (217; −330; 232), **SF 2,757**; võng **0,248 mm**; stress check passes. 6 mm/4,5 kg trước đó 90,89 MPa; 5 mm solver crash; chưa fatigue/vibration/impact/self-weight; sơ bộ 5g ~151 MPa (SF 1,65). [report](../analysis/p6_chassis_3g/report.md) |
+| Hộp ASA/PETG | `p6_control_box_detailed` **47 part**, 0 interference: vách 3 mm, 4 insert, gioăng, cold plate 3 mm, driver áp trực tiếp, heatsink base 3 mm + 15 fins 10 mm, 2 quạt Ø70, nắp chắn Ø90/khe hướng tâm 10 mm (~2 200 mm²/quạt), van thở; ước thực **6,4 kg** |
 | Địa kỹ thuật 140 kg | Áp lực **4,77 kPa**; lực kéo 480,7–686,7 N; dốc 10° cần 408,4 N, dốc 15° cần 525,3 N; phanh giữ dốc 10° 10,46 N·m/xích, 15° 15,59 N·m/xích |
 | Vật liệu | P6 robot 0 leaf nhôm; P3/P4/sensor Alu được gán lại thép; hộp ASA/PETG + tản nhiệt thép riêng |
 | Dock | **Bỏ toàn bộ cột + mái**; bệ tiếp điểm thấp Z 0…300; guide sát đất Z 25…70; pogo pin giữ; tủ sạc IP67 220 V bên hông phải X 600…800, Y −720…−460, Z 0…300 (dưới mặt quét LiDAR 700); dock không nhôm |

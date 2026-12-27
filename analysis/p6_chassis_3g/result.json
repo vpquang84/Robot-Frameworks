@@ -4,23 +4,8 @@
  "findings": [
   {
    "severity": "warning",
-   "code": "low_margin",
-   "message": "'p6_chassis_thin_fused' holds, but only 1.6\u00d7 the load: under the 2\u00d7 margin",
-   "location": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~33d0c39b780c",
-   "hint": "safety factor 1.6, margin 2",
-   "items": [],
-   "rule": null,
-   "value": null,
-   "limit": null,
-   "unit": null,
-   "op": null,
-   "source": null,
-   "refs": []
-  },
-  {
-   "severity": "warning",
    "code": "solver_note",
-   "message": "852003 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
+   "message": "873033 degrees of freedom: expect a slow solve; a larger mesh.size_mm is usually enough",
    "location": null,
    "hint": null,
    "items": [],
@@ -35,7 +20,7 @@
   {
    "severity": "warning",
    "code": "solver_note",
-   "message": "the part's 852,003 degrees of freedom at 6 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
+   "message": "the part's 873,033 degrees of freedom at 6 mm leave no room under the 250,000 limit for a finer solve; its convergence is unchecked",
    "location": null,
    "hint": null,
    "items": [],
@@ -48,19 +33,19 @@
    "refs": []
   }
  ],
- "summary": "solved p6_chassis_thin_fused of P6_chassis_thin_fused.step: weakest part 'p6_chassis_thin_fused', peak 156.0953 MPa, safety factor 1.601",
+ "summary": "solved p6_chassis_thin_fused of P6_chassis_thin_fused.step: weakest part 'p6_chassis_thin_fused', peak 90.892 MPa, safety factor 2.75",
  "measurements": {
-  "max_von_mises_MPa": 156.0953,
-  "max_von_mises_gauss_MPa": 133.1521,
+  "max_von_mises_MPa": 90.892,
+  "max_von_mises_gauss_MPa": 88.2069,
   "max_von_mises_at_mm": [
-   222.5,
+   17.0,
    -330.0,
    232.0
   ],
   "yield_MPa": 250.0,
-  "max_displacement_mm": 0.315324,
+  "max_displacement_mm": 0.243191,
   "max_displacement_at_mm": [
-   322.5,
+   317.5,
    -80.0,
    232.0
   ],
@@ -70,16 +55,16 @@
    -809.325
   ],
   "reaction_force_N": [
-   0.0,
+   -0.0,
    0.0001,
    809.325
   ],
-  "deformation_scale": 210.0,
-  "safety_factor": 1.601,
+  "deformation_scale": 270.0,
+  "safety_factor": 2.75,
   "weakest_part": "p6_chassis_thin_fused",
-  "weakest_part_peak_MPa": 156.0953,
+  "weakest_part_peak_MPa": 90.892,
   "weakest_part_peak_at_mm": [
-   222.5,
+   17.0,
    -330.0,
    232.0
   ],
@@ -89,32 +74,32 @@
     "name": "p6_chassis_thin_fused",
     "material": "SS400",
     "yield_MPa": 250.0,
-    "peak_MPa": 156.0953,
-    "peak_gauss_MPa": 133.1521,
+    "peak_MPa": 90.892,
+    "peak_gauss_MPa": 88.2069,
     "peak_at_mm": [
-     222.5,
+     17.0,
      -330.0,
      232.0
     ],
-    "safety_factor": 1.601,
-    "max_displacement_mm": 0.315324
+    "safety_factor": 2.75,
+    "max_displacement_mm": 0.243191
    }
   ],
   "checks": [
    {
     "kind": "stress",
     "label": "Strength",
-    "value": 156.0953,
+    "value": 90.892,
     "limit": 250.0,
     "unit": "MPa",
-    "ratio": 0.62461,
+    "ratio": 0.363636,
     "close_at": 0.5,
     "margin": 2.0,
-    "status": "close",
+    "status": "passes",
     "where": {
-     "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~33d0c39b780c",
+     "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli39~50288b386c7b",
      "at": [
-      222.5,
+      17.0,
       -330.0,
       232.0
      ]
@@ -123,19 +108,19 @@
    }
   ],
   "mesh": {
-   "elements": 141015,
+   "elements": 143761,
    "straightened": 0,
-   "nodes": 284001,
-   "dofs": 852003,
+   "nodes": 291011,
+   "dofs": 873033,
    "size_mm": 6.0,
    "order": 2,
    "mesher": "netgen",
    "solver": "calculix 2.23 (C3D10)"
   },
   "timings": {
-   "mesh_s": 39.544,
-   "solve_s": 129.228,
-   "stress_s": 0.504
+   "mesh_s": 46.639,
+   "solve_s": 105.567,
+   "stress_s": 0.295
   },
   "study": {
    "parts": {
@@ -161,7 +146,7 @@
    "loads": [
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli30~c94166755fb6"
      ],
      "type": "force",
      "vector_N": [
@@ -172,7 +157,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli33~3d29ce6fa65a"
      ],
      "type": "force",
      "vector_N": [
@@ -183,7 +168,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli36~716997f356c5"
      ],
      "type": "force",
      "vector_N": [
@@ -194,7 +179,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli39~eab913c59403"
      ],
      "type": "force",
      "vector_N": [
@@ -205,7 +190,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~5c662d056d70"
      ],
      "type": "force",
      "vector_N": [
@@ -216,7 +201,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~a8ccd62c1de0"
      ],
      "type": "force",
      "vector_N": [
@@ -227,7 +212,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~c999f485e30b"
      ],
      "type": "force",
      "vector_N": [
@@ -238,7 +223,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli20~377773fe51a8"
      ],
      "type": "force",
      "vector_N": [
@@ -249,7 +234,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli23~7b74f2b5c770"
      ],
      "type": "force",
      "vector_N": [
@@ -260,7 +245,7 @@
     },
     {
      "faces": [
-      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb"
+      "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli26~932f116376a2"
      ],
      "type": "force",
      "vector_N": [
@@ -289,7 +274,7 @@
     ],
     "type": "fixed",
     "reaction_N": [
-     0.0,
+     -0.0,
      0.0001,
      809.325
     ]
@@ -301,7 +286,7 @@
   "named_faces": {
    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad": {
     "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
-    "ordinal": 8,
+    "ordinal": 139,
     "area": 39999.99999999999,
     "center": [
      5.6843418860808026e-15,
@@ -311,7 +296,7 @@
    },
    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248": {
     "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248",
-    "ordinal": 14,
+    "ordinal": 135,
     "area": 39999.99999999999,
     "center": [
      5.6843418860808026e-15,
@@ -319,103 +304,103 @@
      220.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli16~e72b4914a930",
-    "ordinal": 50,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli30~c94166755fb6": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli30~c94166755fb6",
+    "ordinal": 31,
+    "area": 1334.0000000000002,
     "center": [
      -445.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~73e4bca5ff21",
-    "ordinal": 54,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli33~3d29ce6fa65a": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli33~3d29ce6fa65a",
+    "ordinal": 35,
+    "area": 1334.0000000000002,
     "center": [
      -355.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli18~2ff8a54c5864",
-    "ordinal": 58,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli36~716997f356c5": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli36~716997f356c5",
+    "ordinal": 39,
+    "area": 1334.0000000000002,
     "center": [
      -265.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli19~32951b44d5f0",
-    "ordinal": 62,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli39~eab913c59403": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli39~eab913c59403",
+    "ordinal": 43,
+    "area": 1334.0000000000002,
     "center": [
      -190.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9": {
-    "ref": "p6_chassis_thin_fused/f:_box.p14.6;M:p6_chassis_thin_fused.solid_cjfbli9",
-    "ordinal": 67,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~5c662d056d70": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~5c662d056d70",
+    "ordinal": 75,
+    "area": 1334.0000000000002,
     "center": [
      -80.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli10~19f7c350235c",
-    "ordinal": 71,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~a8ccd62c1de0": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~a8ccd62c1de0",
+    "ordinal": 79,
+    "area": 1334.0000000000002,
     "center": [
      20.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~51f1df0bd7da",
-    "ordinal": 75,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~c999f485e30b": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~c999f485e30b",
+    "ordinal": 83,
+    "area": 1334.0000000000002,
     "center": [
      120.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli12~7b11347d6fdf",
-    "ordinal": 79,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli20~377773fe51a8": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli20~377773fe51a8",
+    "ordinal": 87,
+    "area": 1334.0000000000002,
     "center": [
      220.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli13~748312374fea",
-    "ordinal": 83,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli23~7b74f2b5c770": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli23~7b74f2b5c770",
+    "ordinal": 91,
+    "area": 1334.0000000000002,
     "center": [
      320.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    },
-   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb": {
-    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~1390cfeeebfb",
-    "ordinal": 87,
-    "area": 1249.9999999999998,
+   "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli26~932f116376a2": {
+    "ref": "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli26~932f116376a2",
+    "ordinal": 95,
+    "area": 1334.0000000000002,
     "center": [
      410.0,
-     -205.0,
+     -212.49325337331334,
      232.0
     ]
    }

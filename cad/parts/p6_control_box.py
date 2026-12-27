@@ -76,23 +76,30 @@ def control_box_parts():
     parts.append(_box(-445, -195, -90, -85, 352, 354,
                       "gasket_y_plus", None, gasket_color))
 
-    # Steel cold plate / heatsink / two fans.
-    parts.append(_box(-445, -195, -320, -90, 354, 360,
-                      "cold_plate_steel_6mm", steel, "#374151"))
-    parts.append(_box(-425, -215, -300, -110, 360, 376,
-                      "heatsink_steel_16mm", steel, "#4b5563"))
+    # Steel cold plate 3 mm / finned heatsink / two fans.
+    parts.append(_box(-445, -195, -320, -90, 354, 357,
+                      "cold_plate_steel_3mm", steel, "#374151"))
+    parts.append(_box(-425, -215, -300, -110, 357, 360,
+                      "heatsink_base_steel_3mm", steel, "#4b5563"))
+    # 15 fins 2 mm thick x 10 mm tall x 190 mm long; fin tips at Z=370.
+    for i in range(15):
+        xc = -422.0 + i * (204.0 / 14.0)
+        parts.append(_box(xc - 1.0, xc + 1.0, -300, -110, 360, 370,
+                          f"heatsink_fin_{i+1:02d}", steel, "#4b5563"))
     fan_centers = [(-370.0, -245.0), (-270.0, -165.0)]
     for i, (fx, fy) in enumerate(fan_centers, start=1):
-        parts.append(_cyl_z(35, 376, 396, fx, fy,
+        parts.append(_cyl_z(35, 370, 390, fx, fy,
                             f"fan_70_{i}", None, "#111827"))
-        # mud/water guard: 3 posts + top shield, radial air exit under shield
+        # mud/water guard: 3 posts + top shield, radial air exit under shield.
+        # Post/shield raised to give a 10 mm vertical gap (Z 390..400) and a
+        # 10 mm radial annulus under the Ø90 shield: ~2200 mm2 open per fan.
         for j in range(3):
             ang = math.radians(j * 120.0)
-            px = fx + 39.0 * math.cos(ang)
-            py = fy + 39.0 * math.sin(ang)
-            parts.append(_cyl_z(3.0, 376, 398, px, py,
+            px = fx + 42.0 * math.cos(ang)
+            py = fy + 42.0 * math.sin(ang)
+            parts.append(_cyl_z(3.0, 370, 400, px, py,
                                 f"fan_guard_post_{i}_{j+1}", steel, "#6b7280"))
-        parts.append(_cyl_z(41.0, 398, 400, fx, fy,
+        parts.append(_cyl_z(45.0, 400, 402, fx, fy,
                             f"fan_mud_water_shield_{i}", steel, "#4b5563"))
 
     # Four printed corner bosses with cut holes + brass threaded inserts.

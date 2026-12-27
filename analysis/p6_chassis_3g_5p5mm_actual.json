@@ -1,0 +1,143 @@
+{
+    "parts":  {
+                  "p6_chassis_thin_fused":  {
+                                                "material":  {
+                                                                 "name":  "SS400",
+                                                                 "E_MPa":  200000,
+                                                                 "nu":  0.30,
+                                                                 "yield_MPa":  250,
+                                                                 "density_t_per_mm3":  7.85E-09
+                                                             }
+                                            }
+              },
+    "fixtures":  [
+                     {
+                         "faces":  [
+                                       "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~fc86376560ad",
+                                       "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli3~78d699947248"
+                                   ],
+                         "type":  "fixed"
+                     }
+                 ],
+    "loads":  [
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli30~c94166755fb6"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -47.088
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli33~3d29ce6fa65a"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -47.088
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli36~716997f356c5"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -47.088
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli39~eab913c59403"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -47.088
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli11~5c662d056d70"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli14~a8ccd62c1de0"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli17~c999f485e30b"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli20~377773fe51a8"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli23~7b74f2b5c770"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  },
+                  {
+                      "faces":  [
+                                    "p6_chassis_thin_fused/f:p6_chassis_thin_fused.solid_cjfbli26~932f116376a2"
+                                ],
+                      "type":  "force",
+                      "vector_N":  [
+                                       0,
+                                       0,
+                                       -112.815
+                                   ]
+                  }
+              ],
+    "mesh":  {
+                 "size_mm":  5.5
+             },
+    "margin":  2,
+    "checks":  [
+                   {
+                       "kind":  "stress"
+                   }
+               ]
+}

@@ -1,56 +1,68 @@
-# FEA P6 thin-walled chassis + cradles (Priority 1)
+# FEA P6 thin-walled chassis + cradles (Priority 1, final iteration)
 
 ## Study
 
-- Geometry: `cad/exports/P6_chassis_thin_fused.step` (one fused weldment; 20 source parts:
-  two side rails RHS 55×40×1.5 mm, front/rear crossmembers RHS 30×40×1.5 mm, four mower-mount
-  members, two cradle plates 2 mm, and 10 transverse cantilever ribs 5 mm thick × 30 mm tall).
+- Geometry: `cad/exports/P6_chassis_thin_fused.step` (one fused weldment; 40 source parts:
+  two side rails RHS 55×40×1.5 mm; front/rear crossmembers RHS 30×40×1.5 mm; four **hollow**
+  mower-mount members (4 mm wall); two cradle plates 2 mm; 10 transverse cantilever ribs
+  **5 mm thick × 30 mm tall** at 100 mm pitch; **20 root doubler plates** 3.5×12×30 mm at the
+  rib-to-right-side-rail junctions).
 - Material: SS400, E = 200,000 MPa, ν = 0.30, yield = 250 MPa, ρ = 7.85e-9 t/mm³.
 - Fixtures: outer side faces of both side rails (Y = ±385 mm) fixed — an idealisation of track
   support.
 - Loads: 3g vertical steady load:
-  - battery 23 kg: 23 × 9.81 × 3 = **676.89 N**, shared over 6 battery-cradle ribs;
-  - control box 4.5 kg: 4.5 × 9.81 × 3 = **132.435 N**, shared over 4 control-cradle ribs;
-  - total **809.325 N**; reactions balance 809.325 N.
-- Mesh: 6 mm, **141,015 C3D10 tetrahedra, 284,001 nodes, 852,003 DOF**.
-- Solver: CalculiX 2.23, 129.2 s (meshing 39.5 s). No finer solve (DOF limit for refinement).
-- Study file: `analysis/p6_chassis_3g.json`; result: `result.json`.
+  - battery 23 kg: 23 × 9.81 × 3 = **676.89 N**, shared over 6 battery-cradle rib top faces;
+  - control box **6.4 kg (re-estimated actual)**: 6.4 × 9.81 × 3 = **188.352 N**, shared over 4
+    control-cradle rib top faces (47.088 N each);
+  - total **865.242 N**; reactions balance 865.242 N.
+- Study file: `analysis/p6_chassis_3g_5p5mm_actual.json`; result:
+  `analysis/p6_chassis_3g_5p5mm_actual/result.json`.
 
-## Results (final redesigned cradle)
+## Final result — 5.5 mm mesh (finer verification)
 
 | Metric | Value |
 |---|---:|
-| Peak von Mises (nodal) | **156.10 MPa** at (222.5, −330, 232) mm — rib root at right side rail |
-| Yield / safety factor | 250 MPa / **1.601** |
-| Max displacement | **0.315 mm** at (322.5, −80, 232) mm |
-| Stress check | close (ratio 0.625 against yield; warning `low_margin` for the 2× margin target) |
-| Yield? | no yield at 3g; `ok: true` with `low_margin` warning |
+| Mesh | 5.5 mm — **168,972 C3D10 tets**, 341,795 nodes, 1,025,385 DOF |
+| Solver | CalculiX 2.23; mesh 52.8 s, solve 130.6 s |
+| Peak von Mises (nodal) | **90.68 MPa** at (217, −330, 232) mm — rib/doubler root at right side rail |
+| Yield / safety factor | 250 MPa / **2.757** (passes the 2.0× target) |
+| Max displacement | **0.248 mm** at (122.5, −80, 232) mm |
+| Stress check | **passes** (ratio 0.363 against yield, margin 2.0) |
 
-The first concept (two longitudinal + cross ribs per cradle, 4 mm) **failed**: 452.4 MPa peak at
-(−115, −329, 202) mm (cradle-to-side-rail corner), safety factor 0.552, displacement 15.4 mm at 3g.
-It was replaced with six battery-cradle and four control-cradle **transverse cantilever ribs**
-welded to the right side rail. With 4 mm ribs the result was 185.45 MPa / SF 1.348 / 0.345 mm;
-increasing the ribs to **5 mm** gives the final 156.10 MPa / SF 1.601 / 0.315 mm (chassis CAD
-13.9 kg, within the 14 kg budget).
+With the earlier 4.5 kg box load, 6 mm gave 90.89 MPa / SF 2.75 / 0.243 mm and 5.5 mm gave
+90.96 MPa / SF 2.748 / 0.246 mm — <0.1% stress difference. With the actual 6.4 kg box load,
+5.5 mm gives 90.68 MPa / SF 2.757 / 0.248 mm. A 5.0 mm attempt (204,318 tets) meshed but CalculiX
+crashed; it was not used.
 
-## Interpretation and limits
+## Iteration history
 
-- At 3g the current chassis **holds below yield** but has only **1.60× margin**, less than the
-  project's 2× target. It is **not yet a production sign-off**.
-- The 6 mm mesh is coarse for 1.5–5 mm walls; the peak sits at a sharp rib-to-side-rail root
-  (weld root), which can be a stress concentration. A refined local mesh/fillet/gusset is needed.
-- This is a **linear static** study. Fatigue, impact, vibration, buckling and real bolted/welded
-  joint behaviour are **not** covered; 3g is a steady-load surrogate, not an impact or fatigue test.
-- Fixtures fix the outer side faces of the side rails; actual track/suspension compliance and the
-  P3/P4 mounted masses are not modelled. Chassis self-weight is not included in the load cases
-  (the study loads only the battery and control box); gravity should be added in the next run.
-- Suggested next iteration: the 14 kg budget is nearly used (13.9 kg); free ~0.3–0.5 kg by
-  lightening the mower-mount blocks/side rails, then add small triangular gussets/fillets at the
-  rib-to-side-rail roots (or local root doublers), re-run with a local finer mesh and gravity
-  included; verify safety factor ≥2 at 3g and check fatigue separately.
+1. Original concept: 2 longitudinal + cross ribs per cradle, 4 mm: **failed** at 3g — 452.4 MPa,
+   SF 0.552, 15.4 mm.
+2. Transverse cantilever ribs (10 ribs), 4 mm, no root doublers: 185.45 MPa, SF 1.348, 0.345 mm.
+3. Transverse ribs 5 mm: 156.10 MPa, SF 1.601, 0.315 mm.
+4. **Final:** 5 mm ribs + root doubler plates + hollow mower mounts: **90.68 MPa, SF 2.757,
+   0.248 mm** at 5.5 mm mesh (6.4 kg box, 865.242 N). Chassis CAD mass **12.63 kg** (was 13.9 kg).
+
+## Preliminary fatigue / vibration / impact screening (not a full assessment)
+
+- Linear static scaling: 1g peak ≈ 30.2 MPa (SF ≈ 8.3); 3g peak 90.68 MPa (SF 2.757);
+  5g steady surrogate ≈ 151.1 MPa (SF 1.65); first yield at ~8.3g. This shows the chassis has
+  good yield margin at 3g and survives a 5g steady load without yield, but 5g has <2× margin.
+- **Fatigue screening:** peak is at a welded rib/doubler root. Treating the 3g peak as a 91 MPa
+  nominal stress range (conservative) is near a welded-joint FAT 80–100 category at ~2×10^6
+  cycles; a pulsating 0→1g mower load is far below that. Actual weld toe stress concentration,
+  surface finish and cycle count are not modelled — a proper notch/FAT-class fatigue assessment
+  is required.
+- **Vibration:** no modal analysis was run. The P3/P4 cutting discs operate at 3,000 rpm (50 Hz);
+  chassis first modes and resonance risk must be checked by modal FEA/test; the 3g static result
+  does not prove vibration safety.
+- **Impact:** impact is not modelled. 5g steady equivalent is only a rough drop/braking surrogate;
+  real impact loading, contact times and plastic deformation require transient/drop analysis.
+- Fixtures fix the outer side faces of the rails; actual track/suspension compliance, P3/P4
+  mounted mass, chassis self-weight and bolted/welded joint flexibility are not included.
 
 ## Files
 
-- `result.json`, `result.vtu`, `result.glb`, `stress.png`, `displacement.png`
-- `analysis/p6_chassis_3g.json` — study
+- `analysis/p6_chassis_3g_5p5mm_actual/result.json`, `result.vtu`, `result.glb`, `stress.png`, `displacement.png`
+- `analysis/p6_chassis_3g_5p5mm_actual.json` — study
 - `cad/exports/P6_chassis_thin_fused.step` — FEA geometry

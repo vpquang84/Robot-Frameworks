@@ -48,10 +48,13 @@ def _parts():
     # P3 mount arms/drops (4 mm plates represented as thin boxes)
     for sign, side in ((1.0, "left"), (-1.0, "right")):
         y0, y1 = sorted((sign * 250.0, sign * 300.0))
-        parts.append(_box(-540, -500, y0, y1, 200, 240,
-                          f"mower_mount_arm_{side}", steel))
-        parts.append(_box(-560, -540, y0, y1, 160, 240,
-                          f"mower_mount_drop_{side}", steel))
+        # hollow 4 mm-wall mounts, open at Y ends
+        arm = _box(-540, -500, y0, y1, 200, 240, f"mower_mount_arm_{side}", steel)
+        arm_void = _box(-536, -504, y0 - 1, y1 + 1, 204, 236, "arm_void", None)
+        parts.append(arm - arm_void)
+        drop = _box(-560, -540, y0, y1, 160, 240, f"mower_mount_drop_{side}", steel)
+        drop_void = _box(-556, -544, y0 - 1, y1 + 1, 164, 236, "drop_void", None)
+        parts.append(drop - drop_void)
     # Battery side cradle: 2 mm plate Z200..202 + 6 transverse cantilever ribs
     # running from the right side rail (Y=-330) to the inboard edge (Y=-80).
     # Ribs Z202..232, 5 mm thick; battery bottom is Z=232.
@@ -60,12 +63,19 @@ def _parts():
     for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1):
         parts.append(_box(xc - 2.5, xc + 2.5, -330, -80, 202, 232,
                           f"battery_cradle_rib_{i}", steel, "#4b5563"))
+        # root doubler plates each side of the rib at the side-rail junction
+        for k, (dx0, dx1) in enumerate(((2.5, 6.0), (-6.0, -2.5)), start=1):
+            parts.append(_box(xc + dx0, xc + dx1, -330, -318, 202, 232,
+                              f"battery_rib_root_doubler_{i}_{k}", steel, "#374151"))
     # Control-box side cradle: 2 mm plate Z200..202 + 4 transverse cantilever ribs
     parts.append(_box(-460, -180, -330, -80, 200, 202,
                       "control_box_cradle_plate_2mm", steel, "#6b7280"))
     for i, xc in enumerate((-445, -355, -265, -190), start=1):
         parts.append(_box(xc - 2.5, xc + 2.5, -330, -80, 202, 232,
                           f"control_box_cradle_rib_{i}", steel, "#4b5563"))
+        for k, (dx0, dx1) in enumerate(((2.5, 6.0), (-6.0, -2.5)), start=1):
+            parts.append(_box(xc + dx0, xc + dx1, -330, -318, 202, 232,
+                              f"control_rib_root_doubler_{i}_{k}", steel, "#374151"))
     return parts
 
 

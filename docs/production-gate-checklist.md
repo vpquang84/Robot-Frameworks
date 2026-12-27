@@ -38,6 +38,8 @@ Tài liệu tổng hợp các hạng mục đã có và còn thiếu.
   **Chưa thực hiện**; cần biên bản đo và mẫu thực tế trước khi xét gate.
 - Biểu mẫu biên bản & trạng thái gate: [test-records/GATE_STATUS.md](../test-records/GATE_STATUS.md) —
   **CLOSED**, chưa có dữ liệu đo vật lý.
+- Đợt gia công mẫu: [production/PROTOTYPE_BATCH_001.md](../production/PROTOTYPE_BATCH_001.md) —
+  HOLD chờ DFM xưởng; gồm 5 DXF SS304 + POM scraper/mount có slot Z ±0,5 mm.
 
 ## 5. Hạng mục còn chặn gate
 

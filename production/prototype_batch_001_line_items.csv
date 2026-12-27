@@ -1,0 +1,8 @@
+line,part,material,thickness_mm,qty,source,processing,release_status,notes
+1,P3 deck top,SS304,2.5,1,DFM/p3_deck_top_2p5mm.dxf,laser/waterjet + deburr,HOLD_DFM,Check 600x600; holes dia40
+2,track frame side plate,SS304,2.0,4,DFM/track_frame_plate_2mm.dxf,laser/waterjet + deburr,HOLD_DFM,Warning neck 0.203 mm; shop feedback mandatory
+3,P4 guard top,SS304,2.0,1,DFM/p4_guard_top_2mm.dxf,laser/waterjet + deburr,HOLD_DFM,Use true circles R158/R45 in CAM if supported
+4,P4 guard ring blank,SS304,1.5,1,DFM/p4_guard_ring_blank_1p5mm.dxf,laser + roll + seam weld,HOLD_DFM,988.03x70 nominal; confirm K factor and trial bend
+5,P4 head carrier,SS304,4.0,1,DFM/p4_head_carrier_4mm.dxf,laser/waterjet + deburr,HOLD_DFM,Holes R12/R7
+6,POM mud scraper, POM,7.5,2,cad/exports/track_unit_light.step / DFM scraper spec,machine POM,HOLD_DFM,14x140x7.5 mm
+7,POM scraper mount with Z slot +/-0.5 mm,POM,4.0,4,DFM/03_DFM_request.md,machine POM slot,HOLD_DFM,10x10x4 mm; slot Z +/-0.5; alternative shims 0.5/1.0 mm

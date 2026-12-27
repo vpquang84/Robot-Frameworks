@@ -13,8 +13,13 @@ P3 light trong bản mẫu là fixed deck (P3 lift ở backlog). Gate sản xu�
 | 4 | `p4_guard_ring_blank_1p5mm.dxf` | Phôi uốn guard ring P4 light | SS304 / 1,5 mm | 1 | Dải phẳng 988,03×70 (xem bù uốn) |
 | 5 | `p4_head_carrier_4mm.dxf` | Head carrier P4 light | SS304 / 4,0 mm | 1 | 180×120; lỗ R12 và R7 |
 
-Gói gồm 5 DXF trên và các file `01_DFM_checklist.csv`, `02_tolerance_stack_scraper.csv`, `03_DFM_request.md`.
+Gói gồm 5 DXF trên và các file `01_DFM_checklist.csv`, `02_tolerance_stack_scraper.csv`,
+`03_DFM_request.md`, `04_cover_email.md`, `05_mandatory_responses.md`.
 Tất cả DXF là toạ độ mm, 1:1, 2D, lớp CUT; **chưa bù kerf**, **chưa có đường gấp** (trừ phôi uốn guard ring).
+
+**Trạng thái gửi duyệt:** gói đã sẵn sàng; chưa có phản hồi xưởng. Hai câu hỏi bắt buộc (neck 0,203 mm
+và K-factor/springback guard ring) nằm trong `04_cover_email.md` / `05_mandatory_responses.md`;
+đợt mẫu theo dõi tại `production/PROTOTYPE_BATCH_001.md` — **gate sản xuất vẫn CLOSED**.
 
 ## 2. Kerf / bù uốn / kiểm tra tự động
 

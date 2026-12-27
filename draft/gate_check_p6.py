@@ -30,6 +30,20 @@ MODELS = {
     "p6_docked_compact_draft": "9521cb17-2759-518c-bfef-128d4334b039",
     "p6_compact_post_dock_draft": "5f65ff85-0174-5840-ba0d-728ff0de795d",
     "p6_docked_post_dock_draft": "f161d3e0-8aaf-59b7-9402-7eb39f59c72c",
+    "track_chassis_carrier_draft": "191ac170-ebc0-5ee9-aac7-ba3c4faa081f",
+    "p6_robot_full_3drafts_with_carrier_draft": "d8ce61d6-38c1-54c7-bd58-5715376be7aa",
+    "dock_post_mount_draft": "af74c0b7-b65c-5ac3-9a6f-ef64064f7459",
+    "dock_wall_mount_draft": "3cf56645-8458-570a-ac14-9d9169fa55de",
+    "dock_post_mount_with_dock_draft": "8fa1e728-d1df-5316-91f8-ef5648e4b995",
+    "p6_docked_post_dock_with_post_mount_draft": "800e8093-d38e-5489-9b99-2f3c8e4b9f2e",
+    "dock_wall_mount_with_dock_draft": "7ac13f87-4e3a-5c46-90ce-21215635c208",
+    "p6_docked_post_dock_with_wall_mount_draft": "49db3788-45f3-5324-902f-3be52b9d7cc0",
+    "robot_dock_interface_draft": "8594db11-2997-5fe3-ba55-840ce63d4561",
+    "p6_robot_full_3drafts_with_robot_dock_interface_draft": "24290a3e-e536-5c7b-b488-725b5f27b0f7",
+    "p6_robot_full_3drafts_with_carrier_and_receiver_draft": "157504ca-938e-5674-b4ac-2dac4fa508fa",
+    "p6_docked_post_dock_with_robot_dock_interface_draft": "a28dff7c-cd28-59e6-8882-65f7f05c6589",
+    "p6_docked_post_dock_with_post_mount_and_receiver_draft": "749d72b8-43b6-52e0-90f4-6732df5827ca",
+    "p6_docked_post_dock_with_wall_mount_and_receiver_draft": "5d9ed9a0-0914-5885-8ed0-ce95924bd95b",
 }
 
 

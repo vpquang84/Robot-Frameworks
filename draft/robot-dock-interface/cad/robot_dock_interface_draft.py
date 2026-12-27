@@ -1,0 +1,123 @@
+"""DRAFT robot-side cone receiver funnels for P6 compact post dock.
+
+Two SS304 flared receiver funnels are mounted on the front crossmember face
+X=500 and reach X=544.5, stopping 0.5 mm before the dock contact housings at
+X=545. They surround the dock cone pins at Y=+/-75, Z=225 (tip X531 R4,
+base X567 R10) with a wide mouth (inner 72 x 44 mm, outer 75 x 47 mm) for
+approach tolerance +/-30 mm Y and +/-15 mm Z, tapering to a 12 x 12 mm throat
+at the robot front X=531. Pogo contacts remain at Z265 on pads Z250..280.
+All new geometry PROVISIONAL_DFM; capture/wear/load PENDING_TEST.
+"""
+
+import build123d as bd
+from bd_materials import metals, plastics
+from cad import model
+
+
+def _finish(s, label, material, color):
+    s.label = label
+    if material is not None:
+        s.material = material
+    s.color = color
+    return s
+
+
+def _box(x0, x1, y0, y1, z0, z1, label=None, material=None, color="#6b7280"):
+    s = bd.Pos((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2) * bd.Box(x1 - x0, y1 - y0, z1 - z0)
+    return _finish(s, label, material, color) if label else s
+
+
+def _cyl_x(r, x0, x1, y, z, label=None, material=None, color="#6b7280"):
+    s = bd.Pos((x0 + x1) / 2, y, z) * (bd.Rot(0, 90, 0) * bd.Cylinder(r, x1 - x0))
+    return _finish(s, label, material, color) if label else s
+
+
+def _rect_yz(x, yc, zc, width_y, height_z):
+    return bd.Pos(x, yc, zc) * (bd.Plane.YZ * bd.Rectangle(width_y, height_z))
+
+
+def _receiver(sy, side):
+    ss = metals.stainless()
+    yc = sy * 75.0
+    zc = 225.0
+    # outer flared frustum X531 (15x15) -> X544.5 (75x47)
+    outer = bd.loft([
+        _rect_yz(531.0, yc, zc, 15.0, 15.0),
+        _rect_yz(544.5, yc, zc, 75.0, 47.0),
+    ], ruled=True)
+    # inner cavity, slightly beyond both ends so the funnel is open:
+    # X531 throat 12x12 -> X544.5 mouth 72x44 (1.5 mm wall)
+    inner = bd.loft([
+        _rect_yz(530.0, yc, zc, 12.0, 12.0),
+        _rect_yz(545.0, yc, zc, 72.0, 44.0),
+    ], ruled=True)
+    shape = outer - inner
+    # vertical mounting flange to robot front crossmember face X=500
+    shape = shape + _box(500, 506, *sorted((yc - 18, yc + 18)), 207, 235)
+    # horizontal support arm from flange to funnel bottom at X531
+    shape = shape + _box(505, 531, *sorted((yc - 18, yc + 18)), 211.5, 218)
+    # 2 x M6 clearance holes through mounting flange (to crossmember face)
+    for dy in (-10.0, 10.0):
+        shape = shape - _cyl_x(3.2, 499, 507, yc + dy, 222.0)
+    return _finish(shape, f"receiver_funnel_{side}_SS304_D72x44", ss, "#0ea5e9")
+
+
+def receiver_parts():
+    return [_receiver(1.0, "left"), _receiver(-1.0, "right")]
+
+
+@model
+def robot_dock_interface_draft():
+    return bd.Compound(children=receiver_parts(), label="robot_dock_interface_draft")
+
+
+def _robot():
+    from underbody_mud_drainage_draft import p6_robot_full_3drafts
+    r = p6_robot_full_3drafts().shape
+    r.label = "p6_robot_full_3drafts_reference"
+    return r
+
+
+@model
+def p6_robot_full_3drafts_with_robot_dock_interface_draft():
+    return bd.Compound(children=[_robot()] + receiver_parts(),
+                       label="p6_robot_full_3drafts_with_robot_dock_interface_draft")
+
+
+@model
+def p6_robot_full_3drafts_with_carrier_and_receiver_draft():
+    from track_chassis_interface_draft import carrier_parts
+    return bd.Compound(children=[_robot()] + carrier_parts() + receiver_parts(),
+                       label="p6_robot_full_3drafts_with_carrier_and_receiver_draft")
+
+
+@model
+def p6_docked_post_dock_with_robot_dock_interface_draft():
+    from compact_post_dock_draft import compact_post_dock_parts
+    return bd.Compound(children=[_robot()] + compact_post_dock_parts() + receiver_parts(),
+                       label="p6_docked_post_dock_with_robot_dock_interface_draft")
+
+
+@model
+def p6_docked_post_dock_with_post_mount_and_receiver_draft():
+    from compact_post_dock_draft import compact_post_dock_parts
+    from track_chassis_interface_draft import post_mount_parts
+    return bd.Compound(children=[_robot()] + compact_post_dock_parts() + post_mount_parts() + receiver_parts(),
+                       label="p6_docked_post_dock_with_post_mount_and_receiver_draft")
+
+
+@model
+def p6_docked_post_dock_with_wall_mount_and_receiver_draft():
+    from compact_post_dock_draft import compact_post_dock_parts
+    from track_chassis_interface_draft import wall_mount_parts
+    return bd.Compound(children=[_robot()] + compact_post_dock_parts() + wall_mount_parts() + receiver_parts(),
+                       label="p6_docked_post_dock_with_wall_mount_and_receiver_draft")
+
+
+if __name__ == "__main__":
+    robot_dock_interface_draft()
+    p6_robot_full_3drafts_with_robot_dock_interface_draft()
+    p6_robot_full_3drafts_with_carrier_and_receiver_draft()
+    p6_docked_post_dock_with_robot_dock_interface_draft()
+    p6_docked_post_dock_with_post_mount_and_receiver_draft()
+    p6_docked_post_dock_with_wall_mount_and_receiver_draft()

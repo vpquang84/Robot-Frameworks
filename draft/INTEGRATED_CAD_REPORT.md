@@ -1,4 +1,9 @@
-# P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + 3 draft branches
+# P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
+
+> **CẬP NHẬT MỚI NHẤT (2026-12-27, §10):** đã bổ sung `draft/robot-dock-interface/` — 2 receiver
+> funnel SS304 + cập nhật carrier/dock post/wall; toàn bộ ma trận **0 interference**; P6 CAD
+> **133,169 kg** / dự kiến **134,966 kg** (dư **5,034 kg**); gate **CLOSED / HOLD**. Số liệu cũ
+> §1–§9 giữ làm lịch sử phát triển.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -154,3 +159,147 @@ guardrails đạt. **Không ghi `ESCALATE_HUMAN_REQUIRED`** — phần còn lạ
 - `p6_docked_full_3drafts` STEP/STL: `draft/underbody-mud-drainage/exports/p6_docked_full_3drafts.step/.stl`
 - Script: `draft/underbody-mud-drainage/cad/underbody_mud_drainage_draft.py`
 - Báo cáo này: `draft/INTEGRATED_CAD_REPORT.md`; gate script: `draft/gate_check_p6.py`.
+
+## 10. CẬP NHẬT — `robot-dock-interface` + carrier + post/wall support (mới nhất)
+
+### 10.1 Phạm vi & trạng thái gate
+
+- **Mới:** `draft/robot-dock-interface/` — 2 chậu/funnel nhận cone guide pins, gắn vào mặt trước
+  robot, khớp pogo Z265 / pad robot Z250…280. Script:
+  `draft/robot-dock-interface/cad/robot_dock_interface_draft.py`.
+- **Giữ:** `modular-battery-cog`, `sensor-harness-estop`, `underbody-mud-drainage`,
+  `compact-post-dock` (386a096), `track-chassis-interface` (0bb6f7e).
+- Auto-loop: **1 vòng dựng + kiểm tra, 0 vòng auto-fix cần thiết** (tất cả 0 interference ngay lần đầu).
+- **Không ESCALATE_HUMAN_REQUIRED**: 0 interference; P6 dự kiến 134,966 kg ≤140 kg (dư 5,034 kg);
+  baseline/CSV/HOLD/CLOSED guardrails PASS.
+- **Lô mẫu 001 HOLD; Gate sản xuất CLOSED**; `git diff eb1f63d -- cad` rỗng; 4 CSV vẫn chỉ header;
+  không sửa 2 điểm DFM (ARC #30 neck 0,203 mm; guard-ring K-factor) hay khe scraper baseline 0,5 mm.
+
+### 10.2 Receiver funnels — geometry & clearance
+
+- 2 part SS304 `receiver_funnel_left_SS304_D72x44`, `receiver_funnel_right_SS304_D72x44`.
+- Bounds cụm receiver: **X500…544.5, Y−112.5…112.5, Z201.5…248.5** (44.5×225×47 mm).
+- Center khớp cone pins dock: **Y=±75, Z=225**. Dock cone pin tip X531 R4 → base X567 R10.
+- **Miệng funnel hướng +X:** lòng miệng **72×44 mm** (half 36×22), thành SS304 **1,5 mm** (outer 75×47);
+  lòng họng tại X531 **12×12 mm** (half 6×6). Khe hở hướng kính tại đầu cone tip R4: **2 mm**.
+- **Dung sai tiếp cận:** với ±30 mm Y và ±15 mm Z, cross-section cone tip R4 cần half-width
+  30+4=34 mm <36 mm; half-height 15+4=19 mm <22 mm → **miệng đủ bắt ±30 Y/±15 Z về hình học**;
+  lực dẫn/căn thực tế, mài mòn, va đập vẫn **`PENDING_TEST`**.
+- **Máng/cone/robot clearances:**
+  - Không chạm dock contact housing X545…567: funnel max X544.5 → **hở 0,5 mm**.
+  - Không chạm pogo pins Z258…272: funnel max Z248.5 → **hở ≥9,5 mm**; pogo vẫn ở **Z265**,
+    pad robot Z250…280 không bị che.
+  - Không chạm charging pads (X530…531, Z250…280): funnel top tại X531=232.5; tại miệng X544.5=248.5
+    → **hở ≥1,5 mm**; pad hoàn toàn tiếp xúc pogo.
+  - Không chạm cone pins: lòng họng half6 so tip R4 → **2 mm**; lòng miệng rộng hơn cone R6.25 nhiều.
+  - Cách U2 (Y±194…197) **≥81.5 mm**; U3/U4 (center bay Y±168…192) **≥55.5 mm**; U1/U9, scraper revB
+    (X−340…−330), P3 đều ở xa; **không cắt/thu hẹp U1–U9 hay scraper**.
+  - E-Stop X≈490,Y±360,Z265: receiver Y±112.5 → **Y cách 247.5 mm**, không che; LIFT-A X±430,Y±360
+    không giao; carrier X±250,Y±399…405 không giao receiver.
+- **Mount:** flange SS304 X500…506, Y±(57…93), Z207…235, **2× M6 clearance Ø6.4**
+  tại Y=±(75±10), Z222, bắt vào mặt trước crossmember X=500; tay SS304 X505…531, Z211.5…218
+  dẫn xuống đáy funnel; tất cả hợp nhất một part mỗi bên. CAD **chưa khoan lỗ trên crossmember**:
+  cần rivet-nut/backing cho thân crossmember, kiểm pull-out và mô-men dẫn hướng → `PENDING_TEST`.
+
+### 10.3 Ma trận model & interference (mới nhất)
+
+| Model | ID | Part | Bounds (mm) | Interference |
+|---|---|---:|---|---:|
+| `robot_dock_interface_draft` | `8594db11-2997-5fe3-ba55-840ce63d4561` | 2 | 44.5×225×47 | **0** |
+| `p6_robot_full_3drafts_with_robot_dock_interface_draft` | `24290a3e-e536-5c7b-b488-725b5f27b0f7` | 366 | 1.386×1.088×800 | **0** |
+| `p6_robot_full_3drafts_with_carrier_and_receiver_draft` | `157504ca-938e-5674-b4ac-2dac4fa508fa` | 370 | 1.386×1.095×800 | **0** |
+| `p6_docked_post_dock_with_robot_dock_interface_draft` | `a28dff7c-cd28-59e6-8882-65f7f05c6589` | 382 | 1.556×1.088×800 | **0** |
+| `p6_docked_post_dock_with_post_mount_and_receiver_draft` | `749d72b8-43b6-52e0-90f4-6732df5827ca` | 386 | 1.648×1.088×800 | **0** |
+| `p6_docked_post_dock_with_wall_mount_and_receiver_draft` | `5d9ed9a0-0914-5885-8ed0-ce95924bd95b` | 387 | 1.664×1.088×800 | **0** |
+| `track_chassis_carrier_draft` | `191ac170-ebc0-5ee9-aac7-ba3c4faa081f` | 4 | 508×810×130 | **0** |
+| `dock_post_mount_draft` — cọc A | `af74c0b7-b65c-5ac3-9a6f-ef64064f7459` | 4 | 136×170×450 | **0** |
+| `dock_wall_mount_draft` — tường B | `3cf56645-8458-570a-ac14-9d9169fa55de` | 5 | 153×300×285 | **0** |
+| `dock_post_mount_with_dock_draft` | `8fa1e728-d1df-5316-91f8-ef5648e4b995` | 20 | 275×170×450 | **0** |
+| `p6_docked_post_dock_with_post_mount_draft` | `800e8093-d38e-5489-9b99-2f3c8e4b9f2e` | 384 | 1.648×1.088×800 | **0** |
+| `dock_wall_mount_with_dock_draft` | `7ac13f87-4e3a-5c46-90ce-21215635c208` | 21 | 292×300×285 | **0** |
+| `p6_docked_post_dock_with_wall_mount_draft` | `49db3788-45f3-5324-902f-3be52b9d7cc0` | 385 | 1.664×1.088×800 | **0** |
+| `p6_robot_full_3drafts_with_carrier_draft` | `d8ce61d6-38c1-54c7-bd58-5715376be7aa` | 368 | 1.382×1.095×800 | **0** |
+
+### 10.4 Khối lượng, CoG & split mới nhất
+
+| Hạng mục | CAD mass (kg) | Ghi chú |
+|---|---:|---|
+| Baseline P6 | 127,670 | Baseline |
+| Khay pin B1–B7 | 2,485 | |
+| Sensor/E-stop/harness | 0,916 | |
+| Underbody U1–U9 | 1,487 | |
+| Carrier 4 bracket SS304 8 mm | **0,3847** | `PROVISIONAL_DFM` |
+| Receiver 2 funnel + mount SS304 | **0,2254** | mới, `PROVISIONAL_DFM` |
+| **P6 CAD hiện tại (có carrier + receiver)** | **133,169** | còn **6,831 kg** dưới 140 kg |
+| Allowance sensor (tổng 1,90; CAD 0,916) | 1,90 | thay 0,916 |
+| Allowance underbody (tổng 2,30; CAD 1,487) | 2,30 | thay 1,487 |
+| **P6 dự kiến hiện tại** | **134,966** | còn **5,034 kg** dưới 140 kg |
+| Nếu cộng thêm fastener/backing allowance carrier+receiver 0,10 kg | ≈135,066 | còn ≈4,934 kg → vẫn <140, dư dự kiến ~4,9 kg |
+
+| Cấu hình | Tổng (kg) | CoG X,Y,Z (mm) | Trái / phải (%) |
+|---|---:|---|---:|
+| Baseline `eb1f63d` | 127,670 | (−145,6; −11,6; 194,7) | 48,04 / 51,96 |
+| Full 3 drafts trước carrier/receiver | 132,559 | (−138,37; −15,13; 197,36) | 47,44 / 52,56 |
+| + carrier | 132,944 | (−137,97; −15,09; 197,29) | 47,44 / 52,56 |
+| **+ carrier + receiver (CAD hiện tại)** | **133,169** | **(−136,86; −15,06; 197,33)** | **47,45 / 52,55** |
+| **P6 dự kiến (allowance + carrier + receiver)** | **134,966** | **(−135,53; −14,88; 197,41)** | **47,48 / 52,52** |
+
+- Receiver CoG=(516,53; 0; 219,16) mm, đối xứng Y; mass 0,2254 kg; carrier CoG=(0;0;174,18) mm.
+  Cả hai kéo CoG X nhẹ về trước; split vẫn ~47,45/52,55% CAD và 47,48/52,52% dự kiến — chưa về baseline
+  48,04/51,96%; cần trim trái ~1,55 kg nếu muốn trả baseline.
+- **Không cộng dock/cọc/tường vào P6:** đầu dock 4,057 kg; cọc A **5,9539 kg**; tường B **8,2596 kg**.
+  Riêng dock + cọc A ≈10,011 kg; dock + tường B ≈12,317 kg — công trình cố định, ngoài P6.
+
+### 10.5 Carrier & 2 phương án đỡ — tóm tắt kiểm tra
+
+- **Carrier:** 4 bracket SS304 8 mm tại X±250; bản ốp side rail Y±385…391/Z202…238; strap ngoài
+  Y±399…405/Z130…240; tay trong dưới belt Y±362.5…399/Z130…142; chân kẹp frame plate
+  Y±363.5…369/Z110…142. **Khe 1,2 mm Z198.8…200 giữ nguyên**; 10 weld pad Y−330…−327 → hở **≥54 mm**;
+  U1 hở **3 mm** (strap) / **5 mm** (tay trong); U9 hở **1 mm Y/18 mm Z**; U3/U4 center bay → hở
+  **≥170 mm**; P3/ARC#30/guard R20/scraper revB không giao. Cần khoan lỗ M8/M6, backing/rivet-nut,
+  kiểm bền bản ốp side rail RHS 1,5 mm/frame plate 2 mm → `PENDING_TEST`.
+- **Phương án A cọc đứng:** SS304 60×60×3, X723…783,Y±30,Z10…450; flange sau dock SS304 8 mm
+  X715…723,Y±85,Z230…425, **4 lỗ M8 Ø9 tại Y±62,Z270/385** khớp đầu dock; base SS304 10 mm
+  X700…806,Y±80,Z0…10, **4 lỗ Ø14 M12** tại X712/794,Y±64; máng cáp X670…723,Y±45,Z175…185
+  dưới locknut R12 ≥30 mm, 2 slot xả. **0 interference** với dock/docked.
+- **Phương án B gắn tường:** flange 8 mm cùng pattern 4×M8; 2 tay rỗng 40×30×3 tại Z250…280 và
+  Z390…420, X723…815; bản mã tường 8 mm X815…823,Y±150,Z170…455, 4 lỗ Ø12 tại Y±110,Z220/420;
+  máng cáp X670…815,Y±45,Z175…185 dưới locknut R12 ≥30 mm. **0 interference** với dock/docked.
+- **Đường cáp:** gland dưới X670,Y−25 (DC 29,2 V) và Y+25 (signal/IR); cáp xuống dưới locknut R12
+  rồi vào máng hở có slot xả; không bấm qua locknut, không vòng trũng; không 220 V trên dock/cọc.
+  Dốc thực tế/đọng nước/độ bền cáp `PENDING_TEST`; cách ly 220 V/DC, nối đất, dòng rò `UNVERIFIED_CERT`.
+- **E-Stop/LIFT/lùi đỗ:** E-Stop X≈490,Y±360,Z265; dock head Y±85, support X≥715 → không che/không chạm;
+  LIFT X±430,Y±360; carrier X±250,Y±399…405, support X≥715 → không cản; receiver Y±112.5/ X500…544.5
+  → không giao E-stop/LIFT; 0 interference.
+
+### 10.6 Mô-men / độ võng / neo — PROVISIONAL, không phải FEA
+
+**Giả thiết:** đầu dock 4,057 kg, CoG (652,3;0;320,2) mm → W=39,8 N; pogo 4×10 N=40 N tại Z265;
+va chạm nhẹ 100 N ngang X tại Z320; SS304 E≈193 GPa; ngàm cứng; bỏ qua độ mềm neo/tường/khe bulông/
+preload/rung/ăn mòn.
+
+| Hạng mục | Cọc A 60×60×3 | Tường B – 2 tay 40×30×3 |
+|---|---:|---:|
+| I | 371.412 mm⁴ | 101.664 mm⁴ (2 tay) |
+| Mô-men lớn nhất | ≈**45,2 N·m** tại chân cọc | ≈**20,5 N·m** tại tường |
+| Độ võng đàn hồi | ≈**0,013 mm** tại Z265 | ≈**0,0024 mm** tại flange |
+| Ứng suất uốn danh nghĩa | ≈**3,65 MPa** (SF hình học ≈56 vs yield≥205) | ≈**3,0 MPa** |
+| M8 flange | Trọng lượng gây ≈2,50 N·m → cặp bulông ≈21,7 N (≈10,9 N/bulông) | tương tự |
+| Neo | M12 ≈276 N/neo từ mô-men chân + cắt ≈35 N/neo | M10/M12 tải thấp; neo tường chưa kiểm |
+
+- **Nhãn:** mô-men/độ võng/ứng suất = `PROVISIONAL_DFM`; độ lắc/độ võng thực, pull-out, rung,
+  mài mòn tiếp điểm = `PENDING_TEST`; chứng nhận cọc/tường/neo bê tông, tải pogo/dock, cách ly = `UNVERIFIED_CERT`.
+- Receiver SS304 1,5 mm + flange/tay 6 mm chưa FEA; tải dẫn hướng ngang ±30 mm Y/±15 mm Z, mô-men
+  tại 2×M6/crossmember cần kiểm → `PENDING_TEST`.
+
+### 10.7 Gate-check & artifact mới
+
+- Export mới trong `draft/robot-dock-interface/exports/`: `robot_dock_interface_draft`,
+  `p6_robot_full_3drafts_with_robot_dock_interface_draft`,
+  `p6_robot_full_3drafts_with_carrier_and_receiver_draft`,
+  `p6_docked_post_dock_with_robot_dock_interface_draft`,
+  `p6_docked_post_dock_with_post_mount_and_receiver_draft`,
+  `p6_docked_post_dock_with_wall_mount_and_receiver_draft` (STEP + STL mỗi model).
+- `draft/gate_check_p6.py` đã mở rộng kiểm tra baseline, full 3 drafts, compact dock, compact post dock,
+  carrier, post A, wall B và toàn bộ assembly receiver; chạy lại **ALL CHECKS PASSED**.
+- **Không đóng HOLD/CLOSED; không giả mạo CSV; không threadlock trên POM/PA6-GF; không sửa CAD gốc.**

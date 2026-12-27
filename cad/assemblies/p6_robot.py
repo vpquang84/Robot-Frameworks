@@ -14,7 +14,7 @@ Run:
 """
 
 import build123d as bd
-from bd_materials import metals
+from bd_materials import metals, plastics
 from cad import model
 
 from track_unit_light import track_unit_light
@@ -113,6 +113,24 @@ def _dock_parts():
                       "dock_charger_ip67_220v", mat_steel, "#374151"))
     parts.append(_box(800, 820, -660, -560, 200, 270,
                       "dock_220v_inlet", mat_ss, "#b45309"))
+    # 220 V cable exits ONLY outboard (+X) of the charger/inlet, outside the
+    # 75 mm robot-to-charger gap (Y -460..-385), and hangs in a drip loop below
+    # the inlet. POM clamps and a small stainless support bracket secure it.
+    rubber = plastics.rubber()
+    cable = _cyl_x(4.0, 820.0, 850.0, -610.0, 235.0)
+    cable = cable + _cyl_z(4.0, 140.0, 235.0, 850.0, -610.0)
+    cable = cable + _cyl_x(4.0, 850.0, 890.0, -610.0, 140.0)
+    cable = cable + _cyl_z(4.0, 140.0, 235.0, 890.0, -610.0)
+    parts.append(_finish(cable, "charger_220v_cable_drip_loop", "#111827", rubber))
+    clamp_h = _box(820, 838, -622, -598, 223, 247,
+                   "cable_clamp_horizontal_pom", None, "#f59e0b")
+    clamp_h = clamp_h - _cyl_x(4.5, 818, 840, -610.0, 235.0)
+    parts.append(_finish(clamp_h, "cable_clamp_inlet_side_pom", "#f59e0b", None))
+    parts.append(_box(800, 842, -616, -604, 156, 160,
+                      "cable_bracket_lower_steel", mat_ss, "#6b7280"))
+    ring = _cyl_z(8.0, 160, 174, 850.0, -610.0)
+    ring = ring - _cyl_z(4.2, 158, 176, 850.0, -610.0)
+    parts.append(_finish(ring, "cable_clamp_vertical_pom", "#f59e0b", None))
     return parts
 
 

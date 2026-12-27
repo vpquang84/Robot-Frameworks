@@ -130,6 +130,8 @@ def p3_light():
                  (mx - 36, my - 36), (mx - 36, my + 36),
                  (mx + 36, my - 36), (mx + 36, my + 36)):
         guard = guard - _cyl_z(10, 214, 220, x, y, "hole", None, "#9aa7b4")
+    for x, y in ((-594.3, 102.4), (-594.3, -102.4)):
+        guard = guard - _cyl_z(20, 214, 220, x, y, "hole", None, "#9aa7b4")
     parts.append(guard)
     for i, (x, y) in enumerate(((-710, 180), (-710, -180), (-570, 180), (-570, -180)), start=1):
         parts.append(_cyl_z(5, 140.5, 216, x, y,
@@ -138,6 +140,36 @@ def p3_light():
     # Two belts from the center motor pulley to the left/right spindle pulleys.
     parts.append(_belt_loop((-585, 0), (-690, 140), 202, 208, "timing_belt_left"))
     parts.append(_belt_loop((-585, 0), (-690, -140), 209, 215, "timing_belt_right"))
+
+    # ---- belt tensioner / idler assemblies (one per belt) -----------------
+    # Each idler presses the outer face of its belt at the belt midpoint:
+    # motor (-585,0) -> spindle (-690, +/-140); midpoint (-637.5, +/-70);
+    # outward normal (0.8, +/-0.6); centre offset = belt outer R36 + idler R18
+    # = 54 mm -> idler centre (-594.3, +/-102.4).  The idler is a POM wheel on
+    # a steel stud carried by a steel tensioner arm pivoting on the deck.
+    pom = plastics.pom()
+    for side, sy, zc in (("left", 1.0, 204.0), ("right", -1.0, 212.0)):
+        pivot = (-650.0, sy * 50.0)
+        idler_c = (-594.3, sy * 102.4)
+        dx, dy = idler_c[0] - pivot[0], idler_c[1] - pivot[1]
+        L = math.hypot(dx, dy)
+        ang = math.degrees(math.atan2(dy, dx))
+        mid = ((pivot[0] + idler_c[0]) / 2.0, (pivot[1] + idler_c[1]) / 2.0)
+        arm = bd.Box(L + 20.0, 18.0, 4.0)
+        arm = arm - _cyl_z(5.5, -3, 3, -L / 2.0, 0.0, "h", None, "#000")
+        arm = arm - _cyl_z(6.0, -3, 3, L / 2.0, 0.0, "h", None, "#000")
+        arm = bd.Pos(mid[0], mid[1], 143.0) * (bd.Rot(0, 0, ang) * arm)
+        parts.append(_finish(arm, f"tensioner_arm_{side}", steel, "#374151"))
+        # pivot bolt through deck/arm (arm has a round pivot; slotted base is
+        # specified on the shop drawing for +/-3 mm belt adjustment)
+        parts.append(_cyl_z(4.5, 140.5, 147, pivot[0], pivot[1],
+                            f"tensioner_pivot_bolt_{side}", steel, "#d1d5db"))
+        # vertical idler stud from deck top to just above the POM wheel
+        top = 210.0 if side == "left" else 218.0
+        parts.append(_cyl_z(4.5, 140.5, top, idler_c[0], idler_c[1],
+                            f"tensioner_idler_stud_{side}", steel, "#d1d5db"))
+        parts.append(_ring_z(18.0, 5.0, zc - 6.0, zc + 6.0, idler_c[0], idler_c[1],
+                             f"tensioner_idler_pom_{side}", pom, "#a3a3a3"))
 
     # Four fixed hangers to P6 rear mower mount arms (X -540..-500, Y ±250..300, Z 200..240).
     for i, (y0, y1) in enumerate(((250, 300), (-300, -250)), start=1):

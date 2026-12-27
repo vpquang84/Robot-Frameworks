@@ -63,7 +63,7 @@ def _parts():
     for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1):
         # local 3 mm weld pad at the 1.5 mm side-rail wall (mandatory production detail)
         parts.append(_box(xc - 6.0, xc + 6.0, -330, -327, 202, 232,
-                          f"battery_rib_weld_pad_{i}", steel, "#374151"))
+                          f"battery_rib_weld_pad_{i}__WELD_FAT80_fillet3mm", steel, "#374151"))
         parts.append(_box(xc - 2.5, xc + 2.5, -327, -80, 202, 232,
                           f"battery_cradle_rib_{i}", steel, "#4b5563"))
         # root doubler plates each side of the rib at the side-rail junction
@@ -75,7 +75,7 @@ def _parts():
                       "control_box_cradle_plate_2mm", steel, "#6b7280"))
     for i, xc in enumerate((-445, -355, -265, -190), start=1):
         parts.append(_box(xc - 6.0, xc + 6.0, -330, -327, 202, 232,
-                          f"control_rib_weld_pad_{i}", steel, "#374151"))
+                          f"control_rib_weld_pad_{i}__WELD_FAT80_fillet3mm", steel, "#374151"))
         parts.append(_box(xc - 2.5, xc + 2.5, -327, -80, 202, 232,
                           f"control_box_cradle_rib_{i}", steel, "#4b5563"))
         for k, (dx0, dx1) in enumerate(((2.5, 6.0), (-6.0, -2.5)), start=1):

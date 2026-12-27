@@ -65,7 +65,10 @@ def control_box_parts():
     parts.append(_box(-443, -197, -92, -85, 235, 352,
                       "box_shell_wall_y_plus", None, petg_color))
 
-    # Silicone gasket frame on wall tops (Z 352..354); cold plate sits at Z=354.
+    # Silicone gasket frame on wall tops (installed/compressed Z 352..354).
+    # Free-state gasket is 3.0 mm tall; the printed compression-stop rails below
+    # bottom the cold plate at Z=354, so the gasket is compressed 1.0 mm (33%)
+    # and cannot be over-compressed by the M4 screws.
     gasket_color = "#f97316"
     parts.append(_box(-450, -445, -325, -85, 352, 354,
                       "gasket_x_minus", None, gasket_color))
@@ -75,6 +78,16 @@ def control_box_parts():
                       "gasket_y_minus", None, gasket_color))
     parts.append(_box(-445, -195, -90, -85, 352, 354,
                       "gasket_y_plus", None, gasket_color))
+    # Gasket compression-stop rails (printed PETG, 2 mm high, Z 352..354).
+    # They sit just inside the gasket and arrest the cold plate at Z=354.
+    parts.append(_box(-445, -443, -320, -90, 352, 354,
+                      "gasket_compression_stop_x_minus", None, petg_color))
+    parts.append(_box(-197, -195, -320, -90, 352, 354,
+                      "gasket_compression_stop_x_plus", None, petg_color))
+    parts.append(_box(-443, -197, -320, -318, 352, 354,
+                      "gasket_compression_stop_y_minus", None, petg_color))
+    parts.append(_box(-443, -197, -92, -90, 352, 354,
+                      "gasket_compression_stop_y_plus", None, petg_color))
 
     # Steel cold plate 3 mm / finned heatsink / two fans.
     parts.append(_box(-445, -195, -320, -90, 354, 357,
@@ -101,6 +114,12 @@ def control_box_parts():
                                 f"fan_guard_post_{i}_{j+1}", steel, "#6b7280"))
         parts.append(_cyl_z(45.0, 400, 402, fx, fy,
                             f"fan_mud_water_shield_{i}", steel, "#4b5563"))
+        # Outer drip baffle lip around the Ø90 shield: ID 45 / OD 46 mm,
+        # Z 398..402; it sheds falling water/mud outward while retaining the
+        # 8 mm vertical radial-exit gap under the lip.
+        baffle = _cyl_z(46.0, 398, 402, fx, fy, "baffle", None, "#b91c1c")
+        baffle = baffle - _cyl_z(45.0, 397, 403, fx, fy, "void", None, "#b91c1c")
+        parts.append(_finish(baffle, f"fan_drip_baffle_ring_{i}", "#374151", steel))
 
     # Four printed corner bosses with cut holes + brass threaded inserts.
     boss_centers = [(-437.5, -312.5), (-202.5, -312.5),
@@ -110,7 +129,7 @@ def control_box_parts():
         hole = _cyl_z(2.5, 340, 353, bx, by)
         boss = boss - hole
         parts.append(_finish(boss, f"box_insert_boss_{i}", petg_color))
-        parts.append(_cyl_z(2.2, 340, 350, bx, by,
+        parts.append(_cyl_z(2.45, 340, 350, bx, by,
                             f"brass_threaded_insert_{i}", None, "#b45309"))
 
     # M12-style breather vent on the right outer wall (Y=-325 face) + splash cap.
@@ -118,6 +137,21 @@ def control_box_parts():
                         "breather_vent_body", None, "#111827"))
     parts.append(_cyl_y(8.5, -340, -334, -350.0, 300.0,
                         "breather_vent_splash_cap", None, "#374151"))
+    # POM three-sided splash baffle around the Ø17 breather cap (open downward).
+    parts.append(_box(-364, -336, -344, -330, 309, 312,
+                      "breather_baffle_hood_top", None, "#7c3aed"))
+    parts.append(_box(-364, -361, -344, -330, 306, 309,
+                      "breather_baffle_cheek_left", None, "#7c3aed"))
+    parts.append(_box(-339, -336, -344, -330, 306, 309,
+                      "breather_baffle_cheek_right", None, "#7c3aed"))
+
+    # M16 cable gland on the outer right wall (Y=-325 face), low/rear quadrant,
+    # away from the breather and fan guards. Cable exits downwards/outboard.
+    parts.append(_cyl_y(8.0, -343, -325, -225.0, 270.0,
+                        "cable_gland_m16_body", None, "#92400e"))
+    gland_nut = _cyl_y(11.0, -338, -330, -225.0, 270.0, "nut", None, "#b45309")
+    gland_nut = gland_nut - _cyl_y(8.0, -339, -329, -225.0, 270.0, "void", None, "#b45309")
+    parts.append(_finish(gland_nut, "cable_gland_m16_locknut", "#b45309", None))
 
     # Driver/ESC module inside: top face Z=354 touches cold plate underside.
     parts.append(_box(-420, -240, -300, -110, 328, 354,

@@ -56,12 +56,13 @@ TARGET = [
     ("Track units (2, light steel/POM + scraper, 2x4.473)", 8.946, -90.5, 0.0, 81.0),
     ("Drive motors 2x250W + 5GU + E-brake", 6.0, -80.0, 0.0, 160.0),
     ("P6 thin chassis + weld pads + side cradles (CAD actual)", 12.676, -51.3, -105.3, 213.6),
-    ("P3 light fixed deck (1 BLDC, 2 discs; CAD 16.03 + motor 0.688)", 16.715, -660.4, 0.0, 155.9),
+    ("P3 light fixed deck + belt tensioners (CAD 16.19 + motor 0.688)", 16.882, -659.9, 0.0, 155.8),
     ("P4 left arm light (CAD 10.37 + motor/spring 11.2)", 11.2, -649.1, 526.8, 189.6),
     ("Battery 8S LFP 100Ah IP67", 23.0, 155.0, -205.0, 342.0),
-    ("3D ASA/PETG box + cooling + electronics (re-estimated)", 6.4, -320.0, -205.0, 344.0),
+    ("3D ASA/PETG box + gasket stops/baffles/gland + cooling + electronics (re-estimated)", 6.47, -320.0, -205.0, 344.0),
     ("Sensor/guard + harness (steel)", 4.0, 250.0, 0.0, 450.0),
-    ("Misc fasteners/seals/inserts", 1.5, 0.0, 0.0, 200.0),
+    ("Fasteners/threadlock (separate BOM)", 0.9, 0.0, 0.0, 200.0),
+    ("Misc seals/inserts/consumables (ex-fasteners)", 0.6, 0.0, 0.0, 200.0),
 ]
 
 
@@ -121,12 +122,13 @@ def export_bom():
         ("P1", "Track unit structural/running gear (light steel/POM + relief/scraper, excl. rubber track)", 2, 4.473, 8.946, "CAD actual 4.473 kg/unit; 17 parts; 2 mm SS304 plates, relieved steel sprocket, POM idler/road wheels, POM scraper"),
         ("P1", "Drive motor 250W + 5GU 1/50 + E-brake", 2, 3.0, 6.0, "Target 3 kg/unit; verify datasheet/brake torque"),
         ("P2", "P6 chassis + right-side battery/control cradles", 1, 12.63, 12.63, "CAD actual thin-walled steel; 40 parts; no mid crossmember/old tray"),
-        ("P3", "P3 light fixed deck: 1 BLDC + 2 discs Ø300 (20 mm overlap), 2 belts, steel deck", 1, 16.72, 16.72, "CAD 16.03 kg + datasheet motor/spring adjustment 0.69 = 16.72; fixed deck (no lift/actuator/anti-scalp)"),
+        ("P3", "P3 light fixed deck: 1 BLDC + 2 discs Ø300 (20 mm overlap), 2 belts + tensioner/idlers, steel deck", 1, 16.88, 16.88, "CAD 16.19 kg + datasheet motor/spring adjustment 0.69 = 16.88; fixed deck (no lift/actuator/anti-scalp)"),
         ("P4", "Left arm light: steel, Ø12 pin, 20 mm release, guard/roller", 1, 11.2, 11.2, "CAD 10.37 kg + datasheet motor/spring 0.83 = 11.2; <=12 target"),
         ("Battery", "8S LFP 100Ah IP67 pack", 1, 23.0, 23.0, "Datasheet class 23 kg; 520x240x220"),
-        ("Control", "3D-printed ASA/PETG box + inserts/gasket + cooling + electronics", 1, 6.4, 6.4, "Re-estimated from CAD volumes: steel 2.96 + PETG shell 1.26 + fans 0.18 + electronics ~2.0"),
+        ("Control", "3D-printed ASA/PETG box + compression stops, baffles, gland + cooling + electronics", 1, 6.47, 6.47, "Re-estimated: steel 2.98 + PETG shell/stops 1.26 + fans 0.18 + electronics ~2.0 + gland/baffles ~0.05"),
         ("P5", "LiDAR/RTK/guard + harness/connectors (steel)", 1, 4.0, 4.0, "Target; no aluminium; P5 geometry envelope reused"),
-        ("Misc", "Fasteners, seals, threaded inserts, cable gland", 1, 1.5, 1.5, "Allowance"),
+        ("Fasteners", "Fasteners, threadlock, locknuts, POM mount screws (separate BOM)", 1, 0.9, 0.9, "See bom/p6_fasteners_threadlock.csv"),
+        ("Misc", "Seals, inserts, cable gland, consumables (ex-fasteners)", 1, 0.6, 0.6, "Allowance"),
     ]
     with (OUT / "p6_bom_mass_budget.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)

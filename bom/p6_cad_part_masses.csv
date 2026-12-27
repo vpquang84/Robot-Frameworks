@@ -109,13 +109,21 @@
 /p3_rear_deck/motor_mount_post_2,motor_mount_post_2,MildSteel_PLAIN_CARBON_GENERIC,0.0524,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/motor_mount_post_3,motor_mount_post_3,MildSteel_PLAIN_CARBON_GENERIC,0.0524,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/motor_mount_post_4,motor_mount_post_4,MildSteel_PLAIN_CARBON_GENERIC,0.0524,"CAD material mass (envelope, not BOM target)"
-/p3_rear_deck/belt_guard_2mm,belt_guard_2mm,Stainless_G304_ANNEALED,1.1983,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/belt_guard_2mm,belt_guard_2mm,Stainless_G304_ANNEALED,1.1584,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/guard_post_1,guard_post_1,MildSteel_PLAIN_CARBON_GENERIC,0.0463,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/guard_post_2,guard_post_2,MildSteel_PLAIN_CARBON_GENERIC,0.0463,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/guard_post_3,guard_post_3,MildSteel_PLAIN_CARBON_GENERIC,0.0463,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/guard_post_4,guard_post_4,MildSteel_PLAIN_CARBON_GENERIC,0.0463,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/timing_belt_left,timing_belt_left,Rubber_GENERIC,0.0284,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/timing_belt_right,timing_belt_right,Rubber_GENERIC,0.0284,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_arm_left,tensioner_arm_left,MildSteel_PLAIN_CARBON_GENERIC,0.0477,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_pivot_bolt_left,tensioner_pivot_bolt_left,MildSteel_PLAIN_CARBON_GENERIC,0.0032,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_idler_stud_left,tensioner_idler_stud_left,MildSteel_PLAIN_CARBON_GENERIC,0.0345,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_idler_pom_left,tensioner_idler_pom_left,POM_GENERIC,0.0159,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_arm_right,tensioner_arm_right,MildSteel_PLAIN_CARBON_GENERIC,0.0477,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_pivot_bolt_right,tensioner_pivot_bolt_right,MildSteel_PLAIN_CARBON_GENERIC,0.0032,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_idler_stud_right,tensioner_idler_stud_right,MildSteel_PLAIN_CARBON_GENERIC,0.0385,"CAD material mass (envelope, not BOM target)"
+/p3_rear_deck/tensioner_idler_pom_right,tensioner_idler_pom_right,POM_GENERIC,0.0159,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_hanger_1,deck_hanger_1,Stainless_G304_ANNEALED,0.0714,"CAD material mass (envelope, not BOM target)"
 /p3_rear_deck/deck_hanger_2,deck_hanger_2,Stainless_G304_ANNEALED,0.0714,"CAD material mass (envelope, not BOM target)"
 /p4_left_arm/pivot_top_plate,pivot_top_plate,Stainless_G304_ANNEALED,0.1359,"CAD material mass (envelope, not BOM target)"
@@ -157,6 +165,10 @@
 /gasket_x_plus,gasket_x_plus,NONE,,CAD envelope / BOM target
 /gasket_y_minus,gasket_y_minus,NONE,,CAD envelope / BOM target
 /gasket_y_plus,gasket_y_plus,NONE,,CAD envelope / BOM target
+/gasket_compression_stop_x_minus,gasket_compression_stop_x_minus,NONE,,CAD envelope / BOM target
+/gasket_compression_stop_x_plus,gasket_compression_stop_x_plus,NONE,,CAD envelope / BOM target
+/gasket_compression_stop_y_minus,gasket_compression_stop_y_minus,NONE,,CAD envelope / BOM target
+/gasket_compression_stop_y_plus,gasket_compression_stop_y_plus,NONE,,CAD envelope / BOM target
 /cold_plate_steel_3mm,cold_plate_steel_3mm,MildSteel_PLAIN_CARBON_GENERIC,1.3455,"CAD material mass (envelope, not BOM target)"
 /heatsink_base_steel_3mm,heatsink_base_steel_3mm,MildSteel_PLAIN_CARBON_GENERIC,0.9337,"CAD material mass (envelope, not BOM target)"
 /heatsink_fin_01,heatsink_fin_01,MildSteel_PLAIN_CARBON_GENERIC,0.0296,"CAD material mass (envelope, not BOM target)"
@@ -179,11 +191,13 @@
 /fan_guard_post_1_2,fan_guard_post_1_2,MildSteel_PLAIN_CARBON_GENERIC,0.0066,"CAD material mass (envelope, not BOM target)"
 /fan_guard_post_1_3,fan_guard_post_1_3,MildSteel_PLAIN_CARBON_GENERIC,0.0066,"CAD material mass (envelope, not BOM target)"
 /fan_mud_water_shield_1,fan_mud_water_shield_1,MildSteel_PLAIN_CARBON_GENERIC,0.0992,"CAD material mass (envelope, not BOM target)"
+/fan_drip_baffle_ring_1,fan_drip_baffle_ring_1,MildSteel_PLAIN_CARBON_GENERIC,0.0089,"CAD material mass (envelope, not BOM target)"
 /fan_70_2,fan_70_2,NONE,,CAD envelope / BOM target
 /fan_guard_post_2_1,fan_guard_post_2_1,MildSteel_PLAIN_CARBON_GENERIC,0.0066,"CAD material mass (envelope, not BOM target)"
 /fan_guard_post_2_2,fan_guard_post_2_2,MildSteel_PLAIN_CARBON_GENERIC,0.0066,"CAD material mass (envelope, not BOM target)"
 /fan_guard_post_2_3,fan_guard_post_2_3,MildSteel_PLAIN_CARBON_GENERIC,0.0066,"CAD material mass (envelope, not BOM target)"
 /fan_mud_water_shield_2,fan_mud_water_shield_2,MildSteel_PLAIN_CARBON_GENERIC,0.0992,"CAD material mass (envelope, not BOM target)"
+/fan_drip_baffle_ring_2,fan_drip_baffle_ring_2,MildSteel_PLAIN_CARBON_GENERIC,0.0089,"CAD material mass (envelope, not BOM target)"
 /box_insert_boss_1,box_insert_boss_1,NONE,,CAD envelope / BOM target
 /brass_threaded_insert_1,brass_threaded_insert_1,NONE,,CAD envelope / BOM target
 /box_insert_boss_2,box_insert_boss_2,NONE,,CAD envelope / BOM target
@@ -194,6 +208,11 @@
 /brass_threaded_insert_4,brass_threaded_insert_4,NONE,,CAD envelope / BOM target
 /breather_vent_body,breather_vent_body,NONE,,CAD envelope / BOM target
 /breather_vent_splash_cap,breather_vent_splash_cap,NONE,,CAD envelope / BOM target
+/breather_baffle_hood_top,breather_baffle_hood_top,NONE,,CAD envelope / BOM target
+/breather_baffle_cheek_left,breather_baffle_cheek_left,NONE,,CAD envelope / BOM target
+/breather_baffle_cheek_right,breather_baffle_cheek_right,NONE,,CAD envelope / BOM target
+/cable_gland_m16_body,cable_gland_m16_body,NONE,,CAD envelope / BOM target
+/cable_gland_m16_locknut,cable_gland_m16_locknut,NONE,,CAD envelope / BOM target
 /driver_esc_module,driver_esc_module,NONE,,CAD envelope / BOM target
 /sensor_guard_base,sensor_guard_base,MildSteel_PLAIN_CARBON_GENERIC,1.1981,"CAD material mass (envelope, not BOM target)"
 /lidar_mast,lidar_mast,MildSteel_PLAIN_CARBON_GENERIC,2.9133,"CAD material mass (envelope, not BOM target)"

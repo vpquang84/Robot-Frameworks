@@ -1,13 +1,13 @@
 ﻿item,value,unit,note
-Mass,127.437,kg,target
-Weight,1250.15697,N,m*g
+Mass,127.674,kg,target
+Weight,1252.4819400000001,N,m*g
 Track contact area (2 x 0.18 x 0.8 m),0.288,m2,"180 mm rubber track, 0.8 m contact"
-Ground pressure,4.340822812500001,kPa,user reference ~4.77 kPa
-Max traction mu=0.35,437.5549395,N,wet mud/grass lower bound
-Max traction mu=0.50,625.078485,N,grass/hard soil upper bound
-Slope 10 deg: grade + rolling + cut,377.1000372381113,N,"grade 217.1, rolling 100.0, cut 60"
-Brake hold 10 deg: force per track,108.54373981905565,N,static hold
-Brake hold 10 deg: sprocket torque per track,9.51928598213118,N.m,r=0.0877 m; E-brake >=1.5-2x
-Slope 15 deg: grade + rolling + cut,483.5769908036607,N,"grade 323.6, rolling 100.0, cut 60"
-Brake hold 15 deg: force per track,161.78221660183033,N,static hold
-Brake hold 15 deg: sprocket torque per track,14.18830039598052,N.m,r=0.0877 m; E-brake >=1.5-2x
+Ground pressure,4.348895625000001,kPa,user reference ~4.77 kPa
+Max traction mu=0.35,438.36867900000004,N,wet mud/grass lower bound
+Max traction mu=0.50,626.2409700000001,N,grass/hard soil upper bound
+Slope 10 deg: grade + rolling + cut,377.6897616417416,N,"grade 217.5, rolling 100.2, cut 60"
+Brake hold 10 deg: force per track,108.7456032208708,N,static hold
+Brake hold 10 deg: sprocket torque per track,9.53698940247037,N.m,r=0.0877 m; E-brake >=1.5-2x
+Slope 15 deg: grade + rolling + cut,484.36473491895276,N,"grade 324.2, rolling 100.2, cut 60"
+Brake hold 15 deg: force per track,162.08308985947636,N,static hold
+Brake hold 15 deg: sprocket torque per track,14.214686980676078,N.m,r=0.0877 m; E-brake >=1.5-2x

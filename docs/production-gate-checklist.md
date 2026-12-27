@@ -7,7 +7,7 @@ Tài liệu tổng hợp các hạng mục đã có và còn thiếu.
 
 | Hạng mục | Trạng thái |
 |---|---|
-| BOM mass/CoG | `bom/p6_bom_mass_budget.csv`, `p6_balance_check.csv`, `p6_traction_check.csv` — P3/P4/track light; tổng 127,44 kg, CoG (-144,9; -11,5; 194,6) mm |
+| BOM mass/CoG | `bom/p6_bom_mass_budget.csv`, `p6_balance_check.csv`, `p6_traction_check.csv` — P3/P4/track light; tổng 127,67 kg, CoG (-145,6; -11,6; 194,7) mm; fastener/threadlock tách riêng `bom/p6_fasteners_threadlock.csv` |
 | Gói DFM | **ĐÃ LẬP** (`DFM/`): 5 DXF + `README.md`, `01_DFM_checklist.csv`, `02_tolerance_stack_scraper.csv`, `03_DFM_request.md`. Kiểm tra tham khảo kerf 0,2 mm: deck/carrier OK; track frame OK + warning neck 0,203 mm; guard top OK + warning (đa giác 360/180 cạnh); ring blank OK. **Chờ xưởng ký DFM**, chưa phải lệnh sản xuất. |
 | STEP | `P6_robot.step`, `P6_docked.step`, `P6_dock.step`, `P3_light.step`, `P4_light_working.step`, `track_unit_light.step`, `P6_control_box_detailed.step`, `P6_chassis_thin_fused.step` |
 | Bản vẽ lắp | `p6-assembly.md`, `p3-light.md`, `p4-rear-left-arm.md` (P4 light bổ sung), `p6-control-box` trong `p6-assembly.md` |

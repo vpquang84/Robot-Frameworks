@@ -105,20 +105,20 @@ def flail_parts():
     top = top - _box(-772, -578, 243, 267, 137, 141.5)
     parts.append(_finish(top, "flail_deck_top_plate_2_5mm", ss, "#b8c2cc"))
     # Rotor: hollow drum R36/R33, hollow shaft R12/R7, end hubs, 12 flails.
-    parts.append(_ring_y(33, 36, -215, 215, -700, 75, "flail_rotor_drum_SS400", steel, "#9ca3af"))
+    parts.append(_ring_y(33.5, 36, -215, 215, -700, 75, "flail_rotor_drum_SS400_2_5mm", steel, "#9ca3af"))
     shaft = _cyl_y(12, -245, 260, -700, 75) - _cyl_y(7, -246, 261, -700, 75)
     parts.append(_finish(shaft, "flail_rotor_shaft_R12_R7", steel, "#d1d5db"))
     for side, y0, y1 in (("rear", -215, -207), ("front", 207, 215)):
-        parts.append(_ring_y(12, 33, y0, y1, -700, 75, f"flail_rotor_end_hub_{side}", steel, "#6b7280"))
+        parts.append(_ring_y(12, 33.5, y0, y1, -700, 75, f"flail_rotor_end_hub_{side}", steel, "#6b7280"))
     for i, yc in enumerate((-198, -162, -126, -90, -54, -18, 18, 54, 90, 126, 162, 198), start=1):
         # hammer hangs at the bottom of the rotor; thickness X=4, width Y=30, radial Z=24
         parts.append(_box(-702, -698, yc - 15, yc + 15, 15, 39,
                           f"flail_hammer_{i:02d}_SS400", steel, "#e5e7eb"))
     # Rotor bearings in SS304 plates hanging from deck underside at Y +/-222..228.
-    for side, y0, y1 in (("rear", -228, -222), ("front", 222, 228)):
+    for side, y0, y1 in (("rear", -227, -223), ("front", 223, 227)):
         plate = _box(-740, -660, y0, y1, 50, 138)
         plate = plate - _cyl_y(12.5, y0 - 1, y1 + 1, -700, 75)
-        parts.append(_finish(plate, f"flail_bearing_plate_{side}_SS304_6mm", ss, "#64748b"))
+        parts.append(_finish(plate, f"flail_bearing_plate_{side}_SS304_4mm", ss, "#64748b"))
     # Horizontal BLDC motor at X=-600, Z=266, axis Y; body hollow ring.
     parts.append(_ring_y(30, 40, 145, 235, -600, 266, "flail_motor_body_ring", steel, "#1f2937"))
     parts.append(_cyl_y(10, 230, 262, -600, 266, "flail_motor_shaft", steel, "#d1d5db"))
@@ -132,9 +132,9 @@ def flail_parts():
     for i, xc in enumerate((-630.0, -570.0), start=1):
         parts.append(_cyl_z(5.0, 140.5, 220, xc, 228, f"flail_motor_mount_post_{i}", ss, "#6b7280"))
     # Vertical throw/belt guard SS304 1.5 mm at Y262..264, through deck slot.
-    guard = _box(-770, -580, 262.5, 264.0, 30, 310)
+    guard = _box(-770, -580, 262.5, 263.5, 30, 310)
     guard = guard - _cyl_y(5.2, 261.5, 265, -640, 200)
-    parts.append(_finish(guard, "throw_guard_belt_SS304_1_5mm", ss, "#94a3b8"))
+    parts.append(_finish(guard, "throw_guard_belt_SS304_1_0mm", ss, "#94a3b8"))
     # Tensioner: idler R18 POM at offset 54.8 from belt centre line, arm + pivot stud.
     mx, mz = -650.0, 170.5
     dx, dz = 100.0, 191.0
@@ -153,9 +153,9 @@ def flail_parts():
     parts.append(_finish(arm, "tensioner_arm_SS304_4mm", ss, "#374151"))
     parts.append(_cyl_y(5.0, 258, 266, px, pz, "tensioner_pivot_stud_SS304", ss, "#d1d5db"))
     # Throw guards: rear and front rubber curtains.
-    parts.append(_box(-836, -830, -220, 220, 25, 80, "throw_guard_rear_flap_rubber",
+    parts.append(_box(-836, -832, -220, 220, 25, 80, "throw_guard_rear_flap_rubber",
                       rubber, "#111827"))
-    parts.append(_box(-630, -624, -220, 220, 20, 80, "throw_guard_front_curtain_rubber",
+    parts.append(_box(-630, -626, -220, 220, 20, 80, "throw_guard_front_curtain_rubber",
                       rubber, "#111827"))
     return parts
 

@@ -142,3 +142,33 @@ cách ly 220 V/DC, nối đất, dòng rò, chứng nhận kết cấu/neo bê t
   Cọc A chuẩn 5,9539 kg không cộng P6. Còn `PENDING_TEST`/`UNVERIFIED_CERT` cho đai/trục, pull-out,
   rung, pogo/funnel, IP67, neo bê tông và cách ly điện.
 - **Gate sản xuất CLOSED; Lô mẫu 001 HOLD**; `git diff eb1f63d -- cad` rỗng; 4 CSV header-only.
+
+## 7. CẬP NHẬT — tối ưu flail bù thép U cradle & delta so 8d4ddb9
+
+- Thay carrier bằng 2 U cradle liền + common backing bar SS3044 mm + đồng bộ M8 (xem
+  `draft/track-chassis-interface/CAD_REPORT.md` §11): carrier 1,4935→**2,1791 kg (+0,6856 kg)**;
+  U2 gap 1,5→**5,0 mm**.
+- Giảm bù trong flail: drum rỗng R36/R33→**R36/R33,5 (2,5 mm)**; bearing plate6→**4 mm**; vỏ chặn
+  belt SS3041,5→**1,0 mm**; chắn văng rubber6→**4 mm**; motor/puly R30, tensioner POM R18, 12 flail
+  giữ nguyên. **Flail P3: 14,1542 kg** (từ15,0313; **−0,8771 kg**), CoG(−672,19;45,72;141,28) mm;
+  so baseline P3 16,1939 → **−2,0397 kg**; 44 part, **0 interference**.
+- Models hiện tại: `rear_cutter_flail_draft` ID `088e711c-ccfb-5b60-ba3b-419401228b45` (44 part);
+  `p6_robot_full_drafts` ID `3c8b0f4c-1308-5221-aef1-b7e47834ad3b` (**397 part**);
+  `p6_docked_post_a_full_drafts` ID `bf62274f-d034-5e94-ba51-ff45d5883c22` (**417 part**);
+  `p6_robot_full_single_bar_alt_draft` ID `66090f5d-0a9b-50d3-a234-c0494a6b67f0` (383 part);
+  tất cả **0 interference**.
+
+| Cấu hình | Tổng (kg) | CoG X,Y,Z (mm) | Trái / phải (%) | Dư 140 kg |
+|---|---:|---|---:|---:|
+| 8d4ddb9 full flail CAD (tham chiếu) | 133,129 | (−130,85; −9,79; 196,30) | 48,34 / 51,66 | 6,871 |
+| **Full flail CAD hiện tại** | **132,937** | **(−125,79; −10,22; 196,93)** | **48,27 / 51,73** | **7,063** |
+| **Full flail dự kiến** (allowance) | **134,734** | **(−124,61; −10,10; 197,02)** | **48,29 / 51,71** | **5,266** |
+| **Alt 1 thanh cắt CAD hiện tại** | **130,740** | **(−115,04; −15,34; 200,41)** | **47,40 / 52,60** | **9,260** |
+| **Alt 1 thanh cắt dự kiến** | **132,537** | **(−113,98; −15,15; 200,45)** | **47,43 / 52,57** | **7,463** |
+
+- Delta so8d4ddb9: full CAD/design **−0,192 kg**; CoG CAD ΔX **+5,06 mm**, ΔY **−0,43 mm**, ΔZ **+0,63 mm**;
+  split trái **−0,07 điểm %**; flail P3−0,8771 kg bù cradle +0,6856 kg; alt tăng+0,686 kg do cradle.
+- **Ngân sách:** full flail dự kiến134,734 kg ≤140, dư **5,266 kg** (đạt ≥5 kg); dock/cọc A 5,9539 kg
+  không cộng P6. **Gate-check ALL CHECKS PASSED; HOLD/CLOSED; không ESCALATE_HUMAN_REQUIRED.**
+- Tải đai/trục/flail sau tối ưu vẫn chưa FEA/thử nghiệm: drum2,5 mm, bearing4 mm, vỏ1,0 mm, flap4 mm,
+  đai/puly/tensioner/nhiệt/trượt/rung → `PENDING_TEST`; kết cấu/neo/cách ly → `UNVERIFIED_CERT`.

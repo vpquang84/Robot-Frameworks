@@ -48,50 +48,54 @@ def carrier_parts():
     ss = metals.stainless()
     parts = []
     for side, sy in (("left", 1.0), ("right", -1.0)):
-        # Inner-frame L carriers.  Positions X=0 and X=+250 keep the top arm
-        # above the belt (belt top at X=0 is ~176.7, at X=250 ~163.2) and keep
-        # 8 mm vertical gap below the right-side battery/control weld pads.
-        for xi, xc in enumerate((0.0, 250.0), start=1):
-            def yy(a, b):
-                return sorted((sy * a, sy * b))
-            shape = None
+        def yy(a, b):
+            return sorted((sy * a, sy * b))
+        # One-piece U cradle per side, spanning both stations X=0 and X=+250.
+        shape = None
+        for xc in (0.0, 250.0):
             for box in (
-                (xc - 15, xc + 15, *yy(220.5, 226.5), 108, 134),  # pad on inner face of inner frame plate
-                (xc - 12, xc + 12, *yy(198.5, 226.5), 128, 134),  # lower link to frame plate
-                (xc - 12, xc + 12, *yy(198.5, 203.5), 130, 200),  # vertical riser inboard of belt (1.5 mm gap U2)
+                (xc - 20, xc + 20, *yy(220.5, 226.5), 108, 134),  # M8 pad on inner face inner frame plate
+                (xc - 12, xc + 12, *yy(202.0, 226.5), 128, 134),  # lower link; opens U2 gap to 5 mm
+                (xc - 12, xc + 12, *yy(202.0, 205.0), 130, 200),  # riser: 3 mm thick, U2 gap 5 mm
                 (xc - 9, xc + 9, *yy(203.5, 220.5), 134, 145),    # gusset web below top run
-                (xc - 10, xc + 10, *yy(198.5, 366), 188, 194),    # lighter top arm above belt, 11.3 mm min belt gap
-                (xc - 10, xc + 10, *yy(341, 366), 193.5, 200),    # outboard adapter riser to side rail bottom
+                (xc - 12, xc + 12, *yy(202.0, 366), 189, 194),    # 5 mm top arm above belt
+                (xc - 12, xc + 12, *yy(341, 366), 193.5, 200),    # outboard adapter riser to side rail
             ):
                 b = _box(*box)
                 shape = b if shape is None else shape + b
-            # 2 x M6 clearance holes through pad on inner frame plate
-            for dx in (-7.0, 7.0):
-                shape = shape - _cyl_y(3.25, *yy(219, 227), xc + dx, 118.0)
+            # 2 x M8 clearance holes through each M8 pad (axis Y)
+            for dx in (-10.0, 10.0):
+                shape = shape - _cyl_y(4.5, *yy(219, 227), xc + dx, 119.0)
             # 2 x M8 clearance holes (axis Z) through top arm + adapter riser
             for zy in (346.0, 362.0):
-                shape = shape - _cyl_z(4.5, 185, 201, xc, sy * zy)
-            parts.append(_finish(shape, f"inner_carrier_{side}_{xi}_L_gusseted_SS304",
-                                 ss, "#64748b"))
-            # 2 x M6 bolts + weld-nuts on inner track frame plate (2 mm wall)
-            for j, dx in enumerate((-7.0, 7.0), start=1):
+                shape = shape - _cyl_z(4.5, 188, 201, xc, sy * zy)
+        # Longitudinal rectangular box tie along X, Y202..222, Z188..198 (wall1.5)
+        tie = _box(-30, 280, *yy(202, 222), 188, 198)
+        tie_inner = _box(-31, 281, *yy(203.5, 220.5), 189.5, 196.5)
+        shape = shape + (tie - tie_inner)
+        parts.append(_finish(shape, f"integrated_cradle_{side}_SS304_U",
+                             ss, "#64748b"))
+        # One common SS304 4 mm backing bar per side inside the side-rail hollow.
+        by0, by1 = yy(342.0, 366.0)
+        bar = _box(-30, 280, by0, by1, 201.5, 205.5)
+        for xc in (0.0, 250.0):
+            for zy in (346.0, 362.0):
+                bar = bar - _cyl_z(4.5, 200, 206, xc, sy * zy)
+        parts.append(_finish(bar, f"common_backing_bar_{side}_SS304_4mm",
+                             ss, "#94a3b8"))
+        # 4 x nyloc M8 above each common bar + 4 x M8 bolts/weld-nuts per frame pad.
+        for xc in (0.0, 250.0):
+            for j, zy in enumerate((346.0, 362.0), start=1):
+                nut = _cyl_z(7.5, 205.5, 211.5, xc, sy * zy) - _cyl_z(4.0, 204.5, 212.5, xc, sy * zy)
+                parts.append(_finish(nut, f"common_backing_nyloc_M8_{side}_{int(xc)}_{j}", ss, "#94a3b8"))
+            for j, dx in enumerate((-10.0, 10.0), start=1):
                 hy0, hy1 = yy(215.0, 220.5)
                 sy0, sy1 = yy(220.5, 226.5)
-                bolt = _cyl_y(5.5, hy0, hy1, xc + dx, 118.0) + _cyl_y(3.2, sy0, sy1, xc + dx, 118.0)
-                parts.append(_finish(bolt, f"inner_carrier_bolt_M6_{side}_{xi}_{j}", ss, "#334155"))
-                ny0, ny1 = yy(228.5, 233.5)
-                nut = _cyl_y(5.0, ny0, ny1, xc + dx, 118.0) - _cyl_y(3.2, ny0 - 1, ny1 + 1, xc + dx, 118.0)
-                parts.append(_finish(nut, f"inner_frame_weldnut_M6_{side}_{xi}_{j}", ss, "#94a3b8"))
-            # SS304 3 mm backing plate in side-rail hollow + nyloc above it
-            by0, by1 = yy(342.0, 366.0)
-            backing = _box(xc - 30, xc + 30, by0, by1, 201.5, 204.5)
-            for zy in (346.0, 362.0):
-                backing = backing - _cyl_z(4.5, 200, 206, xc, sy * zy)
-            parts.append(_finish(backing, f"side_rail_inner_backing_plate_{side}_{xi}_SS304_3mm",
-                                 ss, "#94a3b8"))
-            for j, zy in enumerate((346.0, 362.0), start=1):
-                nut = _cyl_z(7.5, 204.5, 210.5, xc, sy * zy) - _cyl_z(4.0, 203.5, 211.5, xc, sy * zy)
-                parts.append(_finish(nut, f"side_rail_inner_nyloc_M8_{side}_{xi}_{j}", ss, "#94a3b8"))
+                bolt = _cyl_y(6.5, hy0, hy1, xc + dx, 119.0) + _cyl_y(4.0, sy0, sy1, xc + dx, 119.0)
+                parts.append(_finish(bolt, f"inner_carrier_bolt_M8_{side}_{int(xc)}_{j}", ss, "#334155"))
+                ny0, ny1 = yy(228.5, 234.5)
+                nut = _cyl_y(7.5, ny0, ny1, xc + dx, 119.0) - _cyl_y(4.0, ny0 - 1, ny1 + 1, xc + dx, 119.0)
+                parts.append(_finish(nut, f"inner_frame_weldnut_M8_{side}_{int(xc)}_{j}", ss, "#94a3b8"))
     return parts
 
 

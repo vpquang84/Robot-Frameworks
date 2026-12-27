@@ -283,3 +283,40 @@ pull-out neo và chứng nhận kết cấu → **`PENDING_TEST`/`UNVERIFIED_CER
   `draft/INTEGRATED_CAD_REPORT.md` §13 (full flail dự kiến **134,926 kg**, dư **5,074 kg**).
 - Pull-out/torque/rung của liên kết mặt trong (M6 trên frame2 mm, M8 xuyên vách RHS1,5 mm/backing3 mm)
   chưa thử → `PENDING_TEST`; geometry mới `PROVISIONAL_DFM`.
+
+## 11. NÂNG CẤP CUỐI — U cradle liền, common backing bar, đồng bộ M8
+
+### 11.1 Thay đổi so 8d4ddb9
+
+- **2 U cradle SS304 liền** (thay 4 L rời), mỗi track một chiếc, trải **X=−30…280**, hợp nhất hai trạm
+  X=0/+250: pad M8 X±20 trên mặt trong frame plate; lower link Y±(202…226,5),Z128…134; riser
+  **3 mm** Y±(202…205),Z130…200; gusset web Y±(203,5…220,5),Z134…145; top arm **5 mm** X±12,
+  Y±(202…366),Z189…194; adapter riser Z193,5…200; **box tie** 20×10×1,5 mm X−30…280,Y±202…222,
+  Z188…198 nối hai trạm. Tổng 2 U cradle = 2 part.
+- **Chuẩn hóa toàn bộ M8 A2**:
+  - **8× M8** xuyên pad + frame plate2 mm + **8× weld-nut M8** mặt ngoài frame, tại X=0/250±10,Z119;
+    đúng dải vật liệu đặc Z108…130.
+  - **8× M8** xuyên top arm/adapter + vách đáy RHS1,5 mm + **2 common backing bar SS304 4 mm** dài
+    X−30…280,Y±342…366,Z201,5…205,5 + **8× nyloc M8** phía trên; lỗ Ø9 tại X=0/250,Y=±346/362.
+  - Loại bỏ 8 weld-nut M6, 8 bolt M6, 4 backing plate rời; không còn điểm bắt lẻ khó cờ-lê.
+- **Khe hở:**
+  - **U2 ≥5 mm:** min |Y| của bracket=202 so U2 max197 → **5,0 mm** (tăng từ1,5 mm); gusset ≥6,5 mm;
+    U3/U4 center bay Y±168…192 → **10,0 mm**.
+  - Riser Y≤205 chạm biên trong belt tại Y=205 (0 chồng thể tích; CAD 0 interference); tie beam đáy
+    Z188 so belt top: X−30≈179,5 → **8,5 mm**; X0≈176,7 →11,3 mm; X+250≈163,2 →24,8 mm.
+  - Khe **1,2 mm Z198,8…200 giữ nguyên**; top arm Z189…194 so weld pad bottom Z202 → **8,0 mm**;
+    common backing bar Y±342…366 so pad Y−330…−327 → ≥12 mm; nyloc gần nhất mép −338,5 → **8,5 mm**.
+  - U1/U9 ngoài không còn bị bracket quấn; receiver–housing 3,0 mm; 0 interference toàn bộ model.
+- **Khối lượng carrier mới:** 28 part = 2 U cradle + 2 common backing bar + 8 nyloc M8 + 8 frame bolt M8
+  + 8 weld-nut M8; **2,1791 kg**, CoG(125;0;179,14), bounds310×739×103,5 mm; **0 interference**.
+  So bản8d4ddb9 1,4935 kg → **+0,6856 kg**.
+- **Giảm bù trong nhánh flail:** drum R36/R33,5 (2,5 mm), bearing 4 mm, vỏ belt1,0 mm, flap4 mm →
+  flail P3 14,1542 kg (từ15,0313 kg, **−0,8771 kg**). Net **−0,1915 kg** so 8d4ddb9.
+- **Kết quả P6 mới:** CAD **132,937 kg** (CoG −125,79;−10,22;196,93; split48,27/51,73%;
+  dư7,063 kg); dự kiến **134,734 kg** (CoG −124,61;−10,10;197,02; split48,29/51,71%; dư **5,266 kg**).
+  Delta so8d4ddb9: **−0,192 kg**; CoG ΔX+5,06,ΔY−0,43,ΔZ+0,63 mm; split trái−0,07 điểm %.
+  `p6_docked_post_a_full_drafts` **417 part, 0 interference** (Cọc A5,9539 kg không cộng P6).
+- **Khoan/lắp/mô-men tham chiếu:** xem `MACHINING_HOLES_TORQUE_NOTES.md` (M8 A2 ≈18–25 N·m tham chiếu;
+  M12 neo ≈60–100 N·m tham chiếu — chỉ lập SOP, không phải nghiệm thu; `PENDING_TEST`).
+- **Nhãn:** `PROVISIONAL_DFM` cho U cradle/backing bar; `PENDING_TEST` cho pull-out, torque, rung,
+  kẹt bùn; `UNVERIFIED_CERT` cho kết cấu/neo bê tông/cách ly điện. **HOLD/CLOSED giữ nguyên.**

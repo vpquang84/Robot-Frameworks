@@ -1,10 +1,11 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-27, §13):** chốt **Cọc A**; thay carrier bằng **4 inner L bracket + gusset
-> + backing SS304 3 mm + nyloc**; thay đĩa kép bằng **rear-cutter-flail**; full robot flail CAD
-> **133,129 kg** / dự kiến **134,926 kg** (dư **5,074 kg**); alt 1 thanh cắt dự kiến **131,851 kg**
-> (dư 8,149 kg); docked Cọc A full 421 part **0 interference**; gate **CLOSED / HOLD**.
-> §12 là mốc trước thay đổi này; §1–§11 giữ làm lịch sử phát triển.
+> **CẬP NHẬT MỚI NHẤT (2026-12-27, §14):** thay 4 inner L rời bằng **2 U cradle liền SS304** +
+> **2 common backing bar SS304 4 mm** + đồng bộ **16× M8 A2** (weld-nut/nyloc); mở khe U2 lên **5 mm**;
+> giảm bù flail (thùng rotor 2,5 mm, bearing plate4 mm, guard1,0 mm, flap4 mm). Full flail CAD
+> **132,937 kg** / dự kiến **134,734 kg** (dư **5,266 kg**); alt 1 thanh cắt dự kiến **132,537 kg**
+> (dư 7,463 kg); full 397 part, docked Cọc A full 417 part — **0 interference**; gate **CLOSED/HOLD**.
+> §13 là mốc 8d4ddb9 trước nâng cấp; §1–§12 giữ làm lịch sử phát triển.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -497,3 +498,78 @@ preload/rung/ăn mòn.
 - `draft/gate_check_p6.py` bổ sung 5 model flail/alt; **ALL CHECKS PASSED** trên toàn bộ model — 0 interference;
   baseline CAD diff rỗng; 4 CSV header-only; HOLD/CLOSED. **Không ESCALATE_HUMAN_REQUIRED**:
   tất cả 0 interference, P6 dự kiến 134,926 kg ≤140 kg, guardrails đạt.
+
+## 14. NÂNG CẤP Cụm liên kết khung–xích — U cradle liền & common backing bar
+
+### 14.1 Geometry mới
+
+- Thay 4 inner L bracket rời bằng **2 U cradle SS304 liền** (`integrated_cradle_left/right_SS304_U`),
+  1 chiếc mỗi track, trải dài **X=−30…280**, hợp nhất 2 trạm X=0 và X=+250 (không còn bracket rời).
+  Mỗi bên gồm: 2 pad M8 X±20 trên mặt trong frame plate; 2 lower link Y±(202…226,5), Z128…134;
+  riser **3 mm** Y±(202…205), Z130…200 (do hành lang U2–belt chỉ rộng8 mm); 2 gusset web
+  Y±(203,5…220,5), Z134…145; 2 top arm **5 mm** X±12, Y±(202…366), Z189…194;
+  2 adapter riser Z193,5…200 bắt mặt dưới side rail; **box tie** 20×10×1,5 mm chạy X−30…280,
+  Y±202…222, Z188…198 nối hai trạm thành một bệ kẹp liền.
+- **Chuẩn hóa 1 cỡ bu-lông M8 A2**:
+  - **8× M8 A2** xuyên pad + frame plate2 mm vào **8× weld-nut M8** mặt ngoài frame Y±(228,5…234,5),
+    tại X=0/250±10, Z119, lỗ Ø9; đúng vùng vật liệu đặc Z108…130.
+  - **8× M8 A2** xuyên top arm/adapter + vách đáy RHS1,5 mm + **2 common backing bar SS304 4 mm**
+    (mỗi bên dài X−30…280, Y±342…366, Z201,5…205,5) + **8× nyloc M8** phía trên; lỗ Ø9 tại
+    X=0/250, Y=±346/362.
+  - **Không còn M6/weld-nut M6**, không còn 4 backing plate rời; tất cả là M8 A2 + nyloc/weld-nut,
+    tiếp cận bằng cờ-lê/đầu tuýp M8 từ mặt dưới hộp và mặt ngoài frame; backing bar chung giúp giữ
+    lực siết đồng đều, tránh móp vách RHS1,5 mm.
+- Ghi chú khoan/lắp/mô-men tham chiếu: `draft/track-chassis-interface/MACHINING_HOLES_TORQUE_NOTES.md`
+  (M8 A2 ≈18–25 N·m tham chiếu; M12 neo ≈60–100 N·m tham chiếu — chỉ lập SOP, `PENDING_TEST`).
+
+### 14.2 Khe hở & vùng cấm
+
+- **U2:** bracket min |Y|=202 so U2 max197 → **5,0 mm** (tăng từ1,5 mm); gusset min203,5 →6,5 mm;
+  tie beam min202 →5 mm; đạt yêu cầu tối thiểu5 mm.
+- **U3/U4:** center bay Y±168…192 → tie/riser min202 → **10,0 mm**.
+- **Belt:** riser Y≤205 chạm biên trong belt ở mặt phẳng Y=205 (0 chồng thể tích; CAD 0 interference);
+  tie beam đáy Z188 so belt top tại X−30≈179,5 → **8,5 mm**, tại X0≈176,7 →11,3 mm, X+250≈163,2
+  →24,8 mm; top arm đáy Z189 → hở ≥9,3 mm. Giữ khe **1,2 mm Z198,8…200** (không chèn belt).
+- **10 weld pad:** top arm Z189…194 so pad bottom Z202 → **8,0 mm**; common backing bar Y±342…366
+  so pad Y−330…−327 → ≥12 mm; nyloc gần nhất tâm Y−346 R7,5 → mép −338,5 → **8,5 mm**.
+  Không sửa ARC #30/K-factor/scraper0,5.
+- **U1/U9** ngoài không còn bị quấn; E-Stop/LIFT/receiver/guard/funnel giữ nguyên khe cứng
+  receiver–housing 3,0 mm; 0 interference toàn ma trận.
+- **Carrier mới:** **28 part** = 2 U cradle + 2 common backing bar + 8 nyloc M8 + 8 frame bolt M8 +
+  8 frame weld-nut M8; mass **2,1791 kg**, CoG(125;0;179,14) mm, bounds310×739×103,5 mm; **0 interference**.
+  So bản8d4ddb9 (1,4935 kg) **+0,6856 kg**; U2 gap1,5→5 mm.
+
+### 14.3 Giảm bù flail & bảng khối lượng cuối
+
+- Để bù thép tăng ở cradle, tối ưu trong draft flail (giữ nguyên tính năng, nhãn `PROVISIONAL_DFM`):
+  drum rỗng R36/R33→**R36/R33,5 (2,5 mm)**; bearing plate SS3046→**4 mm**; vỏ chặn belt
+  SS3041,5→**1,0 mm**; chắn văng rubber6→**4 mm**; giữ motor/puly R30, tensioner POM R18, flail12 quả.
+  Flail P3: **14,1542 kg** (từ15,0313 kg; **−0,8771 kg**), CoG(−672,19;45,72;141,28) mm, **0 interference**;
+  so baseline P3 16,1939 → **−2,0397 kg**.
+- Net so 8d4ddb9: carrier +0,6856, flail −0,8771 → **−0,1915 kg**; P6 dự kiến dư tăng từ5,074 lên**5,266 kg**.
+
+| Cấu hình | Tổng (kg) | CoG X,Y,Z (mm) | Trái / phải (%) | Dư 140 kg |
+|---|---:|---|---:|---:|
+| 8d4ddb9 full flail CAD (tham chiếu) | 133,129 | (−130,85; −9,79; 196,30) | 48,34 / 51,66 | 6,871 |
+| **Full flail CAD hiện tại** `p6_robot_full_drafts` | **132,937** | **(−125,79; −10,22; 196,93)** | **48,27 / 51,73** | **7,063** |
+| **Full flail dự kiến** (allowance) | **134,734** | **(−124,61; −10,10; 197,02)** | **48,29 / 51,71** | **5,266** |
+| **Alt 1 thanh cắt CAD** | **130,740** | **(−115,04; −15,34; 200,41)** | **47,40 / 52,60** | **9,260** |
+| **Alt 1 thanh cắt dự kiến** | **132,537** | **(−113,98; −15,15; 200,45)** | **47,43 / 52,57** | **7,463** |
+
+- Delta so 8d4ddb9: full flail CAD/design **−0,192 kg**; CoG CAD ΔX **+5,06 mm**, ΔY **−0,43 mm**,
+  ΔZ **+0,63 mm**; split trái **−0,07 điểm %** (48,34→48,27%). Alt 1 thanh cắt tăng +0,686 kg do cradle
+  nhưng vẫn nhẹ hơn flail2,197 kg; alt dự kiến dư7,463 kg.
+- **Cọc A 5,9539 kg + đầu dock4,057 kg không cộng P6**; docked Cọc A full **417 part, 0 interference**.
+- **Không ESCALATE_HUMAN_REQUIRED:** tất cả0 interference; P6 dự kiến134,734 kg ≤140 kg, dư5,266 kg ≥5 kg;
+  guardrails đạt. Pull-out/torque/rung/kẹt bùn liên kết U cradle: `PENDING_TEST`; kết cấu/neo/cách ly:
+  `UNVERIFIED_CERT`; HOLD/CLOSED giữ nguyên.
+
+### 14.4 Artifact cập nhật
+
+- `draft/track-chassis-interface/exports/track_chassis_carrier_draft.step/.stl` — U cradle 28 part.
+- `draft/track-chassis-interface/exports/p6_robot_full_3drafts_with_carrier_draft.step/.stl`.
+- `draft/rear-cutter-flail/exports/p6_robot_full_drafts.step/.stl` — full trục băm, 397 part.
+- `draft/rear-cutter-flail/exports/p6_docked_post_a_full_drafts.step/.stl` — full + Cọc A, 417 part.
+- `draft/rear-cutter-flail/exports/p6_robot_full_single_bar_alt_draft.step/.stl` — alt 1 thanh cắt.
+- Ghi chú khoan/mô-men: `draft/track-chassis-interface/MACHINING_HOLES_TORQUE_NOTES.md`.
+- Gate-check: **ALL CHECKS PASSED**; baseline diff rỗng; 4 CSV header-only; HOLD/CLOSED.

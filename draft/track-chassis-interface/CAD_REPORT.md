@@ -240,3 +240,13 @@ pull-out neo và chứng nhận kết cấu → **`PENDING_TEST`/`UNVERIFIED_CER
   split **47,44/52,56%**, dư **6,653 kg**. P6 dự kiến (allowance) **135,144 kg**,
   CoG **(−135,24; −14,91; 197,43) mm**, split **47,47/52,53%**, dư **4,856 kg** — đạt trần cứng ≤140 kg,
   thấp hơn mục tiêu ưu tiên5 kg 0,144 kg. Dock/cọc/tường vẫn không cộng vào P6.
+
+### 9.3 Cập nhật sau rà soát chốt — lùi miệng receiver funnel
+
+- Miệng receiver funnel đã lùi **2,5 mm** từ X=544,5 → **X=542,0**; khe với dock contact housing X=545
+  nay là **3,0 mm** (trước 0,5 mm). Throat X531, backing/mount giữ nguyên; miệng ngoài 75×47 mm,
+  cavity ~71×43,5 mm vẫn đủ hình học bắt ±30 Y/±15 Z; pogo vẫn ≥12 mm thiết kế (thực tế `PENDING_TEST`).
+- Receiver CAD giảm còn **0,2392 kg**; carrier **0,5327 kg**. P6 CAD **133,331 kg**,
+  CoG **(−136,65; −15,11; 197,35) mm**, split **47,44/52,56%**, dư **6,669 kg**.
+  P6 dự kiến **135,128 kg**, CoG **(−135,32; −14,92; 197,43) mm**, split **47,47/52,53%**, dư **4,872 kg**
+  (đạt trần cứng; dưới mục tiêu ưu tiên 5 kg 0,128 kg). Tất cả 24 model gate-check **0 interference**.

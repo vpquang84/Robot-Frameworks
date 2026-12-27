@@ -1,10 +1,11 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-27, §11):** đã bổ sung lỗ gia công + rivet-nut M8/M6,
-> weld-nut M6, backing plate receiver SS304 2 mm; carrier 20 part, receiver 4 part; toàn bộ ma trận
-> **0 interference**; P6 CAD **133,347 kg** / dự kiến **135,144 kg** (dư **4,856 kg** — đạt trần cứng
-> ≤140 kg, thấp hơn mục tiêu ưu tiên 5 kg 0,144 kg); gate **CLOSED / HOLD**. §10 là mốc trước bổ sung
-> lỗ gia công; §1–§9 giữ làm lịch sử phát triển.
+> **CẬP NHẬT MỚI NHẤT (2026-12-27, §12):** đã lùi miệng receiver funnel **2,5 mm** → **X=542,0**
+> (khe với dock contact housing X=545 là **3,0 mm**, trước đó 0,5 mm); toàn bộ **24 model 0 interference**;
+> P6 CAD **133,331 kg** (CoG −136,65;−15,11;197,35; split 47,44/52,56; dư 6,669 kg) / dự kiến
+> **135,128 kg** (CoG −135,32;−14,92;197,43; split 47,47/52,53; dư **4,872 kg** — đạt trần cứng ≤140 kg,
+> thấp hơn mục tiêu ưu tiên 5 kg 0,128 kg); gate **CLOSED / HOLD**. §11 là mốc trước khi lùi funnel;
+> §1–§9 giữ làm lịch sử phát triển.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -362,3 +363,62 @@ preload/rung/ăn mòn.
 - `draft/gate_check_p6.py` — **ALL CHECKS PASSED**: baseline CAD diff rỗng; 4 CSV header-only;
   HOLD/CLOSED; **24 model 0 interference**, kể cả carrier20/receiver4 và các assembly mới.
 - **Không tự đóng HOLD/CLOSED; không sửa baseline; không threadlock trên POM/PA6-GF; không fake CSV.**
+
+## 12. RÀ SOÁT CHỐT 82fa6e8 — lùi miệng funnel khỏi contact housing
+
+### 12.1 Quyết định & thay đổi CAD
+
+- **Vấn đề:** trong `82fa6e8`, `receiver_funnel_*` dừng tại X=544,5 trong khi dock contact housing PA6
+  bắt đầu tại X=545,0 → khe danh nghĩa chỉ **0,5 mm**, có nguy cơ cạ khi robot pitch/roll trên nền bùn.
+- **Đã xử lý trong draft:** lùi toàn bộ miệng funnel **2,5 mm** từ X=544,5 → **X=542,0**
+  (throat X=531 giữ nguyên; backing/mount X=496,5…498,5 giữ nguyên).
+  - **Khe mới tới dock contact housing X=545:** **3,0 mm** (tăng từ 0,5 mm lên 3,0 mm).
+  - Miệng ngoài tại X=542: **75×47 mm**; lòng cavity tại X=542 xấp xỉ **71,0×43,5 mm**
+    (half ≈35,5×21,7 mm) — vẫn đủ hình học bắt ±30 mm Y (30+4=34<35,5) và ±15 mm Z (15+4=19<21,7)
+    với cone tip R4; nhỏ hơn mốc 72×44 cũ một chút do lùi miệng, cần xác nhận va chạm thực tế.
+  - Hành trình pogo vẫn giữ thiết kế ≥12 mm; **không dùng giả thiết “pogo nén hết trước khi chạm”**
+    để biện minh khe cũ — khe cứng đã được tăng độc lập lên 3,0 mm. Hành trình/lực pogo thực tế
+    vẫn `PENDING_TEST`.
+- Các khe khác không đổi: funnel max Z248,5 → dưới pogo pin Z258 **≥9,5 mm**; trên pad bottom Z250
+  **≥1,5 mm**; cone tip R4 → khe hướng kính tại throat **2 mm**; U2/U3/U4/scraper/U1/U9 không đổi.
+
+### 12.2 Kiểm tra lại & khối lượng
+
+- `robot_dock_interface_draft` (4 part, 2 funnel + 2 backing): bounds **45,5×225×47 mm**
+  (X=496,5…542,0); **0 interference**.
+- Các assembly giảm 2 mm theo X: `p6_robot_full_3drafts_with_robot_dock_interface_draft` (368 part,
+  1.384×1.088×800), `p6_robot_full_3drafts_with_carrier_and_receiver_draft` (388 part,
+  1.384×1.095×800), `p6_docked_post_dock_with_robot_dock_interface_draft` (384 part, 1.556×1.088×800),
+  `p6_docked_post_dock_with_post_mount_and_receiver_draft` (388 part, 1.648×1.088×800),
+  `p6_docked_post_dock_with_wall_mount_and_receiver_draft` (389 part, 1.664×1.088×800) — tất cả **0 interference**.
+- Gate-check mở rộng: **ALL CHECKS PASSED — 24 model 0 interference; baseline diff rỗng; 4 CSV header-only;
+  HOLD/CLOSED**.
+
+| Hạng mục | Trước (82fa6e8) | Sau khi lùi funnel |
+|---|---:|---:|
+| Receiver CAD (2 funnel + 2 backing) | 0,2553 kg | **0,2392 kg** |
+| Carrier CAD (không đổi) | 0,5327 kg | **0,5327 kg** |
+| **P6 CAD** | 133,347 kg | **133,331 kg** |
+| **CoG CAD** | (−136,57; −15,10; 197,35) | **(−136,65; −15,11; 197,35) mm** |
+| **Split CAD** | 47,44 / 52,56% | **47,44 / 52,56%** |
+| **Dư CAD tới 140 kg** | 6,653 kg | **6,669 kg** |
+| **P6 dự kiến (allowance)** | 135,144 kg | **135,128 kg** |
+| **CoG dự kiến** | (−135,24; −14,91; 197,43) | **(−135,32; −14,92; 197,43) mm** |
+| **Split dự kiến** | 47,47 / 52,53% | **47,47 / 52,53%** |
+| **Dư dự kiến tới 140 kg** | 4,856 kg | **4,872 kg** |
+
+- Không phát sinh chi tiết phụ; lùi miệng còn giảm nhẹ **0,0161 kg** (16,1 g). Dư dự kiến **4,872 kg**:
+  đạt trần cứng ≤140 kg nhưng vẫn chớm dưới mốc ưu tiên 5 kg **0,128 kg** — chấp nhận ở giai đoạn draft,
+  không thêm chi tiết phụ nếu chưa cắt giảm bù.
+- **Không cộng dock/cọc/tường vào P6:** đầu dock 4,057 kg; cọc A 5,9539 kg; tường B 8,2596 kg.
+
+### 12.3 Điểm mở để mở khóa Lô mẫu 001 (chưa thực hiện, cần quyết định/nguồn ngoài)
+
+1. **Chốt Cọc A (5,9539 kg) hay Tường B (8,2596 kg)** để làm bản vẽ neo bê tông/tường thực tế — đây là
+   quyết định hệ thống, chưa tự chọn thay người; cả hai vẫn 0 interference và cùng pattern 4×M8.
+2. **Phản hồi DFM xưởng:** ARC #30 neck 0,203 mm; bend coupon 100 mm guard ring (K=0,33–0,38);
+   xác nhận scraper revB + cấm threadlock trên POM — chưa có biên bản, không tự đóng.
+3. **Test vật lý + nạp số đo thật vào 4 CSV (a)–(d) kèm `commit_sha`** — chưa chạy, CSV vẫn header-only;
+   không tạo số đo giả. Chỉ sau bước này mới xét mở HOLD Lô mẫu 001.
+4. Các kiểm tra vật lý khác vẫn `PENDING_TEST`/`UNVERIFIED_CERT`: độ mòn/lực pogo, va chạm pitch/roll funnel,
+   pull-out rivet-nut/weld-nut, độ võng/lắc cọc/tường, neo bê tông, rung, cách ly 220 V/DC.

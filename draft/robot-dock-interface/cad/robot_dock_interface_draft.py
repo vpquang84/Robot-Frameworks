@@ -1,9 +1,10 @@
 """DRAFT robot-side cone receiver funnels for P6 compact post dock.
 
 Two SS304 flared receiver funnels are mounted on the front crossmember face
-X=500 and reach X=544.5, stopping 0.5 mm before the dock contact housings at
-X=545. They surround the dock cone pins at Y=+/-75, Z=225 (tip X531 R4,
-base X567 R10) with a wide mouth (inner 72 x 44 mm, outer 75 x 47 mm) for
+X=500 and reach X=542.0, stopping 3.0 mm before the dock contact housings at
+X=545 (retreated 2.5 mm per DFM review to avoid pitch/roll contact).
+They surround the dock cone pins at Y=+/-75, Z=225 (tip X531 R4,
+base X567 R10) with a wide mouth (inner ~71 x 43.5 mm, outer 75 x 47 mm) for
 approach tolerance +/-30 mm Y and +/-15 mm Z, tapering to a 12 x 12 mm throat
 at the robot front X=531. Pogo contacts remain at Z265 on pads Z250..280.
 All new geometry PROVISIONAL_DFM; capture/wear/load PENDING_TEST.
@@ -40,16 +41,17 @@ def _receiver(sy, side):
     ss = metals.stainless()
     yc = sy * 75.0
     zc = 225.0
-    # outer flared frustum X531 (15x15) -> X544.5 (75x47)
+    # outer flared frustum X531 (15x15) -> X542.0 (75x47); mouth retreated
+    # 2.5 mm from the earlier X544.5 to give 3.0 mm clearance to dock housing.
     outer = bd.loft([
         _rect_yz(531.0, yc, zc, 15.0, 15.0),
-        _rect_yz(544.5, yc, zc, 75.0, 47.0),
+        _rect_yz(542.0, yc, zc, 75.0, 47.0),
     ], ruled=True)
     # inner cavity, slightly beyond both ends so the funnel is open:
-    # X531 throat 12x12 -> X544.5 mouth 72x44 (1.5 mm wall)
+    # X531 throat 12x12 -> X542.2 cavity end 72x44 (1.5 mm wall)
     inner = bd.loft([
         _rect_yz(530.0, yc, zc, 12.0, 12.0),
-        _rect_yz(545.0, yc, zc, 72.0, 44.0),
+        _rect_yz(542.2, yc, zc, 72.0, 44.0),
     ], ruled=True)
     shape = outer - inner
     # vertical mounting flange to robot front crossmember face X=500

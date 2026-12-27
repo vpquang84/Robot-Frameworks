@@ -26,6 +26,8 @@ MODELS = {
     "underbody_mud_drainage_draft": "09d587f6-f3f7-5538-8c84-05d5a3dfb2ca",
     "p6_robot_full_3drafts": "0e740f46-6c21-5021-aafb-870bda03351a",
     "p6_docked_full_3drafts": "fcfb1ce2-0d7b-5558-8111-93228dc8dd5b",
+    "p6_compact_dock_draft": "2906d626-03ac-5a6a-98f0-1d44fbea8a8a",
+    "p6_docked_compact_draft": "9521cb17-2759-518c-bfef-128d4334b039",
 }
 
 

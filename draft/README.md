@@ -18,6 +18,11 @@ Mọi kích thước/khối lượng trong các draft là **`PROVISIONAL_DFM`**;
 `p6_docked_full_3drafts` 377 part, 0 interference; CAD 132,559 kg / dự kiến 134,356 kg; gate CLOSED/HOLD.
 Gate-check: [gate_check_p6.py](gate_check_p6.py).
 
+**Compact dock draft:** [compact-dock/DESIGN.md](compact-dock/DESIGN.md) ·
+[CAD_REPORT.md](compact-dock/CAD_REPORT.md) — `p6_compact_dock_draft` 15 part, **200×280×280 mm**,
+`p6_docked_compact_draft` 379 part, **0 interference**; active contact Z265 do pad baseline Z250–280;
+cone receiver robot-side còn thiếu; PENDING_TEST.
+
 ## Ngân sách khối lượng (baseline 127,67 kg; trần 140 kg; dư **12,33 kg**)
 
 | Tổ hợp | Khối lượng thêm | Tổng dự kiến | Còn dư tới 140 kg | Ghi chú |

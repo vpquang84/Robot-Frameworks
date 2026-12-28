@@ -1,9 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §16):** bổ sung liên kết **U2/U3/U4**, tăng **3 cheek/bên**
-> (24× M8), thêm **sàn gầm SS304 0,8 mm**, reroute harness lên rail trái/Z270–294; full narrow
-> **450 part**, docked **470 part**, 0 interference; CAD **133,202 kg** / dự kiến **134,999 kg**
-> (dư **5,001 kg**); gate **CLOSED/HOLD**. §15 là mốc Plan A trước góp ý.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §17):** thay toàn bộ inner-wall cheek bằng **lower ladder frame**
+> SS304 + 6 trụ thép hộp; full **442 part**, docked **462 part**, 0 interference; CAD **137,260 kg** /
+> dự kiến **139,057 kg** (≤140 kg, dư **0,943 kg** — dưới ưu tiên 5 kg); gate **CLOSED/HOLD**.
+> Plan A relocation accessory chưa áp dụng (còn va chạm cảm biến/tray/flail). §16 là mốc trước lower frame.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -713,3 +713,36 @@ preload/rung/ăn mòn.
 - **Nhãn:** geometry mới `PROVISIONAL_DFM`; clamp M5 U2, pull-out/torque/rung, sàn/chống trượt,
   harness clamp/bend, outrigger, guard/FOV `PENDING_TEST`; kết cấu/neo/cách ly `UNVERIFIED_CERT`.
   **HOLD/CLOSED giữ nguyên; không ESCALATE_HUMAN_REQUIRED.**
+
+## 17. LOWER LADDER FRAME thay inner-wall cheek
+
+- **Lower frame SS304:** 2 side rail RHS40×30×2.5, X−330…148, Y±(146…186), Z119…149;
+  4 crossmember Y±146,Z119…149 tại X rear −330…−300, mid1 −100…−70, mid2 30…60, front118…148.
+- **Track arms trực tiếp:** 6 arm (3 mỗi bên) tại X=−240,0,+60: pad Y±(222…226.5),Z108…141;
+  tay Y±(186…226.5),Z141…149; 12× M8 A2 + weld-nut M8 ngoài frame plate; lỗ Ø9; khe U2 top 1 mm,
+  U3 bottom 1 mm; khung dừng X148, U4 X150…190 nên hở 2 mm.
+- **6 trụ thép hộp:** vertical RHS SS304 30×18×2.5 tại X−240,0,60, Y±(148…166),Z149…200;
+  top arm RHS Y±(148…205),Z200…215 bắt vách trong rail trên Y±205.
+- **Cheek cũ:** toàn bộ `narrow_inner_wall_cheek_*`, cheek bolt/nyloc, common backing bar, frame
+  weld-nut/bolt bị loại khỏi model; sàn 0,8 mm khoét 6 cửa tránh trụ; U2/U3/U4 supports giữ.
+- **Model/artifact:** `narrow_frame_chassis_draft` **118 part**;
+  `p6_robot_narrow_frame_full_drafts` **442 part**; `p6_docked_post_a_narrow_frame_full_drafts`
+  **462 part**; **0 interference**; gate **ALL CHECKS PASSED**.
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Chassis trước (308bddc) | 18,7322 kg |
+| **Chassis lower-frame** | **22,7905 kg** (lower frame ~5,93 kg) |
+| **Full CAD** | **137,260 kg** |
+| **Full dự kiến** | **139,057 kg** |
+| **Dư 140 kg** | **0,943 kg** (≤140, **chưa đạt ưu tiên ≥5 kg**) |
+| **CoG CAD** | **(−136,01; −6,87; 188,07) mm**; split **48,84 / 51,16%** |
+| **CoG dự kiến** | **(−134,73; −6,80; 188,26) mm**; split **48,85 / 51,15%** |
+
+- Delta so308bddc: **+4,058 kg**; CoG ΔX −0,94, ΔY +0,21, ΔZ −1,71 mm; split trái +0,04 điểm %.
+- **Plan A relocation** (battery/tray/control +125, E-stop/LIFT +140, mower mount inboard) đã thử nhưng
+  va chạm P5 sensor guard base/RTK/B2 stop/B1–B3 tray/control wall/flail motor guard; P4 dời vào chạm
+  guard nên **chưa đưa vào commit này**. Giữ outriggers hiện tại; cần pass riêng di dời P5/tray/control,
+  cắt giảm khối lượng (dư còn 0,943 kg) và cân bằng CoG.
+- Lower frame/posts/arms `PROVISIONAL_DFM`; uốn/xoắn/mỏi/pull-out/torque/rung/kẹt bùn `PENDING_TEST`;
+  kết cấu/neo bê tông/cách ly `UNVERIFIED_CERT`; **HOLD/CLOSED giữ nguyên**.

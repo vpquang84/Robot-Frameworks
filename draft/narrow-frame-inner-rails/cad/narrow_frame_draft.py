@@ -58,10 +58,6 @@ def chassis_parts():
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
         rail = _rhs_x(-500, 500, y0, y1, 200, 230, 2.5,
                       f"narrow_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b")
-        for xc, half_x, dx in cheek_stations:
-            for d in (-dx, dx):
-                hy0, hy1 = sorted((sy * 200.5, sy * 209.0))
-                rail = rail - _cyl_y(4.5, hy0, hy1, xc + d, 214.0)
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
     parts.append(_rhs_y(470, 500, -205, 205, 200, 240, 1.5,
@@ -105,6 +101,10 @@ def chassis_parts():
     floor = _box(-470, 470, -185, 185, 199.2, 200, None, ss)
     for xo0, xo1 in ((-410, -250), (-220, -60), (-20, 140), (180, 340)):
         floor = floor - _box(xo0, xo1, -152, 152, 198, 201)
+    for xc in (-240.0, 0.0, 60.0):
+        for sy in (1.0, -1.0):
+            a, b = sorted((sy * 145.0, sy * 168.0))
+            floor = floor - _box(xc - 18, xc + 18, a, b, 198, 201)
     parts.append(_finish(floor, "narrow_chassis_floor_belly_pan_SS304_0_8mm", ss, "#94a3b8"))
     stations = [("battery", i, xc) for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1)]
     stations += [("control", i, xc) for i, xc in enumerate((-445, -355, -265, -190), start=1)]
@@ -158,6 +158,44 @@ def chassis_parts():
                 ny0, ny1 = yy(228.5, 234.5)
                 nut = _cyl_y(7.5, ny0, ny1, xc + d, 119.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 119.0)
                 parts.append(_finish(nut, f"narrow_frame_weldnut_M8_{side}_{xi}_{'L' if d<0 else 'R'}", ss, "#94a3b8"))
+    # ---------------- LOWER LADDER FRAME (direct to track inner plates) ----------------
+    # Replaces inner-wall cheeks: 2 lower side rails + 4 crossmembers + 6
+    # track-arm brackets per side, tied to the upper rails by steel box posts.
+    for side, sy in (("left", 1.0), ("right", -1.0)):
+        yl0, yl1 = sorted((sy * 146.0, sy * 186.0))
+        parts.append(_rhs_x(-330, 148, yl0, yl1, 119, 149, 2.5,
+                            f"lower_frame_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b"))
+    for nm, (x0, x1) in (("rear", (-330, -300)), ("mid_1", (-100, -70)),
+                         ("mid_2", (30, 60)), ("front", (118, 148))):
+        parts.append(_rhs_y(x0, x1, -146, 146, 119, 149, 1.5,
+                            f"lower_frame_crossmember_{nm}_SS304", ss))
+    for side, sy in (("left", 1.0), ("right", -1.0)):
+        def yy(a, b):
+            return sorted((sy * a, sy * b))
+        for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
+            arm = _box(xc - 15, xc + 15, *yy(222.0, 226.5), 108, 141)
+            arm = arm + _box(xc - 15, xc + 15, *yy(186.0, 226.5), 141, 149)
+            for d in (-8.0, 8.0):
+                arm = arm - _cyl_y(4.5, *yy(221, 227), xc + d, 119.0)
+            parts.append(_finish(arm, f"lower_frame_track_arm_{side}_{xi}_SS304", ss, "#64748b"))
+            for d in (-8.0, 8.0):
+                tag = "L" if d < 0 else "R"
+                bolt = _cyl_y(6.5, *yy(216.0, 222.0), xc + d, 119.0) + _cyl_y(4.0, *yy(222.0, 226.5), xc + d, 119.0)
+                parts.append(_finish(bolt, f"lower_frame_track_bolt_M8_{side}_{xi}_{tag}", ss, "#334155"))
+                nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 119.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 119.0)
+                parts.append(_finish(nut, f"lower_frame_track_weldnut_M8_{side}_{xi}_{tag}", ss, "#94a3b8"))
+        for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
+            yp0, yp1 = yy(148.0, 166.0)
+            parts.append(_rhs_z(xc - 15, xc + 15, yp0, yp1, 149, 200, 2.5,
+                                f"lower_to_upper_box_post_{side}_{xi}_vertical_SS304", ss))
+            ya0, ya1 = yy(148.0, 205.0)
+            parts.append(_rhs_y(xc - 15, xc + 15, ya0, ya1, 200, 215, 2.5,
+                                f"lower_to_upper_box_post_{side}_{xi}_top_arm_SS304", ss))
+    # Inner-wall cheeks are superseded by the lower frame; remove their hardware
+    # from the part list (kept in the code path only as historical geometry).
+    parts = [p for p in parts if not any(k in (p.label or "") for k in (
+        "inner_wall_cheek", "cheek_bolt", "cheek_nyloc", "common_backing_bar",
+        "frame_weldnut", "frame_bolt"))]
     parts.extend(underbody_support_parts())
     return parts
 

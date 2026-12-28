@@ -205,3 +205,56 @@ không threadlock trên POM/PA6-GF.
 - **Nhãn:** geometry mới `PROVISIONAL_DFM`; pull-out/torque/rung, clamp M5 U2, sàn/chống trượt, harness
   clamp/bend radius, outrigger, guard/FOV → `PENDING_TEST`; kết cấu/neo bê tông/cách ly → `UNVERIFIED_CERT`.
   **HOLD/CLOSED giữ nguyên; không ESCALATE_HUMAN_REQUIRED.**
+
+## 7. KIẾN TRÚC KHUNG DƯỚI (LOWER LADDER FRAME) — thay inner-wall cheek
+
+### 7.1 Thay đổi hình học
+
+- **Bỏ toàn bộ inner-wall cheek** (`narrow_inner_wall_cheek_*`, cheek bolt/nyloc, common backing bar,
+  frame weld-nut/bolt) khỏi danh sách part xuất; rail trên không còn khoan lỗ cheek.
+- **Thêm khung dưới dạng thang** SS304, nằm trong khoang giữa, dưới U3/U4:
+  - 2 side rail dưới: `lower_frame_side_rail_left/right_RHS40x30x2_5_SS304`,
+    X−330…148, Y±(146…186), Z119…149, RHS40×30×2.5.
+  - 4 crossmember dưới: rear X−330…−300; mid1 X−100…−70; mid2 X30…60; front X118…148;
+    Y−146…146, Z119…149, RHS wall1.5 mm.
+  - **6 track-arm** (3 mỗi bên) tại X=−240, 0, +60: pad trên inner frame plate
+    Y±(222…226.5), Z108…141; tay Y±(186…226.5), Z141…149; **M8×2 mỗi arm = 12× M8 A2**,
+    weld-nut M8 mặt ngoài frame plate, lỗ Ø9. Track-arm nằm dưới U2 top Z140 1 mm, dưới U3 bottom150 1 mm;
+    U4 crossdrain X150…190 nằm ngoài khung dưới (khung kết thúc X148, hở 2 mm) nên không cản.
+  - **6 trụ thép hộp** (3 mỗi bên) tại X=−240, 0, +60: vertical RHS SS304 30×18×2.5 mm,
+    Y±(148…166), Z149…200; top arm RHS Y±(148…205), Z200…215, đấu trực tiếp vách trong rail trên
+    Y±205; trụ đi trong khoang giữa, tránh U3 gutter và gối đỡ U2/U3/U4.
+  - Sàn gầm 0,8 mm được khoét thêm 6 cửa tránh trụ (X=xc±18, Y side 145…168).
+- Upper ladder (rail trên/crossmember/cradles/outriggers/shelves/mower mounts/guard/floor) giữ hình học
+  như bản 308bddc; U2/U3/U4 supports giữ nguyên; P4 vẫn dựa trên rear outrigger trái hiện tại.
+- **Model:** `narrow_frame_chassis_draft` **118 part**; `p6_robot_narrow_frame_full_drafts` **442 part**;
+  `p6_docked_post_a_narrow_frame_full_drafts` **462 part**; tất cả **0 interference**, gate ALL PASS.
+  Bounds full 1.384×1.088×800 mm; docked 1.648×1.088×800 mm.
+
+### 7.2 Khối lượng, CoG & giới hạn ngân sách
+
+| Hạng mục | Giá trị |
+|---|---:|
+| Chassis bản 308bddc | 18,7322 kg |
+| **Chassis lower-frame mới** | **22,7905 kg** (118 part; lower frame ~5,93 kg) |
+| Δ chassis | **+4,0583 kg** |
+| **Full CAD hiện tại** | **137,260 kg** |
+| **Full dự kiến** (allowance) | **139,057 kg** |
+| **Dư 140 kg** | **0,943 kg** (≤140 nhưng **không đạt ưu tiên ≥5 kg**) |
+| **CoG CAD** | **(−136,01; −6,87; 188,07) mm**; split **48,84 / 51,16%** |
+| **CoG dự kiến** | **(−134,73; −6,80; 188,26) mm**; split **48,85 / 51,15%** |
+
+- Delta so bản 308bddc: **+4,058 kg**; CoG CAD ΔX −0,94, ΔY +0,21, ΔZ −1,71 mm; split trái +0,04 điểm %.
+- **Không ESCALATE** theo ngưỡng cứng hiện tại (0 interference, dự kiến ≤140 kg) nhưng **dư chỉ 0,943 kg**;
+  mọi bổ sung tiếp theo phải kèm giảm khối lượng. Lower frame/box posts/arms là `PROVISIONAL_DFM`;
+  uốn/xoắn, mỏi, pull-out/torque, rung, kẹt bùn → `PENDING_TEST`.
+
+### 7.3 Plan A relocation — chưa đưa vào bản commit này
+
+- Đã thử dời battery/tray/control +125 mm vào trong, E-stop/LIFT +140 mm, mower mount/P3 hanger vào
+  Y±205…245 và shelf/riser lên rail: phát sinh va chạm với **sensor guard base, RTK mast/base, B2 stop,
+  B1/B3 tray pads, control box wall, U4/lower frame, flail motor mount/belt guard**; P4 dời vào sẽ chạm
+  belt guard/flail. Vì vậy bản này **giữ Plan A outrigger/battery/tray hiện tại**, chỉ hoàn thành
+  kiến trúc **lower frame thay cheek**. Cần một pass riêng để dời P5 sensor/RTK/tray/control và
+  cân bằng lại CoG/giảm khối lượng trước khi dời E-stop/LIFT/P3/P4.
+- **Không sửa baseline; HOLD/CLOSED; 4 CSV header-only.**

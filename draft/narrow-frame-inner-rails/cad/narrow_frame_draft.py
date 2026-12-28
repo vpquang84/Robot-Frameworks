@@ -6,6 +6,15 @@ from bd_materials import metals, plastics
 from cad import model
 
 
+def _galvanized_carbon():
+    """Carbon steel (DX51D/SGCC class) with zinc galvanized finish."""
+    return metals.custom_metal(
+        "CarbonSteel_Galvanized_Zn_DX51D",
+        7850.0,
+        family="mild_steel",
+    )
+
+
 def _finish(s, label, material, color):
     s.label = label
     if material is not None:
@@ -48,8 +57,11 @@ def _rhs_z(x0, x1, y0, y1, z0, z1, wall, label, mat, color="#475569"):
 
 
 def chassis_parts():
-    ss = metals.stainless()
-    steel = metals.mild_steel()
+    # All chassis frame members are galvanized carbon steel.  Fasteners stay
+    # A2/SS304 for bolted U-channels and frame connections.
+    ss = _galvanized_carbon()
+    steel = ss
+    fast_ss = metals.stainless()
     parts = []
     # Narrowed main side rails: left Y205..245, right Y-245..-205, Z200..230.
     # Cheek stations per side: X, half-width X, bolt half-spacing
@@ -178,9 +190,9 @@ def chassis_parts():
             for d in (-15.0, 15.0):
                 tag = "L" if d < 0 else "R"
                 bolt = _cyl_y(6.5, *yy(216.0, 222.0), xc + d, 122.0) + _cyl_y(4.0, *yy(222.0, 226.5), xc + d, 122.0)
-                parts.append(_finish(bolt, f"lower_frame_U_bolt_M8_{side}_{xi}_{tag}", ss, "#334155"))
+                parts.append(_finish(bolt, f"lower_frame_U_bolt_M8_{side}_{xi}_{tag}", fast_ss, "#334155"))
                 nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 122.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 122.0)
-                parts.append(_finish(nut, f"lower_frame_U_weldnut_M8_{side}_{xi}_{tag}", ss, "#94a3b8"))
+                parts.append(_finish(nut, f"lower_frame_U_weldnut_M8_{side}_{xi}_{tag}", fast_ss, "#94a3b8"))
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(148.0, 166.0)
             parts.append(_rhs_z(xc - 15, xc + 15, yp0, yp1, 149, 200, 2.5,
@@ -193,6 +205,11 @@ def chassis_parts():
     parts = [p for p in parts if not any(k in (p.label or "") for k in (
         "inner_wall_cheek", "cheek_bolt", "cheek_nyloc", "common_backing_bar",
         "frame_weldnut", "frame_bolt"))]
+    for p in parts:
+        lab = p.label or ""
+        if "bolt" in lab or "weldnut" in lab or "nyloc" in lab:
+            continue
+        p.label = lab.replace("_SS304", "_GalvCarbon").replace("_SS400", "_GalvCarbon")
     return parts
 
 

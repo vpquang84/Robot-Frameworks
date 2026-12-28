@@ -359,3 +359,26 @@ không threadlock trên POM/PA6-GF.
   trên (sẽ tăng lại khối lượng một phần).
 - Các thay đổi khác: vẫn giữ lower frame, U-channel, guard thấp, bỏ mudflap/sàn/supports như bản
   `2e43218`; **HOLD/CLOSED giữ nguyên**.
+
+## 11. VẬT LIỆU KHUNG GẦM — Thép carbon phủ kẽm (galvanized carbon steel)
+
+- **Thay vật liệu toàn bộ khung gầm** trong `chassis_parts()` từ SS304/SS400 sang
+  `CarbonSteel_Galvanized_Zn_DX51D` (thép carbon DX51D/SGCC-class, mạ kẽm; density 7850 kg/m³,
+  family mild steel), gồm **49 part kết cấu**: upper rails RHS40×30×1.5, crossmembers trên/dưới,
+  lower rails/crossmembers, 6 U-channel, end plates, cradles/ribs/weld pad, outriggers/shelves/gussets,
+  mower mounts, P4 pivot support, box posts/top arms, lower-frame U-channel track connections.
+- **Giữ nguyên hình học** đã chốt: upper rails RHS40×30×1.5, lower frame, U-channel 60×30×5,
+  6 trụ hộp, guard thấp; không thay đổi tọa độ/kích thước ngoài.
+- **Fasteners** U-channel/khung (12× M8 + weld-nut) vẫn **A2/SS304** (`Stainless_G304_ANNEALED`,
+  0,1695 kg trong chassis) để không mất lớp kẽm khi siết; guard/cảm biến vẫn SS304 như cũ.
+- Nhãn part kết cấu đổi hậu tố `_SS304`/`_SS400` → `_GalvCarbon`; fastener giữ nhãn M8.
+- **Khối lượng:** chassis **19,7637 kg** (giảm 0,1472 kg do density thép carbon thấp hơn SS304);
+  full CAD **134,233 kg**; dự kiến **136,030 kg** (dư **3,970 kg** so140); CoG CAD
+  **(−139,39; −7,01; 187,51) mm**, split **48,81/51,19%**; CoG dự kiến
+  **(−138,04; −6,94; 187,71) mm**, split **48,82/51,18%**.
+- **Model:** chassis103, full415, docked435; **0 interference**, gate **ALL CHECKS PASSED**.
+- **DFM/kiểm nghiệm:** lớp kẽm (ISO 1461/electro-zinc hoặc zinc-rich) chưa được mô phỏng khối lượng/
+  độ dày; hàn thép mạ kẽm phải hút khói, làm sạch kẽm tại vùng hàn, sơn giàu kẽm phục hồi; cạnh cắt/
+  ren cần bảo vệ; tiếp xúc thép carbon mạ kẽm–bulông inox cần tránh galvanic/ứng suất;
+  muối biển/salt-spray, độ bám kẽm, mỏi mối hàn, rỉ cạnh cắt → `PENDING_TEST`; kết cấu/neo → `UNVERIFIED_CERT`.
+- **Trạng thái:** `PROVISIONAL_DFM`; **Lô mẫu 001 HOLD, Gate sản xuất CLOSED** giữ nguyên.

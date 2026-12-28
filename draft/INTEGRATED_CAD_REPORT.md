@@ -1,8 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §20):** giảm upper rails RHS40×30×2.5 → **1.5 mm SS304** giữ nguyên
-> envelope; full **415 part**, docked **435 part**, 0 interference; CAD **134,380 kg** / dự kiến
-> **136,177 kg** (dư **3,823 kg**); gate **CLOSED/HOLD**. §19 là mốc trước giảm wall upper rail.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §21):** toàn bộ khung gầm đổi sang **thép carbon mạ kẽm
+> CarbonSteel_Galvanized_Zn_DX51D**; full **415 part**, docked **435 part**, 0 interference;
+> CAD **134,233 kg** / dự kiến **136,030 kg** (dư **3,970 kg**); gate **CLOSED/HOLD**.
+> §20 là mốc trước đổi vật liệu.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -795,3 +796,18 @@ preload/rung/ăn mòn.
 - Rủi ro: wall1.5 mỏng tại weld cradle/outrigger/P4/shelf/harness; chưa thêm doubler; FEA/static/mỏi/
   rung thực tế `PENDING_TEST`. Nếu cần doubler SS304 2 mm cục bộ, khối lượng tăng lại một phần.
   Lower frame/U-channel/guard/mudflap-removal giữ như bản 2e43218; **HOLD/CLOSED**.
+
+## 21. THÉP CARBON MẠ KẼM CHO KHUNG GẦM
+
+- Vật liệu `CarbonSteel_Galvanized_Zn_DX51D` (DX51D/SGCC-class carbon steel, galvanized; density
+  7850 kg/m³, family mild_steel) áp dụng cho **49 part kết cấu chassis**: upper rails RHS40×30×1.5,
+  upper crossmembers, lower rails/crossmembers, 6 U-channel + end plates, cradles/ribs/weld pads,
+  outriggers/shelves/gussets, mower mounts, P4 pivot support, 6 box posts/top arms, U-channel track
+  connections. Guard/cảm biến vẫn SS304.
+- Fasteners 12× M8 + weld-nut vẫn A2/SS304 (0,1695 kg trong chassis); nhãn kết cấu `_GalvCarbon`.
+- Hình học giữ nguyên; **chassis 19,7637 kg**; full CAD **134,233 kg**; dự kiến **136,030 kg**
+  (dư **3,970 kg**); CoG CAD **(−139,39;−7,01;187,51) mm**, split **48,81/51,19%**; dự kiến
+  **(−138,04;−6,94;187,71) mm**, split **48,82/51,18%**.
+- Model chassis103/full415/docked435, **0 interference**, gate PASS. Chưa mô phỏng lớp kẽm; hàn kẽm
+  cần hút khói/làm sạch/sơn phục hồi, bảo vệ ren/cạnh cắt, tránh galvanic với inox; salt-spray/coating/
+  mỏi hàn `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`. **HOLD/CLOSED giữ nguyên**.

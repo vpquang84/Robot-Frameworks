@@ -52,14 +52,16 @@ def chassis_parts():
     steel = metals.mild_steel()
     parts = []
     # Narrowed main side rails: left Y205..245, right Y-245..-205, Z200..230.
+    # Cheek stations per side: X, half-width X, bolt half-spacing
+    cheek_stations = [(-30.0, 20.0, 10.0), (200.0, 15.0, 8.0), (270.0, 20.0, 10.0)]
     for side, sy in (("left", 1.0), ("right", -1.0)):
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
         rail = _rhs_x(-500, 500, y0, y1, 200, 230, 2.5,
                       f"narrow_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b")
-        for xc in (-30.0, 270.0):
-            for dx in (-10.0, 10.0):
+        for xc, half_x, dx in cheek_stations:
+            for d in (-dx, dx):
                 hy0, hy1 = sorted((sy * 200.5, sy * 209.0))
-                rail = rail - _cyl_y(4.5, hy0, hy1, xc + dx, 214.0)
+                rail = rail - _cyl_y(4.5, hy0, hy1, xc + d, 214.0)
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
     parts.append(_rhs_y(470, 500, -205, 205, 200, 240, 1.5,
@@ -67,7 +69,7 @@ def chassis_parts():
     parts.append(_rhs_y(-500, -470, -205, 205, 200, 240, 1.5,
                         "narrow_crossmember_rear_SS304", ss))
     # Mid ladder crossmembers (below battery/control cradles).
-    for i, (xc0, xc1) in enumerate(((-130, -100), (160, 190), (360, 390)), start=1):
+    for i, (xc0, xc1) in enumerate(((-130, -100), (145, 175), (360, 390)), start=1):
         parts.append(_rhs_y(xc0, xc1, -205, 205, 200, 228, 1.5,
                             f"narrow_crossmember_mid_{i}_SS304", ss))
     # Outboard front/rear beams outboard of rails, carry E-stop/LIFT outriggers.
@@ -95,20 +97,25 @@ def chassis_parts():
         parts.append(_rhs_x(-560, -540, y0m, y1m, 160, 240, 4.0,
                             f"narrow_mower_mount_drop_{side}_SS400", steel, "#4b5563"))
     # New cradle top plates Z230..232 preserve battery/control bottoms at Z232.
-    parts.append(_box(-115, 425, -325, -80, 230, 232,
-                      "narrow_battery_cradle_top_SS304_2mm", ss, "#6b7280"))
-    parts.append(_box(-460, -180, -325, -80, 230, 232,
-                      "narrow_control_cradle_top_SS304_2mm", ss, "#6b7280"))
+    parts.append(_box(-115, 425, -325, -80, 230.5, 232,
+                      "narrow_battery_cradle_top_SS304_1_5mm", ss, "#6b7280"))
+    parts.append(_box(-460, -180, -325, -80, 230.5, 232,
+                      "narrow_control_cradle_top_SS304_1_5mm", ss, "#6b7280"))
+    # Lightweight service floor / belly pan between the rails, Z199..200.
+    floor = _box(-470, 470, -185, 185, 199.2, 200, None, ss)
+    for xo0, xo1 in ((-410, -250), (-220, -60), (-20, 140), (180, 340)):
+        floor = floor - _box(xo0, xo1, -152, 152, 198, 201)
+    parts.append(_finish(floor, "narrow_chassis_floor_belly_pan_SS304_0_8mm", ss, "#94a3b8"))
     stations = [("battery", i, xc) for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1)]
     stations += [("control", i, xc) for i, xc in enumerate((-445, -355, -265, -190), start=1)]
     for kind, i, xc in stations:
         # outer wing Z202..230, Y-325..-248 (right rail outer face Y=-245)
-        parts.append(_box(xc - 2.5, xc + 2.5, -325, -248, 202, 230,
+        parts.append(_box(xc - 2.5, xc + 2.5, -325, -248, 202, 230.5,
                           f"narrow_{kind}_cradle_rib_outer_{i}", steel, "#4b5563"))
-        parts.append(_box(xc - 6, xc + 6, -248, -245, 202, 230,
+        parts.append(_box(xc - 6, xc + 6, -248, -245, 202, 230.5,
                           f"{kind}_rib_weld_pad_{i}__WELD_FAT80_fillet3mm", steel, "#374151"))
         # inner wing Z202..230, Y-205..-80 touches rail inner face at Y=-205
-        parts.append(_box(xc - 2.5, xc + 2.5, -205, -80, 202, 230,
+        parts.append(_box(xc - 2.5, xc + 2.5, -205, -80, 202, 230.5,
                           f"narrow_{kind}_cradle_rib_inner_{i}", steel, "#4b5563"))
     # Direct inner-wall cheeks (carrier) and hardware.
     for side, sy in (("left", 1.0), ("right", -1.0)):
@@ -117,40 +124,130 @@ def chassis_parts():
         # one common backing bar per side inside the new rail inner wall
         by0, by1 = yy(207.5, 211.5)
         bar = _box(-60, 300, by0, by1, 204, 224)
-        for xc in (-30.0, 270.0):
-            for dx in (-10.0, 10.0):
-                bar = bar - _cyl_y(4.5, *yy(206, 213), xc + dx, 214.0)
+        for xc, half_x, dx in cheek_stations:
+            for d in (-dx, dx):
+                bar = bar - _cyl_y(4.5, *yy(206, 213), xc + d, 214.0)
                 # nyloc behind bar (toward centre of rail hollow)
                 ny0, ny1 = yy(211.5, 217.5)
-                nut = _cyl_y(7.5, ny0, ny1, xc + dx, 214.0) - _cyl_y(4.0, *yy(210.5, 218.5), xc + dx, 214.0)
-                parts.append(_finish(nut, f"narrow_cheek_nyloc_M8_{side}_{int(xc)}_{'L' if dx<0 else 'R'}", ss, "#94a3b8"))
+                nut = _cyl_y(7.5, ny0, ny1, xc + d, 214.0) - _cyl_y(4.0, *yy(210.5, 218.5), xc + d, 214.0)
+                parts.append(_finish(nut, f"narrow_cheek_nyloc_M8_{side}_{int(xc)}_{'L' if d<0 else 'R'}", ss, "#94a3b8"))
         parts.append(_finish(bar, f"narrow_common_backing_bar_{side}_SS304_4mm", ss, "#94a3b8"))
-        for xi, xc in enumerate((-30.0, 270.0), start=1):
+        for xi, (xc, half_x, dx) in enumerate(cheek_stations, start=1):
             # cheek pad on inner frame plate + short foot + riser to rail inner wall
-            shape = _box(xc - 20, xc + 20, *yy(222.0, 226.5), 108, 134)
-            shape = shape + _box(xc - 20, xc + 20, *yy(202.0, 226.5), 128, 134)
-            shape = shape + _box(xc - 20, xc + 20, *yy(202.0, 205.0), 130, 230)
-            shape = shape + _box(xc - 9, xc + 9, *yy(205.0, 220.5), 134, 145)
+            shape = _box(xc - half_x, xc + half_x, *yy(222.0, 226.5), 108, 134)
+            shape = shape + _box(xc - half_x, xc + half_x, *yy(202.0, 226.5), 128, 134)
+            shape = shape + _box(xc - half_x, xc + half_x, *yy(202.0, 205.0), 130, 230)
+            shape = shape + _box(xc - min(9.0, half_x - 4), xc + min(9.0, half_x - 4), *yy(205.0, 220.5), 134, 147)
             # M8 holes: 2 rail bolts (axis Y, Z214) + 2 frame bolts (axis Y, Z119)
-            for dx in (-10.0, 10.0):
-                shape = shape - _cyl_y(4.5, *yy(201, 206), xc + dx, 214.0)
-                shape = shape - _cyl_y(4.5, *yy(221, 227), xc + dx, 119.0)
+            for d in (-dx, dx):
+                shape = shape - _cyl_y(4.5, *yy(201, 206), xc + d, 214.0)
+                shape = shape - _cyl_y(4.5, *yy(221, 227), xc + d, 119.0)
             parts.append(_finish(shape, f"narrow_inner_wall_cheek_{side}_{xi}_SS304", ss, "#64748b"))
-            for dx in (-10.0, 10.0):
+            for d in (-dx, dx):
                 # M8 rail bolt: head outside cheek (centre side) + shank into rail/backing
                 hy0, hy1 = yy(196.5, 202.0)
                 sy0, sy1 = yy(202.0, 217.5)
-                bolt = _cyl_y(6.5, hy0, hy1, xc + dx, 214.0) + _cyl_y(4.0, sy0, sy1, xc + dx, 214.0)
-                parts.append(_finish(bolt, f"narrow_cheek_bolt_M8_{side}_{xi}_{'L' if dx<0 else 'R'}", ss, "#334155"))
+                bolt = _cyl_y(6.5, hy0, hy1, xc + d, 214.0) + _cyl_y(4.0, sy0, sy1, xc + d, 214.0)
+                parts.append(_finish(bolt, f"narrow_cheek_bolt_M8_{side}_{xi}_{'L' if d<0 else 'R'}", ss, "#334155"))
                 # M8 frame bolt: head outside pad + shank through pad to frame face
                 hy0, hy1 = yy(216.0, 222.0)
                 sy0, sy1 = yy(222.0, 226.5)
-                bolt = _cyl_y(6.5, hy0, hy1, xc + dx, 119.0) + _cyl_y(4.0, sy0, sy1, xc + dx, 119.0)
-                parts.append(_finish(bolt, f"narrow_frame_bolt_M8_{side}_{xi}_{'L' if dx<0 else 'R'}", ss, "#334155"))
+                bolt = _cyl_y(6.5, hy0, hy1, xc + d, 119.0) + _cyl_y(4.0, sy0, sy1, xc + d, 119.0)
+                parts.append(_finish(bolt, f"narrow_frame_bolt_M8_{side}_{xi}_{'L' if d<0 else 'R'}", ss, "#334155"))
                 # weld-nut M8 on outside face of track inner frame plate
                 ny0, ny1 = yy(228.5, 234.5)
-                nut = _cyl_y(7.5, ny0, ny1, xc + dx, 119.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + dx, 119.0)
-                parts.append(_finish(nut, f"narrow_frame_weldnut_M8_{side}_{xi}_{'L' if dx<0 else 'R'}", ss, "#94a3b8"))
+                nut = _cyl_y(7.5, ny0, ny1, xc + d, 119.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 119.0)
+                parts.append(_finish(nut, f"narrow_frame_weldnut_M8_{side}_{xi}_{'L' if d<0 else 'R'}", ss, "#94a3b8"))
+    parts.extend(underbody_support_parts())
+    return parts
+
+
+def _ring_x(ri, ro, x0, x1, y, z, label, material, color):
+    s = bd.Pos((x0 + x1) / 2, y, z) * (bd.Rot(0, 90, 0) * bd.Cylinder(ro, x1 - x0))
+    h = bd.Pos((x0 + x1) / 2, y, z) * (bd.Rot(0, 90, 0) * bd.Cylinder(ri, x1 - x0 + 2))
+    return _finish(s - h, label, material, color)
+
+
+def _ring_y(ri, ro, y0, y1, x, z, label, material, color):
+    s = _cyl_y(ro, y0, y1, x, z)
+    h = _cyl_y(ri, y0 - 1, y1 + 1, x, z)
+    return _finish(s - h, label, material, color)
+
+
+def underbody_support_parts():
+    """Hangers linking U2 inner mudflaps, U3 gutter walls and U4 crossdrain
+    to the new inner side rails.  These are new supports; the underbody
+    geometry itself (U2/U3/U4) is not changed."""
+    ss = metals.stainless()
+    parts = []
+    for side, sy in (("left", 1.0), ("right", -1.0)):
+        def yy(a, b):
+            return sorted((sy * a, sy * b))
+        # Three combined U2 clamp + U3 support hangers per side.
+        for i, xc in enumerate((-300.0, -150.0, 100.0), start=1):
+            # Hanger plate Y202..205, Z130..200; touches rail inner wall Y=205.
+            bracket = _box(xc - 15, xc + 15, *yy(202.0, 205.0), 130, 200)
+            # Arm linking U2 clamp outer plate (Y200) to hanger.
+            bracket = bracket + _box(xc - 15, xc + 15, *yy(200.0, 205.0), 130, 146)
+            # U2 clamp U-channel around top edge Z140 (HDPE Y194..197)
+            bracket = bracket + _box(xc - 15, xc + 15, *yy(191.0, 194.0), 130, 146)
+            bracket = bracket + _box(xc - 15, xc + 15, *yy(197.0, 200.0), 130, 146)
+            bracket = bracket + _box(xc - 15, xc + 15, *yy(194.0, 197.0), 140, 146)
+            # M5 clamp bolt above U2 top edge: hole through side plates/top plate.
+            bracket = bracket - _cyl_y(2.6, *yy(188, 203), xc, 143.0)
+            # U3 support arm from hanger outboard to under U3 bottom Z150
+            bracket = bracket + _box(xc - 15, xc + 15, *yy(188.0, 205.0), 146, 150)
+            parts.append(_finish(bracket, f"U2_clamp_U3_support_{side}_{i}_SS304", ss, "#94a3b8"))
+            # M5 clamp bolt R2.5 axis Y at Z143, through U2 top clamp hole
+            parts.append(_cyl_y(2.5, *yy(188.0, 203.0), xc, 143.0,
+                                f"U2_clamp_bolt_M5_{side}_{i}", ss, "#334155"))
+        # U4 crossdrain support at each side, X170..180.
+        xc = 175.0
+        br = _box(xc - 5, xc + 5, *yy(202.0, 205.0), 141, 200)
+        br = br + _box(xc - 5, xc + 5, *yy(192.0, 205.0), 141, 143)
+        parts.append(_finish(br, f"U4_crossdrain_support_{side}_SS304", ss, "#94a3b8"))
+    return parts
+
+
+def harness_parts():
+    """Rerouted harness and clamps for the narrower inner side rails."""
+    from sensor_estop_draft import _path_segments
+    ss = metals.stainless()
+    pom = plastics.pom()
+    rubber = plastics.rubber()
+    parts = []
+    left_pts = [(-464, -170, 300), (-482, -170, 300), (-482, -170, 270),
+                (-482, 230, 270), (455, 230, 270), (455, 360, 270), (455, 360, 264)]
+    imu_pts = [(-482, 0, 270), (-482, 0, 265)]
+    # RTK branch goes over the rerouted signal cable (Z294) then down to connector.
+    rtk_pts = [(-330, 230, 270), (-330, 230, 294), (-330, 0, 294), (-330, 0, 264)]
+    left = (_path_segments(left_pts, 4.0, rubber, "#111827")
+            + _path_segments(imu_pts, 3.0, rubber, "#111827")
+            + _path_segments(rtk_pts, 3.0, rubber, "#111827"))
+    parts.append(_finish(left, "narrow_harness_24V_left_with_IMU_RTK_branches", rubber, "#111827"))
+    # Right signal is rerouted onto the left rail top corridor (the right rail
+    # top is occupied by battery/control). It stays at Z270 above the IMU,
+    # alongside the left harness at Y230; right signal at Y215.
+    right_pts = [(-464, -130, 300), (-492, -130, 300), (-492, -130, 270),
+                 (-492, 215, 270), (-492, 215, 282), (455, 215, 282),
+                 (455, -360, 282), (455, -360, 264)]
+    parts.append(_finish(_path_segments(right_pts, 3.0, rubber, "#111827"),
+                         "narrow_harness_signal_right_OD6", rubber, "#111827"))
+    # Clamps on new side rails top Z230; cable centre Z270.
+    for i, xc in enumerate((-200.0, 50.0, 300.0), start=1):
+        for side, yc, zc, r_in, r_out in (("left", 230.0, 270.0, 4.2, 7.0),
+                                          ("right", 215.0, 282.0, 3.2, 6.0)):
+            parts.append(_ring_x(r_in, r_out, xc - 4, xc + 4, yc, zc,
+                                 f"narrow_clamp_{side}_{i}_POM", pom, "#f59e0b"))
+            parts.append(_cyl_z(3.0, 230.0, zc - r_out, xc, yc,
+                                f"narrow_clamp_{side}_{i}_SS304_post", ss, "#6b7280"))
+    # rear clamps over rear crossmember top Z240
+    parts.append(_ring_y(4.2, 7.0, 116.0, 124.0, -482.0, 270.0,
+                         "narrow_clamp_rear_1_POM", pom, "#f59e0b"))
+    parts.append(_cyl_z(3.0, 240.0, 263.0, -482.0, 120.0, "narrow_clamp_rear_1_SS304_post", ss, "#6b7280"))
+    parts.append(_ring_y(3.2, 6.0, 56.0, 64.0, -492.0, 270.0,
+                         "narrow_clamp_rear_2_POM", pom, "#f59e0b"))
+    parts.append(_cyl_z(3.0, 240.0, 264.0, -492.0, 60.0, "narrow_clamp_rear_2_SS304_post", ss, "#6b7280"))
     return parts
 
 
@@ -196,7 +293,10 @@ def _base_robot():
     parts.extend(tray_parts())
     parts.append(_box(-105, 415, -325, -85, 243.5, 463.5,
                       "battery_23kg_reference_raised_11p5mm", None, "#1d4ed8"))
-    parts.extend(sensor_parts())
+    for p in sensor_parts():
+        if not (p.label or "").startswith(("harness_", "clamp_")):
+            parts.append(p)
+    parts.extend(harness_parts())
     parts.extend(underbody_parts())
     parts.extend(flail_parts())
     parts.extend(receiver_parts())

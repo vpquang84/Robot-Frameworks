@@ -122,3 +122,86 @@ không threadlock trên POM/PA6-GF.
   clearance; P3/P4 mount; thao tác E-stop/LIFT.
 - `UNVERIFIED_CERT`: kết cấu/neo bê tông Cọc A, cách ly 220 V/DC, nối đất/dòng rò, chứng nhận tải.
 - **Không sửa baseline `eb1f63d`; không đóng HOLD/CLOSED; 4 CSV header-only.**
+
+## 6. CẬP NHẬT THEO GÓP Ý — liên kết U2/U3/U4, tăng cheek, sàn gầm, reroute harness
+
+### 6.1 Chức năng & liên kết mới của U2 / U3 / U4
+
+| Part | Chức năng | Liên kết mới trong draft |
+|---|---|---|
+| `U2_inner_mudflap_HDPE3_left/right` | Tấm hắt bùn HDPE3 phía trong bánh xích, ngăn bùn/đất văng từ belt vào khoang giữa; hỗ trợ thoát bùn khỏi vùng kẹp/cheek | Trước đây chỉ đặt vị trí. Nay có **3 clamp U-channel SS304 mỗi bên** tại X=−300,−150,+100 (Y±194…197,Z70…140), kẹp mép trên HDPE, bắt M5 xuyên thanh kẹp phía trên mép HDPE; kẹp nối qua tay Y200…205 vào **hanger SS304** Y202…205,Z130…200 áp vách trong side rail mới Y205. Giữ U2 gap≥5 mm tới cheek/riser; không khoan/không sửa U2. |
+| `U3_gutter_wall_left_a/b`, `U3_gutter_wall_right_a/b` + `U3_gutter_bottom_*` | Máng SS304 hở chạy dọc khoang giữa Y±168…192, thu gom nước/bùn; thành máng giữ dòng, đáy máng dốc/xả | Trước đây không có giá đỡ. Nay mỗi bên có **3 tay đỡ U3 SS304** tại X=−300,−150,+100, Y188…205,Z146…150, tựa dưới đáy U3 Z150 và nối cùng hanger vách rail; giữ hở với U2 top Z140 ≥5 mm; không bịt máng. |
+| `U4_crossdrain_bottom_SS304` + `U4_outlet_lip_*` | Máng ngang thu/xả cuối X150…190, Y−192…192, Z138…150, nhận nước từ hai máng dọc và thoát ra sau | Trước đây không có giá đỡ. Nay có **2 bracket SS304** tại X170…180, mỗi bên: tay Y192…205,Z141…143 tựa vào mặt ngoài lip U4 Y192; hanger Y202…205,Z141…200 lên vách rail; tránh U2 top Z140 1 mm và giữ hở khe giữa. |
+
+→ Các part U2/U3/U4 **không bị thay đổi hình học**; chỉ bổ sung liên kết mới trong draft Plan A.
+
+### 6.2 Tăng cứng liên kết khung–xích
+
+- Tăng từ **2 lên 3 inner-wall cheek mỗi bên** (6 tổng): X=−30 (X±20), **X=200 (X±15)**, X=270 (X±20);
+  tất cả bắt 2×M8 vào frame plate và 2×M8 vào vách trong rail.
+- **Tổng 24× M8 A2** (12 frame + 12 rail): weld-nut M8 mặt ngoài frame + common backing bar SS304 4 mm
+  (dài X−60…300) + nyloc M8 trong rail. Không còn M6.
+- Gusset web tăng chiều cao Z134…145 → **Z134…147** (vẫn dưới belt top tại X270, CAD 0 interference);
+  stations/X vị trí dịch để tránh gân cradles và mid crossmember; lỗ/backing/nyloc cập nhật theo.
+- **Giới hạn vật lý:** hành lang U2–belt rộng 8 mm (Y197…205) nên phần riser tại Y202…205 vẫn dày **3 mm**;
+  độ cứng bù bằng thêm 1 cheek/bên, gusset cao hơn, rail RHS40×30×2.5, X-width pad 40/30 mm,
+  backing bar chung. Nếu cần riser >3 mm phải nới U2 hoặc thay đổi vị trí belt — ngoài phạm vi hiện tại.
+
+### 6.3 Sàn khung gầm mới
+
+- `narrow_chassis_floor_belly_pan_SS304_0_8mm`: sàn/belly pan SS304 **0,8 mm**, X−470…470,
+  Y−185…185, Z199.2…200; 4 cửa thăm X=(−410…−250),(−220…−60),(−20…140),(180…340), Y−152…152.
+- Tựa đáy crossmember Z200; che khoang giữa phía trên U3/U4, tạo mặt sàn kín một phần, thoát nước qua
+  4 cửa thăm; không chạm U2/U3/U4/belt/cheeks; CAD 0 interference.
+- Khối lượng **≈1,21 kg**; cần kiểm chống trượt, kẹt bùn, rung, liên kết bulông/rivet với crossmember
+  (`PENDING_TEST`; rack/đỡ đã tựa nhưng chưa có bulge chống rung).
+
+### 6.4 Cập nhật harness & các part liên quan do khung nhỏ
+
+- **Bỏ** harness/clamp cũ (đi Y±360/Z290 trên side rail cũ) khỏi full Plan A; **reroute mới**:
+  - `narrow_harness_24V_left_with_IMU_RTK_branches` (OD8): bulkhead trái → X−482,Z270 → dọc rail trái
+    tại **Y230,Z270** → X455 → branch lên E-Stop trái (Y360,Z270→264); IMU branch tại X−482,Y0
+    (Z270→265); **RTK branch nâng Z294** tại X−330 để vượt cáp signal, rồi xuống connector RTK Z264.
+  - `narrow_harness_signal_right_OD6` (OD6): bulkhead phải → X−492,Z270 (trên IMU, không chạm) →
+    chuyển sang **rail trái Y215,Z282** (song song bên trong cáp 24V nhưng cao hơn 12 mm), chạy tới
+    X455 rồi sang E-Stop phải Y−360,Z282→264. **Không đi Y−225** vì bị battery/control chiếm trên
+    rail phải mới.
+  - Clamps POM trên **rail trái** tại X=−200,50,300: 24V Y230/Z270 (R4.2…7), signal Y215/Z282 (R3.2…6);
+    posts SS304 từ rail top Z230; rear clamp trái X−482,Y120,Z270 (post từ crossmember top240),
+    rear clamp phải X−492,Y60,Z270; 0 interference.
+- **`narrow_front_outrigger_beam_left_SS304`** (X470…500,Y245…385,Z200…240): phân tích lại — nó vẫn là
+  outrigger phụ, **không phải rail chịu tải chính**; bắt mặt ngoài rail trái Y245 và front crossmember
+  X470; đỡ E-Stop trái (base X461…514,Y340…382,Z240) và gián tiếp qua front LIFT shelf X405…470,
+  gusset X430…470. Đã kiểm 0 interference với harness mới (harness ở Y230/215,Z270/282, trước beam
+  X455; E-Stop branch X455 trước beam X470). Cần kiểm mô-men/lắc thực tế → `PENDING_TEST`.
+- **Left arm / P4 + P3:** mower mount arms/drops mở về Y235…300 tại X−540…−500/X−560…−540 để bắt đầu
+  sau rail mới; P3 deck/hangers/P4 left arm giữ nguyên; flail/U5/U6/P4 0 interference; cần kiểm khe
+  thao tác/tải thực tế → `PENDING_TEST`.
+- Không còn phụ thuộc U cradle cũ; battery/control/tray/guard thấp/Cọc A giữ nguyên.
+
+### 6.5 Khối lượng & CoG sau cập nhật
+
+| Hạng mục | kg | Ghi chú |
+|---|---:|---|
+| `narrow_frame_chassis_draft` (mới) | **18,7322** | 126 part; trước 17,4694 (93 part) → +1,2628 |
+| Harness/clamp mới | 0,2385 | trước 0,2260 → +0,0125 |
+| **Full CAD Plan A** | **133,202** | so Plan A trước +1,275 kg; so7616267 +0,265 kg |
+| **Full dự kiến** (allowance) | **134,999** | dư **5,001 kg** (≥5 kg) |
+
+| Cấu hình | Tổng (kg) | CoG X,Y,Z (mm) | Trái / phải (%) | Dư 140 kg |
+|---|---:|---|---:|---:|
+| 7616267 full flail | 132,937 | (−125,79; −10,22; 196,93) | 48,27 / 51,73 | 7,063 |
+| Plan A trước góp ý | 131,927 | (−136,98; −8,52; 190,23) | 48,56 / 51,44 | 8,073 |
+| **Plan A hiện tại CAD** | **133,202** | **(−135,07; −7,08; 189,78)** | **48,80 / 51,20** | **6,798** |
+| **Plan A hiện tại dự kiến** | **134,999** | **(−133,76; −7,00; 189,96)** | **48,81 / 51,19** | **5,001** |
+
+- Delta so Plan A trước: **+1,275 kg**; CoG ΔX **+1,91**, ΔY **+1,44**, ΔZ **−0,45 mm**; split trái
+  **+0,24 điểm %** (48,56→48,80).
+- Delta so7616267: **+0,265 kg**; CoG ΔX **−9,28**, ΔY **+3,14**, ΔZ **−7,15 mm**; split trái +0,53 điểm %.
+- Đã tối ưu bù: top plate cradles SS3042→1,5 mm (giữ đáy battery/control Z232), floor 1,0→0,8 mm,
+  4 cửa thăm mở Y±152; tổng vẫn đạt **dư 5,001 kg** (sát ngưỡng 5 kg).
+- Models: `narrow_frame_chassis_draft` 126 part; `p6_robot_narrow_frame_full_drafts` **450 part**;
+  `p6_docked_post_a_narrow_frame_full_drafts` **470 part**; tất cả **0 interference**, gate ALL PASS.
+- **Nhãn:** geometry mới `PROVISIONAL_DFM`; pull-out/torque/rung, clamp M5 U2, sàn/chống trượt, harness
+  clamp/bend radius, outrigger, guard/FOV → `PENDING_TEST`; kết cấu/neo bê tông/cách ly → `UNVERIFIED_CERT`.
+  **HOLD/CLOSED giữ nguyên; không ESCALATE_HUMAN_REQUIRED.**

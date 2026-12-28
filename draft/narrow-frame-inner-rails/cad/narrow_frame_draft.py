@@ -156,25 +156,29 @@ def chassis_parts():
         yl0, yl1 = sorted((sy * 146.0, sy * 186.0))
         parts.append(_rhs_x(-330, 148, yl0, yl1, 119, 149, 2.5,
                             f"lower_frame_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b"))
-    for nm, (x0, x1) in (("rear", (-330, -300)), ("mid_1", (-100, -70)),
+    for nm, (x0, x1) in (("rear", (-250, -220)), ("mid_1", (-100, -70)),
                          ("mid_2", (30, 60)), ("front", (118, 148))):
         parts.append(_rhs_y(x0, x1, -146, 146, 119, 149, 1.5,
                             f"lower_frame_crossmember_{nm}_SS304", ss))
     for side, sy in (("left", 1.0), ("right", -1.0)):
         def yy(a, b):
             return sorted((sy * a, sy * b))
-        for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
-            arm = _box(xc - 15, xc + 15, *yy(222.0, 226.5), 108, 141)
-            arm = arm + _box(xc - 15, xc + 15, *yy(186.0, 226.5), 141, 149)
-            for d in (-8.0, 8.0):
-                arm = arm - _cyl_y(4.5, *yy(221, 227), xc + d, 119.0)
-            parts.append(_finish(arm, f"lower_frame_track_arm_{side}_{xi}_SS304", ss, "#64748b"))
-            for d in (-8.0, 8.0):
+        # U-channel beams directly from the lower crossmember ends to the
+        # track inner frame plates.  U section 60x30x5 SS304, open downwards.
+        for xi, xc in enumerate((-235.0, -85.0, 45.0), start=1):
+            yl, yh = yy(186.0, 226.5)
+            u = _box(xc - 30, xc + 30, yl, yh, 119, 149)
+            v0, v1 = yy(182.0, 222.0)
+            u = u - _box(xc - 25, xc + 25, v0, v1, 118, 144)
+            for d in (-15.0, 15.0):
+                u = u - _cyl_y(4.5, *yy(220, 227), xc + d, 122.0)
+            parts.append(_finish(u, f"lower_frame_U_channel_track_{side}_{xi}_SS304_60x30x5", ss, "#64748b"))
+            for d in (-15.0, 15.0):
                 tag = "L" if d < 0 else "R"
-                bolt = _cyl_y(6.5, *yy(216.0, 222.0), xc + d, 119.0) + _cyl_y(4.0, *yy(222.0, 226.5), xc + d, 119.0)
-                parts.append(_finish(bolt, f"lower_frame_track_bolt_M8_{side}_{xi}_{tag}", ss, "#334155"))
-                nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 119.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 119.0)
-                parts.append(_finish(nut, f"lower_frame_track_weldnut_M8_{side}_{xi}_{tag}", ss, "#94a3b8"))
+                bolt = _cyl_y(6.5, *yy(216.0, 222.0), xc + d, 122.0) + _cyl_y(4.0, *yy(222.0, 226.5), xc + d, 122.0)
+                parts.append(_finish(bolt, f"lower_frame_U_bolt_M8_{side}_{xi}_{tag}", ss, "#334155"))
+                nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 122.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 122.0)
+                parts.append(_finish(nut, f"lower_frame_U_weldnut_M8_{side}_{xi}_{tag}", ss, "#94a3b8"))
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(148.0, 166.0)
             parts.append(_rhs_z(xc - 15, xc + 15, yp0, yp1, 149, 200, 2.5,
@@ -325,7 +329,10 @@ def _base_robot():
         if not (p.label or "").startswith(("harness_", "clamp_")):
             parts.append(p)
     parts.extend(harness_parts())
-    parts.extend(underbody_parts())
+    for p in underbody_parts():
+        if (p.label or "").startswith(("U1_", "U2_", "U9_")):
+            continue
+        parts.append(p)
     parts.extend(flail_parts())
     parts.extend(receiver_parts())
     return parts

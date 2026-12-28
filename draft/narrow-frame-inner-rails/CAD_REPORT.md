@@ -293,3 +293,44 @@ không threadlock trên POM/PA6-GF.
   (dự kiến vượt 140 kg nếu giữ wall2.5). Muốn ngang bằng cần pass riêng: giảm wall/thép, đổi tuyến
   tránh U4, kiểm lại uốn/xoắn; chưa thực hiện trong bản này.
 - **Đã xoá sàn & supports khỏi code/model**, không chỉ ẩn; các part này không còn trong export.
+
+## 9. BỎ TOÀN BỘ MUDFLAP + THAY TRACK-ARM BẰNG SẮT U BẮT TRỰC TIẾP
+
+### 9.1 Bỏ mudflap
+
+- Đã lọc bỏ khỏi full/docked: `U1_outer_mudflap_HDPE3_left/right`,
+  `U2_inner_mudflap_HDPE3_left/right`, toàn bộ `U9_outer_flap_clip_*` (8 clip).
+  Không còn mudflap HDPE3 hay clip cản bùn phía ngoài/trong.
+- Giữ lại U3 gutter, U4 crossdrain, U5 P3 guard side deflectors, U6 P3 idler access covers,
+  U7 scraper downstream deflectors, U8 scraper inspection covers — đây là máng/che chắn P3,
+  không phải mudflap. Nếu muốn bỏ cả U5–U8 cần xác nhận thêm.
+
+### 9.2 Sắt U (U-channel) thay `lower_frame_track_arm_*`
+
+- **Đã xoá toàn bộ** `lower_frame_track_arm_left_1/2/3_SS304`,
+  `lower_frame_track_arm_right_1/2/3_SS304` và bolt/weld-nut cũ của chúng.
+- Thay bằng **6× U-channel SS304 60×30×5 mm** (`lower_frame_U_channel_track_left/right_1..3_SS304_60x30x5`),
+  bố trí tại X=−235, −85, +45 (đúng tim 3 crossmember dưới rear/mid1/mid2):
+  - Thân U dài theo Y±(186…226.5), Z119…149; lòng U mở xuống dưới, dày 5 mm; đầu ngoài Y±222…226.5
+    là **end plate** áp sát mặt trong frame plate bánh xích Y±226.5.
+  - **2× M8 A2 mỗi U** (tổng **12× M8**) qua end plate + inner frame plate, weld-nut M8 mặt ngoài
+    frame plate Y±228.5…234.5; lỗ Ø9 tại X=xc±15, Z122 — vị trí này nằm trong dải vật liệu đặc
+    Z108…130, tránh cửa sổ Z56…108 và lỗ sprocket.
+  - Vì lower side rail chạy liên tục tại Y146…186, U không thể xuyên qua rail; U bắt đầu tại mặt ngoài
+    rail Y=186, thẳng hàng với tim crossmember (crossmember hàn vào rail, rail hàn/liên kết U).
+    Đây là đường truyền lực trực tiếp **crossmember → side rail → U-channel → M8 → frame plate bánh
+    xích**, không còn cần vươn track-arm mỏng. Nếu muốn U bắt trực tiếp vào đầu crossmember mà không
+    qua rail, phải cắt/notch side rail tại 3 vị trí — chưa thực hiện.
+  - U tại X−235/−85/+45 tránh U4 X150…190; upper box posts tại X−240,0,60 nối tiếp khung dưới lên
+    upper rails.
+
+### 9.3 Model & khối lượng
+
+- Model: `narrow_frame_chassis_draft` **103 part**; `p6_robot_narrow_frame_full_drafts` **415 part**;
+  `p6_docked_post_a_narrow_frame_full_drafts` **435 part**; bounds full 1.384×1.075×800 (bớt mudflap
+  ngoài Y±393…396 → bề rộng giảm 13 mm); tất cả **0 interference**, gate PASS.
+- Chassis **21,8775 kg** (+0,6560 kg so bản 2f4d50a); full CAD **136,347 kg**;
+  dự kiến **138,144 kg**, dư **1,856 kg** (≤140 nhưng dưới ưu tiên ≥5 kg).
+- CoG CAD **(−137,21; −6,92; 187,91) mm**, split **48,83/51,17%**;
+  CoG dự kiến **(−135,90; −6,84; 188,10) mm**, split **48,84/51,16%**.
+- 6 U-channel/12 M8 chỉ `PROVISIONAL_DFM`; torque/pull-out/rung/mỏi U và mối hàn rail-U `PENDING_TEST`.

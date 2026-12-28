@@ -1,9 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §18):** bỏ sàn `narrow_chassis_floor_belly_pan_SS304_0_8mm` và gỡ
-> 8 gối U2/U3/U4; full **427 part**, docked **447 part**, 0 interference; CAD **135,691 kg** /
-> dự kiến **137,488 kg** (dư **2,512 kg**); lower frame vẫn nhỏ hơn upper do ràng buộc belt/U4.
-> Gate **CLOSED/HOLD**. §17 là mốc trước khi bỏ sàn/supports.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §19):** bỏ toàn bộ mudflap U1/U2/U9; thay 6 track-arm bằng
+> **6 sắt U SS304 60×30×5** + 12× M8 bắt trực tiếp inner frame plate bánh xích; full **415 part**,
+> docked **435 part**, 0 interference; CAD **136,347 kg** / dự kiến **138,144 kg** (dư **1,856 kg**);
+> gate **CLOSED/HOLD**. §18 là mốc trước mudflap/U-channel.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -762,3 +762,23 @@ preload/rung/ăn mòn.
   trong khoang giữa Y±146…186,Z119…149,X−330…148 để tránh belt, U2, U3 và U4 (U4 X150…190,Z138…139.2).
   Không thể ngang bằng hoàn toàn; kéo dài xuống dưới U4 sẽ tăng ~2–3 kg, vượt ngân sách còn2,512 kg
   nếu chưa giảm wall/thiết kế lại. Chưa thực hiện ngang bằng trong bản này.
+
+## 19. BỎ MUDFLAP & U-CHANNEL BẮT TRỰC TIẾP KHUNG BÁNH XÍCH
+
+- **Bỏ:** `U1_outer_mudflap_HDPE3_left/right`, `U2_inner_mudflap_HDPE3_left/right`, 8×
+  `U9_outer_flap_clip_*`. Giữ U3/U4 (máng) và U5–U8 (deflector/cover P3/scraper) — không phải mudflap.
+- **Bỏ 6× `lower_frame_track_arm_left/right_1..3_SS304`** (và bolt/weld-nut cũ); thay bằng
+  **6× `lower_frame_U_channel_track_left/right_1..3_SS304_60x30x5`** tại X=−235,−85,+45 (tim
+  crossmember rear/mid1/mid2):
+  - U-profile 60×30×5 SS304, lòng mở dưới, thân Y±(186…226.5), Z119…149; end plate Y±222…226.5
+    áp mặt trong frame plate bánh xích.
+  - **12× M8 A2** (2 mỗi U) + weld-nut M8 mặt ngoài frame plate; lỗ Ø9 tại X=xc±15,Z122
+    trong dải vật liệu đặc Z108…130; tránh cửa sổ và lỗ sprocket.
+  - U bắt đầu tại mặt ngoài lower side rail Y±186 (không xuyên qua rail), thẳng tim crossmember:
+    đường lực crossmember→rail→U→M8→frame plate bánh xích; không còn cần track-arm mỏng. Muốn U bắt
+    trực tiếp vào đầu crossmember mà không qua rail phải notch rail — chưa thực hiện.
+- **Model:** chassis **103 part**, full **415 part**, docked **435 part**, **0 interference**, gate PASS;
+  full bounds 1.384×1.075×800 mm (bỏ mudflap ngoài làm giảm 13 mm bề rộng).
+- **Khối lượng:** chassis21,8775 kg; full CAD **136,347 kg**; dự kiến **138,144 kg**, dư **1,856 kg**;
+  CoG CAD (−137,21;−6,92;187,91) mm, split48,83/51,17%; dự kiến (−135,90;−6,84;188,10) mm,
+  split48,84/51,16%. U-channel/M8/hàn rail-U `PROVISIONAL_DFM`; torque/pull-out/rung/mỏi `PENDING_TEST`.

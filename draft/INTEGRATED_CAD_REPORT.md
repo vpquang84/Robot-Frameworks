@@ -1,11 +1,10 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-27, §14):** thay 4 inner L rời bằng **2 U cradle liền SS304** +
-> **2 common backing bar SS304 4 mm** + đồng bộ **16× M8 A2** (weld-nut/nyloc); mở khe U2 lên **5 mm**;
-> giảm bù flail (thùng rotor 2,5 mm, bearing plate4 mm, guard1,0 mm, flap4 mm). Full flail CAD
-> **132,937 kg** / dự kiến **134,734 kg** (dư **5,266 kg**); alt 1 thanh cắt dự kiến **132,537 kg**
-> (dư 7,463 kg); full 397 part, docked Cọc A full 417 part — **0 interference**; gate **CLOSED/HOLD**.
-> §13 là mốc 8d4ddb9 trước nâng cấp; §1–§12 giữ làm lịch sử phát triển.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §15):** **Plan A** — khung thu hẹp rail Y±205…245, liên kết
+> trực tiếp vách trong bằng inner-wall cheek; thay `sensor_front_guard_bar` bằng guard hở thấp
+> (Z300…500, 0,4195 kg). Full narrow CAD **131,927 kg** / dự kiến **133,724 kg** (dư **6,276 kg**);
+> 417 part full, 437 part docked Cọc A — **0 interference**; gate **CLOSED/HOLD**.
+> §14 là mốc 7616267 trước Plan A; §1–§13 giữ làm lịch sử phát triển.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -573,3 +572,76 @@ preload/rung/ăn mòn.
 - `draft/rear-cutter-flail/exports/p6_robot_full_single_bar_alt_draft.step/.stl` — alt 1 thanh cắt.
 - Ghi chú khoan/mô-men: `draft/track-chassis-interface/MACHINING_HOLES_TORQUE_NOTES.md`.
 - Gate-check: **ALL CHECKS PASSED**; baseline diff rỗng; 4 CSV header-only; HOLD/CLOSED.
+
+## 15. PLAN A — Thu hẹp khung gầm, liên kết trực tiếp vách trong & guard thấp
+
+### 15.1 Model & artifact
+
+| Model | ID | Part | Bounds (mm) | Interference |
+|---|---|---:|---|---:|
+| `narrow_frame_chassis_draft` | `5a5338ef-35e1-5994-8a24-4a63923df5be` | 93 | 1.060×770×132 | **0** |
+| `sensor_guard_low_draft` | `4957babc-7c3e-5631-8fa8-1b7299c1002a` | 6 | 25×180×300 | **0** |
+| `p6_robot_narrow_frame_full_drafts` | `4b4b8f09-0e62-5ccd-9633-3ed45e14aa36` | **417** | 1.384×1.088×800 | **0** |
+| `p6_docked_post_a_narrow_frame_full_drafts` | `0c5522fb-3a06-519f-b39b-4788ca8dde1b` | **437** | 1.648×1.088×800 | **0** |
+
+- Script: `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py`;
+  báo cáo chi tiết `draft/narrow-frame-inner-rails/CAD_REPORT.md`;
+  export STEP/STL trong `draft/narrow-frame-inner-rails/exports/`.
+- Gate-check mở rộng thêm 4 model Plan A: **ALL CHECKS PASSED**; toàn bộ model cũ vẫn 0 interference;
+  baseline diff rỗng; 4 CSV header-only; HOLD/CLOSED.
+
+### 15.2 Khung thu hẹp + liên kết vách trong
+
+- Side rail mới **RHS 40×30×2.5 SS304**, trái Y=205…245, phải Y=−245…−205, Z200…230, X−500…500.
+  Khoảng cách giữa hai rail trong **410 mm** (cũ ~660), rộng ngoài hai rail **490 mm** (cũ ~770);
+  chiều rộng tổng robot vẫn ~1.088 mm do bánh xích/U1.
+- **U2 gap:** rail mép trong Y205 so U2 max Y197 → **8 mm**; cheek riser Y202…205 so U2 → **5 mm**;
+  U3/U4 center bay Y±168…192 so rail → **13 mm**; khe belt 1,2 mm Z198.8…200 giữ nguyên; 0 interference.
+- **Inner-wall cheek** thay U cradle: 2 cheek/bên tại **X=−30 và X=+270**; pad X±20 trên mặt trong
+  frame plate Y±(222…226.5),Z108…134; foot Y±(202…226.5),Z128…134; riser Y±(202…205),Z130…230;
+  gusset dưới belt Y±(205…220.5),Z134…145.
+- **Đồng bộ 16× M8 A2** (không còn M6): 8× M8 pad/frame + weld-nut M8 mặt ngoài frame;
+  8× M8 xuyên riser + vách trong rail + **2 common backing bar SS304 4 mm** trong rail + 8 nyloc M8.
+  Lỗ Ø9; đã cắt lỗ vách rail trong draft; backing bar X−60…300; các lỗ đều truy cập từ phía trong.
+- **Cradles/weld pad:** top plate SS304 Z230…232 giữ battery/control đáy Z232; 6 battery + 4 control
+  weld pad đặt lại trên mặt ngoài rail phải Y−248…−245,Z202…230; gân ngoài Y−325…−248, gân trong
+  Y−205…−80; battery/control giữ nguyên vị trí; tray B1–B7 CAD 0 interference; khe thực tray–pad ≥8mm
+  kiểm thực tế `PENDING_TEST`.
+- **Outriggers:** front/rear outboard beams X±470…500,Y±245…385,Z200…240; front LIFT shelves
+  X405…470,Y±245…385,Z235…240; rear LIFT shelves X−470…−405,Y±340…385,Z235…240 (tránh control box);
+  giữ nguyên E-Stop X≈490,Y±360,Z240 và LIFT X±430,Y±360,Z240; P3/P4 mower mounts mở về Y±235…300
+  tại X−540…−500, drop X−560…−540; CAD 0 interference với full/P3 flail/dock.
+
+### 15.3 Guard trước mới — thấp, hở
+
+- Thay `sensor_front_guard_bar` (tấm đặc X500…508,Y±90,Z300…660, **4,0435 kg**) bằng
+  **`sensor_guard_low_draft`**: 2 upright SS304 X500…508,Y±(82…90),**Z300…500**; 3 crossbar
+  X500…508,Y−82…82 tại Z300…306, Z397…402, Z494…500; **0,4195 kg** → giảm **3,624 kg**,
+  chiều cao giảm **160 mm**.
+- Bổ sung `camera_pad_support_bracket_SS304` X495…520,Y±25,Z596…600 dưới camera pad Z600…603;
+  giữ nguyên camera pad; FOV/bảo vệ LiDAR/độ cứng guard hở → `PENDING_TEST`; 0 interference.
+
+### 15.4 Khối lượng, CoG, split — delta so 7616267
+
+| Hạng mục | kg | Ghi chú |
+|---|---:|---|
+| Chassis cũ | 12,6762 | thay |
+| **Chassis thu hẹp mới + cheeks + outriggers + cradles** | **17,4694** | 93 part |
+| U cradle cũ | 2,1791 | bỏ |
+| Guard cũ | 4,0435 | thay |
+| **Guard thấp mới** | **0,4195** | 6 part |
+| **Net delta** | **−1,0099** | +4,7932 −2,1791 −3,6240 |
+
+| Cấu hình | Tổng (kg) | CoG X,Y,Z (mm) | Trái / phải (%) | Dư 140 kg |
+|---|---:|---|---:|---:|
+| `7616267` full flail (tham chiếu) | 132,937 | (−125,79; −10,22; 196,93) | 48,27 / 51,73 | 7,063 |
+| **Plan A full CAD** | **131,927** | **(−136,98; −8,52; 190,23)** | **48,56 / 51,44** | **8,073** |
+| **Plan A dự kiến** (allowance) | **133,724** | **(−135,64; −8,42; 190,40)** | **48,57 / 51,43** | **6,276** |
+
+- Delta vs `7616267`: CAD/design **−1,010 kg**; CoG ΔX **−11,19 mm**, ΔY **+1,70 mm**, ΔZ **−6,70 mm**;
+  split trái **+0,29 điểm %** (48,27→48,56%). Dự kiến **133,724 kg ≤140**, dư **6,276 kg ≥5 kg**;
+  Cọc A 5,9539 kg + dock 4,057 kg không cộng P6.
+- **Không ESCALATE_HUMAN_REQUIRED:** tất cả 0 interference, P6 dự kiến133,724 kg ≤140 kg, guardrails đạt.
+- **Nhãn:** `PROVISIONAL_DFM` geometry mới; `PENDING_TEST` pull-out/torque/rung/kẹt bùn, độ võng/xoắn
+  khung/outrigger, FOV/guard thấp, tải đai/trục; `UNVERIFIED_CERT` kết cấu/neo/cách ly điện.
+  **HOLD/CLOSED giữ nguyên.**

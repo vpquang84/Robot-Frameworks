@@ -49,6 +49,10 @@ MODELS = {
     "p6_robot_full_drafts": "3c8b0f4c-1308-5221-aef1-b7e47834ad3b",
     "p6_docked_post_a_full_drafts": "bf62274f-d034-5e94-ba51-ff45d5883c22",
     "p6_robot_full_single_bar_alt_draft": "66090f5d-0a9b-50d3-a234-c0494a6b67f0",
+    "narrow_frame_chassis_draft": "5a5338ef-35e1-5994-8a24-4a63923df5be",
+    "sensor_guard_low_draft": "4957babc-7c3e-5631-8fa8-1b7299c1002a",
+    "p6_robot_narrow_frame_full_drafts": "4b4b8f09-0e62-5ccd-9633-3ed45e14aa36",
+    "p6_docked_post_a_narrow_frame_full_drafts": "0c5522fb-3a06-519f-b39b-4788ca8dde1b",
 }
 
 

@@ -334,3 +334,28 @@ không threadlock trên POM/PA6-GF.
 - CoG CAD **(−137,21; −6,92; 187,91) mm**, split **48,83/51,17%**;
   CoG dự kiến **(−135,90; −6,84; 188,10) mm**, split **48,84/51,16%**.
 - 6 U-channel/12 M8 chỉ `PROVISIONAL_DFM`; torque/pull-out/rung/mỏi U và mối hàn rail-U `PENDING_TEST`.
+
+## 10. GIẢM KẾT CẤU UPPER RAILS — giữ nguyên hình học ngoài
+
+- **Phân tích truyền lực:** từ khi có lower ladder frame + 6 trụ hộp, phản lực bánh xích/va đập đi
+  trực tiếp vào lower frame → U-channel/M8 → track frame; upper rails không còn là dầm chính chịu tải
+  track. Upper rails chủ yếu chịu: battery/control + cradles (tĩnh ~23 kg + box), outriggers/P4/P3
+  mower mounts, E-stop/LIFT shelves, harness clamps, crossmember/trụ hộp truyền phần tải còn lại.
+- **Giảm:** 2 upper side rails đổi từ RHS40×30×**2.5** → RHS40×30×**1.5 SS304**:
+  `narrow_side_rail_left/right_RHS40x30x1_5_SS304`.
+  Giữ nguyên **outer envelope**: X−500…500, Y±(205…245), Z200…230, RHS40×30; không đổi vị trí,
+  không khoét lỗ trên rail; tất cả cradles/outriggers/shelves/harness vẫn giữ nguyên tọa độ.
+- **Khối lượng tiết kiệm:** upper rails 2×2.577 → 2×1.594 kg (ước tính theo diện tích thép);
+  chassis **21,8775 → 19,9109 kg** (−**1,9666 kg**); full CAD **136,347 → 134,380 kg**;
+  dự kiến **138,144 → 136,177 kg** (dư **3,823 kg** so140; vẫn dưới ưu tiên5 kg).
+- CoG CAD mới **(−139,22; −7,02; 187,51) mm**, split **48,81/51,19%**;
+  CoG dự kiến **(−137,87; −6,94; 187,72) mm**, split **48,82/51,18%**.
+- **Model:** chassis **103 part**, full **415 part**, docked **435 part**; tất cả **0 interference**;
+  gate **ALL CHECKS PASSED**.
+- **Giới hạn:** wall1.5 mm giảm khả năng chịu uốn/xoắn cục bộ và mỏi tại các mối hàn cradle (10 pad
+  battery/control), outrigger/P4 rear trái, shelf/E-stop/LIFT và harness clamp. Chưa thêm doubler/
+  gusset cục bộ để giữ hình học; cần FEA/static test, kiểm mỏi weld toe, siết lại lực hàn và rung thực
+  tế → `PENDING_TEST`. Nếu hàn trực tiếp lên wall1.5 không đạt, cần doubler SS304 2 mm tại các vị trí
+  trên (sẽ tăng lại khối lượng một phần).
+- Các thay đổi khác: vẫn giữ lower frame, U-channel, guard thấp, bỏ mudflap/sàn/supports như bản
+  `2e43218`; **HOLD/CLOSED giữ nguyên**.

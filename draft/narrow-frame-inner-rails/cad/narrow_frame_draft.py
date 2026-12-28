@@ -56,8 +56,10 @@ def chassis_parts():
     cheek_stations = [(-30.0, 20.0, 10.0), (200.0, 15.0, 8.0), (270.0, 20.0, 10.0)]
     for side, sy in (("left", 1.0), ("right", -1.0)):
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
-        rail = _rhs_x(-500, 500, y0, y1, 200, 230, 2.5,
-                      f"narrow_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b")
+        # Lower frame carries the track reactions; upper rails keep the same
+        # outer RHS40x30 envelope but use 1.5 mm wall (was 2.5 mm).
+        rail = _rhs_x(-500, 500, y0, y1, 200, 230, 1.5,
+                      f"narrow_side_rail_{side}_RHS40x30x1_5_SS304", ss, "#64748b")
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
     parts.append(_rhs_y(470, 500, -205, 205, 200, 240, 1.5,

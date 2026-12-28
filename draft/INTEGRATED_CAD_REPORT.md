@@ -1,9 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §19):** bỏ toàn bộ mudflap U1/U2/U9; thay 6 track-arm bằng
-> **6 sắt U SS304 60×30×5** + 12× M8 bắt trực tiếp inner frame plate bánh xích; full **415 part**,
-> docked **435 part**, 0 interference; CAD **136,347 kg** / dự kiến **138,144 kg** (dư **1,856 kg**);
-> gate **CLOSED/HOLD**. §18 là mốc trước mudflap/U-channel.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §20):** giảm upper rails RHS40×30×2.5 → **1.5 mm SS304** giữ nguyên
+> envelope; full **415 part**, docked **435 part**, 0 interference; CAD **134,380 kg** / dự kiến
+> **136,177 kg** (dư **3,823 kg**); gate **CLOSED/HOLD**. §19 là mốc trước giảm wall upper rail.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -782,3 +781,17 @@ preload/rung/ăn mòn.
 - **Khối lượng:** chassis21,8775 kg; full CAD **136,347 kg**; dự kiến **138,144 kg**, dư **1,856 kg**;
   CoG CAD (−137,21;−6,92;187,91) mm, split48,83/51,17%; dự kiến (−135,90;−6,84;188,10) mm,
   split48,84/51,16%. U-channel/M8/hàn rail-U `PROVISIONAL_DFM`; torque/pull-out/rung/mỏi `PENDING_TEST`.
+
+## 20. GIẢM WALL UPPER RAILS 2.5 → 1.5 mm (giữ hình học)
+
+- Upper rails: `narrow_side_rail_left/right_RHS40x30x1_5_SS304`; outer envelope giữ X−500…500,
+  Y±(205…245), Z200…230, RHS40×30; không khoét lỗ, không đổi vị trí cradle/outrigger/shelf/harness.
+- Lý do: lower ladder frame + trụ hộp đã nhận phản lực track/va đập trực tiếp qua U-channel/M8;
+  upper rails chỉ còn tải battery/control, outriggers/P4/P3 mounts, shelves, harness, trụ hộp.
+- **Hiệu quả:** chassis 21,8775 → **19,9109 kg** (−1,9666); full CAD **134,380 kg**; dự kiến
+  **136,177 kg** (dư **3,823 kg**); CoG CAD **(−139,22;−7,02;187,51) mm**, split **48,81/51,19%**;
+  dự kiến **(−137,87;−6,94;187,72) mm**, split **48,82/51,18%**.
+- Model: chassis103, full415, docked435, **0 interference**, gate PASS.
+- Rủi ro: wall1.5 mỏng tại weld cradle/outrigger/P4/shelf/harness; chưa thêm doubler; FEA/static/mỏi/
+  rung thực tế `PENDING_TEST`. Nếu cần doubler SS304 2 mm cục bộ, khối lượng tăng lại một phần.
+  Lower frame/U-channel/guard/mudflap-removal giữ như bản 2e43218; **HOLD/CLOSED**.

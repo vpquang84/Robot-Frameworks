@@ -97,15 +97,6 @@ def chassis_parts():
                       "narrow_battery_cradle_top_SS304_1_5mm", ss, "#6b7280"))
     parts.append(_box(-460, -180, -325, -80, 230.5, 232,
                       "narrow_control_cradle_top_SS304_1_5mm", ss, "#6b7280"))
-    # Lightweight service floor / belly pan between the rails, Z199..200.
-    floor = _box(-470, 470, -185, 185, 199.2, 200, None, ss)
-    for xo0, xo1 in ((-410, -250), (-220, -60), (-20, 140), (180, 340)):
-        floor = floor - _box(xo0, xo1, -152, 152, 198, 201)
-    for xc in (-240.0, 0.0, 60.0):
-        for sy in (1.0, -1.0):
-            a, b = sorted((sy * 145.0, sy * 168.0))
-            floor = floor - _box(xc - 18, xc + 18, a, b, 198, 201)
-    parts.append(_finish(floor, "narrow_chassis_floor_belly_pan_SS304_0_8mm", ss, "#94a3b8"))
     stations = [("battery", i, xc) for i, xc in enumerate((-80, 20, 120, 220, 320, 410), start=1)]
     stations += [("control", i, xc) for i, xc in enumerate((-445, -355, -265, -190), start=1)]
     for kind, i, xc in stations:
@@ -196,7 +187,6 @@ def chassis_parts():
     parts = [p for p in parts if not any(k in (p.label or "") for k in (
         "inner_wall_cheek", "cheek_bolt", "cheek_nyloc", "common_backing_bar",
         "frame_weldnut", "frame_bolt"))]
-    parts.extend(underbody_support_parts())
     return parts
 
 

@@ -1,9 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §17):** thay toàn bộ inner-wall cheek bằng **lower ladder frame**
-> SS304 + 6 trụ thép hộp; full **442 part**, docked **462 part**, 0 interference; CAD **137,260 kg** /
-> dự kiến **139,057 kg** (≤140 kg, dư **0,943 kg** — dưới ưu tiên 5 kg); gate **CLOSED/HOLD**.
-> Plan A relocation accessory chưa áp dụng (còn va chạm cảm biến/tray/flail). §16 là mốc trước lower frame.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §18):** bỏ sàn `narrow_chassis_floor_belly_pan_SS304_0_8mm` và gỡ
+> 8 gối U2/U3/U4; full **427 part**, docked **447 part**, 0 interference; CAD **135,691 kg** /
+> dự kiến **137,488 kg** (dư **2,512 kg**); lower frame vẫn nhỏ hơn upper do ràng buộc belt/U4.
+> Gate **CLOSED/HOLD**. §17 là mốc trước khi bỏ sàn/supports.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -746,3 +746,19 @@ preload/rung/ăn mòn.
   cắt giảm khối lượng (dư còn 0,943 kg) và cân bằng CoG.
 - Lower frame/posts/arms `PROVISIONAL_DFM`; uốn/xoắn/mỏi/pull-out/torque/rung/kẹt bùn `PENDING_TEST`;
   kết cấu/neo bê tông/cách ly `UNVERIFIED_CERT`; **HOLD/CLOSED giữ nguyên**.
+
+## 18. BỎ SÀN GẦM & GỠ GỐI U2/U3/U4
+
+- Đã xoá `narrow_chassis_floor_belly_pan_SS304_0_8mm` khỏi code/model/export.
+- Đã xoá 6× `U2_clamp_U3_support_*` + 6× `U2_clamp_bolt_M5_*` + 2× `U4_crossdrain_support_*`.
+  U2 inner mudflap quay lại không có giá đỡ; U3/U4 không còn bracket (U3 bottom150 so lower rail top149
+  hở 1 mm, không tiếp xúc; U4 X150…190 nằm ngoài lower frame kết thúc X148). Cần giá đỡ khác nếu
+  vận hành thực → `PENDING_TEST`/chưa đủ liên kết.
+- Model: chassis **103 part**, full **427 part**, docked **447 part**, **0 interference**, gate PASS.
+- Khối lượng: chassis 21,2215 kg; full CAD **135,691 kg**; dự kiến **137,488 kg**, dư **2,512 kg**;
+  CoG CAD (−137,47;−6,95;188,15) mm, split48,82/51,18%; dự kiến (−136,15;−6,87;188,34) mm,
+  split48,84/51,16%.
+- **Lower frame nhỏ hơn upper:** upper nằm trên belt Y±205…245,Z200…230,X−500…500; lower phải nằm
+  trong khoang giữa Y±146…186,Z119…149,X−330…148 để tránh belt, U2, U3 và U4 (U4 X150…190,Z138…139.2).
+  Không thể ngang bằng hoàn toàn; kéo dài xuống dưới U4 sẽ tăng ~2–3 kg, vượt ngân sách còn2,512 kg
+  nếu chưa giảm wall/thiết kế lại. Chưa thực hiện ngang bằng trong bản này.

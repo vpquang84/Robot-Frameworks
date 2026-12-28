@@ -258,3 +258,38 @@ không threadlock trên POM/PA6-GF.
   kiến trúc **lower frame thay cheek**. Cần một pass riêng để dời P5 sensor/RTK/tray/control và
   cân bằng lại CoG/giảm khối lượng trước khi dời E-stop/LIFT/P3/P4.
 - **Không sửa baseline; HOLD/CLOSED; 4 CSV header-only.**
+
+## 8. BỎ SÀN & GỠ CÁC GỐI U2/U3/U4 — cập nhật bản 8463be2
+
+- **Đã loại bỏ** `narrow_chassis_floor_belly_pan_SS304_0_8mm` khỏi `chassis_parts()`; không còn sàn
+  trong model/export. Các lỗ/cửa thăm và cửa tránh trụ trên sàn cũng bị xoá theo. Khoang giữa trở lại hở;
+  U3/U4 lộ ra dưới; không còn tấm chắn bùn/đá phía dưới.
+- **Đã gỡ toàn bộ** `U2_clamp_U3_support_left/right_1..3_SS304` và `U4_crossdrain_support_left/right_SS304`
+  (cùng 6× `U2_clamp_bolt_M5_*` đi kèm): không còn trong chassis/full/docked.
+- **Hệ quả cần biết:** U2 inner HDPE3 mudflap quay lại trạng thái **không có giá đỡ** trong CAD; U3 gutter
+  walls/bottom không còn tay đỡ (đáy U3 Z150, đỉnh lower rail Z149 → hở 1 mm, không tiếp xúc);
+  U4 crossdrain không còn bracket (U4 X150…190 nằm ngoài lower frame X−330…148).
+  Nếu vận hành thực tế phải có giá đỡ khác cho U2/U3/U4 hoặc chấp nhận rụng/va đập — hiện ghi
+  `PENDING_TEST` / chưa đủ liên kết để nghiệm thu.
+- **Kết quả model sau khi bỏ:** `narrow_frame_chassis_draft` **103 part**;
+  `p6_robot_narrow_frame_full_drafts` **427 part**; `p6_docked_post_a_narrow_frame_full_drafts` **447 part**;
+  tất cả **0 interference**, gate ALL PASS.
+- **Khối lượng/CoG mới:** chassis **21,2215 kg** (giảm 1,5690 kg); full CAD **135,691 kg**;
+  dự kiến **137,488 kg** (dư **2,512 kg** so 140 kg; vẫn dưới ưu tiên 5 kg); CoG CAD
+  **(−137,47; −6,95; 188,15) mm**, split **48,82/51,18%**; CoG dự kiến
+  **(−136,15; −6,87; 188,34) mm**, split **48,84/51,16%**.
+
+### 8.1 Vì sao lower ladder frame nhỏ hơn upper — có làm ngang bằng được không?
+
+- Upper rails nằm **trên belt**, Y±205…245, Z200…230, dài X−500…500.
+- Lower rails phải nằm **trong khoang giữa, dưới U3/U4**: Y±146…186, Z119…149, X−330…148.
+  Không thể mở rộng ra Y±205…245 vì belt/bánh xích chiếm Y±205…385, Z~130…199; không thể kéo dài
+  qua X150…190 vì U4 crossdrain nằm tại Z138…139.2, X150…190 (nếu kéo qua sẽ đụng trực tiếp U4).
+  Lower rails cũng phải ngắn phía sau X−330 để tránh cụm track/sprocket và bảo đảm track-arm bắt vào
+  dải vật liệu đặc của inner frame plate.
+- **Không thể làm ngang bằng hoàn toàn cả chiều dài và chiều rộng** với cấu hình bánh xích/U2/U3/U4
+  hiện tại. Có thể kéo dài lower frame thành X−500…500 nếu hạ toàn bộ xuống dưới U4 (Z107…137),
+  nhưng phải kéo dài 2 rail thêm ~522 mm → tăng khoảng 2–3 kg, trong khi biên dự kiến chỉ còn 2,512 kg
+  (dự kiến vượt 140 kg nếu giữ wall2.5). Muốn ngang bằng cần pass riêng: giảm wall/thép, đổi tuyến
+  tránh U4, kiểm lại uốn/xoắn; chưa thực hiện trong bản này.
+- **Đã xoá sàn & supports khỏi code/model**, không chỉ ẩn; các part này không còn trong export.

@@ -382,3 +382,17 @@ không threadlock trên POM/PA6-GF.
   ren cần bảo vệ; tiếp xúc thép carbon mạ kẽm–bulông inox cần tránh galvanic/ứng suất;
   muối biển/salt-spray, độ bám kẽm, mỏi mối hàn, rỉ cạnh cắt → `PENDING_TEST`; kết cấu/neo → `UNVERIFIED_CERT`.
 - **Trạng thái:** `PROVISIONAL_DFM`; **Lô mẫu 001 HOLD, Gate sản xuất CLOSED** giữ nguyên.
+
+## 12. GIẢM UPPER MID CROSSMEMBER TỪ 3 → 2
+
+- Đã bỏ `narrow_crossmember_mid_3_GalvCarbon` (X360…390) khỏi upper ladder; giữ
+  `narrow_crossmember_mid_1_GalvCarbon` (X−130…−100) và `mid_2` (X145…175), cùng front/rear
+  crossmembers. Lower frame vẫn có đủ crossmembers rear/mid1/mid2/front riêng.
+- **Model:** `narrow_frame_chassis_draft` **102 part**; `p6_robot_narrow_frame_full_drafts` **414 part**;
+  `p6_docked_post_a_narrow_frame_full_drafts` **434 part**; tất cả **0 interference**, gate PASS.
+- **Khối lượng:** chassis **19,2327 kg** (−0,5310 kg); full CAD **133,702 kg**; dự kiến **135,499 kg**
+  (dư **4,501 kg** so140); CoG CAD **(−141,43; −7,04; 187,41) mm**, split **48,81/51,19%**;
+  CoG dự kiến **(−140,05; −6,96; 187,61) mm**, split **48,82/51,18%**.
+- Upper rails vẫn RHS40×30×1.5 thép carbon mạ kẽm; giữ nguyên lower frame/U-channel/guard đã chốt.
+- Giới hạn: giảm 1 crossmember làm giảm độ cứng xoắn upper ladder; vùng X360…390 không còn thanh nối
+  trực tiếp giữa 2 upper rail. Cần kiểm rung/xoắn thực tế và mỏi các điểm nối → `PENDING_TEST`.

@@ -1,9 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §21):** toàn bộ khung gầm đổi sang **thép carbon mạ kẽm
-> CarbonSteel_Galvanized_Zn_DX51D**; full **415 part**, docked **435 part**, 0 interference;
-> CAD **134,233 kg** / dự kiến **136,030 kg** (dư **3,970 kg**); gate **CLOSED/HOLD**.
-> §20 là mốc trước đổi vật liệu.
+> **CẬP NHẬT MỚI NHẤT (2026-12-28, §22):** giảm upper mid crossmember từ 3 → 2 (bỏ `mid_3` X360…390);
+> full **414 part**, docked **434 part**, 0 interference; CAD **133,702 kg** / dự kiến **135,499 kg**
+> (dư **4,501 kg**); gate **CLOSED/HOLD**. §21 là mốc trước giảm crossmember.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -811,3 +810,14 @@ preload/rung/ăn mòn.
 - Model chassis103/full415/docked435, **0 interference**, gate PASS. Chưa mô phỏng lớp kẽm; hàn kẽm
   cần hút khói/làm sạch/sơn phục hồi, bảo vệ ren/cạnh cắt, tránh galvanic với inox; salt-spray/coating/
   mỏi hàn `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`. **HOLD/CLOSED giữ nguyên**.
+
+## 22. GIẢM UPPER MID CROSSMEMBER 3 → 2
+
+- Bỏ `narrow_crossmember_mid_3_GalvCarbon` (X360…390) khỏi upper ladder; giữ mid_1 X−130…−100,
+  mid_2 X145…175 + front/rear; lower frame giữ đủ 4 crossmember riêng.
+- Model chassis **102 part**, full **414 part**, docked **434 part**, **0 interference**, gate PASS.
+- Chassis **19,2327 kg** (−0,5310); full CAD **133,702 kg**; dự kiến **135,499 kg** (dư **4,501 kg**);
+  CoG CAD **(−141,43;−7,04;187,41) mm**, split **48,81/51,19%**; dự kiến **(−140,05;−6,96;187,61) mm**,
+  split **48,82/51,18%**.
+- Giảm độ cứng xoắn upper ladder vùng X360…390; kiểm rung/xoắn/mỏi thực tế `PENDING_TEST`.
+  **HOLD/CLOSED giữ nguyên**.

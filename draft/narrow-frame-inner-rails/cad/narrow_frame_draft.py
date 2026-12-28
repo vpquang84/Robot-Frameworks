@@ -78,8 +78,8 @@ def chassis_parts():
                         "narrow_crossmember_front_SS304", ss))
     parts.append(_rhs_y(-500, -470, -205, 205, 200, 240, 1.5,
                         "narrow_crossmember_rear_SS304", ss))
-    # Mid ladder crossmembers (below battery/control cradles).
-    for i, (xc0, xc1) in enumerate(((-130, -100), (145, 175), (360, 390)), start=1):
+    # Upper mid crossmembers reduced from 3 to 2 (mid_3 at X360..390 removed).
+    for i, (xc0, xc1) in enumerate(((-130, -100), (145, 175)), start=1):
         parts.append(_rhs_y(xc0, xc1, -205, 205, 200, 228, 1.5,
                             f"narrow_crossmember_mid_{i}_SS304", ss))
     # Outboard front/rear beams outboard of rails, carry E-stop/LIFT outriggers.

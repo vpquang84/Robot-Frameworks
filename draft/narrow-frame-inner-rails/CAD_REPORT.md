@@ -536,3 +536,9 @@ không threadlock trên POM/PA6-GF.
 ## 21. WP3c-3 — DỜI SENSOR/GUARD/CHARGING PADS +200Z
 - Toàn bộ sensor_parts (IMU, RTK, mast, LiDAR, guard base/posts, rain cap, camera, charging pads) và guard_parts thấp + camera bracket dời +200 mm Z lên khớp upper rails Z400...430.
 - Build CAD đã chạy thành công (syntax/geometry); chưa chạy interference ở checkpoint này.
+
+## 22. WP3c-4 — INTERFERENCE PASS + MASS
+- Loại các part cảm biến baseline trùng lặp (rtk_/lidar_/charging_pad/guard_top_/sensor_guard_base/sensor_front_guard_bar) khỏi _robot_parts; chỉ giữ bản sensor/guard đã nâng +200Z.
+- Interference full 308 part: 0; docked 328 part: 0; gate PASS.
+- CAD mass đo trực tiếp 57,978 kg; cộng allowance pin 23 kg = 80,978 kg <=140 kg.
+- Sensor/RTK/guard/charging pads đã dời +200Z; receiver funnel/dock Cọc A cố định; WP3c hoàn tất. Sẵn sàng WP3d/WP4.

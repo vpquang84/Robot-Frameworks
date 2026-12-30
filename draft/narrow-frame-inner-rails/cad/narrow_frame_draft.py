@@ -410,6 +410,8 @@ def _base_robot():
     for p in _robot_parts():
         if p.label in skip:
             continue
+        if any(k in (p.label or "") for k in ("rtk_", "lidar_", "charging_pad", "guard_top_", "sensor_guard_base", "sensor_front_guard_bar")):
+            continue
         if p.label == "p4_left_arm":
             p = bd.Pos(0, 0, 200) * p
             p.label = "wp3c_raised_p4_left_arm"

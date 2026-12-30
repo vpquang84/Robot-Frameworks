@@ -500,3 +500,14 @@ không threadlock trên POM/PA6-GF.
 - **Giới hạn:** giảm wall tăng ứng suất/mỏi chân hàn; bỏ road wheel giữa tăng nhịp đỡ belt còn2 bánh,
   tăng võng/lực lên belt và box frame; cần FEA/uốn/xoắn/mỏi/rung/độ võng belt → `PENDING_TEST`.
   WP3/WP4 vẫn chưa làm; HOLD/CLOSED.
+
+## 18. WP3a — SÀN KHOANG PIN (THÉP MẠ KẼM 2,5 mm)
+
+- Đã thêm `wp3_floor_bay_steel_galvanized_2_5mm`: thép carbon mạ kẽm 2,5 mm, X−315…148,
+  Y−185…185, Z149…151,5; 3 cửa thăm/thoát nước X(−290…−170),(−150…−30),(−10…110), Y±140.
+- Sàn tựa trên lower rails/Z149, tạo mặt đỡ cho 2 module pin thấp (chưa dựng module/dời upper).
+- Model chassis73/full **382 part**; 0 interference; gate PASS. Sàn **1,3838 kg**; full CAD
+  **135,225 kg**; dự kiến **137,022 kg** (dư **2,978 kg**); CoG CAD (−140,54;−6,97;185,84),
+  split48,82/51,18%; dự kiến (−139,18;−6,89;186,07), split48,83/51,17%.
+- **Chưa làm:** 2 module pin thấp, dời/remove battery+cradle cũ, nâng/dời upper rails/accessories/
+  sensors, giảm upper; WP4 flail600. Sàn chống trượt/rung/kẹt bùn `PENDING_TEST`; HOLD/CLOSED.

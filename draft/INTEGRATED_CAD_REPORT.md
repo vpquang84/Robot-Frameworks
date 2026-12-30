@@ -1,8 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §27):** giảm track box/H-frame wall + bỏ road wheel giữa; full
-> **381 part**, 0 interference; CAD **133,841 kg** / dự kiến **135,638 kg** (dư **4,362 kg**);
-> gate **CLOSED/HOLD**. WP3/WP4 chưa làm.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §28):** WP3a thêm sàn khoang pin thép mạ kẽm 2,5 mm; full
+> **382 part**, 0 interference; CAD **135,225 kg** / dự kiến **137,022 kg** (dư **2,978 kg**);
+> gate **CLOSED/HOLD**. Module pin/nâng upper/WP4 chưa làm.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -883,3 +883,13 @@ preload/rung/ăn mòn.
   dự kiến (−139,84;−6,96;186,43), split48,82/51,18%.
 - Giảm wall/bỏ road wheel giữa làm tăng ứng suất, mỏi hàn và nhịp đỡ belt; FEA/uốn/xoắn/rung/độ võng
   belt `PENDING_TEST`. WP3/WP4 vẫn chưa làm; HOLD/CLOSED.
+
+## 28. WP3a — SÀN KHOANG PIN
+
+- `wp3_floor_bay_steel_galvanized_2_5mm`: thép mạ kẽm 2,5 mm, X−315…148,Y±185,Z149…151,5;
+  3 cửa thăm X(−290…−170),(−150…−30),(−10…110),Y±140; tựa lower rails. Mass1,3838 kg.
+- Chassis73/full382, **0 interference**, gate PASS; full CAD **135,225 kg**, dự kiến **137,022 kg**
+  (dư **2,978 kg**); CoG CAD (−140,54;−6,97;185,84) split48,82/51,18%; dự kiến (−139,18;−6,89;186,07)
+  split48,83/51,17%.
+- **Chưa làm:** 2 module pin thấp, bỏ/dời battery-cradle cũ, nâng/dời upper rails/outriggers/E-stop/
+  LIFT/P4/P3 mounts/sensor, giảm upper; WP4 flail600. HOLD/CLOSED.

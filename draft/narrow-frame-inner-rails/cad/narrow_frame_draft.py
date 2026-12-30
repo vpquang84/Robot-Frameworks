@@ -199,6 +199,12 @@ def chassis_parts():
         if "bolt" in lab or "weldnut" in lab or "nyloc" in lab:
             continue
         p.label = lab.replace("_SS304", "_GalvCarbon").replace("_SS400", "_GalvCarbon")
+    # WP3a: galvanized steel floor deck spanning the lower rails, with three
+    # large service/drain openings for future twin low battery modules.
+    deck = _box(-315, 148, -185, 185, 149, 151.5, None, ss)
+    for (x0, x1) in ((-290, -170), (-150, -30), (-10, 110)):
+        deck = deck - _box(x0, x1, -140, 140, 148, 153)
+    parts.append(_finish(deck, "wp3_floor_bay_steel_galvanized_2_5mm", ss, "#94a3b8"))
     return parts
 
 

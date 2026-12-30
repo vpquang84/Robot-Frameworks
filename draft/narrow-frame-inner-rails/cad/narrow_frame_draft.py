@@ -193,13 +193,16 @@ def chassis_parts():
                 parts.append(_finish(bolt, f"lower_frame_U_bolt_M8_{side}_{xi}_{tag}", fast_ss, "#334155"))
                 nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 122.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 122.0)
                 parts.append(_finish(nut, f"lower_frame_U_weldnut_M8_{side}_{xi}_{tag}", fast_ss, "#94a3b8"))
+        # H-frame vertical square posts (RHS20x20x2.5) + square top arms.
+        # Posts stay inboard of the belt Y<=205; square top arms reach the
+        # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
-            yp0, yp1 = yy(148.0, 166.0)
-            parts.append(_rhs_z(xc - 15, xc + 15, yp0, yp1, 149, 200, 2.5,
-                                f"lower_to_upper_box_post_{side}_{xi}_vertical_SS304", ss))
+            yp0, yp1 = yy(148.0, 168.0)
+            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 200, 2.5,
+                                f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_5_SS304", ss))
             ya0, ya1 = yy(148.0, 205.0)
-            parts.append(_rhs_y(xc - 15, xc + 15, ya0, ya1, 200, 215, 2.5,
-                                f"lower_to_upper_box_post_{side}_{xi}_top_arm_SS304", ss))
+            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.5,
+                                f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_5_SS304", ss))
     # Inner-wall cheeks are superseded by the lower frame; remove their hardware
     # from the part list (kept in the code path only as historical geometry).
     parts = [p for p in parts if not any(k in (p.label or "") for k in (

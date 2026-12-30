@@ -396,3 +396,28 @@ không threadlock trên POM/PA6-GF.
 - Upper rails vẫn RHS40×30×1.5 thép carbon mạ kẽm; giữ nguyên lower frame/U-channel/guard đã chốt.
 - Giới hạn: giảm 1 crossmember làm giảm độ cứng xoắn upper ladder; vùng X360…390 không còn thanh nối
   trực tiếp giữa 2 upper rail. Cần kiểm rung/xoắn thực tế và mỏi các điểm nối → `PENDING_TEST`.
+
+## 13. H-FRAME — upper rails + lower rails + trụ thép vuông
+
+- **Upper ladder:** 2 upper rails RHS40×30×1.5 thép carbon mạ kẽm, Y±(205…245), Z200…230,
+  X−500…500; crossmembers front/rear + mid1/mid2 (mid_3 đã bỏ), cradles/outriggers/guard giữ nguyên.
+- **Lower ladder:** 2 lower rails RHS40×30×2.5 thép carbon mạ kẽm, Y±(146…186), Z119…149,
+  X−330…148; 4 lower crossmembers rear/mid1/mid2/front; U-channel **thép carbon mạ kẽm**
+  60×30×5 + end plate tại X−235/−85/+45 + 12× M8 A2/weld-nut ngoài frame plate — lower frame vẫn
+  liên kết trực tiếp vào khung bánh xích qua U-channel; U lòng mở dưới, tránh U4 X150…190.
+- **Trụ thép vuông H-frame:** 6 trụ đứng RHS **20×20×2.5** thép carbon mạ kẽm tại X−240, 0, +60
+  mỗi bên, Y±(148…168), Z149…200; 6 tay vuông trên RHS **20×20×2.5** dài Y±(148…205), Z200…220
+  bắt vách trong upper rail Y±205. Đã thay toàn bộ trụ hộp chữ nhật 30×18 cũ + tay 30×18 cũ.
+- **Vì sao trụ không đặt thẳng dưới upper rail trên Y±205…245?** Belt bánh xích chiếm Y±205…385,
+  Z~130…199; đặt trụ thẳng dưới upper rail sẽ đâm vào belt (đã kiểm thử: 2.103 mm³ va chạm mỗi trụ).
+  Vì vậy trụ thép vuông nằm ngay trong lòng lower rail Y148…168 (inboard belt), rồi tay vuông trên
+  vượt qua đỉnh belt tại Z200…220 để bắt upper rail — vẫn là liên kết trụ vuông H-frame.
+- **Model:** chassis **102 part**; full **414 part**; docked **434 part**; tất cả **0 interference**,
+  gate ALL PASS. Phần crade/outrigger/U-channel giữ nguyên như bản 3028653.
+- **Khối lượng:** trụ vuông + tay 12 part = **0,888 kg**; chassis **19,0695 kg** (−0,1632 kg so bản
+  trước); full CAD **133,539 kg**; dự kiến **135,336 kg** (dư **4,664 kg**); CoG CAD
+  **(−141,53; −7,05; 187,42) mm**, split **48,81/51,19%**; CoG dự kiến
+  **(−140,14; −6,97; 187,62) mm**, split **48,82/51,18%**.
+- **Giới hạn:** trụ vuông 20×20×2.5 là thanh mảnh chịu nén/uốn; kiểm Euler buckling, mỏi chân hàn,
+  độ cứng xoắn H-frame, rung thực tế → `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
+- **Trạng thái:** `PROVISIONAL_DFM`; **HOLD/CLOSED giữ nguyên**.

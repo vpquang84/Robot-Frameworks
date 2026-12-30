@@ -1,8 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-28, §22):** giảm upper mid crossmember từ 3 → 2 (bỏ `mid_3` X360…390);
-> full **414 part**, docked **434 part**, 0 interference; CAD **133,702 kg** / dự kiến **135,499 kg**
-> (dư **4,501 kg**); gate **CLOSED/HOLD**. §21 là mốc trước giảm crossmember.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §23):** H-FRAME upper rails + lower rails + **6 trụ thép vuông
+> RHS20×20×2.5** + 6 tay vuông trên; lower frame vẫn bắt trực tiếp track qua U-channel/M8; full
+> **414 part**, docked **434 part**, 0 interference; CAD **133,539 kg** / dự kiến **135,336 kg**
+> (dư **4,664 kg**); gate **CLOSED/HOLD**. §22 là mốc trước H-frame square posts.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -820,4 +821,21 @@ preload/rung/ăn mòn.
   CoG CAD **(−141,43;−7,04;187,41) mm**, split **48,81/51,19%**; dự kiến **(−140,05;−6,96;187,61) mm**,
   split **48,82/51,18%**.
 - Giảm độ cứng xoắn upper ladder vùng X360…390; kiểm rung/xoắn/mỏi thực tế `PENDING_TEST`.
+  **HOLD/CLOSED giữ nguyên**.
+
+## 23. H-FRAME VỚI TRỤ THÉP VUÔNG RHS20×20×2.5
+
+- Upper rails RHS40×30×1.5 GalvCarbon (Y±205…245,Z200…230,X−500…500); lower rails RHS40×30×2.5
+  GalvCarbon (Y±146…186,Z119…149,X−330…148); 4 lower crossmembers; 6 U-channel GalvCarbon 60×30×5 +
+  12× M8 A2/weld-nut nối lower frame trực tiếp vào inner frame plate bánh xích.
+- Thay trụ hộp chữ nhật 30×18 bằng **6 trụ vuông RHS20×20×2.5** (X−240,0,+60, Y±148…168,Z149…200)
+  + **6 tay vuông RHS20×20×2.5** (Y±148…205,Z200…220) bắt vách upper rail. Tổng 12 part, 0,888 kg.
+- Không thể đặt trụ thẳng dưới upper rail tại Y±205…245 vì belt chiếm Y±205…385,Z~130…199; trụ nằm
+  trong lòng lower rail inboard belt, tay vuông vượt đỉnh belt tại Z200…220 — đây là H-frame khả thi
+  với hành lang hiện tại.
+- Model chassis **102**, full **414**, docked **434**, **0 interference**, gate PASS. Chassis
+  **19,0695 kg**; full CAD **133,539 kg**; dự kiến **135,336 kg** (dư **4,664 kg**); CoG CAD
+  **(−141,53;−7,05;187,42) mm**, split **48,81/51,19%**; dự kiến **(−140,14;−6,97;187,62) mm**,
+  split **48,82/51,18%**.
+- Trụ vuông mảnh: kiểm buckling/mỏi chân hàn/xoắn/rung `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
   **HOLD/CLOSED giữ nguyên**.

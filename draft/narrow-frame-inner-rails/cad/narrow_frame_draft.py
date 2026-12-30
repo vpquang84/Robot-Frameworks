@@ -1,4 +1,4 @@
-"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
+﻿"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
 and a lower, open front sensor guard.  Baseline cad/ is never edited.
 """
 import build123d as bd
@@ -70,17 +70,17 @@ def chassis_parts():
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
         # Lower frame carries the track reactions; upper rails keep the same
         # outer RHS40x30 envelope but use 1.5 mm wall (was 2.5 mm).
-        rail = _rhs_x(-500, 500, y0, y1, 320, 350, 1.2,
+        rail = _rhs_x(-500, 500, y0, y1, 200, 230, 1.2,
                       f"narrow_side_rail_{side}_RHS40x30x1_2_GalvCarbon", ss, "#64748b")
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
-    parts.append(_rhs_y(470, 500, -205, 205, 320, 360, 1.5,
+    parts.append(_rhs_y(470, 500, -205, 205, 200, 240, 1.5,
                         "narrow_crossmember_front_SS304", ss))
-    parts.append(_rhs_y(-500, -470, -205, 205, 320, 360, 1.5,
+    parts.append(_rhs_y(-500, -470, -205, 205, 200, 240, 1.5,
                         "narrow_crossmember_rear_SS304", ss))
     # Upper mid crossmembers reduced from 3 to 2 (mid_3 at X360..390 removed).
     for i, (xc0, xc1) in enumerate(((-130, -100), (145, 175)), start=1):
-        parts.append(_rhs_y(xc0, xc1, -205, 205, 320, 348, 1.5,
+        parts.append(_rhs_y(xc0, xc1, -205, 205, 200, 228, 1.5,
                             f"narrow_crossmember_mid_{i}_SS304", ss))
     # Outboard front/rear beams outboard of rails, carry E-stop/LIFT outriggers.
     for side, sy in (("left", 1.0), ("right", -1.0)):
@@ -184,10 +184,10 @@ def chassis_parts():
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(185.0, 205.0)
-            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 75, 320, 2.0,
+            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 75, 200, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_0_SS304", ss))
             ya0, ya1 = yy(185.0, 205.0)
-            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 320, 340, 2.0,
+            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_0_SS304", ss))
     # Inner-wall cheeks are superseded by the lower frame; remove their hardware
     # from the part list (kept in the code path only as historical geometry).
@@ -227,7 +227,7 @@ def chassis_parts():
     for i, p in enumerate(parts):
         lab = p.label or ""
         if any(k in lab for k in up_keys) and p.bounding_box().max.Z < 390:
-            parts[i] = bd.Pos(0, 0, 120) * p
+            parts[i] = bd.Pos(0, 0, 0) * p
             parts[i].label = lab
     return parts
 
@@ -338,7 +338,7 @@ def guard_parts():
     # Small camera pad support bracket under the pad (pad bottom Z600).
     parts.append(_box(495, 520, -25, 25, 596, 600,
                       "camera_pad_support_bracket_SS304", ss, "#94a3b8"))
-    return [bd.Pos(0, 0, 120) * p for p in parts]
+    return [bd.Pos(0, 0, 0) * p for p in parts]
 
 
 @model
@@ -416,11 +416,11 @@ def _base_robot():
         if any(k in (p.label or "") for k in ("rtk_", "lidar_", "charging_pad", "guard_top_", "sensor_guard_base", "sensor_front_guard_bar")):
             continue
         if p.label == "p4_left_arm":
-            p = bd.Pos(0, 0, 120) * p
+            p = bd.Pos(0, 0, 0) * p
             p.label = "wp3c_raised_p4_left_arm"
         parts.append(p)
     for p in control_box_parts():
-        q = bd.Pos(0, 0, 120) * p
+        q = bd.Pos(0, 0, 0) * p
         q.label = "wp3c_raised_" + (p.label or "")
         parts.append(q)
     parts.extend(track_box_parts())
@@ -429,21 +429,21 @@ def _base_robot():
     for p in sensor_parts():
         lab = p.label or ""
         if not lab.startswith(("harness_", "clamp_")):
-            p = bd.Pos(0, 0, 120) * p
+            p = bd.Pos(0, 0, 0) * p
             p.label = "wp3c_raised_" + lab
             parts.append(p)
     for p in harness_parts():
-        q = bd.Pos(0, 0, 120) * p
+        q = bd.Pos(0, 0, 0) * p
         q.label = "wp3c_raised_" + (p.label or "")
         parts.append(q)
     for p in underbody_parts():
         if (p.label or "").startswith(("U1_", "U2_", "U3_", "U4_", "U9_")):
             continue
         if (p.label or "").startswith(("U5_", "U6_")):
-            p = bd.Pos(0, 0, 120) * p
+            p = bd.Pos(0, 0, 0) * p
         parts.append(p)
     for p in flail_parts():
-        q = bd.Pos(0, 0, 120) * p
+        q = bd.Pos(0, 0, 0) * p
         q.label = "wp3c_raised_" + (p.label or "")
         parts.append(q)
     parts.extend(receiver_parts())
@@ -469,3 +469,4 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
+

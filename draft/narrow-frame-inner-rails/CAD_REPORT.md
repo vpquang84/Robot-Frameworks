@@ -570,3 +570,7 @@ không threadlock trên POM/PA6-GF.
 - 4 cột X tâm -322,5,-107,5,+107,5,+322,5 (block X-425...-220,-210...-5,5...210,220...425); 2 hàng Y tâm ±90 (block Y-177...-3,3...177).
 - Tổng đỉnh pack Z167,5, giảm 145 mm so với 312,5; mass allowance 22,8-24,8 kg giữ 23 kg trong budget.
 - Floor bay giữ X-450...450,Y±185; hiện là 8 block reference; cần tray/đỡ liên tục thay cửa thăm và busbar/BMS thực tế. Full312 part 0 interference.
+
+## 29. HẠ UPPER RAILS VÀ TOÀN BỘ PART LIÊN QUAN VỀ Z200...230
+- Upper rails RHS40x30x1.2: Z320...350 -> Z200...230; crossmembers front/rear Z200...240, mid Z200...228; trụ vuông Z75...200, tay vuông Z200...220.
+- Toàn bộ upper accessories/control/outriggers/E-stop/LIFT/P4/P3/harness/sensor/guard/U5-U6 bỏ dịch +120, trở về cao độ baseline tương ứng; đỉnh pack Z167,5, hở tới đáy upper rails 32,5 mm. Full312 part 0 interference.

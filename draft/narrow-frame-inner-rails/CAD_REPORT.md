@@ -421,3 +421,36 @@ không threadlock trên POM/PA6-GF.
 - **Giới hạn:** trụ vuông 20×20×2.5 là thanh mảnh chịu nén/uốn; kiểm Euler buckling, mỏi chân hàn,
   độ cứng xoắn H-frame, rung thực tế → `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
 - **Trạng thái:** `PROVISIONAL_DFM`; **HOLD/CLOSED giữ nguyên**.
+
+## 14. WP1 + WP2 — TRACK BOX FRAME & H-FRAME HÀN TRỰC TIẾP
+
+### 14.1 WP1 — Khung bánh xích thép hộp
+
+- Thay hai tấm `track_frame_plate_left/right_2mm` bằng khung thép hộp hàn (thép carbon mạ kẽm):
+  - 2 long rails mỗi track: `RHS20×40×2`, local Y±(60…80), Z40…80, X−315…335 — nằm trong lòng belt,
+    tránh wrap sprocket/idler (đã cắt ngắn khỏi vùng belt wrap);
+  - 4 cross tubes `RHS20×20×2` tại X−280, −100, +100, +280, localY−60…60, Z40…60 — tránh road wheels
+    (X−200,0,+200) và sprocket/idler;
+  - 2 weld seats `RHS40×39×2` mỗi track (localY phản chiếu Y±146…186 của lower rail), Z80…119,
+    X−330…148; 3 seat brackets `RHS30×39×2` mỗi bên tại X−300,−100,+60.
+- Giữ nguyên belt 180×60×36, sprocket, idler, 3 road wheels, tensioner POM và scraper baseline;
+  không sửa baseline `cad/`.
+- **Weld seat** đỉnh Z119 trùng đáy lower rail Z119; đường hàn chạy dọc X−330…148 — thay giao diện
+  tấm 2 mm + U-channel cũ.
+
+### 14.2 WP2 — Lower rails hàn trực tiếp, bỏ U-channel
+
+- Đã xoá **6× U-channel + 12× M8 + weld-nut U** khỏi lower frame; lower rails `RHS40×30×2.5`
+  Y±(146…186), Z119…149, X−330…148 **đặt trực tiếp lên weld seat** của track box frame.
+- H-frame vẫn giữ 6 trụ vuông RHS20×20×2.5 + 6 tay vuông RHS20×20×2.5.
+- **Model:** chassis **72 part**; full **400 part**; docked **420 part**; tất cả **0 interference**;
+  gate **ALL CHECKS PASSED**. Track pair mới **14,0914 kg** (cũ 8,9468 kg, +5,1446 kg);
+  chassis **17,6099 kg** (cũ 19,0695 kg, −1,4596 kg); net **+3,685 kg**.
+- **Khối lượng/CoG:** full CAD **137,224 kg**; dự kiến **139,021 kg** (dư **0,979 kg** so140);
+  CoG CAD **(−138,42; −6,86; 183,53) mm**, split **48,84/51,16%**; CoG dự kiến
+  **(−137,10; −6,79; 183,79) mm**, split **48,85/51,15%**.
+- **Giới hạn:** box rail/seat 2 mm trong lòng belt nhỏ; cần kiểm hàn seat vào long rail, mỏi chân hàn,
+  buckling/uốn track box, khe belt–box rail (3 mm tại đầu), rung/tải va đập, bùn kẹt giữa box rail và
+  belt → `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
+- **Chưa thực hiện WP3 (floor bay/pin 2 module + nâng upper rails) và WP4 (flail 600 mm)** trong bản
+  này; xem kế hoạch §... và chờ thực hiện tiếp. **HOLD/CLOSED giữ nguyên.**

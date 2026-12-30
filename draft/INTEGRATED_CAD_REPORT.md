@@ -1,9 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §23):** H-FRAME upper rails + lower rails + **6 trụ thép vuông
-> RHS20×20×2.5** + 6 tay vuông trên; lower frame vẫn bắt trực tiếp track qua U-channel/M8; full
-> **414 part**, docked **434 part**, 0 interference; CAD **133,539 kg** / dự kiến **135,336 kg**
-> (dư **4,664 kg**); gate **CLOSED/HOLD**. §22 là mốc trước H-frame square posts.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §24):** WP1+WP2 — track box frame RHS + weld seat, bỏ 2 mm
+> track plate và U-channel; lower rails hàn trực tiếp lên track seat; full **400 part**, docked
+> **420 part**, 0 interference; CAD **137,224 kg** / dự kiến **139,021 kg** (dư **0,979 kg**);
+> gate **CLOSED/HOLD**. WP3/WP4 chưa thực hiện.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -839,3 +839,19 @@ preload/rung/ăn mòn.
   split **48,82/51,18%**.
 - Trụ vuông mảnh: kiểm buckling/mỏi chân hàn/xoắn/rung `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
   **HOLD/CLOSED giữ nguyên**.
+
+## 24. WP1+WP2 — TRACK BOX FRAME + LOWER RAIL HÀN TRỰC TIẾP
+
+- Track frame mới (thép carbon mạ kẽm): 2 long rails RHS20×40×2 X−315…335, localY±60…80,Z40…80;
+  4 cross tubes RHS20×20×2 tại X−280,−100,+100,+280; weld seat RHS40×39×2 Z80…119,
+  X−330…148 trùng đáy lower rail Z119; 3 seat brackets RHS30×39×2 mỗi bên.
+- Lower rails H-frame RHS40×30×2.5 Y±146…186,Z119…149 **hàn trực tiếp** lên weld seat; bỏ hoàn toàn
+  6 U-channel + 12 M8/weld-nut; giữ belt/wheels/scraper baseline, 6 trụ vuông RHS20×20×2.5.
+- Model chassis72/full400/docked420, **0 interference**, gate PASS.
+- Track pair mới 14,0914 kg (cũ8,9468, +5,1446); chassis17,6099 kg (cũ19,0695, −1,4596);
+  full CAD **137,224 kg**, dự kiến **139,021 kg** (dư **0,979 kg**); CoG CAD
+  **(−138,42;−6,86;183,53) mm**, split48,84/51,16%; dự kiến **(−137,10;−6,79;183,79) mm**,
+  split48,85/51,15%.
+- Kiểm hàn/mỏi/buckling/khe belt–box rail/bùn kẹt `PENDING_TEST`; WP3 floor bay + 2 module pin +
+  nâng upper rails và WP4 flail 600 mm **chưa thực hiện**, cần pass tiếp.
+  **HOLD/CLOSED giữ nguyên.**

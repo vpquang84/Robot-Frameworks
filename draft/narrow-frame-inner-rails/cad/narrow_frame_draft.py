@@ -177,22 +177,8 @@ def chassis_parts():
     for side, sy in (("left", 1.0), ("right", -1.0)):
         def yy(a, b):
             return sorted((sy * a, sy * b))
-        # U-channel beams directly from the lower crossmember ends to the
-        # track inner frame plates.  U section 60x30x5 SS304, open downwards.
-        for xi, xc in enumerate((-235.0, -85.0, 45.0), start=1):
-            yl, yh = yy(186.0, 226.5)
-            u = _box(xc - 30, xc + 30, yl, yh, 119, 149)
-            v0, v1 = yy(182.0, 222.0)
-            u = u - _box(xc - 25, xc + 25, v0, v1, 118, 144)
-            for d in (-15.0, 15.0):
-                u = u - _cyl_y(4.5, *yy(220, 227), xc + d, 122.0)
-            parts.append(_finish(u, f"lower_frame_U_channel_track_{side}_{xi}_SS304_60x30x5", ss, "#64748b"))
-            for d in (-15.0, 15.0):
-                tag = "L" if d < 0 else "R"
-                bolt = _cyl_y(6.5, *yy(216.0, 222.0), xc + d, 122.0) + _cyl_y(4.0, *yy(222.0, 226.5), xc + d, 122.0)
-                parts.append(_finish(bolt, f"lower_frame_U_bolt_M8_{side}_{xi}_{tag}", fast_ss, "#334155"))
-                nut = _cyl_y(7.5, *yy(228.5, 234.5), xc + d, 122.0) - _cyl_y(4.0, *yy(227.5, 235.5), xc + d, 122.0)
-                parts.append(_finish(nut, f"lower_frame_U_weldnut_M8_{side}_{xi}_{tag}", fast_ss, "#94a3b8"))
+        # Lower rails sit directly on the track-box weld seats at Z119 (see
+        # track_box_parts); no U-channel or bolted 2 mm track plate interface.
         # H-frame vertical square posts (RHS20x20x2.5) + square top arms.
         # Posts stay inboard of the belt Y<=205; square top arms reach the
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
@@ -335,6 +321,36 @@ def sensor_guard_low_draft():
     return bd.Compound(children=guard_parts(), label="sensor_guard_low_draft")
 
 
+def track_box_parts():
+    """Replace 2 mm track frame plates by a welded box-section frame with a
+    weld seat directly below the H-frame lower rails (Z119, X-330..148)."""
+    from track_unit_light import track_unit_light
+    gz = _galvanized_carbon()
+    base = [c for c in track_unit_light().shape.children
+            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm")]
+    out = []
+    for sign, side in ((1.0, "left"), (-1.0, "right")):
+        local = []
+        for sy in (1.0, -1.0):
+            y0, y1 = sorted((sy * 60.0, sy * 80.0))
+            local.append(_rhs_x(-315, 335, y0, y1, 40, 80, 2.0,
+                                f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x40x2_GalvCarbon", gz, "#475569"))
+        for i, xc in enumerate((-280.0, -100.0, 100.0, 280.0), start=1):
+            local.append(_rhs_y(xc - 10, xc + 10, -60, 60, 40, 60, 2.0,
+                                f"track_box_{side}_cross_tube_{i}_RHS20x20x2_GalvCarbon", gz, "#475569"))
+        ls = -sign
+        ys0, ys1 = sorted((ls * 109.0, ls * 149.0))
+        local.append(_rhs_x(-330, 148, ys0, ys1, 80, 119, 2.0,
+                            f"track_box_{side}_weld_seat_to_lower_rail_RHS40x39x2_GalvCarbon", gz, "#64748b"))
+        for i, xc in enumerate((-300.0, -100.0, 60.0), start=1):
+            yb0, yb1 = sorted((ls * 80.0, ls * 109.0))
+            local.append(_rhs_y(xc - 15, xc + 15, yb0, yb1, 80, 119, 2.0,
+                                f"track_box_{side}_seat_bracket_{i}_RHS30x39x2_GalvCarbon", gz, "#64748b"))
+        placed = [bd.Pos(0, sign * 295.0, 0) * c for c in base + local]
+        out.append(bd.Compound(children=placed, label=f"track_{side}_box_frame"))
+    return out
+
+
 def _base_robot():
     from p6_robot import _robot_parts
     from battery_tray_draft import tray_parts
@@ -342,8 +358,10 @@ def _base_robot():
     from underbody_mud_drainage_draft import underbody_parts
     from rear_cutter_flail_draft import flail_parts
     from robot_dock_interface_draft import receiver_parts
-    skip = {"p6_chassis_thin", "sensor_front_guard_bar", "battery_pack_8s_100ah_ip67", "p3_rear_deck"}
+    skip = {"p6_chassis_thin", "sensor_front_guard_bar", "battery_pack_8s_100ah_ip67",
+            "p3_rear_deck", "track_left", "track_right"}
     parts = [p for p in _robot_parts() if p.label not in skip]
+    parts.extend(track_box_parts())
     parts.extend(tray_parts())
     parts.append(_box(-105, 415, -325, -85, 243.5, 463.5,
                       "battery_23kg_reference_raised_11p5mm", None, "#1d4ed8"))

@@ -546,3 +546,9 @@ không threadlock trên POM/PA6-GF.
 ## 23. WP3d-1 — GIẢM UPPER RAILS 1,5 -> 1,2 mm
 - Upper rails RHS40x30x1.5 -> RHS40x30x1.2 thép carbon mạ kẽm, giữ hình học Z400...430.
 - Build thành công; interference full 308 part = 0. Chưa làm WP4 flail 600 mm.
+
+## 24. HẠ LOWER RAILS / KÉO DÀI / HẠ PIN
+- Lower rails: Z119...149 -> Z60...90 (ngang đỉnh cross tube track box Z60); X-315...340 (kéo dài phía trước tới giới hạn belt wrap); lower crossmembers Z60...90.
+- Trụ vuông Z90...400; floor bay Z90...92.5, X-450...450 (phần ngoài lower rail hiện chưa có gối đỡ cứng — cần bổ sung).
+- 2 module pin hạ 59 mm: Z92.5...327.5; upper rails giữ Z400...430.
+- Full 308 part: 0 interference; build thành công.

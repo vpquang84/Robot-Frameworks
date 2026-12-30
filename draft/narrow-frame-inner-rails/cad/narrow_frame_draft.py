@@ -168,11 +168,11 @@ def chassis_parts():
     # track-arm brackets per side, tied to the upper rails by steel box posts.
     for side, sy in (("left", 1.0), ("right", -1.0)):
         yl0, yl1 = sorted((sy * 185.0, sy * 225.0))
-        parts.append(_rhs_x(-315, 340, yl0, yl1, 60, 90, 2.0,
+        parts.append(_rhs_x(-315, 340, yl0, yl1, 45, 75, 2.0,
                             f"lower_frame_side_rail_{side}_RHS40x30x2_0_SS304", ss, "#64748b"))
     for nm, (x0, x1) in (("rear", (-250, -220)), ("mid_1", (-100, -70)),
                          ("mid_2", (30, 60)), ("front", (118, 148))):
-        parts.append(_rhs_y(x0, x1, -185, 185, 60, 90, 1.5,
+        parts.append(_rhs_y(x0, x1, -185, 185, 45, 75, 1.5,
                             f"lower_frame_crossmember_{nm}_SS304", ss))
     for side, sy in (("left", 1.0), ("right", -1.0)):
         def yy(a, b):
@@ -184,7 +184,7 @@ def chassis_parts():
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(185.0, 205.0)
-            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 90, 400, 2.0,
+            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 75, 400, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_0_SS304", ss))
             ya0, ya1 = yy(185.0, 205.0)
             parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 400, 420, 2.0,
@@ -205,14 +205,14 @@ def chassis_parts():
         "battery_cradle", "battery_rib_weld_pad", "battery_cradle_rib"))]
     # WP3a: galvanized steel floor deck spanning the lower rails, with three
     # large service/drain openings for future twin low battery modules.
-    deck = _box(-450, 450, -185, 185, 90, 92.5, None, ss)
+    deck = _box(-450, 450, -185, 185, 75, 77.5, None, ss)
     for (x0, x1) in ((-290, -170), (-150, -30), (-10, 110)):
         deck = deck - _box(x0, x1, -140, 140, 148, 153)
     parts.append(_finish(deck, "wp3_floor_bay_steel_galvanized_2_5mm", ss, "#94a3b8"))
     # WP3b: two low 8S LFP 100Ah modules side-by-side inside the floor bay.
-    parts.append(_box(-285, 35, -182, -2, 92.5, 327.5,
+    parts.append(_box(-285, 35, -182, -2, 77.5, 312.5,
                       "wp3_battery_module_low_1_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
-    parts.append(_box(-285, 35, 3, 183, 92.5, 327.5,
+    parts.append(_box(-285, 35, 3, 183, 77.5, 312.5,
                       "wp3_battery_module_low_2_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
     # WP3c-2: shift cradles, control-box mounts, outriggers, shelves and
     # P4/P3 mower mounts up by +200 mm to the new upper rails Z400..430.
@@ -385,12 +385,8 @@ def track_box_parts():
         for i, xc in enumerate((-280.0, -100.0, 100.0, 280.0), start=1):
             local.append(_rhs_y(xc - 10, xc + 10, -50, 50, 40, 60, 1.5,
                                 f"track_box_{side}_cross_tube_{i}_RHS20x20x1_5_GalvCarbon", gz, "#475569"))
-        # Vertical weld cheek on the inner box rail: lower rail outer face
-        # (global Y=+/-215) sits square on this cheek, welded along X-315..148.
-        ls = -sign
-        yc0, yc1 = sorted((ls * 70.0, ls * 64.0))
-        local.append(_box(-315, 148, yc0, yc1, 80, 149,
-                          f"track_box_{side}_weld_cheek_to_lower_rail_6mm_GalvCarbon", gz, "#64748b"))
+        # Weld cheek removed: lower rails now align at the same Z band
+        # (45..75) as the track-box long rails for direct face welding.
         placed = [bd.Pos(0, sign * 295.0, 0) * c for c in base + local]
         out.append(bd.Compound(children=placed, label=f"track_{side}_box_frame"))
     return out

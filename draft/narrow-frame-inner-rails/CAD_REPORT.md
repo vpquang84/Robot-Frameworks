@@ -552,3 +552,7 @@ không threadlock trên POM/PA6-GF.
 - Trụ vuông Z90...400; floor bay Z90...92.5, X-450...450 (phần ngoài lower rail hiện chưa có gối đỡ cứng — cần bổ sung).
 - 2 module pin hạ 59 mm: Z92.5...327.5; upper rails giữ Z400...430.
 - Full 308 part: 0 interference; build thành công.
+
+## 25. HẠ LOWER RAILS NGANG TRACK BOX + BỎ WELD CHEEK
+- Đã xoá track_box_left/right_weld_cheek_to_lower_rail_6mm; lower rails Z45...75 trùng dải Z với track box long rails Z45...75, hàn trực tiếp mặt bên.
+- Lower crossmembers Z45...75; trụ vuông Z75...400; floor Z75...77,5; 2 module pin Z77,5...312,5. Full 306 part, 0 interference.

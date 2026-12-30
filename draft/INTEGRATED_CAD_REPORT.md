@@ -1,9 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §25):** lower rails dời ra Y±175…215, hàn vuông góc trực tiếp vào
-> weld cheek track box; bỏ U3/U4 gutter; full **385 part**, docked **405 part**, 0 interference;
-> CAD **137,010 kg** / dự kiến **138,807 kg** (dư **1,193 kg**); gate **CLOSED/HOLD**.
-> WP3/WP4 vẫn chưa thực hiện.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §26):** track đổi sang **150×60×37** (belt nominal 150, box rails
+> vào localY±50…70, lower rails Y±185…225); full **385 part**, docked **405 part**, 0 interference;
+> CAD **136,854 kg** / dự kiến **138,651 kg** (dư **1,349 kg**); gate **CLOSED/HOLD**. WP3/WP4 chưa làm.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -864,3 +863,13 @@ preload/rung/ăn mòn.
   **0 interference**, gate PASS; full CAD **137,010 kg**, dự kiến **138,807 kg** (dư **1,193 kg**);
   CoG CAD (−138,16;−6,87;183,64), split48,84/51,16%; dự kiến (−136,84;−6,80;183,89), split48,85/51,15%.
 - **WP3 floor bay/2 pin module/nâng upper rails và WP4 flail 600 mm chưa làm**; HOLD/CLOSED.
+
+## 26. TRACK 150×60×37
+
+- Belt width150 (localY±75), pitch60, nominal 840 mm centre distance; 37 links cần tensioner take-up.
+- Track box long rails localY±50…70/cross tubes−50…50/weld cheek±64…70 (khe belt 5 mm); giữ wheels/scraper
+  baseline; lower rails Y±185…225, crossmembers±185, trụ/tay vuông Y±185…205.
+- Model chassis72/full385/docked405, **0 interference**, gate PASS. Chassis17,6472 kg; track pair14,3135 kg;
+  full CAD **136,854 kg**, dự kiến **138,651 kg** (dư **1,349 kg**); CoG CAD (−138,31;−6,88;183,76) split48,83/51,17%;
+  dự kiến (−136,99;−6,80;184,01) split48,85/51,15%.
+- Ground pressure +~20%; mẫu thật/guide/tensioner/mòn/kẹt bùn `PENDING_TEST`; WP3/WP4 chưa làm; HOLD/CLOSED.

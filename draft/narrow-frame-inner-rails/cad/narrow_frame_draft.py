@@ -167,12 +167,12 @@ def chassis_parts():
     # Replaces inner-wall cheeks: 2 lower side rails + 4 crossmembers + 6
     # track-arm brackets per side, tied to the upper rails by steel box posts.
     for side, sy in (("left", 1.0), ("right", -1.0)):
-        yl0, yl1 = sorted((sy * 175.0, sy * 215.0))
+        yl0, yl1 = sorted((sy * 185.0, sy * 225.0))
         parts.append(_rhs_x(-315, 148, yl0, yl1, 119, 149, 2.5,
                             f"lower_frame_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b"))
     for nm, (x0, x1) in (("rear", (-250, -220)), ("mid_1", (-100, -70)),
                          ("mid_2", (30, 60)), ("front", (118, 148))):
-        parts.append(_rhs_y(x0, x1, -175, 175, 119, 149, 1.5,
+        parts.append(_rhs_y(x0, x1, -185, 185, 119, 149, 1.5,
                             f"lower_frame_crossmember_{nm}_SS304", ss))
     for side, sy in (("left", 1.0), ("right", -1.0)):
         def yy(a, b):
@@ -183,10 +183,10 @@ def chassis_parts():
         # Posts stay inboard of the belt Y<=205; square top arms reach the
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
-            yp0, yp1 = yy(175.0, 195.0)
+            yp0, yp1 = yy(185.0, 205.0)
             parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 200, 2.5,
                                 f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_5_SS304", ss))
-            ya0, ya1 = yy(175.0, 205.0)
+            ya0, ya1 = yy(185.0, 205.0)
             parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.5,
                                 f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_5_SS304", ss))
     # Inner-wall cheeks are superseded by the lower frame; remove their hardware
@@ -325,23 +325,46 @@ def track_box_parts():
     """Replace 2 mm track frame plates by a welded box-section frame with a
     weld seat directly below the H-frame lower rails (Z119, X-330..148)."""
     from track_unit_light import track_unit_light
+    from params import (TRACK_THICKNESS, SPROCKET_X, SPROCKET_Z, SPROCKET_PITCH_R,
+                        IDLER_X, IDLER_Z, IDLER_R, TRACK_CENTER_DISTANCE)
+    import math
     gz = _galvanized_carbon()
     base = [c for c in track_unit_light().shape.children
-            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm")]
+            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm", "track_belt")]
     out = []
     for sign, side in ((1.0, "left"), (-1.0, "right")):
-        local = []
+        # 150x60x37 rubber track: width 150, same pitch/loop nominal geometry;
+        # 37 links require tensioner take-up (nominal 36-link loop shown).
+        half_w = 75.0
+        t = TRACK_THICKNESS
+        def cyl_y(r, h, x, z, lab=None):
+            s = bd.Pos(x, 0, z) * (bd.Rot(90, 0, 0) * bd.Cylinder(r, h))
+            if lab:
+                return _finish(s, lab, None, "#1f2937")
+            return s
+        rear = cyl_y(SPROCKET_PITCH_R + t, 150, SPROCKET_X, SPROCKET_Z) - cyl_y(SPROCKET_PITCH_R, 152, SPROCKET_X, SPROCKET_Z)
+        front = cyl_y(IDLER_R + t, 150, IDLER_X, IDLER_Z) - cyl_y(IDLER_R, 152, IDLER_X, IDLER_Z)
+        bottom = bd.Pos(0, 0, t / 2.0) * bd.Box(TRACK_CENTER_DISTANCE, 150, t)
+        zr = SPROCKET_Z + SPROCKET_PITCH_R
+        zf = IDLER_Z + IDLER_R
+        dz = zr - zf
+        run_len = math.hypot(TRACK_CENTER_DISTANCE, dz)
+        ang = math.degrees(math.atan2(dz, TRACK_CENTER_DISTANCE))
+        zm = (zr + zf) / 2.0 + t / 2.0
+        top = bd.Pos(0, 0, zm) * (bd.Rot(0, ang, 0) * bd.Box(run_len, 150, t))
+        belt = _finish(rear + front + bottom + top, "track_belt_150x60x37_nominal", None, "#1f2937")
+        local = [belt]
         for sy in (1.0, -1.0):
-            y0, y1 = sorted((sy * 60.0, sy * 80.0))
+            y0, y1 = sorted((sy * 50.0, sy * 70.0))
             local.append(_rhs_x(-315, 335, y0, y1, 40, 80, 2.0,
                                 f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x40x2_GalvCarbon", gz, "#475569"))
         for i, xc in enumerate((-280.0, -100.0, 100.0, 280.0), start=1):
-            local.append(_rhs_y(xc - 10, xc + 10, -60, 60, 40, 60, 2.0,
+            local.append(_rhs_y(xc - 10, xc + 10, -50, 50, 40, 60, 2.0,
                                 f"track_box_{side}_cross_tube_{i}_RHS20x20x2_GalvCarbon", gz, "#475569"))
         # Vertical weld cheek on the inner box rail: lower rail outer face
         # (global Y=+/-215) sits square on this cheek, welded along X-315..148.
         ls = -sign
-        yc0, yc1 = sorted((ls * 80.0, ls * 74.0))
+        yc0, yc1 = sorted((ls * 70.0, ls * 64.0))
         local.append(_box(-315, 148, yc0, yc1, 80, 149,
                           f"track_box_{side}_weld_cheek_to_lower_rail_6mm_GalvCarbon", gz, "#64748b"))
         placed = [bd.Pos(0, sign * 295.0, 0) * c for c in base + local]

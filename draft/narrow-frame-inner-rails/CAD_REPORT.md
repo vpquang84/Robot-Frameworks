@@ -468,3 +468,19 @@ không threadlock trên POM/PA6-GF.
   (−136,84;−6,80;183,89) mm, split48,85/51,15%.
 - **WP3 (floor bay + 2 pin module + nâng upper rails/giảm cấu kiện) và WP4 (flail 600 mm) chưa thực hiện.**
   HOLD/CLOSED giữ nguyên.
+
+## 16. GIẢM SIZE BÁNH XÍCH → 150×60×37
+
+- Belt mới `track_belt_150x60x37_nominal`: width150, pitch60, nominal loop geometry giữ axle centres
+  840 mm/sprocket R87.7/idler R65; 37 links cần tensioner take-up (CAD vẽ loop nominal 36-link, ghi `PENDING_TEST`).
+- Track box long rails dời vào localY±(50…70), cross tubes localY−50…50, weld cheek localY±(64…70)
+  để nằm trong lòng belt150 (Ylocal±75, khe 5 mm). Giữ belt/sprocket/idler/road wheels baseline
+  (wheel widths nhỏ hơn 150 nên còn trong belt), scraper baseline.
+- Lower rails dời ra Y±185…225 để mặt ngoài Y±225 trùng weld cheek (global Y±225…231); lower
+  crossmembers Y±185; trụ vuông/tay vuông Y±(185…205).
+- Model chassis72/full385/docked405 (chưa đổi count), **0 interference**, gate PASS.
+- Mass: chassis17,6472 kg; track pair14,3135 kg; full CAD **136,854 kg**; dự kiến **138,651 kg**
+  (dư **1,349 kg**); CoG CAD **(−138,31;−6,88;183,76)** split48,83/51,17%; dự kiến
+  **(−136,99;−6,80;184,01)** split48,85/51,15%.
+- Ground pressure tăng ~20% do width180→150; cần mẫu thật 150×60×37, kiểm guide/sprocket/idler,
+  tensioner, bùn kẹt, tuổi thọ, mass thực → `PENDING_TEST`. WP3/WP4 vẫn chưa làm; HOLD/CLOSED.

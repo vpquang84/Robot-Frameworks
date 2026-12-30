@@ -1,8 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §26):** track đổi sang **150×60×37** (belt nominal 150, box rails
-> vào localY±50…70, lower rails Y±185…225); full **385 part**, docked **405 part**, 0 interference;
-> CAD **136,854 kg** / dự kiến **138,651 kg** (dư **1,349 kg**); gate **CLOSED/HOLD**. WP3/WP4 chưa làm.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §27):** giảm track box/H-frame wall + bỏ road wheel giữa; full
+> **381 part**, 0 interference; CAD **133,841 kg** / dự kiến **135,638 kg** (dư **4,362 kg**);
+> gate **CLOSED/HOLD**. WP3/WP4 chưa làm.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -873,3 +873,13 @@ preload/rung/ăn mòn.
   full CAD **136,854 kg**, dự kiến **138,651 kg** (dư **1,349 kg**); CoG CAD (−138,31;−6,88;183,76) split48,83/51,17%;
   dự kiến (−136,99;−6,80;184,01) split48,85/51,15%.
 - Ground pressure +~20%; mẫu thật/guide/tensioner/mòn/kẹt bùn `PENDING_TEST`; WP3/WP4 chưa làm; HOLD/CLOSED.
+
+## 27. GIẢM KHỐI LƯỢNG TRACK BOX / H-FRAME
+
+- Track long rails RHS20×30×1.5; cross tubes RHS20×20×1.5; bỏ road wheel giữa X=0 (còn 2/track);
+  lower rails RHS40×30×2.0; trụ/tay vuông RHS20×20×2.0. Full **381 part**, 0 interference, gate PASS.
+- Chassis17,1001 kg (−0,5471); track pair11,8473 kg (−2,4662); full CAD **133,841 kg** (−3,013);
+  dự kiến **135,638 kg** (dư **4,362 kg**); CoG CAD (−141,23;−7,04;186,21), split48,81/51,19%;
+  dự kiến (−139,84;−6,96;186,43), split48,82/51,18%.
+- Giảm wall/bỏ road wheel giữa làm tăng ứng suất, mỏi hàn và nhịp đỡ belt; FEA/uốn/xoắn/rung/độ võng
+  belt `PENDING_TEST`. WP3/WP4 vẫn chưa làm; HOLD/CLOSED.

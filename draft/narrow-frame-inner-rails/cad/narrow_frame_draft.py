@@ -168,8 +168,8 @@ def chassis_parts():
     # track-arm brackets per side, tied to the upper rails by steel box posts.
     for side, sy in (("left", 1.0), ("right", -1.0)):
         yl0, yl1 = sorted((sy * 185.0, sy * 225.0))
-        parts.append(_rhs_x(-315, 148, yl0, yl1, 119, 149, 2.5,
-                            f"lower_frame_side_rail_{side}_RHS40x30x2_5_SS304", ss, "#64748b"))
+        parts.append(_rhs_x(-315, 148, yl0, yl1, 119, 149, 2.0,
+                            f"lower_frame_side_rail_{side}_RHS40x30x2_0_SS304", ss, "#64748b"))
     for nm, (x0, x1) in (("rear", (-250, -220)), ("mid_1", (-100, -70)),
                          ("mid_2", (30, 60)), ("front", (118, 148))):
         parts.append(_rhs_y(x0, x1, -185, 185, 119, 149, 1.5,
@@ -184,11 +184,11 @@ def chassis_parts():
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(185.0, 205.0)
-            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 200, 2.5,
-                                f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_5_SS304", ss))
+            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 200, 2.0,
+                                f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_0_SS304", ss))
             ya0, ya1 = yy(185.0, 205.0)
-            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.5,
-                                f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_5_SS304", ss))
+            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.0,
+                                f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_0_SS304", ss))
     # Inner-wall cheeks are superseded by the lower frame; remove their hardware
     # from the part list (kept in the code path only as historical geometry).
     parts = [p for p in parts if not any(k in (p.label or "") for k in (
@@ -330,7 +330,8 @@ def track_box_parts():
     import math
     gz = _galvanized_carbon()
     base = [c for c in track_unit_light().shape.children
-            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm", "track_belt")]
+            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm", "track_belt",
+                                       "road_wheel_pom_2", "road_wheel_hub_2")]
     out = []
     for sign, side in ((1.0, "left"), (-1.0, "right")):
         # 150x60x37 rubber track: width 150, same pitch/loop nominal geometry;
@@ -356,11 +357,11 @@ def track_box_parts():
         local = [belt]
         for sy in (1.0, -1.0):
             y0, y1 = sorted((sy * 50.0, sy * 70.0))
-            local.append(_rhs_x(-315, 335, y0, y1, 40, 80, 2.0,
-                                f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x40x2_GalvCarbon", gz, "#475569"))
+            local.append(_rhs_x(-315, 335, y0, y1, 45, 75, 1.5,
+                                f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x30x1_5_GalvCarbon", gz, "#475569"))
         for i, xc in enumerate((-280.0, -100.0, 100.0, 280.0), start=1):
-            local.append(_rhs_y(xc - 10, xc + 10, -50, 50, 40, 60, 2.0,
-                                f"track_box_{side}_cross_tube_{i}_RHS20x20x2_GalvCarbon", gz, "#475569"))
+            local.append(_rhs_y(xc - 10, xc + 10, -50, 50, 40, 60, 1.5,
+                                f"track_box_{side}_cross_tube_{i}_RHS20x20x1_5_GalvCarbon", gz, "#475569"))
         # Vertical weld cheek on the inner box rail: lower rail outer face
         # (global Y=+/-215) sits square on this cheek, welded along X-315..148.
         ls = -sign

@@ -484,3 +484,19 @@ không threadlock trên POM/PA6-GF.
   **(−136,99;−6,80;184,01)** split48,85/51,15%.
 - Ground pressure tăng ~20% do width180→150; cần mẫu thật 150×60×37, kiểm guide/sprocket/idler,
   tensioner, bùn kẹt, tuổi thọ, mass thực → `PENDING_TEST`. WP3/WP4 vẫn chưa làm; HOLD/CLOSED.
+
+## 17. GIẢM KHỐI LƯỢNG — TRACK BOX, ROAD WHEEL, H-FRAME
+
+- Track box: long rails `RHS20×40×2` → **RHS20×30×1.5** (Z45…75); cross tubes 4× `RHS20×20×2`
+  → **RHS20×20×1.5**; giữ weld cheek/long rail layout.
+- **Bỏ road wheel giữa** (cặp POM+hub tại X=0) trên cả 2 track: còn 2 road wheels/track tại X±200.
+- H-frame: lower rails `RHS40×30×2.5` → **RHS40×30×2.0**; trụ vuông/tay vuông
+  `RHS20×20×2.5` → **RHS20×20×2.0**; giữ hình học/kích thước ngoài.
+- Model full **381 part** (giảm4), docked **405→?** chưa đếm lại; full interference **0**, gate PASS.
+- **Khối lượng:** chassis **17,1001 kg** (−0,5471); track pair **11,8473 kg** (−2,4662);
+  full CAD **133,841 kg** (−3,013 kg); dự kiến **135,638 kg** (dư **4,362 kg**);
+  CoG CAD (−141,23;−7,04;186,21) mm, split48,81/51,19%; dự kiến (−139,84;−6,96;186,43) mm,
+  split48,82/51,18%.
+- **Giới hạn:** giảm wall tăng ứng suất/mỏi chân hàn; bỏ road wheel giữa tăng nhịp đỡ belt còn2 bánh,
+  tăng võng/lực lên belt và box frame; cần FEA/uốn/xoắn/mỏi/rung/độ võng belt → `PENDING_TEST`.
+  WP3/WP4 vẫn chưa làm; HOLD/CLOSED.

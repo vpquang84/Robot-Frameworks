@@ -212,12 +212,15 @@ def chassis_parts():
     # WP3b: two low 8S LFP 100Ah modules side-by-side inside the floor bay.
     # WP3c-5: battery redistributed as 4 low 2S1P modules evenly across the
     # full floor bay X-450..450 (160x180x235 each, 5.6 kg/module = 22.4 kg).
-    # 2x2 bay filling layout: two rows use the full Y width, two columns mirror
-    # in X so the pack is centred and no longer blocks the side service lanes.
-    for i, (xc, yc) in enumerate(((-170.0, -92.0), (170.0, -92.0),
-                                   (-170.0, 92.0), (170.0, 92.0)), start=1):
-        parts.append(_box(xc - 80, xc + 80, yc - 90, yc + 90, 77.5, 312.5,
-                          f"wp4_battery_module_{i}_2S1P_100Ah_5p6kg", None, "#1d4ed8"))
+    # Flat-lay 8S pack: 8 x 1S1P cell blocks, 4 columns along X (205 each)
+    # and 2 rows along Y (174 each). Block height 90 = 72 cell + 18 cover/
+    # busbar/pad; pack top Z167.5 (was Z312.5 with upright modules).
+    idx = 0
+    for yc in (-90.0, 90.0):
+        for xc in (-322.5, -107.5, 107.5, 322.5):
+            idx += 1
+            parts.append(_box(xc - 102.5, xc + 102.5, yc - 87.0, yc + 87.0, 77.5, 167.5,
+                              f"wp4_battery_cell_block_{idx}_1S1P_LFP100Ah_flat", None, "#1d4ed8"))
     # WP3c-2: shift cradles, control-box mounts, outriggers, shelves and
     # P4/P3 mower mounts up by +200 mm to the new upper rails Z400..430.
     up_keys = ("cradle", "outrigger", "lift_", "mower", "P4_pivot", "battery_rib", "control_rib")

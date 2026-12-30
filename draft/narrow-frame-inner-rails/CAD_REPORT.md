@@ -564,3 +564,9 @@ không threadlock trên POM/PA6-GF.
 
 ## 27. TỐI ƯU BỐ TRÍ PIN 2x2
 - 4 module 160x180x235 xếp 2 hàng Y tam -92/+92 (Y-182...-2, 2...182) x 2 cột X tam -170/+170 (X-250...-90, 90...250); Z77,5...312,5. Dùng hết bề rộng Y±182, cân bằng quanh Y=0; chừa hành lang giữa X-90...90 và hai đầu. Full308 part 0 interference.
+
+## 28. PACK NẰM NGANG 8 CELL BLOCK 1S1P (4x2)
+- Thay 4 module đứng bằng 8 block 1S1P LFP100Ah nằm ngang: mỗi block 205x174x90 mm (cell 72 + nắp/busbar/đệm 18), Z77,5...167,5.
+- 4 cột X tâm -322,5,-107,5,+107,5,+322,5 (block X-425...-220,-210...-5,5...210,220...425); 2 hàng Y tâm ±90 (block Y-177...-3,3...177).
+- Tổng đỉnh pack Z167,5, giảm 145 mm so với 312,5; mass allowance 22,8-24,8 kg giữ 23 kg trong budget.
+- Floor bay giữ X-450...450,Y±185; hiện là 8 block reference; cần tray/đỡ liên tục thay cửa thăm và busbar/BMS thực tế. Full312 part 0 interference.

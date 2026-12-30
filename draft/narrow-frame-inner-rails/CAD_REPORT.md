@@ -556,3 +556,8 @@ không threadlock trên POM/PA6-GF.
 ## 25. HẠ LOWER RAILS NGANG TRACK BOX + BỎ WELD CHEEK
 - Đã xoá track_box_left/right_weld_cheek_to_lower_rail_6mm; lower rails Z45...75 trùng dải Z với track box long rails Z45...75, hàn trực tiếp mặt bên.
 - Lower crossmembers Z45...75; trụ vuông Z75...400; floor Z75...77,5; 2 module pin Z77,5...312,5. Full 306 part, 0 interference.
+
+## 26. PIN 4 MODULE TRẢI ĐỀU + HẠ UPPER RAILS
+- Thay 2 module 320x180x235 bằng 4 module thấp 2S1P 160x180x235 (5,6 kg/module, tổng22,4kg), đặt X tâm -315,-105,105,315; Y±90; Z77,5...312,5 trên floor bay X-450...450.
+- Hạ upper rails 80 mm: Z320...350; crossmembers Z320...360/348; counter trụ/tay vuông Z75...320/320...340; toàn bộ upper accessories/control/outriggers/E-stop/LIFT/P4/P3/harness/sensor/guard +120 mm (thay +200). U5/U6 P3 deflectors +120.
+- Full 308 part 0 interference; docked328 part 0 interference.

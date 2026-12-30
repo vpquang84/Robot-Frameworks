@@ -70,17 +70,17 @@ def chassis_parts():
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
         # Lower frame carries the track reactions; upper rails keep the same
         # outer RHS40x30 envelope but use 1.5 mm wall (was 2.5 mm).
-        rail = _rhs_x(-500, 500, y0, y1, 200, 230, 1.5,
+        rail = _rhs_x(-500, 500, y0, y1, 400, 430, 1.5,
                       f"narrow_side_rail_{side}_RHS40x30x1_5_SS304", ss, "#64748b")
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
-    parts.append(_rhs_y(470, 500, -205, 205, 200, 240, 1.5,
+    parts.append(_rhs_y(470, 500, -205, 205, 400, 440, 1.5,
                         "narrow_crossmember_front_SS304", ss))
-    parts.append(_rhs_y(-500, -470, -205, 205, 200, 240, 1.5,
+    parts.append(_rhs_y(-500, -470, -205, 205, 400, 440, 1.5,
                         "narrow_crossmember_rear_SS304", ss))
     # Upper mid crossmembers reduced from 3 to 2 (mid_3 at X360..390 removed).
     for i, (xc0, xc1) in enumerate(((-130, -100), (145, 175)), start=1):
-        parts.append(_rhs_y(xc0, xc1, -205, 205, 200, 228, 1.5,
+        parts.append(_rhs_y(xc0, xc1, -205, 205, 400, 428, 1.5,
                             f"narrow_crossmember_mid_{i}_SS304", ss))
     # Outboard front/rear beams outboard of rails, carry E-stop/LIFT outriggers.
     for side, sy in (("left", 1.0), ("right", -1.0)):
@@ -210,10 +210,10 @@ def chassis_parts():
         deck = deck - _box(x0, x1, -140, 140, 148, 153)
     parts.append(_finish(deck, "wp3_floor_bay_steel_galvanized_2_5mm", ss, "#94a3b8"))
     # WP3b: two low 8S LFP 100Ah modules side-by-side inside the floor bay.
-    parts.append(_box(-290, 110, -135, -10, 151.5, 198.0,
-                      "wp3_battery_module_low_1_8S_LFP_100Ah", None, "#1d4ed8"))
-    parts.append(_box(-290, 110, 10, 135, 151.5, 198.0,
-                      "wp3_battery_module_low_2_8S_LFP_100Ah", None, "#1d4ed8"))
+    parts.append(_box(-285, 35, -182, -2, 151.5, 386.5,
+                      "wp3_battery_module_low_1_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
+    parts.append(_box(-285, 35, 3, 183, 151.5, 386.5,
+                      "wp3_battery_module_low_2_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
     return parts
 
 

@@ -199,12 +199,21 @@ def chassis_parts():
         if "bolt" in lab or "weldnut" in lab or "nyloc" in lab:
             continue
         p.label = lab.replace("_SS304", "_GalvCarbon").replace("_SS400", "_GalvCarbon")
+    # WP3b: remove old right-side battery cradle parts (tray/cradle superseded
+    # by the floor bay and two low modules below).
+    parts = [p for p in parts if not any(k in (p.label or "") for k in (
+        "battery_cradle", "battery_rib_weld_pad", "battery_cradle_rib"))]
     # WP3a: galvanized steel floor deck spanning the lower rails, with three
     # large service/drain openings for future twin low battery modules.
     deck = _box(-315, 148, -185, 185, 149, 151.5, None, ss)
     for (x0, x1) in ((-290, -170), (-150, -30), (-10, 110)):
         deck = deck - _box(x0, x1, -140, 140, 148, 153)
     parts.append(_finish(deck, "wp3_floor_bay_steel_galvanized_2_5mm", ss, "#94a3b8"))
+    # WP3b: two low 8S LFP 100Ah modules side-by-side inside the floor bay.
+    parts.append(_box(-290, 110, -135, -10, 151.5, 198.0,
+                      "wp3_battery_module_low_1_8S_LFP_100Ah", None, "#1d4ed8"))
+    parts.append(_box(-290, 110, 10, 135, 151.5, 198.0,
+                      "wp3_battery_module_low_2_8S_LFP_100Ah", None, "#1d4ed8"))
     return parts
 
 
@@ -390,9 +399,8 @@ def _base_robot():
             "p3_rear_deck", "track_left", "track_right"}
     parts = [p for p in _robot_parts() if p.label not in skip]
     parts.extend(track_box_parts())
-    parts.extend(tray_parts())
-    parts.append(_box(-105, 415, -325, -85, 243.5, 463.5,
-                      "battery_23kg_reference_raised_11p5mm", None, "#1d4ed8"))
+    # WP3b: old raised battery and right-side tray removed; twin low modules
+    # are now defined in chassis_parts() inside the floor bay.
     for p in sensor_parts():
         if not (p.label or "").startswith(("harness_", "clamp_")):
             parts.append(p)

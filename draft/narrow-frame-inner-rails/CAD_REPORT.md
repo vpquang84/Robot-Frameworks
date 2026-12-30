@@ -511,3 +511,19 @@ không threadlock trên POM/PA6-GF.
   split48,82/51,18%; dự kiến (−139,18;−6,89;186,07), split48,83/51,17%.
 - **Chưa làm:** 2 module pin thấp, dời/remove battery+cradle cũ, nâng/dời upper rails/accessories/
   sensors, giảm upper; WP4 flail600. Sàn chống trượt/rung/kẹt bùn `PENDING_TEST`; HOLD/CLOSED.
+
+## 19. WP3b — THAY PIN CŨ BẰNG 2 MODULE THẤP TRONG FLOOR BAY
+
+- Đã xoá khỏi model: battery 23 kg cũ, toàn bộ battery tray/tray B1–B7 và battery cradle/ribs/weld
+  pad cũ trên right side (chỉ giữ control cradle/control box).
+- Đã thêm 2 module thấp:
+  - `wp3_battery_module_low_1_8S_LFP_100Ah`: X−290…110, Y−135…−10, Z151,5…198.
+  - `wp3_battery_module_low_2_8S_LFP_100Ah`: X−290…110, Y10…135, Z151,5…198.
+  - Mỗi module cao 46,5 mm, nằm trên sàn Z151,5; đỉnh Z198 dưới upper crossmember Z200 (hở 2 mm).
+- Model chassis **56 part**, full **326 part**, docked **346 part**; **0 interference**, gate PASS.
+- Mass CAD: chassis **15,5219 kg** (−2,9620 kg do bỏ tray/cradle); full CAD **132,263 kg**;
+  dự kiến **134,060 kg** (dư **5,940 kg**); CoG CAD **(−147,30; −2,63; 184,98)** split49,55/50,45%;
+  dự kiến **(−145,82; −2,61; 185,22)** split49,56/50,44%.
+- **Lưu ý:** 2 module đang là reference volume (material None, giống battery reference cũ) — chưa
+  tính khối lượng cell/BMS thực; phải cân mẫu và cộng allowance pin thực trước khi tin budget.
+  Upper rails/cradles/outriggers/E-stop/LIFT/P4/P3/sensor **chưa dời**; chưa giảm upper; WP4 chưa làm.

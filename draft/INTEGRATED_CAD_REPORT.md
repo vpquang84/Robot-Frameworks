@@ -1,8 +1,8 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §28):** WP3a thêm sàn khoang pin thép mạ kẽm 2,5 mm; full
-> **382 part**, 0 interference; CAD **135,225 kg** / dự kiến **137,022 kg** (dư **2,978 kg**);
-> gate **CLOSED/HOLD**. Module pin/nâng upper/WP4 chưa làm.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §29):** WP3b bỏ pin/tray/cradle cũ, thêm 2 module thấp trong
+> floor bay; full **326 part**, 0 interference; CAD **132,263 kg** / dự kiến **134,060 kg**
+> (dư **5,940 kg**); gate **CLOSED/HOLD**. Module mass thực chưa cân; upper/WP4 chưa làm.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -893,3 +893,12 @@ preload/rung/ăn mòn.
   split48,83/51,17%.
 - **Chưa làm:** 2 module pin thấp, bỏ/dời battery-cradle cũ, nâng/dời upper rails/outriggers/E-stop/
   LIFT/P4/P3 mounts/sensor, giảm upper; WP4 flail600. HOLD/CLOSED.
+
+## 29. WP3b — 2 MODULE PIN THẤP TRONG FLOOR BAY
+
+- Bỏ battery/tray/cradle cũ right side; thêm 2 reference module X−290…110, Y−135…−10 và10…135,
+  Z151,5…198, cao46,5 mm; kiểm 0 interference; chassis56/full326/docked346, gate PASS.
+- Chassis15,5219 kg; full CAD **132,263 kg**, dự kiến **134,060 kg** (dư **5,940 kg**);
+  CoG CAD (−147,30;−2,63;184,98) split49,55/50,45%; dự kiến (−145,82;−2,61;185,22) split49,56/50,44%.
+- Module là reference volume, chưa tính mass cell/BMS thực — phải cân mẫu/cộng allowance trước khi
+  tin budget. Upper rails/accessories/sensors chưa dời/giảm; WP4 chưa làm; HOLD/CLOSED.

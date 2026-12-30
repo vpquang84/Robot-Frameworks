@@ -331,7 +331,7 @@ def guard_parts():
     # Small camera pad support bracket under the pad (pad bottom Z600).
     parts.append(_box(495, 520, -25, 25, 596, 600,
                       "camera_pad_support_bracket_SS304", ss, "#94a3b8"))
-    return parts
+    return [bd.Pos(0, 0, 200) * p for p in parts]
 
 
 @model
@@ -424,9 +424,8 @@ def _base_robot():
     for p in sensor_parts():
         lab = p.label or ""
         if not lab.startswith(("harness_", "clamp_")):
-            if lab.startswith(("estop_", "LIFT_")):
-                p = bd.Pos(0, 0, 200) * p
-                p.label = "wp3c_raised_" + lab
+            p = bd.Pos(0, 0, 200) * p
+            p.label = "wp3c_raised_" + lab
             parts.append(p)
     for p in harness_parts():
         q = bd.Pos(0, 0, 200) * p

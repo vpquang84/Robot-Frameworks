@@ -532,3 +532,7 @@ không threadlock trên POM/PA6-GF.
 - Upper rails/crossmembers Z400...430; 2 module 4S1P 320x180x235 mm X-285...35,Y-182...-2 & 3...183,Z151,5...386,5; mass allowance 11,2 kg/module, 22,4-23 kg tổng.
 - Dời +200 mm Z: cradles/control mounts, outriggers, lift shelves/gussets, mower mounts, P4 pivot support, control box, E-stop/LIFT, harness/clamps, P3 flail parts, P4 left arm; trụ vuông Z149...400, tay vuông Z400...420. Sensor mast/LiDAR/RTK/guard/charging pads chưa dời (WP3c-3).
 - Chưa build/interference ở checkpoint này; floating/va chạm trung gian được chấp nhận.
+
+## 21. WP3c-3 — DỜI SENSOR/GUARD/CHARGING PADS +200Z
+- Toàn bộ sensor_parts (IMU, RTK, mast, LiDAR, guard base/posts, rain cap, camera, charging pads) và guard_parts thấp + camera bracket dời +200 mm Z lên khớp upper rails Z400...430.
+- Build CAD đã chạy thành công (syntax/geometry); chưa chạy interference ở checkpoint này.

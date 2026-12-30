@@ -1,9 +1,9 @@
 # P6 INTEGRATED CAD REPORT — baseline `eb1f63d` + draft branches
 
-> **CẬP NHẬT MỚI NHẤT (2026-12-30, §24):** WP1+WP2 — track box frame RHS + weld seat, bỏ 2 mm
-> track plate và U-channel; lower rails hàn trực tiếp lên track seat; full **400 part**, docked
-> **420 part**, 0 interference; CAD **137,224 kg** / dự kiến **139,021 kg** (dư **0,979 kg**);
-> gate **CLOSED/HOLD**. WP3/WP4 chưa thực hiện.
+> **CẬP NHẬT MỚI NHẤT (2026-12-30, §25):** lower rails dời ra Y±175…215, hàn vuông góc trực tiếp vào
+> weld cheek track box; bỏ U3/U4 gutter; full **385 part**, docked **405 part**, 0 interference;
+> CAD **137,010 kg** / dự kiến **138,807 kg** (dư **1,193 kg**); gate **CLOSED/HOLD**.
+> WP3/WP4 vẫn chưa thực hiện.
 
 Ngày: 2026-12-27. Chế độ: non-human-in-the-loop auto-loop (tối đa 3 vòng; đã dùng **2 vòng auto-fix**
 trong draft, không cần `ESCALATE_HUMAN_REQUIRED`). **Không sửa CAD/STEP/STL gốc `eb1f63d`**;
@@ -855,3 +855,12 @@ preload/rung/ăn mòn.
 - Kiểm hàn/mỏi/buckling/khe belt–box rail/bùn kẹt `PENDING_TEST`; WP3 floor bay + 2 module pin +
   nâng upper rails và WP4 flail 600 mm **chưa thực hiện**, cần pass tiếp.
   **HOLD/CLOSED giữ nguyên.**
+
+## 25. LOWER RAIL HÀN VUÔNG GÓC TRỰC TIẾP VÀO TRACK BOX
+
+- Lower rails Y±175…215, X−315…148, Z119…149; bỏ seat/bracket lệch; thêm weld cheek đứng 6 mm
+  global Y±215…221, Z80…149, X−315…148; crossmember Y±175; trụ/tay vuông dời Y±175…195/175…205.
+- U3/U4 gutter loại khỏi full (va chạm trụ vuông mới). Model chassis72/full385/docked405,
+  **0 interference**, gate PASS; full CAD **137,010 kg**, dự kiến **138,807 kg** (dư **1,193 kg**);
+  CoG CAD (−138,16;−6,87;183,64), split48,84/51,16%; dự kiến (−136,84;−6,80;183,89), split48,85/51,15%.
+- **WP3 floor bay/2 pin module/nâng upper rails và WP4 flail 600 mm chưa làm**; HOLD/CLOSED.

@@ -454,3 +454,17 @@ không threadlock trên POM/PA6-GF.
   belt → `PENDING_TEST`; kết cấu/neo `UNVERIFIED_CERT`.
 - **Chưa thực hiện WP3 (floor bay/pin 2 module + nâng upper rails) và WP4 (flail 600 mm)** trong bản
   này; xem kế hoạch §... và chờ thực hiện tiếp. **HOLD/CLOSED giữ nguyên.**
+
+## 15. CĂN CHỈNH LOWER RAILS HÀN VUÔNG GÓC VÀO TRACK BOX
+
+- Lower rails đã dời ra ngoài: **Y±175…215** (thay vì Y±146…186), X−315…148, Z119…149; bỏ weld
+  seat/bracket lệch và thay bằng **weld cheek đứng 6 mm** trên track box inner long rail tại
+  global Y±215…221, Z80…149, X−315…148 — mặt ngoài lower rail áp/hàn vuông góc trực tiếp vào cheek.
+- Lower crossmembers mở rộng Y±175; trụ vuông dời Y±(175…195), tay vuông Y±(175…205), Z200…220.
+- U3/U4 gutter bị loại khỏi full (trước đây va chạm trụ vuông mới); U1/U2/U9 mudflap vẫn đã bỏ.
+- Model: chassis72, full **385 part**, docked **405 part**, **0 interference**, gate PASS.
+- Track pair 14,4943 kg; chassis17,6222 kg; full CAD **137,010 kg**; dự kiến **138,807 kg**
+  (dư **1,193 kg**); CoG CAD (−138,16;−6,87;183,64) mm, split48,84/51,16%; dự kiến
+  (−136,84;−6,80;183,89) mm, split48,85/51,15%.
+- **WP3 (floor bay + 2 pin module + nâng upper rails/giảm cấu kiện) và WP4 (flail 600 mm) chưa thực hiện.**
+  HOLD/CLOSED giữ nguyên.

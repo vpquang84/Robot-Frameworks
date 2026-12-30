@@ -212,8 +212,11 @@ def chassis_parts():
     # WP3b: two low 8S LFP 100Ah modules side-by-side inside the floor bay.
     # WP3c-5: battery redistributed as 4 low 2S1P modules evenly across the
     # full floor bay X-450..450 (160x180x235 each, 5.6 kg/module = 22.4 kg).
-    for i, xc in enumerate((-315.0, -105.0, 105.0, 315.0), start=1):
-        parts.append(_box(xc - 80, xc + 80, -90, 90, 77.5, 312.5,
+    # 2x2 bay filling layout: two rows use the full Y width, two columns mirror
+    # in X so the pack is centred and no longer blocks the side service lanes.
+    for i, (xc, yc) in enumerate(((-170.0, -92.0), (170.0, -92.0),
+                                   (-170.0, 92.0), (170.0, 92.0)), start=1):
+        parts.append(_box(xc - 80, xc + 80, yc - 90, yc + 90, 77.5, 312.5,
                           f"wp4_battery_module_{i}_2S1P_100Ah_5p6kg", None, "#1d4ed8"))
     # WP3c-2: shift cradles, control-box mounts, outriggers, shelves and
     # P4/P3 mower mounts up by +200 mm to the new upper rails Z400..430.

@@ -561,3 +561,6 @@ không threadlock trên POM/PA6-GF.
 - Thay 2 module 320x180x235 bằng 4 module thấp 2S1P 160x180x235 (5,6 kg/module, tổng22,4kg), đặt X tâm -315,-105,105,315; Y±90; Z77,5...312,5 trên floor bay X-450...450.
 - Hạ upper rails 80 mm: Z320...350; crossmembers Z320...360/348; counter trụ/tay vuông Z75...320/320...340; toàn bộ upper accessories/control/outriggers/E-stop/LIFT/P4/P3/harness/sensor/guard +120 mm (thay +200). U5/U6 P3 deflectors +120.
 - Full 308 part 0 interference; docked328 part 0 interference.
+
+## 27. TỐI ƯU BỐ TRÍ PIN 2x2
+- 4 module 160x180x235 xếp 2 hàng Y tam -92/+92 (Y-182...-2, 2...182) x 2 cột X tam -170/+170 (X-250...-90, 90...250); Z77,5...312,5. Dùng hết bề rộng Y±182, cân bằng quanh Y=0; chừa hành lang giữa X-90...90 và hai đầu. Full308 part 0 interference.

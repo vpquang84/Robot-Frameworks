@@ -184,10 +184,10 @@ def chassis_parts():
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
         for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
             yp0, yp1 = yy(185.0, 205.0)
-            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 200, 2.0,
+            parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 149, 400, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_0_SS304", ss))
             ya0, ya1 = yy(185.0, 205.0)
-            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 200, 220, 2.0,
+            parts.append(_rhs_y(xc - 10, xc + 10, ya0, ya1, 400, 420, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_top_arm_RHS20x20x2_0_SS304", ss))
     # Inner-wall cheeks are superseded by the lower frame; remove their hardware
     # from the part list (kept in the code path only as historical geometry).
@@ -214,6 +214,14 @@ def chassis_parts():
                       "wp3_battery_module_low_1_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
     parts.append(_box(-285, 35, 3, 183, 151.5, 386.5,
                       "wp3_battery_module_low_2_4S1P_100Ah_11p2kg", None, "#1d4ed8"))
+    # WP3c-2: shift cradles, control-box mounts, outriggers, shelves and
+    # P4/P3 mower mounts up by +200 mm to the new upper rails Z400..430.
+    up_keys = ("cradle", "outrigger", "lift_", "mower", "P4_pivot", "battery_rib", "control_rib")
+    for i, p in enumerate(parts):
+        lab = p.label or ""
+        if any(k in lab for k in up_keys) and p.bounding_box().max.Z < 390:
+            parts[i] = bd.Pos(0, 0, 200) * p
+            parts[i].label = lab
     return parts
 
 
@@ -389,27 +397,49 @@ def track_box_parts():
 
 
 def _base_robot():
-    from p6_robot import _robot_parts
+    from p6_robot import _robot_parts, control_box_parts
     from battery_tray_draft import tray_parts
     from sensor_estop_draft import sensor_parts
     from underbody_mud_drainage_draft import underbody_parts
     from rear_cutter_flail_draft import flail_parts
     from robot_dock_interface_draft import receiver_parts
+    cb_labels = {p.label for p in control_box_parts()}
     skip = {"p6_chassis_thin", "sensor_front_guard_bar", "battery_pack_8s_100ah_ip67",
-            "p3_rear_deck", "track_left", "track_right"}
-    parts = [p for p in _robot_parts() if p.label not in skip]
+            "p3_rear_deck", "track_left", "track_right"} | cb_labels
+    parts = []
+    for p in _robot_parts():
+        if p.label in skip:
+            continue
+        if p.label == "p4_left_arm":
+            p = bd.Pos(0, 0, 200) * p
+            p.label = "wp3c_raised_p4_left_arm"
+        parts.append(p)
+    for p in control_box_parts():
+        q = bd.Pos(0, 0, 200) * p
+        q.label = "wp3c_raised_" + (p.label or "")
+        parts.append(q)
     parts.extend(track_box_parts())
     # WP3b: old raised battery and right-side tray removed; twin low modules
     # are now defined in chassis_parts() inside the floor bay.
     for p in sensor_parts():
-        if not (p.label or "").startswith(("harness_", "clamp_")):
+        lab = p.label or ""
+        if not lab.startswith(("harness_", "clamp_")):
+            if lab.startswith(("estop_", "LIFT_")):
+                p = bd.Pos(0, 0, 200) * p
+                p.label = "wp3c_raised_" + lab
             parts.append(p)
-    parts.extend(harness_parts())
+    for p in harness_parts():
+        q = bd.Pos(0, 0, 200) * p
+        q.label = "wp3c_raised_" + (p.label or "")
+        parts.append(q)
     for p in underbody_parts():
         if (p.label or "").startswith(("U1_", "U2_", "U3_", "U4_", "U9_")):
             continue
         parts.append(p)
-    parts.extend(flail_parts())
+    for p in flail_parts():
+        q = bd.Pos(0, 0, 200) * p
+        q.label = "wp3c_raised_" + (p.label or "")
+        parts.append(q)
     parts.extend(receiver_parts())
     return parts
 

@@ -527,3 +527,8 @@ không threadlock trên POM/PA6-GF.
 - **Lưu ý:** 2 module đang là reference volume (material None, giống battery reference cũ) — chưa
   tính khối lượng cell/BMS thực; phải cân mẫu và cộng allowance pin thực trước khi tin budget.
   Upper rails/cradles/outriggers/E-stop/LIFT/P4/P3/sensor **chưa dời**; chưa giảm upper; WP4 chưa làm.
+
+## 20. WP3c-2 — DỜI UPPER ACCESSORIES + ALLOWANCE PIN THỰC
+- Upper rails/crossmembers Z400...430; 2 module 4S1P 320x180x235 mm X-285...35,Y-182...-2 & 3...183,Z151,5...386,5; mass allowance 11,2 kg/module, 22,4-23 kg tổng.
+- Dời +200 mm Z: cradles/control mounts, outriggers, lift shelves/gussets, mower mounts, P4 pivot support, control box, E-stop/LIFT, harness/clamps, P3 flail parts, P4 left arm; trụ vuông Z149...400, tay vuông Z400...420. Sensor mast/LiDAR/RTK/guard/charging pads chưa dời (WP3c-3).
+- Chưa build/interference ở checkpoint này; floating/va chạm trung gian được chấp nhận.

@@ -70,8 +70,8 @@ def chassis_parts():
         y0, y1 = sorted((sy * 205.0, sy * 245.0))
         # Lower frame carries the track reactions; upper rails keep the same
         # outer RHS40x30 envelope but use 1.5 mm wall (was 2.5 mm).
-        rail = _rhs_x(-500, 500, y0, y1, 400, 430, 1.5,
-                      f"narrow_side_rail_{side}_RHS40x30x1_5_SS304", ss, "#64748b")
+        rail = _rhs_x(-500, 500, y0, y1, 400, 430, 1.2,
+                      f"narrow_side_rail_{side}_RHS40x30x1_2_GalvCarbon", ss, "#64748b")
         parts.append(rail)
     # Center front/rear crossmembers between rails Y-205..205, Z200..240.
     parts.append(_rhs_y(470, 500, -205, 205, 400, 440, 1.5,

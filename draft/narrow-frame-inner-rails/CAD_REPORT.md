@@ -542,3 +542,7 @@ không threadlock trên POM/PA6-GF.
 - Interference full 308 part: 0; docked 328 part: 0; gate PASS.
 - CAD mass đo trực tiếp 57,978 kg; cộng allowance pin 23 kg = 80,978 kg <=140 kg.
 - Sensor/RTK/guard/charging pads đã dời +200Z; receiver funnel/dock Cọc A cố định; WP3c hoàn tất. Sẵn sàng WP3d/WP4.
+
+## 23. WP3d-1 — GIẢM UPPER RAILS 1,5 -> 1,2 mm
+- Upper rails RHS40x30x1.5 -> RHS40x30x1.2 thép carbon mạ kẽm, giữ hình học Z400...430.
+- Build thành công; interference full 308 part = 0. Chưa làm WP4 flail 600 mm.

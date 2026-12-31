@@ -580,3 +580,6 @@ không threadlock trên POM/PA6-GF.
 
 ## 31. KHÔI PHỤC BÁNH XÍCH SỐ 3 TRONG MỖI TRACK BOX
 - Khôi phục road_wheel_pom_2 + road_wheel_hub_2 (bánh giữa X=0) trong cả track_left_box_frame và track_right_box_frame; mỗi track còn đủ 3 road wheels. Full316 part 0 interference.
+
+## 32. NÂNG CẤP TRACK BOX FRAME
+- Long rails RHS20x30x2.0; cross tubes RHS20x20x2.0 (tăng wall 1.5->2.0) để khung bánh xích cứng hơn; giữ 3 road wheels/track. Build thành công.

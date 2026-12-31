@@ -1,4 +1,4 @@
-﻿"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
+"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
 and a lower, open front sensor guard.  Baseline cad/ is never edited.
 """
 import build123d as bd
@@ -182,7 +182,7 @@ def chassis_parts():
         # H-frame vertical square posts (RHS20x20x2.5) + square top arms.
         # Posts stay inboard of the belt Y<=205; square top arms reach the
         # upper rail inner face at Y=+/-205 over belt top (Z200..220).
-        for xi, xc in enumerate((-240.0, 0.0, 60.0), start=1):
+        for xi, xc in enumerate((-240.0, 0.0, 280.0), start=1):
             yp0, yp1 = yy(185.0, 205.0)
             parts.append(_rhs_z(xc - 10, xc + 10, yp0, yp1, 75, 200, 2.0,
                                 f"lower_to_upper_square_post_{side}_{xi}_vertical_RHS20x20x2_0_SS304", ss))
@@ -469,4 +469,3 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
-

@@ -574,3 +574,6 @@ không threadlock trên POM/PA6-GF.
 ## 29. HẠ UPPER RAILS VÀ TOÀN BỘ PART LIÊN QUAN VỀ Z200...230
 - Upper rails RHS40x30x1.2: Z320...350 -> Z200...230; crossmembers front/rear Z200...240, mid Z200...228; trụ vuông Z75...200, tay vuông Z200...220.
 - Toàn bộ upper accessories/control/outriggers/E-stop/LIFT/P4/P3/harness/sensor/guard/U5-U6 bỏ dịch +120, trở về cao độ baseline tương ứng; đỉnh pack Z167,5, hở tới đáy upper rails 32,5 mm. Full312 part 0 interference.
+
+## 30. DỜI TRỤ VUÔNG SỐ 3 SAU KHI KÉO DÀI LOWER RAILS
+- Cặp lower_to_upper_square_post_left/right_3_vertical + top_arm dời X=60 -> X=280 (trên phần lower rail đã kéo dài tới X340); posts tại X-240,0,280. Full312 part 0 interference.

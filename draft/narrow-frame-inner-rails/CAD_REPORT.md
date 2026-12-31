@@ -597,3 +597,40 @@ không threadlock trên POM/PA6-GF.
 - Allowance 2 module 4S1P: dải **22,8–24,8 kg**, mốc dùng **23,0 kg**. Tổng với mốc 23 kg: **87,797 kg** (dải 87,597–89,597 kg). So ngưỡng 140 kg: còn dư **52,203 kg** với mốc 23 kg (dải dư 50,203–52,403 kg) — ĐẠT ≤140 kg.
 - **Trạng thái:** uốn/xoắn/buckling/mỏi chân hàn = **UNVERIFIED_CERT**; thử vật lý = **PENDING_TEST**. Không có kết quả FEA/thử nghiệm thực trong báo cáo này.
 - **Chưa thêm cross tube/gusset giữa mới.** Điều kiện kích hoạt: chỉ thêm nếu FEA (theo `docs/fea_spec_phase1.md`) cho thấy ứng suất > ngưỡng, độ võng > giới hạn, hệ số an toàn buckling < yêu cầu hoặc mỏi chân hàn không đạt; sau đó phải kiểm lại interference/mass.
+
+## 36. AUDIT MASS RESERVATION TRƯỚC GIAI ĐOẠN 2
+
+Audit theo `narrow_frame_draft.py` + danh sách part model hiện tại (332 part, `c966216`). CAD mass đo trực tiếp = **64,797 kg** (gồm gusset 0,8164 kg).
+
+### 36.1 Hiện diện subsystem
+
+| Subsystem | Trong CAD hiện tại | Trạng thái / reservation mass (kg) |
+|---|---|---|
+| Động cơ di chuyển 2 track | **Chưa có** motor/gearbox; chỉ có sprocket/idler/road wheels | Reserved **3,6–6,0** (2 motor+gearbox) |
+| Sprocket | Có: `sprocket_steel_light` | Đã tính trong CAD |
+| Belt 150×60×37 | Có hình học nominal `track_belt_150x60x37_nominal`, material None → **chưa có mass thực** | Reserved **10,0–14,0** cho cặp belt |
+| Idler / tensioner POM | Có: idler POM+hub, tensioner POM 2 bên | Đã tính; thiếu adjuster/hardware reserved **0,4–0,8** |
+| Bánh xích số 3/road wheel | Có: 3 road wheels + hub mỗi track | Đã tính trong CAD (sau khôi phục `road_wheel_pom_2`) |
+| Drum/rotor flail 430 mm | Có: flail rotor/drum 430, shaft, hub, bearing plates, pulley, motor mount, belt guard | Đã tính; **WP4 nâng 600 mm reserved 1,5–3,0** |
+| Motor dàn cắt / belt drive | Motor và belt drive chưa có trong flail_parts (chỉ mount plate/pulley/tensioner) | Reserved **0,8–1,5** motor + **0,2–0,4** belt/guard hardware |
+| Bearing gối trục | Có bearing plate; bạc/ổ bearing thực chưa có part riêng | Reserved **0,3–0,6** (bearing + housing) |
+| Control box baseline | Có: `control_box_parts()` baseline trong CAD | Đã tính; control box mới 490×600×180 chưa có; reserved delta **1,0–2,0** |
+| Camera | Chỉ có `camera_depth_pad_reserve_SS304_3mm` (pad), **chưa có camera body/bracket mới** | Reserved **0,2–0,45** |
+| Sensor mast / LiDAR / RTK / guard / charging pads | Có trong `_robot_parts()`/sensor_parts: mast, lidar, rtk, guard, charging pads | Đã tính trong CAD (geometry baseline) |
+| Harness / đầu nối | Có harness 24V/IMU/RTK, signal, clamp; đầu nối chi tiết hạn chế | Reserved bổ sung connector/terminal **0,4–1,0** |
+| Fuse / contactor / BMS / quạt-heatsink | BMS/fuse/contactor chưa có part riêng; quạt/heatsink có trong control box baseline | Reserved **0,5–1,2** fuse/contactor/terminal + **0,3–0,8** fan/heatsink bổ sung |
+| Fastener / đai / gioăng giữ | Gusset/bolt một phần có; đai giữ pin, EPDM đệm sàn, gioăng service chưa có đủ | Reserved **0,8–1,8** pin tray/đai/EPDM + **0,4–0,9** fastener/strap chung |
+| Tray/đỡ pin, busbar, thermal pad | CAD chỉ có cell block reference; chưa có tray/busbar/thermal pad | Một phần trong allowance pin; reserved thêm **0,8–1,8** tray/đỡ + **0,3–0,8** thermal/insulation |
+
+### 36.2 Tổng reservation & dự phóng
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD mass đo trực tiếp | **64,797** | **64,797** |
+| Pin allowance 2 module | **22,8** | **24,8** |
+| Reservation subsystem chưa có (bảng trên) | **21,0** | **35,85** |
+| **Dự phóng tổng** | **108,597** | **125,447** |
+| Ngưỡng 140 kg | 140,0 | 140,0 |
+| **Biên dự phóng còn lại** | **31,403** | **14,553** |
+
+**Kết luận:** dự phóng tổng **108,6–125,4 kg < 140 kg**; không vượt, còn biên dự phóng **14,6 kg** ở cận cao. Tuy nhiên reservation là ước lượng thiết kế cho các cụm chưa có, không phải số đo thực; cần cập nhật BOM khi có mẫu motor/belt/BMS/control box. Không sửa hình học CAD trong bước audit này.

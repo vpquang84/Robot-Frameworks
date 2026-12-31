@@ -586,3 +586,7 @@ không threadlock trên POM/PA6-GF.
 
 ## 33. NÂNG TIẾT DIỆN TRACK BOX LONG RAILS
 - Long rails ngoài RHS20x30x2.0 -> RHS20x50x2.5 (Z35...85) thay vì hai rail song song; cross tubes RHS20x20x2.0 giữ. Full316 part 0 interference.
+
+## 34. GIAI ĐOẠN 0/1 — BASELINE AUDIT + GUSSET TRACK BOX
+- Baseline: full332 part, docked?; weld gussets 8 cặp tại X-300,-100,60,220; cross tubes RHS20x20x2.0, long rails RHS20x50x2.5; 3 road wheels/track; lower rails Z45...75.
+- Full interference 0; export STEP/STL cập nhật.

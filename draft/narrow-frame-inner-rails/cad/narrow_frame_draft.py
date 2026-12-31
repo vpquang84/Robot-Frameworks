@@ -386,8 +386,8 @@ def track_box_parts():
         local = [belt]
         for sy in (1.0, -1.0):
             y0, y1 = sorted((sy * 50.0, sy * 70.0))
-            local.append(_rhs_x(-315, 335, y0, y1, 45, 75, 2.0,
-                                f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x30x2_0_GalvCarbon", gz, "#475569"))
+            local.append(_rhs_x(-315, 335, y0, y1, 35, 85, 2.5,
+                                f"track_box_{side}_long_rail_{'inner' if sy * sign < 0 else 'outer'}_RHS20x50x2_5_GalvCarbon", gz, "#475569"))
         for i, xc in enumerate((-280.0, -100.0, 100.0, 280.0), start=1):
             local.append(_rhs_y(xc - 10, xc + 10, -50, 50, 40, 60, 2.0,
                                 f"track_box_{side}_cross_tube_{i}_RHS20x20x2_0_GalvCarbon", gz, "#475569"))
@@ -468,4 +468,5 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
+
 

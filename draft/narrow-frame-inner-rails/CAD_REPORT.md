@@ -583,3 +583,6 @@ không threadlock trên POM/PA6-GF.
 
 ## 32. NÂNG CẤP TRACK BOX FRAME
 - Long rails RHS20x30x2.0; cross tubes RHS20x20x2.0 (tăng wall 1.5->2.0) để khung bánh xích cứng hơn; giữ 3 road wheels/track. Build thành công.
+
+## 33. NÂNG TIẾT DIỆN TRACK BOX LONG RAILS
+- Long rails ngoài RHS20x30x2.0 -> RHS20x50x2.5 (Z35...85) thay vì hai rail song song; cross tubes RHS20x20x2.0 giữ. Full316 part 0 interference.

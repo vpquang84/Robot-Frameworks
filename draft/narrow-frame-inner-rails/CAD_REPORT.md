@@ -577,3 +577,6 @@ không threadlock trên POM/PA6-GF.
 
 ## 30. DỜI TRỤ VUÔNG SỐ 3 SAU KHI KÉO DÀI LOWER RAILS
 - Cặp lower_to_upper_square_post_left/right_3_vertical + top_arm dời X=60 -> X=280 (trên phần lower rail đã kéo dài tới X340); posts tại X-240,0,280. Full312 part 0 interference.
+
+## 31. KHÔI PHỤC BÁNH XÍCH SỐ 3 TRONG MỖI TRACK BOX
+- Khôi phục road_wheel_pom_2 + road_wheel_hub_2 (bánh giữa X=0) trong cả track_left_box_frame và track_right_box_frame; mỗi track còn đủ 3 road wheels. Full316 part 0 interference.

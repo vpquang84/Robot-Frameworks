@@ -360,8 +360,7 @@ def track_box_parts():
     import math
     gz = _galvanized_carbon()
     base = [c for c in track_unit_light().shape.children
-            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm", "track_belt",
-                                       "road_wheel_pom_2", "road_wheel_hub_2")]
+            if (c.label or "") not in ("track_frame_plate_left_2mm", "track_frame_plate_right_2mm", "track_belt")]
     out = []
     for sign, side in ((1.0, "left"), (-1.0, "right")):
         # 150x60x37 rubber track: width 150, same pitch/loop nominal geometry;

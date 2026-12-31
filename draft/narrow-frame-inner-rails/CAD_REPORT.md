@@ -653,3 +653,30 @@ Audit theo `narrow_frame_draft.py` + danh sách part model hiện tại (332 par
 | **Biên còn lại** | **11,652** | **−5,198** |
 
 **Kết luận:** với vỏ control box thép 3 mm, dự phóng low **128,35 kg** còn biên +11,65 kg; dự phóng high **145,20 kg vượt 140 kg 5,20 kg**. Nếu chọn control box high-side, phải giảm khối lượng hoặc giảm reservation; không sửa hình học CAD trong audit này.
+
+## 36.4 CHỐT VẬT LIỆU VỎ CONTROL BOX (600×490×180) — KHÔNG DÙNG THÉP 3 mm
+
+Tính từ hình học vỏ hộp kín (thể tích ngoài 600×490×180 = 52.920.000 mm³ trừ lòng trong):
+
+| Phương án vỏ | Thể tích vật liệu (mm³) | Khối lượng vỏ (kg) | Delta vỏ so baseline 2,9798 kg |
+|---|---:|---:|---:|
+| Thép mạ kẽm 1,5 mm | 1.459.197 | **11,455 kg** | +8,475 kg |
+| Nhôm 2 mm | 1.940.544 | **5,239 kg** | +2,260 kg |
+| Nhôm 3 mm | 2.895.696 | **7,818 kg** | +4,839 kg |
+| Nhôm 2 mm + tấm chắn thép 1 mm mặt trước (490×180) | 1.940.544 + 88.200 | **5,932 kg** | +2,952 kg |
+
+- Giả định: nhôm 2,7 g/cm³; thép carbon mạ kẽm 7,85 g/cm³; vỏ tính theo thành hộp kín, chưa gồm rib/lid/gasket/ngăn. Baseline control box 58 part = 2,9798 kg.
+- **Vùng bảo vệ:** ở trạng thái CAD hiện tại control box baseline nằm trên upper frame phía sau guard/front guard và trên pin dưới sàn; chưa có va đập trực tiếp từ flail (flail ở sau X−700, control box X−470…130) hoặc đá bắn trực diện. Tuy nhiên khi đặt lại hộp 490×600 mm phía sau/sát flail, cần tấm chắn thép 1 mm ở mặt hướng flail (mặt sau/X−470) nếu khoảng hở <100 mm. Ngăn BMS/fuse/contactor phải có vách ngăn chống cháy/không cháy lan (vách kim loại hoặc vật liệu chống cháy đạt UL94 V-0; giả định chưa có chứng nhận, ghi UNVERIFIED_CERT).
+- **PHƯƠNG ÁN CHỐT:** **nhôm 2 mm + tấm chắn thép 1 mm mặt trước/hướng flail + rib/gân nhôm tại 4 vị trí dọc 600 mm** (rib ước tính được giữ trong reservation internals) — vỏ **5,932 kg**, delta vỏ **+2,952 kg**. Delta control box mới gồm vỏ + internals reservation 1,0–2,0 kg = **3,952–4,952 kg** (≤6 kg).
+- Reservation tổng mới: thay delta control box cũ 20,751–21,751 bằng **3,952–4,952 kg** → tổng reservation **23,952–38,802 kg**.
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD mass thực (gồm baseline control box) | 64,797 | 64,797 |
+| Pin allowance | 22,8 | 24,8 |
+| Reservation tổng mới (gồm control box delta) | 23,952 | 38,802 |
+| **Dự phóng tổng** | **111,549** | **128,399** |
+| Ngưỡng 140 kg | 140,0 | 140,0 |
+| **Biên còn lại** | **+28,451** | **+11,601** |
+
+**Kết luận:** chốt vỏ nhôm 2 mm + tấm chắn thép 1 mm hướng flail + rib; dự phóng low **111,55 kg**, high **128,40 kg**, đạt ≤140 kg với biên còn lại **+28,45/+11,60 kg**. Delta control box mới **3,95–4,95 kg ≤6 kg**, không cần nguồn cắt giảm bù ở mức high. Chưa sửa hình học CAD trong bước này.

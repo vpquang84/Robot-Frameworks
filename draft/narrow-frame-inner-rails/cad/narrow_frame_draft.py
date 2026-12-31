@@ -1,4 +1,4 @@
-﻿"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
+"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
 and a lower, open front sensor guard.  Baseline cad/ is never edited.
 """
 import build123d as bd
@@ -393,6 +393,16 @@ def track_box_parts():
                                 f"track_box_{side}_cross_tube_{i}_RHS20x20x2_0_GalvCarbon", gz, "#475569"))
         # Weld cheek removed: lower rails now align at the same Z band
         # (45..75) as the track-box long rails for direct face welding.
+        # Stage-1 track frame gussets: weld lower rail to track-box inner
+        # long rail at 4 stations (X=-300,-100,60,280) per side.
+        ls_g = -sign
+        for gi, gx in enumerate((-300.0, -100.0, 60.0, 220.0), start=1):
+            gy0, gy1 = sorted((ls_g * 70.0, ls_g * 110.0))
+            local.append(_box(gx - 5, gx + 5, gy0, gy1, 75, 100,
+                              f"track_box_{side}_weld_gusset_{gi}_lower_rail_GalvCarbon", gz, "#64748b"))
+            gy2, gy3 = sorted((ls_g * 50.0, ls_g * 70.0))
+            local.append(_box(gx - 5, gx + 5, gy2, gy3, 85, 100,
+                              f"track_box_{side}_weld_gusset_{gi}_long_rail_GalvCarbon", gz, "#64748b"))
         placed = [bd.Pos(0, sign * 295.0, 0) * c for c in base + local]
         out.append(bd.Compound(children=placed, label=f"track_{side}_box_frame"))
     return out
@@ -468,5 +478,3 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
-
-

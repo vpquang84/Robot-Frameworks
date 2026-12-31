@@ -634,3 +634,22 @@ Audit theo `narrow_frame_draft.py` + danh sách part model hiện tại (332 par
 | **Biên dự phóng còn lại** | **31,403** | **14,553** |
 
 **Kết luận:** dự phóng tổng **108,6–125,4 kg < 140 kg**; không vượt, còn biên dự phóng **14,6 kg** ở cận cao. Tuy nhiên reservation là ước lượng thiết kế cho các cụm chưa có, không phải số đo thực; cần cập nhật BOM khi có mẫu motor/belt/BMS/control box. Không sửa hình học CAD trong bước audit này.
+
+## 36.3 KIỂM TRA LẠI 4 HẠNG MỤC RỦI RO (AUDIT MASS RESERVATION v2)
+
+- **Control box:** đọc `p6_robot.control_box_parts()`: baseline gồm 58 part, mass đo trực tiếp **2,9798 kg** (đã nằm trong CAD 64,797 kg). Vỏ `new_control_box` (nếu dựng lại) dùng **thép carbon mạ kẽm** `CarbonSteel_Galvanized_Zn_DX51D` ρ=7,85 g/cm³, kích thước ngoài 600×490×180, wall 3 mm: thể tích thép = 600·490·180 − 594·484·174 = **2.895.696 mm³** → khối lượng vỏ rỗng **22,731 kg** (chưa tính lid/gasket/bay). Delta vỏ so baseline = 22,731 − 2,980 = **+19,751 kg** >5 kg. Cộng reservation internals mới 1,0–2,0 kg → delta control box **20,751–21,751 kg**.
+- **Flail 600 mm:** mass hiện tại của 58?/flail_parts đo trực tiếp **14,154 kg**. Phần kéo dài drum từ 430→600 mm: thể tích thép ring R36/R33,5 dài thêm 170 mm = π(36²−33,5²)·170 ≈ 92.780 mm³ → riêng drum **+0,728 kg**; shaft/guard/flap/bearing/pulley/motor mount phải thiết kế lại, reservation WP4 giữ **1,5–3,0 kg** (thấp/cao là giả định thiết kế cho các phần chưa dựng hình; không phải số đo). Cần cập nhật lại khi có geometry 600 mm thực.
+- **Motor dàn cắt & heatsink/quạt:** motor dàn cắt chưa có part thực; reservation **0,8–1,5 kg** là dải giả định theo motor BLDC + gearbox cùng cỡ; heatsink/quạt baseline đã có trong control box cũ, phần bổ sung cho control box mới giữ **0,3–0,8 kg** là giả định. Không có vendor/reference part trong CAD hiện tại.
+- **Cell block reference:** kiểm trực tiếp `wp4_battery_cell_block_1_1S1P_LFP100Ah_flat`: `material = None`; `p.mass()` báo **NO_MASS**. Vì vậy CAD mass 64,797 kg **không bao gồm pin**; cộng allowance 22,8–24,8 kg không bị trùng.
+- **Cập nhật bảng reservation:** thay control-box delta cũ 1,0–2,0 bằng **20,751–21,751 kg**; các dòng khác giữ nguyên. Tổng reservation mới = **40,751–55,601 kg** (low–high).
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD mass thực (gồm baseline control box) | 64,797 | 64,797 |
+| Pin allowance | 22,8 | 24,8 |
+| Reservation mới (gồm control box delta) | 40,751 | 55,601 |
+| **Dự phóng tổng** | **128,348** | **145,198** |
+| Ngưỡng 140 kg | 140,0 | 140,0 |
+| **Biên còn lại** | **11,652** | **−5,198** |
+
+**Kết luận:** với vỏ control box thép 3 mm, dự phóng low **128,35 kg** còn biên +11,65 kg; dự phóng high **145,20 kg vượt 140 kg 5,20 kg**. Nếu chọn control box high-side, phải giảm khối lượng hoặc giảm reservation; không sửa hình học CAD trong audit này.

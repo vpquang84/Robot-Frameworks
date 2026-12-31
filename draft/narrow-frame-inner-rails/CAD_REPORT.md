@@ -590,3 +590,10 @@ không threadlock trên POM/PA6-GF.
 ## 34. GIAI ĐOẠN 0/1 — BASELINE AUDIT + GUSSET TRACK BOX
 - Baseline: full332 part, docked?; weld gussets 8 cặp tại X-300,-100,60,220; cross tubes RHS20x20x2.0, long rails RHS20x50x2.5; 3 road wheels/track; lower rails Z45...75.
 - Full interference 0; export STEP/STL cập nhật.
+
+## 35. GIAI ĐOẠN 1 — GUSSET THỰC TẾ, MASS VÀ TRẠNG THÁI KIỂM CHỨNG
+- 8 cặp gusset = 16 tấm thép carbon mạ kẽm (ρ=7,85 g/cm³): mỗi cặp gồm 1 tấm lower-rail 10×40×25 mm = 10.000 mm³ và 1 tấm long-rail 10×20×15 mm = 3.000 mm³. Tổng 8×10.000 + 8×3.000 = 104.000 mm³ = 104 cm³ → **0,8164 kg**.
+- CAD mass đo trực tiếp sau gusset: **64,797 kg**. Trước gusset: 63,9806 kg. Phần tăng do gusset: **0,8164 kg**.
+- Allowance 2 module 4S1P: dải **22,8–24,8 kg**, mốc dùng **23,0 kg**. Tổng với mốc 23 kg: **87,797 kg** (dải 87,597–89,597 kg). So ngưỡng 140 kg: còn dư **52,203 kg** với mốc 23 kg (dải dư 50,203–52,403 kg) — ĐẠT ≤140 kg.
+- **Trạng thái:** uốn/xoắn/buckling/mỏi chân hàn = **UNVERIFIED_CERT**; thử vật lý = **PENDING_TEST**. Không có kết quả FEA/thử nghiệm thực trong báo cáo này.
+- **Chưa thêm cross tube/gusset giữa mới.** Điều kiện kích hoạt: chỉ thêm nếu FEA (theo `docs/fea_spec_phase1.md`) cho thấy ứng suất > ngưỡng, độ võng > giới hạn, hệ số an toàn buckling < yêu cầu hoặc mỏi chân hàn không đạt; sau đó phải kiểm lại interference/mass.

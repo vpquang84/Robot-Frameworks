@@ -219,7 +219,7 @@ def chassis_parts():
     for yc in (-90.0, 90.0):
         for xc in (-322.5, -107.5, 107.5, 322.5):
             idx += 1
-            parts.append(_box(xc - 102.5, xc + 102.5, yc - 87.0, yc + 87.0, 78.5, 168.5,
+            parts.append(_box(xc - 102.5, xc + 102.5, yc - 87.0, yc + 87.0, 81.5, 171.5,
                               f"wp4_battery_cell_block_{idx}_1S1P_LFP100Ah_flat", None, "#1d4ed8"))
     # Stage 2a: continuous galvanized support tray over the floor bay,
     # end plates at X+-440 and drainage/support gussets at the 3 openings.
@@ -244,7 +244,41 @@ def chassis_parts():
         if any(k in lab for k in up_keys) and p.bounding_box().max.Z < 390:
             parts[i] = bd.Pos(0, 0, 0) * p
             parts[i].label = lab
-    return parts
+    # Stage 2b/2c: EPDM, thermal pad, FR4 cell separators, PET straps,
+    # 8S copper busbars, sense harness and external protection hardware.
+    epdm = metals.custom_metal("EPDM_2mm_pad", 1100.0, family="mild_steel")
+    fr4 = metals.custom_metal("FR4_1mm_separator", 1850.0, family="mild_steel")
+    thp = metals.custom_metal("ThermalPad_1mm", 1200.0, family="mild_steel")
+    pet = metals.custom_metal("PET_strap_0p5mm", 1400.0, family="mild_steel")
+    cu = metals.copper()
+    for ix, xc in enumerate((-322.5, -107.5, 107.5, 322.5), start=1):
+        for iy, yc in enumerate((-90.0, 90.0), start=1):
+            parts.append(_box(xc - 100, xc + 100, yc - 85, yc + 85, 78.5, 80.5,
+                              f"wp5b_epdm_pad_{ix}x{iy}_2mm", epdm, "#111827"))
+            parts.append(_box(xc - 100, xc + 100, yc - 85, yc + 85, 80.5, 81.5,
+                              f"wp5b_thermal_pad_{ix}x{iy}_1mm", thp, "#a3a3a3"))
+    for ix, xc in enumerate((-216.5, -1.5, 213.5), start=1):
+        for iy, yc in enumerate((-90.0, 90.0), start=1):
+            parts.append(_box(xc - 0.5, xc + 0.5, yc - 87, yc + 87, 81.5, 171.5,
+                              f"wp5b_fr4_separator_{ix}x{iy}_1mm", fr4, "#78350f"))
+    parts.append(_box(-425, 425, -1.5, 1.5, 81.5, 171.5, "wp5b_fr4_row_separator_1mm", fr4, "#78350f"))
+    for i, xc in enumerate((-322.5, -107.5, 107.5, 322.5), start=1):
+        parts.append(_box(xc - 10, xc + 10, -177, 177, 171.5, 172.0,
+                          f"wp5b_pet_strap_{i}_20x0p5mm", pet, "#f59e0b"))
+    # 7 inter-cell copper busbars + 2 terminal bars, assumed 20x3 mm for 100Ah.
+    for i, xc in enumerate((-216.0, -1.0, 214.0), start=1):
+        for iy, yc in enumerate((-90.0, 90.0), start=1):
+            parts.append(_box(xc - 3, xc + 3, yc - 35, yc + 35, 172.0, 175.0,
+                              f"wp5c_busbar_series_{i}x{iy}_Cu20x3", cu, "#b45309"))
+    parts.append(_box(-400, -360, -120, -60, 172.0, 175.0, "wp5c_busbar_terminal_neg_Cu20x3", cu, "#b45309"))
+    parts.append(_box(360, 400, 60, 120, 172.0, 175.0, "wp5c_busbar_terminal_pos_Cu20x3", cu, "#b45309"))
+    parts.append(_box(-40, 40, -30, 30, 172.0, 190.0, "wp5c_bms_sense_connector_module_volume", None, "#065f46"))
+    parts.append(_box(-120, -60, -25, 25, 172.0, 195.0, "wp5c_fuse_150A_DC_volume", None, "#7c2d12"))
+    parts.append(_box(-60, 0, -25, 25, 172.0, 195.0, "wp5c_contactor_DC_volume", None, "#7c2d12"))
+    parts.append(_box(60, 110, -25, 25, 172.0, 190.0, "wp5c_terminal_block_volume", ss, "#334155"))
+    for i, xc in enumerate((-300.0, -100.0, 100.0, 300.0), start=1):
+        parts.append(_box(xc - 4, xc + 4, -8, 8, 172.0, 176.0,
+                          f"wp5c_NTC_{i}", None, "#111827"))    return parts
 
 
 def _ring_x(ri, ro, x0, x1, y, z, label, material, color):
@@ -493,4 +527,5 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
+
 

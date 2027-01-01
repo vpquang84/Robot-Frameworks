@@ -229,13 +229,25 @@ def chassis_parts():
                       "wp5_battery_tray_end_plate_rear_3mm", ss, "#64748b"))
     parts.append(_box(440, 443, -182, 182, 77.5, 115,
                       "wp5_battery_tray_end_plate_front_3mm", ss, "#64748b"))
-    for i, (gx0, gx1) in enumerate(((-290, -170), (-150, -30), (-10, 110)), start=1):
-        parts.append(_rhs_x(gx0, gx1, -4, 4, 75, 79, 1.0,
-                            f"wp5_battery_tray_gusset_under_opening_{i}", ss, "#475569"))
-        parts.append(_rhs_y(gx0, gx1, -182, -178, 75, 79, 1.0,
-                            f"wp5_battery_tray_edge_gusset_{i}a", ss, "#475569"))
-        parts.append(_rhs_y(gx0, gx1, 178, 182, 75, 79, 1.0,
-                            f"wp5_battery_tray_edge_gusset_{i}b", ss, "#475569"))
+    # GĐ2-d-2: floor Z75..77.5 and tray Z77.5..78.5 fill the old gusset band
+    # Z75..79.  Keep every gusset but trim/split each one around the lower
+    # crossmembers and re-seat the pieces just under the floor (Z71..75,
+    # touching floor bottom Z75, 2 mm clear of the crossmembers).  Tray,
+    # end plates and cell blocks are unchanged; upper rails-pin gap is
+    # untouched because nothing moves above Z79.
+    gusset_pieces = (
+        ((-290, -252), (-218, -170)),   # opening 1 clears rear X-250..-220
+        ((-150, -102), (-68, -30)),     # opening 2 clears mid_1 X-100..-70
+        ((-10, 28), (62, 110)),         # opening 3 clears mid_2 X30..60
+    )
+    for i, pieces in enumerate(gusset_pieces, start=1):
+        for tag, (px0, px1) in zip(("rear", "front"), pieces):
+            parts.append(_rhs_x(px0, px1, -4, 4, 71, 75, 1.0,
+                                f"wp5_battery_tray_gusset_under_opening_{i}_{tag}", ss, "#475569"))
+            parts.append(_rhs_y(px0, px1, -182, -178, 71, 75, 1.0,
+                                f"wp5_battery_tray_edge_gusset_{i}a_{tag}", ss, "#475569"))
+            parts.append(_rhs_y(px0, px1, 178, 182, 71, 75, 1.0,
+                                f"wp5_battery_tray_edge_gusset_{i}b_{tag}", ss, "#475569"))
     # WP3c-2: shift cradles, control-box mounts, outriggers, shelves and
     # P4/P3 mower mounts up by +200 mm to the new upper rails Z400..430.
     up_keys = ("cradle", "outrigger", "lift_", "mower", "P4_pivot", "battery_rib", "control_rib")
@@ -272,11 +284,15 @@ def chassis_parts():
                               f"wp5c_busbar_series_{i}x{iy}_Cu20x3", cu, "#b45309"))
     parts.append(_box(-400, -360, -120, -60, 172.0, 175.0, "wp5c_busbar_terminal_neg_Cu20x3", cu, "#b45309"))
     parts.append(_box(360, 400, 60, 120, 172.0, 175.0, "wp5c_busbar_terminal_pos_Cu20x3", cu, "#b45309"))
-    parts.append(_box(-40, 40, -30, 30, 172.0, 190.0, "wp5c_bms_sense_connector_module_volume", None, "#065f46"))
+    # GĐ2-d-2: BMS connector +10 mm X; contactor moved inboard/left to
+    # Y33..83 (X-70..-10) so it clears BMS, fuse, busbar and terminal.
+    parts.append(_box(-30, 50, -30, 30, 172.0, 190.0, "wp5c_bms_sense_connector_module_volume", None, "#065f46"))
     parts.append(_box(-120, -60, -25, 25, 172.0, 195.0, "wp5c_fuse_150A_DC_volume", None, "#7c2d12"))
-    parts.append(_box(-60, 0, -25, 25, 172.0, 195.0, "wp5c_contactor_DC_volume", None, "#7c2d12"))
+    parts.append(_box(-70, -10, 33, 83, 172.0, 195.0, "wp5c_contactor_DC_volume", None, "#7c2d12"))
     parts.append(_box(60, 110, -25, 25, 172.0, 190.0, "wp5c_terminal_block_volume", ss, "#334155"))
-    for i, xc in enumerate((-300.0, -100.0, 100.0, 300.0), start=1):
+    # GĐ2-d-2: NTC_2 -130 (X-134..-126) is 6 mm clear of fuse X-120..-60;
+    # NTC_3 120 (X116..124) is 6 mm clear of terminal block X60..110.
+    for i, xc in enumerate((-300.0, -130.0, 120.0, 300.0), start=1):
         parts.append(_box(xc - 4, xc + 4, -8, 8, 172.0, 176.0,
                           f"wp5c_NTC_{i}", None, "#111827"))
     return parts

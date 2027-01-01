@@ -1,4 +1,4 @@
-﻿"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
+"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
 and a lower, open front sensor guard.  Baseline cad/ is never edited.
 """
 import build123d as bd

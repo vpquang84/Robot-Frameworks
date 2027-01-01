@@ -792,3 +792,92 @@ Các dòng đã loại khỏi reservation: tray + end plate + gusset (thực 3,2
 - `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — 6.061.910 bytes; kiểm lại: **416 part**, bounds 1.648×1.075×603 mm, materials **80,13 kg**.
 - `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — 3.787.884 bytes, binary STL **75.756 tam giác**.
 - Log: `rebuild_gd2d.log` (T3 rebuild nguội + interference 0 + clearances), `interference_gd2d2.log` (T1 log 21 cặp trước sửa); script `cad/narrow_frame_draft.py` commit `2c972b7`.
+
+## 37. GĐ3 — CONTROL BOX NHÔM 2 mm + TẤM CHẮN THÉP 1 mm + RIB + CAMERA BRACKET
+
+> Mục này **thay thế** dòng "Delta control box mới" và bảng dự phóng trong §36.6.4 kể từ GĐ3. Baseline lịch sử §36.6 (70,120580 kg tại `0a46f4e`) giữ nguyên làm mốc T0.
+
+### 37.1 Hình học GĐ3 & phạm vi thay đổi
+
+- **File mới:** `draft/narrow-frame-inner-rails/cad/narrow_frame_control_box_g3.py` (hàm `g3_control_box_parts()`, 62 part nhãn `g3_*`).
+- **File sửa:** `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py` — chỉ thay vòng lặp thêm lại control box baseline trong `_base_robot()` bằng `g3_control_box_parts()`; 58 nhãn baseline vẫn nằm trong `skip`. **Không sửa baseline `cad/`.**
+- **Hộp mới:** vỏ nhôm 2 mm `Alu_G6061_T6` ngoài 600×490×180 mm: X −200…400, Y −385…105, Z 233…413. Đáy Z233…235; 4 vách Z235…410 (dày 2 mm); gioăng silicone 4 cạnh Z410…411 (`material=None`, chưa cân); nắp nhôm 2 mm Z411…413. Không còn vỏ ASA/PETG, cold plate, heatsink/fan/guard, insert/breather/gland của baseline.
+- **Tấm chắn thép mạ kẽm 1 mm** `CarbonSteel_Galvanized_Zn_DX51D` trên mặt hướng flail X−: X −201…−200, Y −385…105, Z 233…413.
+- **4 rib nhôm ngoài** 3×10×596 mm trên nắp: X −198…398, Z 413…423, tâm Y = −330; −185; −40; +60.
+- **5 mount pad thép mạ kẽm:** 3 pad trên upper right rail (Y −242…−208, Z230…233, X −170…−130 / 80…120 / 350…390; pad 1 bắt đầu X−170 để tránh cradle kết thúc X−180) + 2 pad trên crossmember mid-1/mid-2 (Z228…233, X −125…−105 / 150…170, Y −180…−120).
+- **6 standoff nhôm Ø8×176 mm** (Z235…411, Y70, X −180/−70/40/150/260/350) từ đáy vỏ tới mặt dưới nắp.
+- **Mast camera pad SS304** (1 part fused): chân X340…390,Y±20,Z413…416 trên nắp; thân X384…390,Y±15,Z416…596; tay X384…520,Y±15,Z592…596. Đỉnh Z596.0 tiếp xúc mặt dưới `camera_pad_support_bracket_SS304` (X495…520,Y±25,Z596…600; overlap XY 25×40 mm). **Camera pad Z600…603 và bracket hiện có giữ nguyên.**
+- **Camera phía trước mới:** bracket thép SS304 5 mm X400…405,Y−60…20,Z300…360 bắt mặt X+ hộp; thân camera placeholder X405…435,Y−55…15,Z310…350; lens placeholder Ø24 trục X, X435…447, tâm Y−20,Z330, hướng +X (front). Thân/lens `material=None` — chưa cân, nằm trong reservation camera chung.
+- **Bố trí trong hộp (placeholder `material=None`, chưa cân — minh họa layout, không phải mass thật):** 3 ESC/driver X−188…−88, Z235…285, Y −370…−250 / −240…−120 / −110…20; PC/controller X−70…70,Y−360…−220,Z235…275; BMS X−70…50,Y−200…−100,Z235…275; fuse X−50…10,Y−80…−30,Z235…260; contactor X20…80,Y−80…−30,Z235…270; heatsink base X100…360,Y−360…−160,Z235…240 + 20 fin 3 mm Z240…270; 2 quạt Ø70 trục X X365…390 tại (Y−300,Z290) và (Y−220,Z290); 2 connector trên vách trong X+ X370…398, Y10…50 và Y60…90, Z250…280.
+- **Không thay đổi:** gusset GĐ1, tray 1,0 mm, end plate 3 mm, gusset tray GĐ2, 8 cell block, upper/lower rails, floor bay, receiver funnel/dock, guard thấp, camera pad/bracket, harness. Bằng chứng: so 312 bbox trước GĐ3 và 316 bbox sau GĐ3 — đúng 58 part control box baseline bị bỏ, đúng 62 part `g3_*` được thêm, **254 part còn lại có 0 thay đổi bounding box** (dung sai so khớp 1e-6 mm).
+
+### 37.2 Rebuild nguội, part count và interference exact
+
+- **Invalidate cache:** `cad delete` đúng 4 document; `cad server stop/start`; move thư mục cache `~/.cache/cad/interference` ra ngoài repo trước khi đo (không còn cache cặp).
+- **Rebuild nguội `cad run`:** exit 0, 28,26 s; cả 4 model **0 cache hit** (chassis 1540 misses/0 hits; guard 25/0; full 5780/0; docked 3858/0). Chi tiết `rebuild_gd3.log`.
+- **Part count:** chassis **126** (không đổi), guard **6** (không đổi), full **400** (396 − 58 + 62), docked **420** (416 − 58 + 62). Tăng +4 part mỗi model; full >396, docked >416.
+- **Interference exact as-built** (`cad model interference <id> --json`, ngưỡng 0,001 mm³, sau rebuild nguội + cache đo trống):
+  - Full 400 part: boxes_meet 727 / distinct 653 / apart 177 / kept **0** / measured kernel **476** / **overlaps 0** / unmeasured 0 / partial false → **OK** (11,83 s).
+  - Docked 420 part: boxes_meet 755 / distinct 681 / apart 5 / kept 653 (từ full cùng phiên) / measured kernel 23 / **overlaps 0** / unmeasured 0 / partial false → **OK** (7,59 s).
+- Các tiếp xúc mặt biên (standoff–đáy/nắp, mast–bracket Z596, pad–rail/crossmember–đáy hộp) có thể tích giao = 0 nên không phải interference.
+
+### 37.3 Mass CAD thực, CoG và reservation (không double-count)
+
+**Mass GĐ3 đã cân trong CAD (24 part có vật liệu):**
+
+| Nhóm G3 (part label / vật liệu) | Part | Thể tích (mm³) | ρ (kg/m³) | Mass thực (kg) |
+|---|---:|---:|---:|---:|
+| Vỏ nhôm: đáy + 4 vách `g3_box_shell_*_Alu_2mm` | 5 | 1.348.200,0 | 2700 | **3,640140** |
+| Nắp `g3_box_lid_Alu_2mm` | 1 | 588.000,0 | 2700 | **1,587600** |
+| 4 rib `g3_box_top_rib_*_Alu_3x10` | 4 | 71.520,0 | 2700 | **0,193104** |
+| 6 standoff `g3_box_standoff_*_Alu_D8` | 6 | 53.080,3 | 2700 | **0,143317** |
+| Tấm chắn `g3_box_flail_shield_GalvCarbon_1mm` | 1 | 88.200,0 | 7850 | **0,692370** |
+| 5 mount pad `g3_box_mount_pad_*_GalvCarbon` | 5 | 24.240,0 | 7850 | **0,190284** |
+| Mast `g3_camera_pad_mast_SS304` | 1 | 54.000,0 | 7930 | **0,428220** |
+| Bracket camera `g3_camera_front_bracket_plate_SS304_5mm` | 1 | 24.000,0 | 7930 | **0,190320** |
+| **Tổng GĐ3 đã cân** | **24** | | | **7,065354944** |
+
+- Đối chiếu vật liệu từ `cad model inspect`: phần `g3_*` gồm Alu 5,564160944 kg (16 part) + DX51D 0,882654 kg (6 part) + SS304 0,618540 kg (2 part) = **7,065354944 kg**.
+- **38 part `g3_*` `material=None` (unweighed, CAD mass = 0):** 4 gioăng silicone; thân + lens camera placeholder; 3 ESC/driver, PC, BMS, fuse, contactor, heatsink base + 20 fin, 2 quạt, 2 connector placeholder. Không lấy thể tích × density giả định làm mass thật; các phần này nằm trong reservation bên dưới.
+- **Mass control box baseline bị thay thế (đã nằm trong 70,120580 kg):** 2,979781869 kg (suy ra từ chênh lệch CAD: 7,065354944 − 4,085573075).
+- **Mass CAD full mới:** **74,206153075 kg** (was 70,120580 kg) → **+4,085573075 kg** thực tăng do thay control box. Docked: **84,22 kg** (gồm dock Cọc A, không tính ngân sách robot).
+- **CoG full CAD mới (tổng lực khối từng leaf có vật liệu, khớp tổng mass engine 74,206153075 kg):** **(−227,04; +66,06; 152,12) mm**. GĐ3 (7,065354944 kg) có CoG riêng **(+96,03; −124,87; +335,18) mm**.
+- **BOM GĐ3:** `draft/narrow-frame-inner-rails/g3_control_box_bom.csv` — 62 dòng part, ghi rõ part nào WEIGHED trong CAD, part nào UNWEIGHED thuộc reservation.
+
+**Cập nhật reservation (thay dòng control box trong §36.6.4):**
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| Delta control box GĐ3: mass CAD thực tăng (+4,085573) + internals chưa cân 1,0–2,0 (ESC/drivers, PC, BMS, fuse, contactor, heatsink/quạt, connector, gioăng) | **5,085573** | **6,085573** |
+| Điện tử bảo vệ chưa gán vật liệu: BMS sense, fuse 150 A DC, contactor DC, 4 NTC (giữ §36.6.4) | 0,14675 | 0,84675 |
+| Hạng mục chưa dựng/chưa có mass còn lại (motor track, belt, WP4 600 mm, motor cắt, bearing, camera body/lens, harness/connector, fan/heatsink bổ sung, fastener/đai/retention hardware, hardware tray chưa mô hình…) — giữ nguyên §36.6.4 | 18,400 | 30,050 |
+| **Tổng reservation còn lại** | **23,632323** | **36,982323** |
+
+- Các phần GĐ3 đã cân (nắp, rib, mount pad, mast, bracket camera, standoff) đã nằm trong 74,206153 kg CAD nên **không** còn trong reservation. Reservation internals 1,0–2,0 chỉ cho 38 part `g3_*` `material=None`; thân/lens camera placeholder thuộc dòng "camera" chung, không cộng thêm lần nữa. Pin allowance 22,8–24,8 kg giữ nguyên, không cộng CAD mass cho 8 cell block.
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| **CAD mass thực full robot (đo trực tiếp, 400 part)** | **74,206153** | **74,206153** |
+| Pin allowance 8S (cell block chưa có mass vật liệu) | 22,800 | 24,800 |
+| **Reservation còn lại** (bảng trên) | **23,632323** | **36,982323** |
+| **Dự phóng tổng** | **120,638476** | **135,988476** |
+| Ngưỡng 140 kg | 140,000 | 140,000 |
+| **Biên còn lại so 140 kg** | **+19,361524** | **+4,011524** |
+
+**Kết luận dự phóng:** low **120,638 kg**, high **135,988 kg**, cả hai <140 kg; biên còn lại **+19,362 kg (low) / +4,012 kg (high)**. So §36.6.4 (115,419–130,769 kg) tăng **+5,219 kg** ở cả hai cận do CAD thực tăng +4,085573 kg và reservation control box tăng +1,133573 kg. Cận high chỉ còn **4,01 kg** — vùng rủi ro cao; nếu mass vendor thực của belt 150×60×37 (đang reserved 10–14 kg), motor track (3,6–6,0 kg), WP4 (1,5–3,0 kg) hoặc internals vượt cận high thì dự phóng có thể vượt 140 kg và phải ghi overrun + đề xuất giảm, không âm thầm bỏ qua. Reservation 1,0–2,0 kg cho internals là ước lượng thiết kế, chưa phải BOM vendor.
+
+### 37.4 Clearance, bảo toàn và trạng thái kiểm chứng
+
+- **Upper rails–pin:** đáy upper rails Z200 − đỉnh cell block Z171,5 = **28,5 mm ≥ 10 mm** (không dời tray/thu nhỏ cell).
+- **Funnel–dock / belt–track box:** part liên quan không đổi hình học/bounding box so T0; giá trị exact theo §36.6.1 là **3,000 mm** và **6,324 mm**, không bị GĐ3 làm giảm.
+- **Camera pad/bracket:** `camera_pad_support_bracket_SS304` X495…520,Y±25,Z596…600 và pad X508…520,Y±25,Z600…603 giữ nguyên; mast chạm mặt dưới bracket tại Z596 (không xuyên); camera trước mới nằm tại X400…447, Y−60…20, Z300…360 hướng +X, không chạm guard thấp (upright X500…508) hay E-stop/LIFT.
+- **Trạng thái bắt buộc:** hình học/mass/CoG/interference/clearance trên là bằng chứng CAD exact B-rep. Độ bền vỏ nhôm 2 mm, tấm chắn thép 1 mm, rib, standoff, mast/bracket camera, tản nhiệt, độ kín IP67/IP68, ăn mòn, FOV/che khuất camera, rung/va đập = **UNVERIFIED_CERT** (chưa FEA/chứng nhận). Thử nghiệm vật lý = **PENDING_TEST**. Hình học mới = `PROVISIONAL_DFM`; Lô mẫu 001 vẫn **HOLD**, Gate sản xuất **CLOSED**.
+- **Gate G3-V:** do @verifier rebuild nguội và kiểm độc lập; @cad-fixer không tự chấp nhận gate.
+
+### 37.5 Export STEP/STL & log (GĐ3)
+
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.step` — 5.861.270 bytes; `cad step inspect`: **400 part** (222 distinct), bounds 1.384×1.075×603 mm, materials **74,21 kg**.
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.stl` — 3.369.484 bytes, binary STL **67.388 tam giác**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — 6.228.005 bytes; `cad step inspect`: **420 part** (236 distinct), bounds 1.648×1.075×603 mm, materials **84,22 kg**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — 3.612.284 bytes, binary STL **72.244 tam giác**.
+- Log đầy đủ: `draft/narrow-frame-inner-rails/rebuild_gd3.log`; BOM: `draft/narrow-frame-inner-rails/g3_control_box_bom.csv`; code: `cad/narrow_frame_control_box_g3.py` + `cad/narrow_frame_draft.py`.

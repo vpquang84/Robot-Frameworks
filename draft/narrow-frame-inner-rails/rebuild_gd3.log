@@ -1,0 +1,122 @@
+# =============================================================================
+# GĐ3 — REBUILD NGUỘI + INTERFERENCE EXACT FULL/DOCKED + MASS/CoG + EXPORT
+# =============================================================================
+# Ngày đo          : 2027-01-01 (giờ máy +07:00)
+# Người thực hiện  : cad-fixer (người duy nhất sửa CAD draft)
+# Baseline trước   : git HEAD 0a46f4e (GĐ2-d-2, T0 PASS) — full 396 / docked 416 part
+# Thay đổi GĐ3     : thêm draft/narrow-frame-inner-rails/cad/narrow_frame_control_box_g3.py;
+#                    sửa _base_robot() trong narrow_frame_draft.py để bỏ 58 part
+#                    control box baseline (wp3c_raised_box_*/gasket_*/cold_*/...) và
+#                    thêm 62 part g3_* mới. Không sửa baseline cad/.
+# CAD engine       : cad 0.11.32 (build123d 0.13.0 / OCP 8.0.1.2.0)
+# Đơn vị           : mm, mm³, kg. Hệ tọa độ model: +X trước, +Y trái, +Z lên.
+# =============================================================================
+
+## 0. INVALIDATE CACHE (chỉ cache engine; không đụng file nguồn/repo)
+# - cad delete 5a5338ef-35e1-5994-8a24-4a63923df5be 4957babc-7c3e-5631-8fa8-1b7299c1002a \
+#             4b4b8f09-0e62-5ccd-9633-3ed45e14aa36 0c5522fb-3a06-519f-b39b-4788ca8dde1b -y --json
+#   -> xóa document cache của đúng 4 model.
+# - cad server stop; cad server start (engine mới, 0 document/check result trong RAM).
+# - Thư mục cache đo interference C:\Users\quang.vo\.cache\cad\interference được move ra
+#   ngoài repo (backup %TEMP%\g3_interference_cache_backup_20270101_224413); trước khi
+#   đo lại thư mục này không tồn tại -> không có kết quả "kept" nào từ lần chạy trước.
+
+## 1. REBUILD FRESH (nguội, 0 cache hit)
+$env:PYTHONPATH = "cad\assemblies;cad\parts;draft\compact-post-dock\cad;draft\modular-battery-cog\cad;draft\rear-cutter-flail\cad;draft\robot-dock-interface\cad;draft\sensor-harness-estop\cad;draft\track-chassis-interface\cad;draft\underbody-mud-drainage\cad;draft\narrow-frame-inner-rails\cad"
+cad run draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py
+# exit=0, elapsed 28.26 s.
+
+| Model | Document ID | Part | Bounds (mm) | Cache | Thời gian build |
+|---|---|---:|---|---|---:|
+| narrow_frame_chassis_draft | 5a5338ef-35e1-5994-8a24-4a63923df5be | 126 | 1,060 × 770 × 195 | cold: 1540 misses, 0 hits | 8.24 s |
+| sensor_guard_low_draft | 4957babc-7c3e-5631-8fa8-1b7299c1002a | 6 | 25 × 180 × 300 | 25 misses, 0 hits | 0.12 s |
+| p6_robot_narrow_frame_full_drafts | 4b4b8f09-0e62-5ccd-9633-3ed45e14aa36 | **400** | 1,384 × 1,075 × 603 | 15 bodies run; 5780 misses, 0 hits | 11.69 s |
+| p6_docked_post_a_narrow_frame_full_drafts | 0c5522fb-3a06-519f-b39b-4788ca8dde1b | **420** | 1,648 × 1,075 × 603 | 1 run + 14 replayed; 3858 misses, 0 hits | 7.32 s |
+
+# Đối chiếu part: full 396 -> 400 (-58 baseline control box +62 g3_*),
+#                  docked 416 -> 420. Tăng +4 part; full >396, docked >416.
+# 62 part g3_*: 5 vỏ nhôm + 4 gasket + 1 lid + 1 shield + 4 rib + 5 mount pad
+# + 1 mast + 3 camera + 3 ESC + 1 PC + 1 BMS + 1 fuse + 1 contactor
+# + 1 heatsink base + 20 fin + 2 fan + 2 connector + 6 standoff = 62.
+# Trong đó 24 part có vật liệu (được cân), 38 part material=None (unweighed).
+# Dòng "not retained: ... imports ... inside a function" của cad là thông tin closure,
+# không phải lỗi build.
+
+## 2. INTERFERENCE — exact B-rep, pose "as built", sau rebuild nguội + cache đo trống
+# Lệnh: cad model interference <id> --json   (--min-volume 0.001 mm³)
+
+| Model | Part | boxes_meet | distinct | apart | kept | measured (kernel) | overlaps | unmeasured | partial | status | Thời gian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---:|
+| p6_robot_narrow_frame_full_drafts | 400 | 727 | 653 | 177 | **0** | 476 | **0** | 0 | false | OK | 11.83 s |
+| p6_docked_post_a_narrow_frame_full_drafts | 420 | 755 | 681 | 5 | 653 (từ full cùng phiên) | 23 | **0** | 0 | false | OK | 7.59 s |
+
+# Kết luận: full 0 cặp giao thể tích / 0 unmeasured; docked 0 cặp / 0 unmeasured.
+# Không có cặp nào liên quan g3_* trong overlaps. Các điểm tiếp xúc mặt (ví dụ đế
+# standoff chạm đáy vỏ/lid, mast chạm mặt dưới bracket camera Z596) là tiếp xúc
+# mặt biên, volume giao = 0, không phải interference.
+
+## 3. MASS THỰC VÀ CoG (cad model inspect <id> --json + tổng hợp lực khối từng leaf)
+# Full robot: 74.206153075 kg (CAD engine), so baseline 70.120580 kg -> +4.085573075 kg.
+# Docked: 84.22 kg (gồm dock Cọc A; không tính vào ngân sách robot).
+# CoG full CAD mới: (-227.0369; +66.0596; 152.1237) mm.
+
+| Nhóm G3 (có vật liệu) | Part | Thể tích (mm³) | ρ (kg/m³) | Mass (kg) |
+|---|---:|---:|---:|---:|
+| Vỏ nhôm 2 mm: đáy + 4 vách (Alu_G6061_T6) | 5 | 1,348,200.0 | 2700 | 3.640140000 |
+| Lid nhôm 2 mm (Alu_G6061_T6) | 1 | 588,000.0 | 2700 | 1.587600000 |
+| 4 rib nhôm 3×10×596 (Alu_G6061_T6) | 4 | 71,520.0 | 2700 | 0.193104000 |
+| 6 standoff nhôm Ø8×176 (Alu_G6061_T6) | 6 | 53,080.3 | 2700 | 0.143316943 |
+| Tấm chắn thép mạ kẽm 1 mm (DX51D) | 1 | 88,200.0 | 7850 | 0.692370000 |
+| 5 mount pad thép mạ kẽm (DX51D) | 5 | 24,240.0 | 7850 | 0.190284000 |
+| Mast camera pad SS304 (1 part fused) | 1 | 54,000.0 | 7930 | 0.428220000 |
+| Bracket camera trước SS304 5 mm | 1 | 24,000.0 | 7930 | 0.190320000 |
+| **Tổng G3 đã cân trong CAD** | **24** | | | **7.065354944** |
+
+# Kiểm tra tổng theo vật liệu từ cad model inspect:
+#   Alu_G6061_T6 (chỉ phần g3_*): 5.564160944 kg (16 part)
+#   DX51D phần g3_*: 0.882654 kg (6 part)
+#   SS304 phần g3_*: 0.618540 kg (2 part)
+#   -> 7.065354944 kg, khớp bảng trên.
+# Baseline control box cũ đã cân trong 70.120580 kg là 2.979781869 kg
+# (7.065354944 - 4.085573075 = 2.979781869), khớp báo cáo §36.6.3 "2,9798 kg".
+#
+# 38 part g3_* material=None (KHÔNG cộng mass CAD, nằm trong reservation):
+#   - 4 gasket silicone; camera body + lens placeholder;
+#   - 3 ESC/driver, PC, BMS, fuse, contactor, heatsink base + 20 fin, 2 fan,
+#     2 connector placeholder bên trong hộp.
+# Không lấy thể tích placeholder × density giả định làm mass thật.
+
+## 4. BẢO TOÀN CẤU KIỆN GĐ1/GĐ2 & CLEARANCE
+# So sánh bounding box 312 part trước GĐ3 và 316 part sau GĐ3 (phần không phải control box):
+#   - 58 part bị bỏ: đúng toàn bộ control box baseline (cb_labels).
+#   - 62 part thêm: đúng toàn bộ g3_*.
+#   - 254 part còn lại: 0 part thay đổi bounding box (so khớp tuyệt đối 1e-6 mm).
+# Do đó gusset GĐ1, tray 1,0 mm, end plate 3 mm, gusset tray GĐ2, 8 cell block,
+# upper/lower rails, floor bay, receiver funnel/dock, camera pad/bracket đều giữ nguyên.
+# Clearance kiểm lại từ hình học hiện hành:
+#   - upper rails (đáy Z200) - cell block (đỉnh Z171.5) = 28.5 mm >= 10 mm.
+#   - funnel - dock, belt - track box: các part liên quan không đổi bbox/geometry so
+#     T0 (funnel-dock 3.000 mm; belt-track box 6.324 mm theo §36.6.1) -> giữ nguyên.
+#   - camera pad Z600..603 và bracket SS304 X495..520,Y±25,Z596..600 giữ nguyên;
+#     mast g3_camera_pad_mast_SS304 đỉnh Z596.0 tiếp xúc mặt dưới bracket (overlap XY
+#     25 x 40 mm), không xuyên, không dịch pad.
+#   - Camera trước mới: bracket X400..405,Y-60..20,Z300..360; body X405..435;
+#     lens X435..447,D24 tại Y-20,Z330, hướng +X (front).
+
+## 5. EXPORT STEP/STL FULL + DOCKED
+# Lệnh: cad model export <id> <step> <stl> --json
+# (thực hiện trên đúng document của rebuild GĐ3; STEP inspect lại sau export)
+
+| File | Bytes | Kiểm lại |
+|---|---:|---|
+| exports/p6_robot_narrow_frame_full_drafts.step | 5,861,270 | cad step inspect: 400 part, 222 distinct, bounds 1,384×1,075×603, 74.21 kg |
+| exports/p6_robot_narrow_frame_full_drafts.stl | 3,369,484 | binary STL, 67,388 tam giác |
+| exports/p6_docked_post_a_narrow_frame_full_drafts.step | 6,228,005 | cad step inspect: 420 part, 236 distinct, bounds 1,648×1,075×603, 84.22 kg |
+| exports/p6_docked_post_a_narrow_frame_full_drafts.stl | 3,612,284 | binary STL, 72,244 tam giác |
+
+## 6. TRẠNG THÁI KIỂM CHỨNG
+# - Hình học/mass/CoG/interference/clearance trên là bằng chứng CAD exact B-rep.
+# - Kết cấu vỏ nhôm 2 mm, tấm chắn thép 1 mm, rib, mast, standoff, độ kín IP67,
+#   tản nhiệt, ăn mòn, FOV camera, tải rung/va đập: UNVERIFIED_CERT (chưa FEA/thử).
+# - Thử nghiệm vật lý: PENDING_TEST (chưa có mẫu/thử).
+# - Gate G3-V do verifier kiểm độc lập; cad-fixer không tự chấp nhận gate.

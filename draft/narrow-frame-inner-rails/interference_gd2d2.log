@@ -1,0 +1,174 @@
+# =============================================================================
+# GĐ2-d-2 — LOG ĐẦY ĐỦ 21 CẶP VA CHẠM (INTERFERENCE) HIỆN HÀNH
+# =============================================================================
+# Ngày đo        : 2027-01-01 (giờ máy +07:00)
+# Script nguồn   : draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py
+# Git HEAD       : 7ee367c  (GĐ2-d-1: fix missing newline before return, AST and CAD build pass)
+# Trạng thái code: sạch so với HEAD; task này CHỈ đo và ghi log, KHÔNG sửa hình học.
+# CAD engine     : cad 0.11.32 (server khởi động lại, `cad run` + `cad model interference`)
+# Đơn vị         : mm, mm³; hệ tọa độ model toàn cục: +X = phía trước, +Y = bên trái, +Z = lên.
+# Định dạng số   : dấu chấm = thập phân, KHÔNG dùng dấu phân tách hàng nghìn (volume là số nguyên).
+#
+# Ràng buộc GĐ2-d-2 (không vi phạm trong log này):
+#   - KHÔNG xóa gusset / tray / end plate.
+#   - KHÔNG dời tray để giảm khe.
+#   - KHÔNG thu nhỏ cell.
+# =============================================================================
+
+## 1. REBUILD FRESH (nguội hoàn toàn)
+# Xóa document cache của đúng 4 model này (chỉ cache engine, không đụng file nguồn):
+#   cad delete 5a5338ef-35e1-5994-8a24-4a63923df5be 4957babc-7c3e-5631-8fa8-1b7299c1002a 4b4b8f09-0e62-5ccd-9633-3ed45e14aa36 0c5522fb-3a06-519f-b39b-4788ca8dde1b -y
+$env:PYTHONPATH = "cad\assemblies;cad\parts;draft\compact-post-dock\cad;draft\modular-battery-cog\cad;draft\rear-cutter-flail\cad;draft\robot-dock-interface\cad;draft\sensor-harness-estop\cad;draft\track-chassis-interface\cad;draft\underbody-mud-drainage\cad;draft\narrow-frame-inner-rails\cad"
+cad run draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py
+
+Kết quả (mọi body đều RUN lại từ đầu, 0 hits cache; 4 model build thành công):
+  narrow_frame_chassis_draft                cold  in 9.17s  : bodies 1 run; 1468 misses, 0 hits   -> 117 part
+  sensor_guard_low_draft                    warm  in 0.13s  : bodies 1 run;   25 misses, 0 hits   ->   6 part
+  p6_robot_narrow_frame_full_drafts         warm  in 14.24s : bodies 15 run; 5781 misses, 0 hits  -> 387 part
+  p6_docked_post_a_narrow_frame_full_drafts warm  in 9.18s  : bodies 1 run, 14 replayed; 3859 misses, 0 hits -> 407 part
+  ("warm" = worker mới của server cho script này; bodies vẫn run thật vì cache document đã bị xóa.)
+  ID tái tạo y hệt (id suy ra từ path::function):
+    narrow_frame_chassis_draft                id 5a5338ef-35e1-5994-8a24-4a63923df5be  117 part
+    sensor_guard_low_draft                    id 4957babc-7c3e-5631-8fa8-1b7299c1002a    6 part
+    p6_robot_narrow_frame_full_drafts         id 4b4b8f09-0e62-5ccd-9633-3ed45e14aa36  387 part
+    p6_docked_post_a_narrow_frame_full_drafts id 0c5522fb-3a06-519f-b39b-4788ca8dde1b  407 part
+
+## 2. ĐO INTERFERENCE CHÍNH THỨC (exact B-rep, pose "as built") — chạy lại SAU rebuild nguội
+cad model interference 4b4b8f09-0e62-5ccd-9633-3ed45e14aa36 --json   # full robot (CHÍNH)
+cad model interference 5a5338ef-35e1-5994-8a24-4a63923df5be --json   # chassis (đối chiếu)
+cad model interference 0c5522fb-3a06-519f-b39b-4788ca8dde1b --json   # docked Cọc A (đối chiếu)
+cad model interference 4957babc-7c3e-5631-8fa8-1b7299c1002a --json   # sensor guard (đối chiếu)
+
+Kết quả (sau cold rebuild; giống hệt từng cặp so với lần đo trước rebuild):
+  - narrow_frame_chassis_draft (117 part, 1 pose as built):
+      FAILED — 21 cặp share volume; 176 hộp gặp nhau, 153 giữ lại; tổng thể tích chồng 47200 mm³.
+  - p6_robot_narrow_frame_full_drafts (387 part, 1 pose as built, skipped 0):
+      FAILED — 21 cặp share volume; 710 hộp gặp nhau, 633 giữ lại; tổng thể tích chồng 47200 mm³.
+  - p6_docked_post_a_narrow_frame_full_drafts (407 part, 1 pose as built):
+      FAILED — 21 cặp share volume; 738 hộp gặp nhau, 661 giữ lại; tổng thể tích chồng 47200 mm³.
+  - sensor_guard_low_draft (6 part): OK — 0 cặp.
+  => Ba model chassis / full / docked có CÙNG đúng 21 cặp, cùng thể tích từng cặp (sai khác 0).
+     Không có cặp nào ở pose khác (các model không có joint/pose động: chỉ "as built").
+     Không có cặp nào bị bỏ qua (skipped = 0) hay chưa đo được.
+
+## 3. CÁCH ĐO VOLUME VÀ TÂM VA CHẠM
+- Volume: lấy trực tiếp từ `cad model interference --json` (đo exact trên solid của từng part,
+  ngưỡng mặc định --min-volume 0.001 mm³).
+- Tâm va chạm: tâm khối lượng (volumetric centroid, CenterOf.MASS) của solid giao `PartA & PartB`,
+  tính bằng build123d trên chính `chassis_parts()` của script hiện hành (rebuild trực tiếp).
+  Đây là tâm thể tích chồng, KHÔNG phải tâm hộp bao. Kèm hộp bao giao (bbox min -> max) để tham chiếu.
+- Kiểm chứng chéo: 21/21 thể tích giao tính lại bằng Boolean khớp tuyệt đối với volume của
+  `cad model interference` (|Δ| = 0.000 mm³); mỗi giao là đúng 1 solid liên tục.
+- Ký hiệu: part A / part B giữ đúng thứ tự cặp trong output `overlaps[].between` của CLI.
+
+## 4. TỔNG HỢP THEO NHÓM
+| Nhóm | Nội dung | Số cặp | Tổng volume (mm³) |
+|---|---|---:|---:|
+| A | Gusset × floor/tray (wp5_battery_tray_* × wp3_floor_bay / wp5_battery_support_tray) | 18 | 10176 |
+| B | BMS connector × contactor | 1 | 36000 |
+| C | NTC × fuse/terminal | 2 | 1024 |
+| D | Còn lại (không thuộc A/B/C) | 0 | 0 |
+| **Tổng** | | **21** | **47200** |
+
+Chi tiết kiểu cặp trong nhóm A:
+  - wp3_floor_bay_steel_galvanized_2_5mm × wp5_battery_tray_gusset_under_opening_{1,2,3}: 3 cặp × 1320 mm³
+  - wp5_battery_support_tray_galvanized_1_0mm_continuous × wp5_battery_tray_gusset_under_opening_{1,2,3}: 3 cặp × 600 mm³
+  - wp3_floor_bay_steel_galvanized_2_5mm × wp5_battery_tray_edge_gusset_{1,2,3}{a,b}: 6 cặp × 492 mm³
+  - wp5_battery_support_tray_galvanized_1_0mm_continuous × wp5_battery_tray_edge_gusset_{1,2,3}{a,b}: 6 cặp × 244 mm³
+
+Ghi chú hình học (đọc từ code hiện hành, phục vụ bước sửa):
+  - Sàn floor bay: Z75...77.5; tray liên tục: Z77.5...78.5 (tiếp giáp sàn tại Z77.5).
+  - Gusset dưới cửa thăm (RHS hộp dài 120, Y-4...4, Z75...79, vách 1.0) và edge gusset (RHS hộp
+    Y±178...±182, Z75...79, vách 1.0) đều nằm từ Z75 đến Z79 nên cắt qua CẢ sàn (Z75...77.5) lẫn
+    tray (Z77.5...78.5); khối giao là phần thành hộp nằm trong bề dày sàn/tray.
+  - BMS sense connector: X-40...40, Y-30...30, Z172...190; contactor DC: X-60...0, Y-25...25, Z172...195
+    -> chồng nhau ở X-40...0, Y-25...25, Z172...190.
+  - Fuse 150A DC: X-120...-60, Y-25...25, Z172...195; NTC_2: X-104...-96, Y-8...8, Z172...176
+    -> NTC_2 nằm trọn trong bao fuse.
+  - Terminal block: X60...110, Y-25...25, Z172...190; NTC_3: X96...104, Y-8...8, Z172...176
+    -> NTC_3 nằm trọn trong bao terminal block.
+
+## 5. DANH SÁCH ĐẦY ĐỦ 21 CẶP
+
+### Nhóm A — Gusset × floor/tray (18 cặp)
+
+A.1 — Gusset dưới cửa thăm × sàn floor (3 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 2 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_1 | 1320 | (-230.000, 0.000, 75.841) | (-290, -4, 75) -> (-170, 4, 77.5) |
+| 3 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_2 | 1320 | (-90.000, 0.000, 75.841) | (-150, -4, 75) -> (-30, 4, 77.5) |
+| 4 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_3 | 1320 | (50.000, 0.000, 75.841) | (-10, -4, 75) -> (110, 4, 77.5) |
+
+A.2 — Gusset dưới cửa thăm × tray liên tục (3 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 5 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_1 | 600 | (-230.000, 0.000, 78.150) | (-290, -4, 77.5) -> (-170, 4, 78.5) |
+| 6 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_2 | 600 | (-90.000, 0.000, 78.150) | (-150, -4, 77.5) -> (-30, 4, 78.5) |
+| 7 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_3 | 600 | (50.000, 0.000, 78.150) | (-10, -4, 77.5) -> (110, 4, 78.5) |
+
+A.3 — Edge gusset × sàn floor (6 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 10 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_1a | 492 | (-230.000, -180.000, 75.530) | (-290, -182, 75) -> (-170, -178, 77.5) |
+| 11 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_1b | 492 | (-230.000, 180.000, 75.530) | (-290, 178, 75) -> (-170, 182, 77.5) |
+| 12 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_2a | 492 | (-90.000, -180.000, 75.530) | (-150, -182, 75) -> (-30, -178, 77.5) |
+| 13 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_2b | 492 | (-90.000, 180.000, 75.530) | (-150, 178, 75) -> (-30, 182, 77.5) |
+| 14 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_3a | 492 | (50.000, -180.000, 75.530) | (-10, -182, 75) -> (110, -178, 77.5) |
+| 15 | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_3b | 492 | (50.000, 180.000, 75.530) | (-10, 178, 75) -> (110, 182, 77.5) |
+
+A.4 — Edge gusset × tray liên tục (6 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 16 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_1a | 244 | (-230.000, -180.000, 78.242) | (-290, -182, 77.5) -> (-170, -178, 78.5) |
+| 17 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_1b | 244 | (-230.000, 180.000, 78.242) | (-290, 178, 77.5) -> (-170, 182, 78.5) |
+| 18 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_2a | 244 | (-90.000, -180.000, 78.242) | (-150, -182, 77.5) -> (-30, -178, 78.5) |
+| 19 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_2b | 244 | (-90.000, 180.000, 78.242) | (-150, 178, 77.5) -> (-30, 182, 78.5) |
+| 20 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_3a | 244 | (50.000, -180.000, 78.242) | (-10, -182, 77.5) -> (110, -178, 78.5) |
+| 21 | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_3b | 244 | (50.000, 180.000, 78.242) | (-10, 178, 77.5) -> (110, 182, 78.5) |
+
+Tạm tính nhóm A: 18 cặp — 1320×3 + 600×3 + 492×6 + 244×6 = 3960 + 1800 + 2952 + 1464 = 10176 mm³.
+
+### Nhóm B — BMS connector × contactor (1 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 1 | wp5c_bms_sense_connector_module_volume | wp5c_contactor_DC_volume | 36000 | (-20.000, 0.000, 181.000) | (-40, -25, 172) -> (0, 25, 190) |
+
+Tạm tính nhóm B: 1 cặp — 36000 mm³.
+
+### Nhóm C — NTC × fuse/terminal (2 cặp)
+| # | Part A | Part B | Volume (mm³) | Tâm va chạm (x, y, z) mm | BBox giao min -> max (mm) |
+|---:|---|---|---:|---|---|
+| 8 | wp5c_fuse_150A_DC_volume | wp5c_NTC_2 | 512 | (-100.000, 0.000, 174.000) | (-104, -8, 172) -> (-96, 8, 176) |
+| 9 | wp5c_terminal_block_volume | wp5c_NTC_3 | 512 | (100.000, 0.000, 174.000) | (96, -8, 172) -> (104, 8, 176) |
+
+Tạm tính nhóm C: 2 cặp — 512×2 = 1024 mm³.
+
+### Nhóm D — Còn lại (0 cặp)
+Không có cặp nào ngoài ba nhóm A, B, C. Đủ 18 + 1 + 2 = 21 cặp; không trùng lặp, không thiếu.
+
+## 6. CHECKLIST ĐỦ 21 CẶP
+| # | Nhóm | Part A | Part B | Volume (mm³) | Tâm (x, y, z) mm |
+|---:|:---:|---|---|---:|---|
+| 1 | B | wp5c_bms_sense_connector_module_volume | wp5c_contactor_DC_volume | 36000 | (-20.000, 0.000, 181.000) |
+| 2 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_1 | 1320 | (-230.000, 0.000, 75.841) |
+| 3 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_2 | 1320 | (-90.000, 0.000, 75.841) |
+| 4 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_gusset_under_opening_3 | 1320 | (50.000, 0.000, 75.841) |
+| 5 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_1 | 600 | (-230.000, 0.000, 78.150) |
+| 6 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_2 | 600 | (-90.000, 0.000, 78.150) |
+| 7 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_gusset_under_opening_3 | 600 | (50.000, 0.000, 78.150) |
+| 8 | C | wp5c_fuse_150A_DC_volume | wp5c_NTC_2 | 512 | (-100.000, 0.000, 174.000) |
+| 9 | C | wp5c_terminal_block_volume | wp5c_NTC_3 | 512 | (100.000, 0.000, 174.000) |
+| 10 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_1a | 492 | (-230.000, -180.000, 75.530) |
+| 11 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_1b | 492 | (-230.000, 180.000, 75.530) |
+| 12 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_2a | 492 | (-90.000, -180.000, 75.530) |
+| 13 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_2b | 492 | (-90.000, 180.000, 75.530) |
+| 14 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_3a | 492 | (50.000, -180.000, 75.530) |
+| 15 | A | wp3_floor_bay_steel_galvanized_2_5mm | wp5_battery_tray_edge_gusset_3b | 492 | (50.000, 180.000, 75.530) |
+| 16 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_1a | 244 | (-230.000, -180.000, 78.242) |
+| 17 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_1b | 244 | (-230.000, 180.000, 78.242) |
+| 18 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_2a | 244 | (-90.000, -180.000, 78.242) |
+| 19 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_2b | 244 | (-90.000, 180.000, 78.242) |
+| 20 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_3a | 244 | (50.000, -180.000, 78.242) |
+| 21 | A | wp5_battery_support_tray_galvanized_1_0mm_continuous | wp5_battery_tray_edge_gusset_3b | 244 | (50.000, 180.000, 78.242) |
+
+Tổng kiểm: 21 cặp; 36000 + 10176 + 1024 = 47200 mm³; nhóm A = 18, B = 1, C = 2, D = 0.

@@ -494,10 +494,10 @@ def _base_robot():
             p = bd.Pos(0, 0, 0) * p
             p.label = "wp3c_raised_p4_left_arm"
         parts.append(p)
-    for p in control_box_parts():
-        q = bd.Pos(0, 0, 0) * p
-        q.label = "wp3c_raised_" + (p.label or "")
-        parts.append(q)
+    # GĐ3: baseline control box (all cb_labels are skipped above) is replaced
+    # by the new 600x490x180 aluminium box + steel shield + camera hardware.
+    from narrow_frame_control_box_g3 import g3_control_box_parts
+    parts.extend(g3_control_box_parts())
     parts.extend(track_box_parts())
     # WP3b: old raised battery and right-side tray removed; twin low modules
     # are now defined in chassis_parts() inside the floor bay.

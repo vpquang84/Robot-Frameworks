@@ -278,7 +278,8 @@ def chassis_parts():
     parts.append(_box(60, 110, -25, 25, 172.0, 190.0, "wp5c_terminal_block_volume", ss, "#334155"))
     for i, xc in enumerate((-300.0, -100.0, 100.0, 300.0), start=1):
         parts.append(_box(xc - 4, xc + 4, -8, 8, 172.0, 176.0,
-                          f"wp5c_NTC_{i}", None, "#111827"))    return parts
+                          f"wp5c_NTC_{i}", None, "#111827"))
+    return parts
 
 
 def _ring_x(ri, ro, x0, x1, y, z, label, material, color):
@@ -527,5 +528,4 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
-
 

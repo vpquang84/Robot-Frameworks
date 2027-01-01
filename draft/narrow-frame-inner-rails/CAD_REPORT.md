@@ -691,3 +691,11 @@ Tính từ hình học vỏ hộp kín (thể tích ngoài 600×490×180 = 52.92
 - **Kiểm stiffness sơ bộ** span 120 mm dưới tải 23 kg phân bố toàn tray (b=0,364 m, L=0,12 m, q=704 Pa): thép 1 mm I=b·t³/12=3,033e-11 m⁴ → độ võng giữa nhịp ≈ **0,114 mm**; nhôm 2 mm I=2,427e-10 m⁴, E=70 GPa → ≈ **0,041 mm**. Cả hai đạt độ võng rất nhỏ so với khe 10 mm; gối/end plate quyết định.
 - **Chức năng 3 cửa thăm:** tray phủ kín phía trên nên cửa thăm cũ trở thành **kênh thoát nước/đi dây dưới tray**, không còn truy cập cell trực tiếp từ dưới. Đề xuất giữ khe thoát nước dưới edge tray + service cell từ trên sau khi tháo đai/nắp; nếu cần kiểm tra cell từ dưới phải khoét opening trên tray — chưa làm trong bước này.
 - **CHỐT:** tray thép carbon mạ kẽm **1,0 mm** + **end plate 3 mm** + gusset giữ; tổng **3,2371 kg**. Reservation tray cũ 0,8–1,8 → thay bằng thực 3,2371 kg: tăng so cận low +2,4371 kg, so cận high +1,4371 kg. Dự phóng tổng mới: low **111,549+2,437=113,986 kg**, high **128,399+1,437=129,836 kg**; biên so 140 kg còn **+26,014/+10,164 kg**. Đã cập nhật CAD: tray 1,0 mm Z77,5…78,5; cell block Z78,5…168,5; end plate 3 mm (X±440…443). Chưa chạy interference.
+
+## 36.6 GĐ2-b/2-c — MASS THỰC ĐÃ DỰNG
+
+- GĐ2-b: EPDM 2 mm (8 pad 200×170×2 = 544.000 mm³, ρ1,1 → **0,5984 kg**); thermal pad 1 mm (8×200×170×1=340.000 mm³, ρ1,2 → **0,4080 kg**); FR4 1 mm (6 tấm + 1 tấm hàng = 323.460 mm³, ρ1,85 → **0,5984 kg**); PET strap 0,5 mm (4×20×354×0,5=14.160 mm³, ρ1,4 → **0,0198 kg**).
+- GĐ2-c: Cu busbar 20×3 mm (6 inter-cell + 2 terminal = 21.960 mm³, ρ8,96 → **0,1968 kg**); terminal block SS304 50×50×18 = 45.000 mm³ → **0,3533 kg**; BMS sense/fuse/contactor/NTC là volume reference (material None) chưa có mass thực.
+- **Tổng mass CAD tăng thêm thực: 0,5984+0,4080+0,5984+0,0198+0,1968+0,3533 = 2,1747 kg.**
+- So reservation GĐ2-b/c 0,8–2,0 kg (fuse/contactor/terminal 0,5–1,2 + thermal/insulation 0,3–0,8): overrun **+1,3747 kg so low / +0,1747 kg so high**. Cập nhật dự phóng: thay reservation 0,8–2,0 bằng thực 2,1747 → low **115,361 kg**, high **130,011 kg**; biên so140 còn **+24,639 / +9,989 kg**.
+- Các phần EPDM/thermal/FR4/strap/busbar/terminal block đã có hình học thực; fuse/contactor/BMS sense/NTC volume chưa mass. Chưa chạy interference.

@@ -13,14 +13,14 @@ không threadlock trên POM/PA6-GF.
 
 | Model | ID | Part | Bounds (mm) | Interference |
 |---|---|---:|---|---:|
-| `narrow_frame_chassis_draft` | `5a5338ef-35e1-5994-8a24-4a63923df5be` | 93 | 1.060×770×132 | **0** |
+| `narrow_frame_chassis_draft` | `5a5338ef-35e1-5994-8a24-4a63923df5be` | 126 | 1.060×770×195 | **0** |
 | `sensor_guard_low_draft` | `4957babc-7c3e-5631-8fa8-1b7299c1002a` | 6 | 25×180×300 | **0** |
-| `p6_robot_narrow_frame_full_drafts` | `4b4b8f09-0e62-5ccd-9633-3ed45e14aa36` | **417** | 1.384×1.088×800 | **0** |
-| `p6_docked_post_a_narrow_frame_full_drafts` | `0c5522fb-3a06-519f-b39b-4788ca8dde1b` | **437** | 1.648×1.088×800 | **0** |
+| `p6_robot_narrow_frame_full_drafts` | `4b4b8f09-0e62-5ccd-9633-3ed45e14aa36` | **396** | 1.384×1.075×603 | **0** |
+| `p6_docked_post_a_narrow_frame_full_drafts` | `0c5522fb-3a06-519f-b39b-4788ca8dde1b` | **416** | 1.648×1.075×603 | **0** |
 
 - Script: `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py`.
-- Export STEP/STL: `draft/narrow-frame-inner-rails/exports/…` cho 4 model trên.
-- Gate-check: **ALL CHECKS PASSED**, 0 interference toàn bộ model (bao gồm 4 model Plan A).
+- Export STEP/STL: `draft/narrow-frame-inner-rails/exports/…`; bản full + docked đã export lại từ hình học chốt GĐ2-d-2 (§36.6).
+- Gate-check GĐ2-d-2 (sau rebuild nguội, commit `2c972b7`): build PASS; interference exact **0 cặp** cho cả 4 model (chi tiết §36.6, log `rebuild_gd2d.log`).
 
 ## 2. Khung gầm thu hẹp — Plan A
 
@@ -692,10 +692,103 @@ Tính từ hình học vỏ hộp kín (thể tích ngoài 600×490×180 = 52.92
 - **Chức năng 3 cửa thăm:** tray phủ kín phía trên nên cửa thăm cũ trở thành **kênh thoát nước/đi dây dưới tray**, không còn truy cập cell trực tiếp từ dưới. Đề xuất giữ khe thoát nước dưới edge tray + service cell từ trên sau khi tháo đai/nắp; nếu cần kiểm tra cell từ dưới phải khoét opening trên tray — chưa làm trong bước này.
 - **CHỐT:** tray thép carbon mạ kẽm **1,0 mm** + **end plate 3 mm** + gusset giữ; tổng **3,2371 kg**. Reservation tray cũ 0,8–1,8 → thay bằng thực 3,2371 kg: tăng so cận low +2,4371 kg, so cận high +1,4371 kg. Dự phóng tổng mới: low **111,549+2,437=113,986 kg**, high **128,399+1,437=129,836 kg**; biên so 140 kg còn **+26,014/+10,164 kg**. Đã cập nhật CAD: tray 1,0 mm Z77,5…78,5; cell block Z78,5…168,5; end plate 3 mm (X±440…443). Chưa chạy interference.
 
-## 36.6 GĐ2-b/2-c — MASS THỰC ĐÃ DỰNG
+## 36.6 GĐ2-d-2 — MASS THỰC, CÁCH SỬA VA CHẠM, RESERVATION CÒN LẠI VÀ DỰ PHÓNG CHỐT
 
-- GĐ2-b: EPDM 2 mm (8 pad 200×170×2 = 544.000 mm³, ρ1,1 → **0,5984 kg**); thermal pad 1 mm (8×200×170×1=340.000 mm³, ρ1,2 → **0,4080 kg**); FR4 1 mm (6 tấm + 1 tấm hàng = 323.460 mm³, ρ1,85 → **0,5984 kg**); PET strap 0,5 mm (4×20×354×0,5=14.160 mm³, ρ1,4 → **0,0198 kg**).
-- GĐ2-c: Cu busbar 20×3 mm (6 inter-cell + 2 terminal = 21.960 mm³, ρ8,96 → **0,1968 kg**); terminal block SS304 50×50×18 = 45.000 mm³ → **0,3533 kg**; BMS sense/fuse/contactor/NTC là volume reference (material None) chưa có mass thực.
-- **Tổng mass CAD tăng thêm thực: 0,5984+0,4080+0,5984+0,0198+0,1968+0,3533 = 2,1747 kg.**
-- So reservation GĐ2-b/c 0,8–2,0 kg (fuse/contactor/terminal 0,5–1,2 + thermal/insulation 0,3–0,8): overrun **+1,3747 kg so low / +0,1747 kg so high**. Cập nhật dự phóng: thay reservation 0,8–2,0 bằng thực 2,1747 → low **115,361 kg**, high **130,011 kg**; biên so140 còn **+24,639 / +9,989 kg**.
-- Các phần EPDM/thermal/FR4/strap/busbar/terminal block đã có hình học thực; fuse/contactor/BMS sense/NTC volume chưa mass. Chưa chạy interference.
+### 36.6.1 Hình học chốt & đo mass
+
+- **Hình học chốt:** `narrow_frame_draft.py` tại commit `2c972b7` (SHA-256 `dd685c4a9444c20c50cde3f3c795a2f72f30f7d0c3964f59fe1dcc996619eaf8`), không sửa thêm sau T2. Tray 1,0 mm, end plate 3 mm, gusset sau trim, EPDM/thermal/FR4/PET, busbar Cu 8S, terminal block và các volume BMS sense/fuse/contactor/NTC là hình học hiện hành.
+- **Rebuild nguội + interference (T3, log `rebuild_gd2d.log`):** xóa document cache + khởi động lại engine + xóa cache đo interference; `cad run` PASS 0 cache hit. Chassis **126 part**, guard **6**, full **396 part**, docked **416 part** (tăng +9 so trước T2 do 9 gusset tách thành 18 mảnh). Interference exact as-built: full **0 cặp** (696 hộp gặp, 110 apart + 509 đo kernel, kept=0, unmeasured=0), docked **0 cặp** (5 apart + 619 kept từ full cùng phiên + 23 đo kernel), chassis **0**, guard **0**. Trước sửa cả chassis/full/docked có đúng 21 cặp, tổng 47.200 mm³ (`interference_gd2d2.log`).
+- **Mass đo trực tiếp** bằng `cad model inspect <document> --json` (cad 0.11.32, khối lượng = thể tích hình học × density vật liệu gán trong CAD; đơn vị kg). Phần tử `material = None` nằm trong `unweighed`, CAD mass = 0 cho phần đó và được giữ trong reservation, không bị tính trùng.
+- **Clearance exact kiểm bằng B-rep (T3):** upper rails–pin = Z200 − Z171,5 = **28,5 mm** ≥10 mm (đây là giá trị thực sau GĐ2-b/c; 31,5 mm là số cũ trước khi cell block được nâng +3 mm lên Z171,5; T2 không làm giảm); funnel–contact housing dock = **3,000 mm** (cone dẫn hướng trong lòng funnel 2,9592 mm, không tiếp xúc); belt–track box = **6,324 mm** ≥3 mm.
+
+### 36.6.2 Mass CAD thực của các phần GĐ2-b/c + tray/end plate/gusset
+
+| Hạng mục (part label / vật liệu) | Thể tích (mm³) | ρ (kg/m³) | Mass thực (kg) | Nguồn đo |
+|---|---:|---:|---:|---|
+| `wp5_battery_support_tray_galvanized_1_0mm_continuous` — thép mạ kẽm DX51D, 1,0 mm | 320.320 | 7.850 | **2,514512** | inspect part |
+| `wp5_battery_tray_end_plate_rear_3mm` | 40.950 | 7.850 | **0,3214575** | inspect part |
+| `wp5_battery_tray_end_plate_front_3mm` | 40.950 | 7.850 | **0,3214575** | inspect part |
+| Gusset sau trim: 18 mảnh (6 under-opening + 12 edge), thép mạ kẽm DX51D | 9.480 | 7.850 | **0,074418** | tổng mass 18 part |
+| **Tiểu tổng tray + 2 end plate + gusset** | **411.700** | | **3,231845** | |
+| GĐ2-b: EPDM 2 mm, 8 pad 200×170×2 | 544.000 | 1.100 | **0,598400** | inspect material |
+| GĐ2-b: thermal pad 1 mm, 8 pad 200×170×1 | 272.000 | 1.200 | **0,326400** | inspect material |
+| GĐ2-b: FR4 1 mm, 6 tấm cell + 1 tấm hàng | 323.460 | 1.850 | **0,598401** | inspect material |
+| GĐ2-b: PET strap 0,5 mm, 4 đai 20×354×0,5 | 14.160 | 1.400 | **0,019824** | inspect material |
+| GĐ2-c: Cu busbar 20×3 mm, 6 series + 2 terminal (8 part) | 21.960 | 8.900 | **0,195444** | inspect material |
+| GĐ2-c: `wp5c_terminal_block_volume` 50×50×18 — thép mạ kẽm DX51D (không phải SS304 như ghi tạm cũ) | 45.000 | 7.850 | **0,353250** | inspect part |
+| **Tiểu tổng GĐ2-b/c đã cân** | **1.220.580** | | **2,091719** | |
+
+- **Mass GĐ2-b/c thực = 2,091719 kg** (bản tạm trước đây ghi 2,1747 kg do thermal tính nhầm 0,4080 thay vì 0,3264, Cu dùng ρ8,96 và terminal rounded; chênh −0,082981 kg). So reservation cũ 0,8–2,0 kg cho bucket này: vượt **+1,291719 kg** so cận low và **+0,091719 kg** so cận high.
+- **BMS sense connector, fuse 150A DC, contactor DC, 4 NTC:** `material = None`, `unweighed` — **chưa có mass thực, CAD mass = 0**; chỉ là volume reference. Không lấy thể tích × density giả định làm mass thật. Phần mass chưa biết của các part này nằm trong reservation còn lại (§36.6.4). Cell block 8S cũng `material = None`, chỉ nằm trong pin allowance 22,8–24,8 kg, không nằm trong CAD mass.
+- **Gusset sau trim:** trước T2 gusset Z75…79 chiếm 13.056 mm³ → 0,102490 kg; sau khi trim/tách còn 9.480 mm³ → **0,074418 kg** (giảm 3.576 mm³ = **0,028072 kg**). Tray + end plate + gusset thực = **3,231845 kg** (ước tính tạm §36.5 là 3,2371 kg; lệch −0,005255 kg do gusset cũ chưa trim).
+- **Tổng mass thêm thực so baseline pre-GĐ2 = 3,231845 + 2,091719 = 5,323564 kg.**
+
+**CAD mass chốt (đo trực tiếp sau rebuild nguội):**
+
+| Model | Part | Mass CAD (kg) | Ghi chú |
+|---|---:|---:|---|
+| `narrow_frame_chassis_draft` | 126 | 26,686036 | chassis + pin tray/end plate/gusset + hardware GĐ2-b/c |
+| `sensor_guard_low_draft` | 6 | 0,419529 | guard thép SS304 |
+| `p6_robot_narrow_frame_full_drafts` | **396** | **70,120580** | **robot full — dùng cho ngân sách mass** |
+| `p6_docked_post_a_narrow_frame_full_drafts` | **416** | 80,131610 | robot + dock Cọc A; phần dock/trạng thái ghép nặng 10,011030 kg, không tính vào ngân sách robot |
+
+- Đối chiếu: baseline trước GĐ2 (báo cáo cũ) 64,797 kg + tray/endplate/gusset 3,231845 + GĐ2-b/c 2,091719 = **70,120580 kg**, khớp tuyệt đối mass engine đo (`64,797016 + 3,231845 + 2,091719`). Mass full thực tăng **+5,3236 kg** so 64,797 kg; thấp hơn con số tạm cũ (64,797+3,2371+2,1747=70,2088 kg) 0,0882 kg.
+- `unweighed` trong full có 48 part (gồm 8 cell block, BMS sense, fuse, contactor, 4 NTC, 2 track belt nominal, cùng các part control-box baseline chưa gán vật liệu); các part này không đóng góp vào 70,120580 kg.
+
+### 36.6.3 Cách sửa 21 cặp va chạm (T2, commit `2c972b7`)
+
+- **Nhóm A — gusset × floor/tray (18 cặp):** không xóa gusset nào; 9 gusset được trim/tách thành 18 mảnh và hạ xuống dưới sàn, Z71…75 (đỉnh Z75 tiếp xúc mặt dưới floor Z75; không còn xuyên floor Z75…77,5 hay tray Z77,5…78,5). Đoạn X mới: cửa 1 `[-290,-252] + [-218,-170]`; cửa 2 `[-150,-102] + [-68,-30]`; cửa 3 `[-10,28] + [62,110]`; under-opening Y±4, edge gusset Y±(178…182). Chừa **2 mm** tới lower crossmember (rear X−250…−220, mid_1 X−100…−70, mid_2 X30…60) và **3 mm** từ edge gusset tới lower side rail Y±(185…225). Tray/floor/end plate/cell/upper rails giữ nguyên; không dời tray, không thu nhỏ cell. Gusset giảm 3.576 mm³ ≈ 0,028072 kg.
+- **Nhóm B — BMS connector × contactor (1 cặp):** contactor DC `(-60…0, -25…25, 172…195)` → `(-70…-10, 33…83, 172…195)`, dời (−10,+58) mm = 58,86 mm ≥5 mm; cách BMS 3 mm (Y), fuse 8 mm (Y), busbar series hàng +90 (X−4…2) 6 mm theo X. BMS sense connector `(-40…40, -30…30, 172…190)` → `(-30…50, -30…30, 172…190)`, dời +10 mm X ≥5 mm; cách terminal block 10 mm, fuse 30 mm.
+- **Nhóm C — NTC × fuse/terminal (2 cặp):** `NTC_2` tâm X −100 → −130 (dời −30 mm), bbox X `[-134,-126]`, Y±8, Z172…176 → cách fuse `X[-120,-60]` **6 mm** ≥3 mm. `NTC_3` tâm X 100 → 120 (dời +20 mm), bbox X `[116,124]`, Y±8, Z172…176 → cách terminal block `X[60,110]` **6 mm** ≥3 mm. `NTC_1` (−300), `NTC_4` (300) giữ nguyên; NTC vẫn sát cell/busbar (đáy Z172, đỉnh cell Z171,5 → 0,5 mm).
+- **Nhóm D — còn lại:** 0 cặp. Không thu nhỏ/xóa part kết cấu nào (ngoài việc trim/tách gusset được phép); linh kiện bảo vệ nhỏ được dời thay vì sửa tray/cell.
+- **Kết quả:** chassis/full/docked từ 21 cặp / 47.200 mm³ → **0 cặp**; full 396 part >332, docked 416 part >352; tất cả 43 part GĐ2-b/c hiện diện. Chi tiết log: `interference_gd2d2.log` (trước sửa), `rebuild_gd2d.log` (sau sửa, nguội hoàn toàn).
+
+### 36.6.4 Reservation còn lại & dự phóng mass so 140 kg
+
+Đối chiếu reservation từ §36.4 (sau khi chốt vỏ control box nhôm 2 mm + tấm chắn thép 1 mm + rib): tổng reservation **23,952–38,802 kg**, trong đó đã có control-box delta mới và còn chứa bucket tray 0,8–1,8 kg cùng bucket GĐ2-b/c 0,8–2,0 kg. Nay các bucket đó đã có mass thực trong CAD nên loại khỏi reservation để không double-count:
+
+| Bước đối chiếu reservation | Low (kg) | High (kg) |
+|---|---:|---:|
+| Tổng reservation sau chốt control box (§36.4) | 23,952 | 38,802 |
+| Trừ bucket tray/đỡ pin 0,8–1,8 (đã thực tế hóa: tray + end plate + gusset = 3,231845 kg trong CAD) | −0,800 | −1,800 |
+| Trừ bucket GĐ2-b/c cũ 0,8–2,0 = fuse/contactor/terminal 0,5–1,2 + thermal/insulation 0,3–0,8 (đã thực tế hóa: EPDM/thermal/FR4/PET/Cu/terminal = 2,091719 kg trong CAD) | −0,800 | −2,000 |
+| Cộng lại reservation cho phần điện tử bảo vệ **chưa có mass** (BMS sense + fuse 150A + contactor DC + 4 NTC) = allowance cũ 0,5–1,2 trừ terminal block đã cân 0,353250 | +0,14675 | +0,84675 |
+| **Reservation còn lại** | **22,49875** | **35,84875** |
+
+Phân rã reservation còn lại (dùng cho dự phóng):
+
+| Nhóm reservation còn lại | Low (kg) | High (kg) |
+|---|---:|---:|
+| Delta control box mới (vỏ nhôm 2 mm + tấm chắn thép 1 mm + rib/lid/gasket/internals §36.4) | 3,952 | 4,952 |
+| Điện tử bảo vệ chưa gán vật liệu: BMS sense, fuse 150 A DC, contactor DC, 4 NTC | 0,14675 | 0,84675 |
+| Hạng mục chưa dựng/chưa có mass còn lại (motor track, belt, WP4 600 mm, motor cắt, bearing, camera, harness/connector, fan/heatsink bổ sung, fastener/đai/retention hardware, hardware tray chưa mô hình…) | 18,400 | 30,050 |
+| **Tổng reservation còn lại** | **22,49875** | **35,84875** |
+
+Các dòng đã loại khỏi reservation: tray + end plate + gusset (thực 3,231845 kg), EPDM/thermal/FR4/PET/Cu busbar/terminal block (thực 2,091719 kg), phần terminal block trong allowance cũ (thực 0,353250 kg). Pin allowance 22,8–24,8 kg vẫn tách riêng vì 8 cell block `material = None`; không cộng CAD mass cho cell.
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| **CAD mass thực full robot (đo trực tiếp, 396 part)** | **70,120580** | **70,120580** |
+| Pin allowance 8S (cell block chưa có mass vật liệu) | 22,800 | 24,800 |
+| **Reservation còn lại** (bảng trên) | **22,49875** | **35,84875** |
+| **Dự phóng tổng** | **115,419330** | **130,769330** |
+| Ngưỡng 140 kg | 140,000 | 140,000 |
+| **Biên còn lại so 140 kg** | **+24,580670** | **+9,230670** |
+
+**Kết luận dự phóng:** low **115,419 kg**, high **130,769 kg**, cả hai <140 kg; biên còn lại **+24,581 kg (low) / +9,231 kg (high)**. Cận high còn dưới 10 kg nên vẫn là vùng cần theo dõi khi có mass vendor thực (belt 150×60×37 đang reserved 10–14 kg, motor track 3,6–6,0 kg, WP4 1,5–3,0 kg). So bản tạm cũ (115,361–130,011 kg): low +0,058 kg, high +0,759 kg — do CAD mass thực chốt 70,120580 kg thay vì ước tính, đồng thời cộng lại reservation 0,14675–0,84675 kg cho BMS/fuse/contactor/NTC chưa có mass; không double-count vì phần terminal block đã trừ khỏi reservation. Nếu BMS/fuse/contactor/NTC được gán mass thực sau này, chỉ thay thế đúng phần reservation 0,14675–0,84675 kg còn lại.
+
+### 36.6.5 Trạng thái kiểm chứng & rủi ro (bắt buộc ghi rõ)
+
+- **Mỏi tray tại mép cửa thăm** (tray thép mạ kẽm 1,0 mm, vùng mép cửa thăm + gusset hàn sau trim): **UNVERIFIED_CERT** — chưa có FEA/mỏi, chưa có thử rung/tải, chưa có chứng nhận; cần phân tích mỏi uốn/kéo và mối hàn tại mép cửa thăm (3 vị trí X−290…−170, −150…−30, −10…110) và vùng gusset hạ Z71…75.
+- **Ăn mòn tray thép mạ kẽm 1,0 mm:** chưa có chứng nhận tuổi thọ/độ bền ăn mòn; **cần service interval** kiểm tra ăn mòn/lớp mạ kẽm định kỳ và thay tray khi cần (chưa chốt chu kỳ vì cần thử nghiệm môi trường thực tế).
+- **FEA Giai đoạn 1:** **UNVERIFIED_CERT** — chưa có kết quả FEA đạt cho khung/tray/gusset; các đánh giá stiffness trong §36.5 chỉ là sơ bộ, không thay thế FEA/chứng nhận.
+- **Thử vật lý:** **PENDING_TEST** — chưa có thử tải/rung/mỏi/va đập/ăn mòn thực; mọi kết luận mass/interference/clearance ở đây là bằng chứng CAD exact B-rep, không phải chứng nhận kết cấu.
+- Các trạng thái khác giữ nguyên: uốn/xoắn/buckling/mối hàn = **UNVERIFIED_CERT**; kết cấu/neo/cách ly điện = **UNVERIFIED_CERT**; thử vật lý = **PENDING_TEST**. Geometry mới vẫn là `PROVISIONAL_DFM`; Lô mẫu 001 **HOLD**, Gate sản xuất **CLOSED**.
+
+### 36.6.6 Export STEP/STL & log (GĐ2-d-2)
+
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.step` — 5.695.157 bytes; kiểm lại bằng `cad step inspect`: **396 part**, bounds 1.384×1.075×603 mm, materials **70,12 kg**.
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.stl` — 3.545.084 bytes, binary STL **70.900 tam giác**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — 6.061.910 bytes; kiểm lại: **416 part**, bounds 1.648×1.075×603 mm, materials **80,13 kg**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — 3.787.884 bytes, binary STL **75.756 tam giác**.
+- Log: `rebuild_gd2d.log` (T3 rebuild nguội + interference 0 + clearances), `interference_gd2d2.log` (T1 log 21 cặp trước sửa); script `cad/narrow_frame_draft.py` commit `2c972b7`.

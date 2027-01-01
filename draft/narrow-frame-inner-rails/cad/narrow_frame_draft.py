@@ -1,4 +1,4 @@
-"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
+﻿"""DRAFT Plan A: narrowed ladder chassis with direct inner-wall track cheeks
 and a lower, open front sensor guard.  Baseline cad/ is never edited.
 """
 import build123d as bd
@@ -219,16 +219,16 @@ def chassis_parts():
     for yc in (-90.0, 90.0):
         for xc in (-322.5, -107.5, 107.5, 322.5):
             idx += 1
-            parts.append(_box(xc - 102.5, xc + 102.5, yc - 87.0, yc + 87.0, 79.0, 169.0,
+            parts.append(_box(xc - 102.5, xc + 102.5, yc - 87.0, yc + 87.0, 78.5, 168.5,
                               f"wp4_battery_cell_block_{idx}_1S1P_LFP100Ah_flat", None, "#1d4ed8"))
     # Stage 2a: continuous galvanized support tray over the floor bay,
     # end plates at X+-440 and drainage/support gussets at the 3 openings.
-    parts.append(_box(-440, 440, -182, 182, 77.5, 79.0,
-                      "wp5_battery_support_tray_galvanized_1_5mm_continuous", ss, "#94a3b8"))
-    parts.append(_box(-446, -440, -182, 182, 77.5, 115,
-                      "wp5_battery_tray_end_plate_rear", ss, "#64748b"))
-    parts.append(_box(440, 446, -182, 182, 77.5, 115,
-                      "wp5_battery_tray_end_plate_front", ss, "#64748b"))
+    parts.append(_box(-440, 440, -182, 182, 77.5, 78.5,
+                      "wp5_battery_support_tray_galvanized_1_0mm_continuous", ss, "#94a3b8"))
+    parts.append(_box(-443, -440, -182, 182, 77.5, 115,
+                      "wp5_battery_tray_end_plate_rear_3mm", ss, "#64748b"))
+    parts.append(_box(440, 443, -182, 182, 77.5, 115,
+                      "wp5_battery_tray_end_plate_front_3mm", ss, "#64748b"))
     for i, (gx0, gx1) in enumerate(((-290, -170), (-150, -30), (-10, 110)), start=1):
         parts.append(_rhs_x(gx0, gx1, -4, 4, 75, 79, 1.0,
                             f"wp5_battery_tray_gusset_under_opening_{i}", ss, "#475569"))
@@ -493,3 +493,4 @@ if __name__ == "__main__":
     sensor_guard_low_draft()
     p6_robot_narrow_frame_full_drafts()
     p6_docked_post_a_narrow_frame_full_drafts()
+

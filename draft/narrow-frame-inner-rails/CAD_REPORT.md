@@ -680,3 +680,14 @@ Tính từ hình học vỏ hộp kín (thể tích ngoài 600×490×180 = 52.92
 | **Biên còn lại** | **+28,451** | **+11,601** |
 
 **Kết luận:** chốt vỏ nhôm 2 mm + tấm chắn thép 1 mm hướng flail + rib; dự phóng low **111,55 kg**, high **128,40 kg**, đạt ≤140 kg với biên còn lại **+28,45/+11,60 kg**. Delta control box mới **3,95–4,95 kg ≤6 kg**, không cần nguồn cắt giảm bù ở mức high. Chưa sửa hình học CAD trong bước này.
+
+## 36.5 KIỂM TRA MASS TRAY/END PLATE/GUSSET VÀ CHỐT GIẢM
+
+- Hình học a8dbdd0: tray thép mạ kẽm 1,5 mm: 880×364×1,5 = 480.480 mm³ → **3,7718 kg**; 2 end plate 6 mm: 2×6×364×37,5 = 163.800 mm³ → **1,2858 kg**; gusset cửa thăm: 3×(1.200? outer 120×8×4 trừ lòng) = 7.128 mm³ + 6 thanh mép = 3.024 mm³ → **0,0797 kg**. Tổng thực **5,1373 kg** (so reservation 0,8–1,8 kg: vượt cận high **+3,337 kg**, cận low **+4,337 kg**).
+- Phương án (a) tray thép 1,0 mm: 880×364×1,0=320.320 mm³ → **2,5145 kg** (giảm 1,2573 kg).
+- (b) tray nhôm 2 mm (ρ=2,7 g/cm³): 880×364×2=640.640 mm³ → **1,7297 kg** (giảm 2,0421 kg).
+- (c) end plate 3 mm: 2×3×364×37,5=81.900 mm³ → **0,6429 kg** (giảm 0,6429 kg).
+- (d) kết hợp thép 1,0 mm + end plate 3 mm + gusset giữ: 2,5145+0,6429+0,0797 = **3,2371 kg**.
+- **Kiểm stiffness sơ bộ** span 120 mm dưới tải 23 kg phân bố toàn tray (b=0,364 m, L=0,12 m, q=704 Pa): thép 1 mm I=b·t³/12=3,033e-11 m⁴ → độ võng giữa nhịp ≈ **0,114 mm**; nhôm 2 mm I=2,427e-10 m⁴, E=70 GPa → ≈ **0,041 mm**. Cả hai đạt độ võng rất nhỏ so với khe 10 mm; gối/end plate quyết định.
+- **Chức năng 3 cửa thăm:** tray phủ kín phía trên nên cửa thăm cũ trở thành **kênh thoát nước/đi dây dưới tray**, không còn truy cập cell trực tiếp từ dưới. Đề xuất giữ khe thoát nước dưới edge tray + service cell từ trên sau khi tháo đai/nắp; nếu cần kiểm tra cell từ dưới phải khoét opening trên tray — chưa làm trong bước này.
+- **CHỐT:** tray thép carbon mạ kẽm **1,0 mm** + **end plate 3 mm** + gusset giữ; tổng **3,2371 kg**. Reservation tray cũ 0,8–1,8 → thay bằng thực 3,2371 kg: tăng so cận low +2,4371 kg, so cận high +1,4371 kg. Dự phóng tổng mới: low **111,549+2,437=113,986 kg**, high **128,399+1,437=129,836 kg**; biên so 140 kg còn **+26,014/+10,164 kg**. Đã cập nhật CAD: tray 1,0 mm Z77,5…78,5; cell block Z78,5…168,5; end plate 3 mm (X±440…443). Chưa chạy interference.

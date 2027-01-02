@@ -43,11 +43,11 @@
 
 | # | Phương án đề nghị | Phương án khác | Kết luận nháp |
 |---|---|---|---|
-| E-D1 | Dùng `REFERENCE_ENVELOPE` cho connector/gland/centerline G4, `material=None`; mass dây/connector vẫn trong bucket **18,400–30,050 kg** (harness/connector/camera/fastener/retention…) | Gán vật liệu rubber/brass cho tuyến để “có mass” | Chọn A: không fake mass; CAD weighed không tăng; pin allowance không đổi |
+| E-D1 | Dùng `REFERENCE_ENVELOPE` cho connector/gland/centerline G4, `material=None`; mass dây/connector vẫn trong bucket **18,400–30,050 kg** (harness/connector/camera/fastener/retention…), trừ dòng allowance ESC4 riêng nếu D2 duyệt | Gán vật liệu rubber/brass cho tuyến để “có mass” | Chọn A: không fake mass; CAD weighed không tăng do envelope; D1 còn làm giảm weighed phần bulkhead/harness cũ; pin allowance không đổi |
 | E-D2 | Kết nối nguồn 24 V sau bảo vệ pack (terminal block khoang pin) → cửa điện hộp G3; không đấu nối tiếp BMS/fuse/contactor pack với placeholder G3 khi chưa có kiến trúc | Đấu cả hai bộ nối tiếp; hoặc dời bảo vệ vào G3 | Chọn A; chờ kỹ sư chốt kiến trúc bảo vệ |
 | E-D3 | Tách nhóm tuyến: (a) nguồn 24 V, (b) motor công suất, (c) signal/sense/camera, (d) vòng an toàn E-stop, (e) sạc; dùng connector/gland riêng hoặc multi-pin có chia khoang | Một bó duy nhất cho tất cả | Chọn A nếu vendor không giới hạn; nếu không đủ cửa, dùng multi-pin có chia khoang và ghi rõ pinout là `DESIGN_ASSUMPTION` |
 | E-D4 | Pad sạc robot khôi phục theo baseline P5 dạng `REFERENCE_ENVELOPE`, đường sạc riêng về hộp | Không có pad sạc; hoặc sạc qua giắc rời | Chọn A; điện áp/dòng/pinout chờ kỹ sư |
-| E-D5 | ESC thứ tư dạng envelope dự phòng trong G3 nếu 4 motor độc lập | 3 ESC với giả định 1 driver 2 kênh | Chọn A tạm; vendor xác nhận sẽ bỏ hoặc giữ |
+| E-D5 | ESC thứ tư dạng envelope dự phòng trong G3 nếu 4 motor độc lập; kèm allowance riêng **0,25–0,50 kg** `DESIGN_ASSUMPTION` (không nằm trong internals 1,0–2,0 của 3 ESC cũ) | 3 ESC với giả định 1 driver 2 kênh | Chọn A tạm; vendor xác nhận sẽ bỏ hoặc giữ; có datasheet thì thay allowance bằng mass thực |
 
 ### 2.3 Quy tắc tuyến cáp/centerline (GĐ4)
 
@@ -99,8 +99,9 @@
 1. **CAD weighed** chỉ gồm solid có vật liệu hợp lệ. Envelope/centerline/connector G4, camera body/lens, cell block, placeholder internals… là `material=None` → CAD mass 0, không được báo như mass đo.
 2. **Reservation nền giữ nguyên:** tổng 23,632323–36,982323 kg, gồm control-box delta 5,085573–6,085573; bảo vệ điện tử 0,14675–0,84675; bucket chung 18,400–30,050 (motor track 3,6–6,0; belt 10–14; motor cắt 0,8–1,5; bearing 0,3–0,6; camera/harness/connector/fastener/retention… phần còn lại). Pin allowance 22,8–24,8 kg tách riêng, không đổi.
 3. **Khi GĐ5 thêm bracket/fastener thực modeled:** mass CAD tăng đúng phần đó; đồng thời trừ cùng phần trong bucket “fastener/retention hardware” (hoặc bucket tương ứng) để tổng dự phóng không đổi nếu vẫn trong bucket. Nếu vượt bucket high hoặc dự phóng high >140 kg: ghi overrun + đề xuất cắt giảm, dừng chờ @human, không ẩn.
-4. **Khi GĐ4 gỡ 4 bulkhead cũ:** mass CAD giảm phần bulkhead cũ (đã weighed), không thêm allowance mới; ghi delta rõ trong manifest/báo cáo. Nếu @human chọn giữ bulkhead cũ, mass không đổi nhưng phải ghi rõ obsolete.
-5. Mọi thay đổi mass/CoG/dự phóng phải được tính lại sau rebuild nguội; không chép số cũ cho commit mới.
+4. **Khi GĐ4 gỡ 4 bulkhead cũ + thay 2 harness cũ (D1 full):** CAD weighed giảm **0,232891750 kg** = bulkhead brass 0,066117959 + harness 24 V/nhánh 0,100701404 + harness signal 0,066072387 (đều đang weighed, theo đối chiếu @verifier trên dữ liệu G3). Manifest phải liệt kê đủ 4 bulkhead + 2 nhãn harness cũ, nhãn `g4_route_*` mới và delta. Nếu giữ harness cũ: chỉ giảm 0,066117959 kg, phải kiểm interference/đầu nối và ghi rõ không đạt “tuyến bắt đầu tại connector hộp”.
+5. **ESC4 (D2):** envelope `material=None` → CAD mass 0; nhưng để hardware không vô chủ, thêm dòng allowance riêng **0,25–0,50 kg** `DESIGN_ASSUMPTION` ngoài bucket internals 1,0–2,0 và ngoài bucket 18,400–30,050. Reservation G4 dự kiến **23,882323–37,482323 kg**; dự phóng cùng D1 full **120,655584–136,255584 kg**, biên **+19,344416 / +3,744416 kg**. Nếu vendor chỉ cần 3 kênh: bỏ dòng allowance; nếu vendor có mass thực: thay allowance bằng số đó; nếu high vượt 140 kg: overrun + chờ @human.
+6. Mọi thay đổi mass/CoG/dự phóng phải được tính lại sau rebuild nguội; không chép số cũ cho commit mới. Các số D1/D2 ở trên là dự kiến trước rebuild, không phải mass đo G4.
 
 ## 4. Chuẩn an toàn (đề xuất nháp — không phải chứng nhận)
 
@@ -164,8 +165,8 @@
 
 | Mã | Nội dung cần duyệt | Mặc định nếu @human chỉ nói “duyệt” |
 |---|---|---|
-| D1 | Thay 4 bulkhead M12 cũ bằng connector/gland trên hộp G3 | Đồng ý |
-| D2 | Thêm ESC thứ tư dạng `REFERENCE_ENVELOPE` trong G3 | Đồng ý (chờ vendor xác nhận) |
+| D1 | Gỡ 4 bulkhead M12 cũ + thay 2 harness cũ bằng tuyến connector hộp G3; giảm weighed tối đa 0,232891750 kg | Đồng ý |
+| D2 | Thêm ESC thứ tư dạng `REFERENCE_ENVELOPE` trong G3 + allowance riêng 0,25–0,50 kg `DESIGN_ASSUMPTION` | Đồng ý (chờ vendor xác nhận 3 hay 4 kênh) |
 | D3 | Khoang pin giữ bảo vệ pack; placeholder BMS/fuse/contactor G3 chưa đấu dây | Đồng ý |
 | D4 | Cửa X+ cho power/signal hiện có + cửa đáy cho nguồn pin, không khoét vỏ CAD | Đồng ý |
 | D5 | Khôi phục 2 pad sạc robot dạng `REFERENCE_ENVELOPE` | Đồng ý |

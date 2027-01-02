@@ -17,8 +17,8 @@
 
 | # | Vấn đề thiếu dữ liệu | Phương án đề nghị (mặc định nếu @human chỉ nói “duyệt”) | Phương án khác & trade-off |
 |---|---|---|---|
-| D1 | 4 part bulkhead M12 cũ (`M12_bulkhead_body/nut_1,2`) nằm tại X −464…−450, cách vách sau hộp G3 (X=−200) **250 mm**, không nối vào hộp nào; 2 tuyến harness hiện bắt đầu từ đó | **GĐ4 thay 4 part cũ bằng connector/gland `REFERENCE_ENVELOPE` trên vách hộp G3; tuyến mới bắt đầu đúng tại connector hộp.** Ghi rõ part bỏ/thêm và mass delta | (B) Giữ bulkhead cũ làm “obsolete” + thêm connector mới: không giảm mass nhưng còn hình học chết, dễ hiểu nhầm. (C) Kéo dài cáp “trong không khí” tới bulkhead cũ: không đạt yêu cầu tuyến chỉ vào qua connector. **Chọn A** |
-| D2 | G3 có **3 ESC/driver placeholder** nhưng baseline có **4 động cơ**: 2 motor track (chưa dựng, `RESERVATION_ONLY`) + motor tay P4 + motor flail (đã dựng) | **Thêm 1 `REFERENCE_ENVELOPE` ESC thứ tư bên trong hộp G3** (vùng trống phía trên ESC1, `material=None`, chỉ là chỗ dành trước); vẫn hỏi vendor xác nhận 3 hay 4 kênh | (B) Giữ 3 ESC, giả định 1 driver 2 kênh cho 2 motor track: không thêm hình học nhưng là giả định chưa kiểm. (C) ESC thứ tư ngoài hộp: tăng vỏ/che chắn, ngoài phạm vi G3. **Chọn A** |
+| D1 | 4 part bulkhead M12 cũ (`M12_bulkhead_body/nut_1,2`) nằm tại X −464…−450, cách vách sau hộp G3 (X=−200) **250 mm**, không nối vào hộp nào; 2 tuyến harness hiện bắt đầu từ đó | **GĐ4 gỡ 4 bulkhead cũ VÀ thay 2 tuyến harness cũ đang weighed bằng `g4_route_*` `material=None` bắt đầu tại connector hộp G3.** Manifest liệt kê đủ 4 bulkhead + 2 nhãn harness cũ; mass delta là toàn bộ phần weighed bị bỏ (xem §2.4) | (B) Giữ bulkhead cũ làm “obsolete” + thêm connector mới: còn hình học chết, dễ hiểu nhầm. (C) Giữ 2 harness cũ: phải kiểm interference/đầu nối và không đạt “tuyến bắt đầu tại connector hộp”; mass chỉ giảm phần bulkhead. (D) Kéo dài cáp “trong không khí” tới bulkhead cũ: không đạt yêu cầu tuyến chỉ vào qua connector. **Chọn A** |
+| D2 | G3 có **3 ESC/driver placeholder** nhưng baseline có **4 động cơ**: 2 motor track (chưa dựng, `RESERVATION_ONLY`) + motor tay P4 + motor flail (đã dựng) | **Thêm 1 `REFERENCE_ENVELOPE` ESC thứ tư bên trong hộp G3** (vùng trống phía trên ESC1, `material=None`, chỉ là chỗ dành trước); **cấp dòng allowance riêng 0,25–0,50 kg `DESIGN_ASSUMPTION`** (không nằm trong bucket internals 1,0–2,0 của 36 part/3 ESC cũ, không nằm trong bucket 18,4–30,05); vẫn hỏi vendor xác nhận 3 hay 4 kênh, nếu không cần thì bỏ dòng allowance này | (B) Giữ 3 ESC, giả định 1 driver 2 kênh cho 2 motor track: không thêm hình học/allowance nhưng là giả định chưa kiểm. (C) ESC thứ tư ngoài hộp: tăng vỏ/che chắn, ngoài phạm vi G3. **Chọn A** |
 | D3 | Hộp G3 có placeholder BMS/fuse/contactor, **đồng thời** khoang pin có `BMS sense connector`, `fuse 150A DC`, `contactor DC`, `terminal block`, 4 NTC; chưa có kiến trúc điện xác nhận | **Coi cụm khoang pin là nguồn bảo vệ pack (giữ nguyên, không sửa); các placeholder BMS/fuse/contactor trong G3 giữ nguyên hình học nhưng chưa đấu dây, chờ vendor.** Tuyến G4 lấy nguồn sau terminal block khoang pin và lấy sense từ BMS connector khoang pin; không đấu nối tiếp hai bộ bảo vệ | (B) Dời toàn bộ bảo vệ vào G3: đụng part bảo vệ/pin, trái ràng buộc. (C) Đấu nối tiếp cả hai: tăng sụt áp/nguy cơ đếm trùng, không đề nghị. **Chọn A** |
 | D4 | Chưa có connector/gland thật của hộp G3; 2 connector hiện có chỉ là volume **bên trong** vách X+ (X370…398, Y10…50 và Y60…90, Z250…280) | **GĐ4 thêm connector/gland `REFERENCE_ENVELOPE` (material=None) tại 2 cửa X+ tương ứng, thêm 1 cửa điện vào đáy hộp tại X60…110,Y−20…20 (đường pin ngắn nhất), không khoét vỏ trong CAD; ghi rõ lỗ/gland thực tế là `DESIGN_ASSUMPTION` chờ vendor/DFM** | (B) Chỉ dùng cửa bên Y+ phía sau trái, tránh gland đáy: đường pin vòng dài, tránh crossmember, nhưng xa khoang pin hơn. (C) Khoét vỏ trực tiếp: làm thay đổi hình học G3, cần change request riêng. **Chọn A** |
 | D5 | **Charging pad robot đã bị lọc bỏ** khỏi narrow-frame (`charging_pad_*`), trong khi dock vẫn có pogo pin tại X531…545, Y±80, Z260; robot không có mặt tiếp xúc sạc trong CAD | **Khôi phục 2 pad tiếp xúc sạc dưới dạng `REFERENCE_ENVELOPE` (material=None) đúng tọa độ baseline P5: X530…531, Y −110…−50 và +50…+110, Z250…280; thêm tuyến sạc tham chiếu tới hộp** | (B) Không khôi phục: giữ khoảng trống sạc, G6 vẫn không có đường sạc điện trên CAD. **Chọn A** |
@@ -26,7 +26,7 @@
 
 **Điểm quan trọng về LIFT:** trong baseline narrow-frame, `LIFT_A1…A4` là **4 mắt nâng cơ khí** (pad + M8 eye) tại X=±430, Y=±360, Z240…277, **không phải actuator nâng động cơ cắt**. CAD hiện không có mạch/actuator LIFT. GĐ4 chỉ giữ nguyên vị trí/pad/mắt nâng và kiểm khe tuyến cáp mới so với chúng; **không bịa dây hay actuator LIFT**. Nếu ý “LIFT” là cơ cấu nâng cụm cắt (đã bỏ ở P3 fixed deck), cần change request riêng ngoài phạm vi này.
 
-**Quy tắc mass đề nghị cho GĐ4/GĐ5:** mọi centerline/envelope/connector mới của GĐ4 để `material=None` → **CAD weighed không tăng**; mass dây/connector vẫn nằm trong bucket reservation kế thừa **18,400–30,050 kg** (không mở bucket mới, không đụng pin allowance 22,8–24,8 kg). Chỉ bracket/retention/fastener **thực sự modeled** ở GĐ5 mới được gán vật liệu và gọi `MODELED_ACTUAL`, đồng thời trừ đúng phần mass tương ứng khỏi bucket reservation “fastener/retention hardware” để không double-count.
+**Quy tắc mass đề nghị cho GĐ4/GĐ5:** mọi centerline/envelope/connector mới của GĐ4 để `material=None` → **CAD weighed không tăng**; D1 còn bỏ 4 bulkhead brass và 2 tuyến harness rubber đang weighed nên CAD weighed giảm (xem §2.4). Mass dây/connector vẫn nằm trong bucket reservation kế thừa **18,400–30,050 kg** (không mở bucket mới, không đụng pin allowance 22,8–24,8 kg). Riêng ESC4 nếu duyệt D2: thêm **dòng allowance tách riêng 0,25–0,50 kg** (`DESIGN_ASSUMPTION`, chưa có vendor), đưa reservation G4 dự kiến thành **23,882323–37,482323 kg**; khi có datasheet vendor thì thay bằng mass thực. Chỉ bracket/retention/fastener **thực sự modeled** ở GĐ5 mới được gán vật liệu và gọi `MODELED_ACTUAL`, đồng thời trừ đúng phần mass tương ứng khỏi bucket reservation “fastener/retention hardware” để không double-count.
 
 ## 2. Baseline đã trích xuất (số liệu và vị trí thực)
 
@@ -77,6 +77,33 @@
 5. Không có charging pad robot và tuyến sạc; không có motor track trong CAD; chỉ có 3 ESC placeholder cho 4 motor (D2, D5).
 6. Không có LiDAR/RTK body; chỉ còn connector RTK làm tham chiếu (D6).
 
+### 2.4 Kế toán mass D1/D2 — bổ sung theo rà soát @verifier (số dự kiến, chưa phải số đo G4)
+
+@verifier đã đối chiếu dữ liệu part G3 và chỉ ra 2 khoản phải ghi rõ ngay khi triển khai G4-1 (không đổi bản chất quyết định D1/D2):
+
+| Khoản weighed bị bỏ nếu D1 chọn thay đủ | Nhãn thực tế | Vật liệu | Mass (kg) |
+|---|---|---|---:|
+| 4 bulkhead M12 cũ | `M12_bulkhead_body_1/2` + `M12_bulkhead_nut_1/2` | Brass | 0,066117959 |
+| Tuyến harness 24 V + nhánh IMU/RTK cũ | `wp3c_raised_narrow_harness_24V_left_with_IMU_RTK_branches` | Rubber | 0,100701404 |
+| Tuyến harness signal phải cũ | `wp3c_raised_narrow_harness_signal_right_OD6` | Rubber | 0,066072387 |
+| **Tổng giảm CAD weighed tối đa khi bỏ cả 4 bulkhead + 2 harness cũ** | | | **0,232891750** |
+
+- Nếu G4 thay 2 tuyến cũ bằng `g4_route_*` `material=None`, CAD weighed giảm **0,232891750 kg** (không phải chỉ 0,066118 kg của 4 bulkhead). Manifest phải có đủ 4 nhãn bulkhead + 2 nhãn harness cũ, nhãn mới và delta. Nếu giữ harness cũ thì phải ghi rõ, kiểm interference/đầu nối, nhưng khi đó **không đạt** “tuyến bắt đầu tại connector hộp” và mass chỉ giảm 0,066117959 kg.
+- ESC4: envelope `material=None` → CAD mass 0; nhưng nếu vendor xác nhận cần 4 kênh thì đây là hardware thật. Bucket internals **1,0–2,0 kg** chỉ giải trình cho 36 part/3 ESC; bucket **18,400–30,050 kg** chưa có dòng ESC4. Vì vậy D2 kèm **allowance riêng 0,25–0,50 kg** (`DESIGN_ASSUMPTION`, chờ datasheet vendor; nếu vendor nói chỉ 3 kênh thì bỏ dòng này). Allowance này không nằm trong 1,0–2,0 kg và không nằm trong 18,4–30,05 kg.
+
+| Hạng mục dự kiến cho G4 (nếu D1 full + D2) | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD weighed full (74,206153075 − 0,232891750) | 73,973261 | 73,973261 |
+| Pin allowance 8S (giữ nguyên) | 22,800 | 24,800 |
+| Reservation nền (giữ nguyên) | 23,632323 | 36,982323 |
+| Dòng allowance ESC4 mới (`DESIGN_ASSUMPTION`) | 0,250 | 0,500 |
+| **Reservation G4 dự kiến** | **23,882323** | **37,482323** |
+| **Dự phóng tổng G4 dự kiến** | **120,655584** | **136,255584** |
+| Ngưỡng 140 kg | 140,000 | 140,000 |
+| **Biên còn lại dự kiến** | **+19,344416** | **+3,744416** |
+
+Đây là **số dự kiến trước rebuild**, không thay thế mass/CoG đo tại G4; mọi số cuối phải đo lại sau rebuild nguội. Nếu vendor không cần ESC4 thì bỏ dòng allowance 0,25–0,50 kg (forecast giảm tương ứng); nếu mass ESC4 vượt 0,50 kg hoặc high vượt 140 kg thì ghi overrun + đề xuất cắt giảm, dừng chờ @human, không ẩn.
+
 ## 3. Đặc tả GĐ4 — Tích hợp điện mức CAD
 
 ### 3.1 Mục tiêu và giới hạn
@@ -109,12 +136,14 @@ Ký hiệu: `R` = route centerline `REFERENCE_ENVELOPE`, `C` = connector/gland `
 | `g4_conn_esc4_reserve` | ESC thứ tư đề xuất trong hộp G3, vùng X−188…−88,Y−360…−240,Z300…350 (trên ESC1) | `REFERENCE_ENVELOPE`, `material=None`; chỉ tồn tại nếu D2 chọn 4 kênh; kiểm interference với nắp/standoff/PC/fan trước khi chốt |
 | `g4_conn_box_power_in` / `signal_out` / `charge_in` | Volume ngoài + trong tại đáy/X+ hộp G3; kích thước tham chiếu | Không xuyên vỏ; không đục lỗ CAD; kích thước/ren/gioăng chờ vendor; có thể dùng 1 connector multi-pin thay nhiều cửa nếu vendor xác nhận |
 
+**Kiểm tra sơ bộ D4/D5 theo dữ liệu G3:** envelope cửa đáy đề xuất (X60…110, Y−20…20, Z226…233 ngoài; vùng Z190…226) và 2 pad sạc (X530…531, Y−110…−50 / +50…110, Z250…280) **không giao solid nào** trong dữ liệu part đo G3. Pad sạc X530…531 tiếp xúc **mặt** với pogo dock bắt đầu tại X531 — đây là tiếp xúc có chủ đích, không phải xuyên thể tích; phải xác nhận lại bằng exact interference docked ở G4-V (nếu kernel báo overlap thể tích thì xử lý như lỗi hình học/điều chỉnh reference, không bỏ qua).
+
 **Nguyên tắc tuyến:** chỉ đi trong không gian tự do; không xuyên vỏ/nắp/shield, flail/belt/throw guard, track, pin/cell/tray; tránh nguồn nhiệt (heatsink/fan/ESC) và vùng kẹp bùn; ưu tiên corridor rail trái hiện có; nếu tuyến mới đi qua vách phải dừng tại volume connector/gland (không có solid tuyến xuyên vách). Các vị trí cửa/đường đi chính xác sẽ được @cad-fixer chốt trong G4-1 sau khi kiểm B-rep; bảng trên là **đề xuất kiến trúc**, mọi thay đổi so với bảng phải ghi trong manifest/báo cáo.
 
 ### 3.3 Phạm vi công việc G4-1 (đề xuất Task đầu tiên, mở sau khi @human duyệt)
 
 1. Tạo module draft riêng `draft/narrow-frame-inner-rails/cad/narrow_frame_electrical_g4.py` (không sửa baseline `cad/`; hạn chế sửa `narrow_frame_draft.py`, chỉ thêm import/lắp ghép tương tự G3).
-2. Hiện thực D1–D5 đã duyệt: gỡ 4 bulkhead cũ khỏi assembly narrow-frame (không xóa khỏi baseline `cad/parts/sensor_estop_draft.py`), thêm connector/gland/route reference, pad sạc tham chiếu, ESC4 reserve (nếu duyệt D2).
+2. Hiện thực D1–D5 đã duyệt: gỡ 4 bulkhead cũ và thay 2 tuyến harness cũ đang weighed bằng `g4_route_*` `material=None` (không xóa khỏi baseline/draft gốc; chỉ không lắp vào assembly narrow-frame, ghi manifest đủ nhãn cũ + mới), thêm connector/gland/route reference, pad sạc tham chiếu, ESC4 reserve (nếu duyệt D2).
 3. Ghi manifest `g4_electrical_manifest.csv` (mọi part mới/bỏ/đổi tên, nhãn, loại, status, nguồn baseline/assumption, mass CAD, bucket reservation) và cập nhật `CAD_REPORT.md` mục GĐ4 (không ghi đè §37 lịch sử).
 4. Rebuild nguội (invalidate cache, 0 hits), interference exact full + docked = 0, mass/CoG/delta so `0f6c21b`, kiểm khe E-stop/LIFT/camera/upper rails–pin/funnel–dock/belt–track box; xuất lại STEP/STL full + docked; commit nhỏ + push; bàn giao @verifier G4-V (không tự accept).
 5. G4-2/G4-3 (nếu cần) chỉ là các vòng sửa theo G4-V hoặc hoàn thiện báo cáo/manifest; không mở sang GĐ5 khi G4-V chưa PASS.
@@ -123,8 +152,8 @@ Ký hiệu: `R` = route centerline `REFERENCE_ENVELOPE`, `C` = connector/gland `
 
 - `HEAD = origin/main`, worktree sạch; @verifier tự rebuild nguội cách ly, `misses>0, hits=0`.
 - Interference exact B-rep full + docked: `findings=[]`, `overlaps=[]`, `unmeasured=[]`, `partial=false`; full `kept=0`; docked `kept` chỉ từ full cùng phiên.
-- Manifest đầy đủ; mọi part mới có nhãn `g4_*`; 4 bulkhead cũ được khai báo bỏ; part bảo vệ/baseline không đổi (đối chiếu `0f6c21b`).
-- Mass CAD weighed **không tăng** do envelope `material=None`; nếu giảm do bỏ bulkhead cũ, ghi rõ delta; pin allowance 22,8–24,8 kg và dự phóng 120,638476–135,988476 kg được tính lại minh bạch, không double-count.
+- Manifest đầy đủ; mọi part mới có nhãn `g4_*`; 4 bulkhead cũ và 2 tuyến harness cũ được khai báo rõ bỏ/thay; part bảo vệ/baseline không đổi (đối chiếu `0f6c21b`).
+- Mass CAD weighed **không tăng** do envelope `material=None`; ghi rõ delta (tối đa giảm 0,232891750 kg nếu bỏ đủ 4 bulkhead + 2 harness cũ); ESC4 allowance 0,25–0,50 kg tách riêng, không double-count; pin allowance 22,8–24,8 kg giữ nguyên và dự phóng được tính lại minh bạch.
 - Clearance bảo toàn: upper rails–cell 28,5 mm ≥10; funnel–contact 3,000 mm; belt–track box 6,324 mm; camera pad/bracket Z596…603 không đổi; mast không xuyên bracket; E-stop/LIFT pad/eye không đổi; camera trước vẫn hướng +X.
 - Export STEP/STL full+docked khớp commit; báo cáo §GĐ4, manifest, BOM cập nhật khớp; trạng thái `UNVERIFIED_CERT`/`PENDING_TEST`/`PROVISIONAL_DFM`/`HOLD`/`CLOSED` còn nguyên; không fake FEA/test.
 
@@ -156,7 +185,7 @@ Ký hiệu: `R` = route centerline `REFERENCE_ENVELOPE`, `C` = connector/gland `
 |---|---|---|---|
 | E1 | Chưa có fastener cho nắp hộp G3 và mount pad | **Dùng vít A2-70/SS304 phổ thông theo cỡ baseline (M4 cho nắp/insert, M5/M6 cho pad/rail) + long đen/nyloc; ghi `DESIGN_ASSUMPTION` vì chưa có vendor; không threadlock trên POM/PA6-GF; chỉ threadlock ren kim loại** | Cần thử pull-out/ren/IP67 sau lắp; không khẳng định torque thật |
 | E2 | Kẹp harness G4 | **POM hoặc SS304 kẹp cơ khí bằng bu lông/nyloc lên rail/outrigger, không dùng threadlock trên POM; khoảng kẹp 150–250 mm là `DESIGN_ASSUMPTION`** | Cần kiểm rung/lỏng/bán kính uốn thực tế; mass trừ bucket hardware |
-| E3 | Envelope motor track/belt/motor cắt/bearing | **Không bịa hình học nếu thiếu dữ liệu vendor; dùng `REFERENCE_ENVELOPE`/`RESERVATION_ONLY` có tên và trích đúng bucket** | Forecast vẫn high ~135,988 kg, biên +4,012 kg; nếu vendor vượt bucket phải báo overrun chờ @human, không ẩn |
+| E3 | Envelope motor track/belt/motor cắt/bearing | **Không bịa hình học nếu thiếu dữ liệu vendor; dùng `REFERENCE_ENVELOPE`/`RESERVATION_ONLY` có tên và trích đúng bucket** | Dự phóng G4 dự kiến high ~136,256 kg sau D1 full + allowance ESC4, biên +3,744 kg; nếu vendor vượt bucket phải báo overrun chờ @human, không ẩn |
 | E4 | Vật liệu bracket mới | **A2-70/SS304 phổ thông cho bracket ẩm; nhôm G3 giữ nguyên; long đen/vật liệu cách điện tại ghép thép–nhôm** | Chưa có chứng nhận ăn mòn/độ bền; `UNVERIFIED_CERT` |
 
 ### 4.4 Tiêu chí chấp nhận G5-V

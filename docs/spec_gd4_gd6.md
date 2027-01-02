@@ -1,19 +1,19 @@
-# Đặc tả NHÁP GĐ4–GĐ6 — narrow-frame prototype-ready
+# Đặc tả GĐ4–GĐ6 — narrow-frame prototype-ready
 
 | Mục | Giá trị |
 |---|---|
-| Trạng thái | **NHÁP v0.1 — CHỜ @human duyệt nhanh; chưa phải đặc tả chốt, chưa mở Task G4-1** |
-| Ngày soạn | 2027-01-02 (giờ máy +07:00) |
+| Trạng thái | **ĐÃ DUYỆT D1–D6/E1–E4** theo @human `message:feb91692-f703-4a31-9de2-f09320c34587` lúc 2027-01-02T10:20:01+08:00; mở Task G4-1 theo workflow WIP=1 |
+| Ngày soạn / duyệt | 2027-01-02 (giờ máy +07:00) |
 | Người soạn | @cad-fixer (theo yêu cầu @human `message:fe6780b1-1467-4111-aa3c-486ac666baea`) |
-| Baseline | `HEAD = origin/main = 0f6c21becfcda24f7be6063c1c3dcba40e277a21` (G3-V PASS) |
-| Tài liệu chuẩn kèm theo | [`docs/standards/draft_gd4_gd6.md`](standards/draft_gd4_gd6.md) — cùng trạng thái NHÁP |
+| Baseline kỹ thuật | `0f6c21becfcda24f7be6063c1c3dcba40e277a21` (G3-V PASS) |
+| Tài liệu chuẩn kèm theo | [`docs/standards/draft_gd4_gd6.md`](standards/draft_gd4_gd6.md) — cùng trạng thái đã duyệt |
 | Phạm vi | GĐ4 tích hợp điện CAD → GĐ5 hoàn thiện cơ khí prototype → GĐ6 đóng gói prototype-ready; dừng trước mua vật tư/cắt/hàn/cấp điện pin/chạy flail |
 
 > **Cách đọc nhanh:** §1 là 6 điểm cần @human duyệt; §2 là baseline đã trích xuất từ repo; §3–§5 là phạm vi từng giai đoạn; §6 là câu hỏi gửi kỹ sư/vendor. Không có thông số vendor, chứng nhận hay kết quả thử nghiệm nào được tạo ra trong tài liệu này.
 
-## 1. Tóm tắt để @human duyệt nhanh
+## 1. Quyết định @human đã duyệt (D1–D6/E1–E4)
 
-@human chỉ cần xác nhận **đồng ý / sửa phương án** cho 6 quyết định dưới đây; không cần viết thêm thông số kỹ thuật. Mặc định của team là các phương án **được đề nghị** in đậm.
+@human đã duyệt **D1–D6 và E1–E4** theo đúng phương án đề nghị tại `message:feb91692-f703-4a31-9de2-f09320c34587` (2027-01-02T10:20:01+08:00). Các phương án đề nghị in đậm dưới đây là quyết định có hiệu lực cho GĐ4–GĐ6; mọi thay đổi sau đó phải là change request và được @human chốt lại.
 
 | # | Vấn đề thiếu dữ liệu | Phương án đề nghị (mặc định nếu @human chỉ nói “duyệt”) | Phương án khác & trade-off |
 |---|---|---|---|

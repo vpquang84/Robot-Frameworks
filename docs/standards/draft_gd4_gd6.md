@@ -1,12 +1,12 @@
-# Chuẩn NHÁP GĐ4–GĐ6 — điện, fastener, an toàn, routing (narrow-frame)
+# Chuẩn GĐ4–GĐ6 — điện, fastener, an toàn, routing (narrow-frame)
 
 | Mục | Giá trị |
 |---|---|
-| Trạng thái | **NHÁP v0.1 — CHỜ @human duyệt; không phải chuẩn đã ban hành, không phải chứng nhận tuân thủ** |
-| Ngày soạn | 2027-01-02 (giờ máy +07:00) |
+| Trạng thái | **ĐÃ DUYỆT D1–D6/E1–E4** theo @human `message:feb91692-f703-4a31-9de2-f09320c34587` lúc 2027-01-02T10:20:01+08:00; khung làm việc đã duyệt, không phải chứng nhận tuân thủ |
+| Ngày soạn / duyệt | 2027-01-02 (giờ máy +07:00) |
 | Người soạn | @cad-fixer (theo `message:fe6780b1-1467-4111-aa3c-486ac666baea`) |
-| Baseline | `HEAD = origin/main = 0f6c21becfcda24f7be6063c1c3dcba40e277a21` (G3-V PASS) |
-| Đặc tả kèm theo | [`docs/spec_gd4_gd6.md`](../spec_gd4_gd6.md) — cùng trạng thái NHÁP |
+| Baseline kỹ thuật | `0f6c21becfcda24f7be6063c1c3dcba40e277a21` (G3-V PASS) |
+| Đặc tả kèm theo | [`docs/spec_gd4_gd6.md`](../spec_gd4_gd6.md) — cùng trạng thái đã duyệt |
 | Phạm vi áp dụng | GĐ4 (tuyến điện CAD), GĐ5 (bracket/retention/envelope/BOM/DFM/assembly), GĐ6 (đóng gói prototype-ready) |
 
 > **Nguyên tắc thứ bậc:** `docs/requirements.md`, `docs/status-label-register.md`, `docs/system-design.md`, `docs/mechanical/p6-control-box-details.md`, `bom/p6_fasteners_threadlock.csv`, `CAD_REPORT.md` §36.6/§37 và baseline `cad/` là nguồn gốc. Tài liệu này chỉ **đề xuất cách làm nháp** cho phần chưa có baseline/vendor; khi mâu thuẫn, baseline/thông số vendor đã được @human duyệt thắng. Không có nội dung nào ở đây được trích dẫn như chứng nhận FAT/IP/PL/SIL hay kết quả thử nghiệm.
@@ -161,7 +161,7 @@
 4. Không nhận envelope là dây/connector thật; không nhận FEA tĩnh cũ là chứng nhận mỏi; không tạo CSV test giả; mọi trạng thái `UNVERIFIED_CERT`/`PENDING_TEST`/`PROVISIONAL_DFM`/`HOLD`/`CLOSED` giữ nguyên.
 5. Nếu có FAIL: dừng phase, trả bằng chứng chặn cho @cad-fixer; không nhảy phase, không tự sửa tài liệu của verifier.
 
-## 7. Bảng quyết định nhanh cho @human
+## 7. Bảng quyết định đã duyệt (D1–D6/E1–E4)
 
 | Mã | Nội dung cần duyệt | Mặc định nếu @human chỉ nói “duyệt” |
 |---|---|---|
@@ -173,7 +173,7 @@
 | D6 | Không thêm LiDAR/RTK/camera pad trong GĐ4 | Đồng ý; nêu nếu muốn bổ sung |
 | E1–E4 | Fastener/kẹp phổ thông `DESIGN_ASSUMPTION`; envelope `material=None`; trừ reservation khi modeled | Đồng ý |
 
-**Sau khi @human duyệt:** @cad-fixer cập nhật trạng thái 2 file từ NHÁP → “đã duyệt theo quyết định …”, mở Task G4-1 (project owner) và bắt đầu triển khai; @verifier kiểm G4-V trước khi sang GĐ5.
+**@human đã duyệt D1–D6/E1–E4** tại `message:feb91692-f703-4a31-9de2-f09320c34587` (2027-01-02T10:20:01+08:00). @cad-fixer cập nhật trạng thái 2 file thành “đã duyệt”, mở Task G4-1 (project owner), claim và triển khai theo WIP=1; @verifier mở Task gate thay thế và kiểm G4-V độc lập trước khi sang GĐ5.
 
 ---
 

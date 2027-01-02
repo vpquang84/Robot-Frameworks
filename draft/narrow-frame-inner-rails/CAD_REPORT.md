@@ -1154,7 +1154,7 @@ Nguồn `%TEMP%\g6_clearance_check_out.txt` (`cad run %TEMP%\g6_clearance_check.
 | **Upper rails – pin** | `narrow_side_rail_left/right_RHS40x30x1_2_GalvCarbon` (Z200–230) vs 8 cell block (max top Z171,5) | **28,500000 mm** (Z: 200 − 171,5) | Đạt ≥10 mm; vật liệu pin không bị dời |
 | **Funnel – dock** | `receiver_funnel_left_SS304_D72x44` vs `contact_housing_left_PA6`; bên phải tương tự | **3,000000 mm** mỗi bên | Giữ baseline; không chạm housing |
 | Funnel – dock (lân cận) | Funnel trái → `cone_guide_pin_2_SS304_L36`; funnel phải → `cone_guide_pin_1_SS304_L36` | 2,959181771 mm mỗi bên | Không tiếp xúc; gần hơn housing một chút |
-| **Belt – track box** | `track_belt_150x60x37_nominal` trái/phải vs 14 frame leaf mỗi bên | **6,324007 mm** mỗi bên, tại `track_box_*_long_rail_inner_RHS20x50x2_5_GalvCarbon` | Đạt (baseline yêu cầu ≥3 mm) |
+| **Belt – track box** | `track_belt_150x60x37_nominal` trái/phải vs 14 frame leaf mỗi bên | **6,324007 mm** mỗi bên — **tie** tại cả `track_box_*_long_rail_inner_RHS20x50x2_5_GalvCarbon` và `track_box_*_long_rail_outer_RHS20x50x2_5_GalvCarbon` (số đo độc lập G6-V xác nhận tie; script G6-1 trả về inner trước) | Đạt (baseline yêu cầu ≥3 mm) |
 | **Camera pad – support bracket** | `wp3c_raised_camera_depth_pad_reserve_SS304_3mm` vs `camera_pad_support_bracket_SS304` | 0,000000 mm (X508–520/Z600–603 vs X495–520/Z596–600) | Mặt chạm chủ đích; không overlap |
 | Camera mast – support bracket | `g3_camera_pad_mast_SS304` vs support bracket / ngược lại | 0,000000 mm | Mặt chạm chủ đích tại Z596 |
 | **Camera front bracket – body** | `g3_camera_front_bracket_plate_SS304_5mm` (X400–405) vs body placeholder (X405–435) | 0,000000 mm tại X405 | Mặt chạm chủ đích; lens X435–447 |

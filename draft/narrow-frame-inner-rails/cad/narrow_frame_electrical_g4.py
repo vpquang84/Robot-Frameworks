@@ -167,18 +167,23 @@ def g4_electrical_parts():
     left_paths = [
         [(414, 30, 270), (430, 30, 270), (430, 230, 270),
          (455, 230, 270), (455, 340, 270)],
-        [(430, 230, 270), (-482, 230, 270), (-482, 0, 270)],
+        # Rear corridor: pass rear_clamp_1 at X-482/Y120, then jog +X to
+        # X-480 before rear_clamp_2 (Y56..64) so the r4 envelope clears its
+        # +X face by 2 mm instead of touching at X-486.
+        [(430, 230, 270), (-482, 230, 270), (-482, 70, 270)],
+        [(-482, 70, 270), (-480, 70, 270), (-480, 0, 270)],
         [(-330, 230, 270), (-330, 230, 294), (-330, 0, 294), (-330, 0, 264)],
     ]
     parts.append(_finish(_fuse_all([_path(left_paths[0], 4.0),
                                    _path(left_paths[1], 4.0),
-                                   _path([(-482, 0, 270), (-482, 0, 265)], 3.0),
+                                   _path(left_paths[2], 4.0),
+                                   _path([(-480, 0, 270), (-480, 0, 265)], 3.0),
                                    # Jog to X457 before the LIFT_A1 eye (which
                                    # starts at Y356), then drop: >=10 mm from
                                    # the eye and 1 mm clear of Uguard_rear.
                                    _path([(455, 340, 270), (457, 340, 270),
                                           (457, 360, 270), (457, 360, 264)], 3.0),
-                                   _path(left_paths[2], 3.0)]),
+                                   _path(left_paths[3], 3.0)]),
                          "g4_route_trunk_left_24v", "#111827"))
 
     # ---- D1: right signal trunk -> E-stop right -----------------------------

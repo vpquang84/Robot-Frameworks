@@ -501,16 +501,39 @@ def _base_robot():
     parts.extend(track_box_parts())
     # WP3b: old raised battery and right-side tray removed; twin low modules
     # are now defined in chassis_parts() inside the floor bay.
+    # GĐ4 D1: do not assemble the four old M12 bulkheads or the two old weighed
+    # harnesses in the narrow-frame assembly. They remain untouched in their
+    # baseline/draft source modules; only this assembly excludes them.
+    g4_removed_sensor = {
+        "wp3c_raised_M12_bulkhead_body_1",
+        "wp3c_raised_M12_bulkhead_body_2",
+        "wp3c_raised_M12_bulkhead_nut_1",
+        "wp3c_raised_M12_bulkhead_nut_2",
+    }
+    g4_removed_harness = {
+        "wp3c_raised_narrow_harness_24V_left_with_IMU_RTK_branches",
+        "wp3c_raised_narrow_harness_signal_right_OD6",
+    }
     for p in sensor_parts():
         lab = p.label or ""
         if not lab.startswith(("harness_", "clamp_")):
+            new_lab = "wp3c_raised_" + lab
+            if new_lab in g4_removed_sensor:
+                continue
             p = bd.Pos(0, 0, 0) * p
-            p.label = "wp3c_raised_" + lab
+            p.label = new_lab
             parts.append(p)
     for p in harness_parts():
+        new_lab = "wp3c_raised_" + (p.label or "")
+        if new_lab in g4_removed_harness:
+            continue
         q = bd.Pos(0, 0, 0) * p
-        q.label = "wp3c_raised_" + (p.label or "")
+        q.label = new_lab
         parts.append(q)
+    # GĐ4 D1-D5: reference electrical connectors, ESC4 reserve, charging pads,
+    # and unweighed centerlines. All material=None; nothing baseline edited.
+    from narrow_frame_electrical_g4 import g4_electrical_parts
+    parts.extend(g4_electrical_parts())
     for p in underbody_parts():
         if (p.label or "").startswith(("U1_", "U2_", "U3_", "U4_", "U9_")):
             continue

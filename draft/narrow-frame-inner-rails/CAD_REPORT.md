@@ -882,3 +882,86 @@ Các dòng đã loại khỏi reservation: tray + end plate + gusset (thực 3,2
 - `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — 6.228.005 bytes; `cad step inspect`: **420 part** (236 distinct), bounds 1.648×1.075×603 mm, materials **84,22 kg**.
 - `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — 3.612.284 bytes, binary STL **72.244 tam giác**.
 - Log đầy đủ: `draft/narrow-frame-inner-rails/rebuild_gd3.log`; BOM: `draft/narrow-frame-inner-rails/g3_control_box_bom.csv`; code: `cad/narrow_frame_control_box_g3.py` + `cad/narrow_frame_draft.py`.
+
+## 38. GĐ4 — TÍCH HỢP ĐIỆN MỨC CAD: CONNECTOR/GLAND, REFERENCE ROUTE, ESC4, CHARGING PAD
+
+### 38.1 Phạm vi D1–D6/E1–E4 và file thay đổi
+
+- **Phạm vi đã duyệt:** @human duyệt D1–D6/E1–E4 tại `message:feb91692-f703-4a31-9de2-f09320c34587` (2027-01-02); đặc tả/chuẩn chuyển sang ĐÃ DUYỆT tại commit `b1cd2a3`. Nền kỹ thuật vẫn là G3-V PASS tại `0f6c21b`; mục này ghi nhận thi công G4-1, **không phải G4-V PASS**.
+- **D1:** loại khỏi assembly narrow-frame 4 bulkhead M12 cũ (`wp3c_raised_M12_bulkhead_body_1/2`, `nut_1/2`) và 2 harness cũ đang được cân (`wp3c_raised_narrow_harness_24V_left_with_IMU_RTK_branches`, `wp3c_raised_narrow_harness_signal_right_OD6`); thay bằng các part `g4_route_*` `material=None` bắt đầu tại connector hộp G3. Không sửa/xóa baseline `cad/` hay module nguồn cũ; chỉ bỏ khỏi lắp ghép trong `narrow_frame_draft.py`.
+- **D2:** thêm envelope ESC4 `g4_conn_esc4_reserve` trong G3 X−188…−88, Y−360…−240, Z300…350, `material=None`; giữ allowance riêng 0,250–0,500 kg `DESIGN_ASSUMPTION` ngoài internals 1,000–2,000 kg và ngoài bucket chung 18,400–30,050 kg. Ngã 3 hay 4 kênh vẫn chờ vendor xác nhận.
+- **D3:** giữ nguyên toàn bộ bảo vệ pack (8 cell block, tray 1,0 mm, end plate 3 mm, gusset, busbar, BMS sense, fuse 150 A, contactor DC, terminal block, 4 NTC); thêm tuyến tham chiếu từ terminal block/BMS sense/NTC tới cửa đáy G3; không tạo bảo vệ nối tiếp thứ hai.
+- **D4:** thêm connector/gland tham chiếu tại 2 cửa X+ (power X400…414,Y10…50,Z250…280; signal X400…414,Y60…90,Z250…280) và cửa đáy (ngoài X60…110,Y−20…20,Z226…233; trong Z235…250); không khoét vỏ/nắp/shield. Bổ sung cửa sạc riêng `g4_conn_box_charge_in` X400…414,Y−120…−80,Z250…280 trên mặt X+ trống dưới bracket camera — đây là **độ lệch/giả định thiết kế** cần kỹ sư/vendor xác nhận.
+- **D5:** thêm 2 pad sạc robot `g4_charging_pad_robot_left/right` dày 1 mm tại X530…531, Y+50…110 / Y−110…−50, Z250…280 và cây tuyến sạc tham chiếu tới `charge_in`; pad tiếp xúc **mặt** với pogo dock tại X531, không xuyên thể tích (xác nhận bằng exact interference docked).
+- **D6:** không thêm hạ tầng LiDAR/RTK/camera pad; giữ nguyên connector IMU/RTK hiện có, E-stop, LIFT, camera pad/bracket/mast và camera placeholder.
+- **File code:** thêm `draft/narrow-frame-inner-rails/cad/narrow_frame_electrical_g4.py` (20 part top-level `g4_*`, tất cả `material=None`); sửa `_base_robot()` trong `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py` để loại đúng 6 part D1 và append `g4_electrical_parts()` vào cả full/docked. Không sửa file nào trong `cad/` baseline.
+- **Manifest:** `draft/narrow-frame-inner-rails/g4_electrical_manifest.csv` — 30 dòng dữ liệu: 6 part gỡ, 1 subtotal gỡ, 20 part thêm, 1 subtotal thêm, 1 dòng allowance ESC4, 1 ghi chú clamp giữ nguyên. Cột `cad_mass_kg` của 6 part gỡ dùng số engine 15 chữ số; tổng khớp **0,232891750078642 kg**.
+
+### 38.2 Rebuild nguội, part count và interference exact
+
+- **Invalidate cache cuối:** chuyển `C:\Users\quang.vo\.cache\cad\interference` sang backup `%TEMP%\g4_interference_cache_backup_20270102_095422`; `cad delete` 4 document; `cad server stop/start`; rebuild toàn bộ từ đầu. Log: `%TEMP%\g4_rebuild_final.log`; tổng thời gian **74,40 s**, exit 0.
+
+| Model | Document ID | Part | Bounds (mm) | Cache (nguội) | Thời gian build |
+|---|---|---:|---|---|---:|
+| narrow_frame_chassis_draft | `5a5338ef-35e1-5994-8a24-4a63923df5be` | 126 | 1.060 × 770 × 195 | 1 run; **1.540 misses, 0 hits** | 19,52 s (cold) |
+| sensor_guard_low_draft | `4957babc-7c3e-5631-8fa8-1b7299c1002a` | 6 | 25 × 180 × 300 | 1 run; **25 misses, 0 hits** | 0,30 s (warm trong phiên) |
+| p6_robot_narrow_frame_full_drafts | `4b4b8f09-0e62-5ccd-9633-3ed45e14aa36` | **414** | 1.384 × 1.075 × 603 | 15 bodies run; **6.187 misses, 0 hits** | 31,82 s |
+| p6_docked_post_a_narrow_frame_full_drafts | `0c5522fb-3a06-519f-b39b-4788ca8dde1b` | **434** | 1.648 × 1.075 × 603 | 1 run + 14 replayed; **4.265 misses, 0 hits** | 20,50 s |
+
+- **Đối chiếu part:** top-level cũ 316 → mới 330 (+20 thêm, −6 gỡ, **0 part cũ đổi hình học/bounding box**); full 400 → **414**, docked 420 → **434**. 20 part `g4_*` đúng danh sách manifest; 6 part bị gỡ đúng nhãn D1; `REMOVED_EXACT True`; khối lượng 6 part cũ nếu còn xuất hiện trong top-level = 0,000000000000 kg.
+- **Exact interference B-rep, pose `as built`, sau rebuild nguội + cache đo trống, chạy full rồi docked trong cùng phiên:**
+
+| Model | Part | boxes_meet | distinct | apart | kept từ full cùng phiên | measured (kernel) | overlaps | fits | unmeasured | partial | Thời gian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| Full | 414 | 867 | 793 | 299 | 0 | 494 | **0** | 0 | **0** | false | 17,78 s |
+| Docked | 434 | 899 | 825 | 5 | 793 | 27 | **0** | 0 | **0** | false | 10,71 s |
+
+- Kết luận exact interference: **full OK — 0 cặp chia sẻ thể tích; docked OK — 0 cặp chia sẻ thể tích, không cặp nào bị bỏ qua/không đo được** (`measured_in = engine`, `min_volume = 0.001 mm³`, `fits = []`). Các cặp kept của docked là kết quả full trong cùng phiên nguội, không phải cache cũ.
+
+### 38.3 Mass CAD thực, CoG, delta và reservation/dự phóng
+
+- **Engine `cad model inspect --json`:** full mass **73,973261325007 kg** (raw 73,97326132500672), 414 part, bounds 1.383,5 × 1.075 × 603 mm, unweighed 75, inverted 0. Docked mass **83,984291025033 kg** (raw 83,98429102503276), 434 part, bounds 1.647,5 × 1.075 × 603 mm, unweighed 76, inverted 0.
+- **Leaf aggregation:** full mass **73,973261325007 kg**, CoG **(−227,189223; +66,100559; +151,713275) mm**, 339 leaf có vật liệu. Khối G3 = **7,065354943583 kg** (không đổi so G3), khối G4 = **0,000000000000 kg**, danh sách leaf weighed của G4 rỗng.
+- **Baseline G3 tại `0f6c21b`:** mass 74,20615307508537 kg; CoG (−227,036942; +66,059609; +152,123700) mm; docked 84,2171827751114 kg. **Delta G4:** mass **−0,232891750079 kg** (đúng bằng 4 bulkhead 0,066117958987 + 2 harness 0,166773791091); CoG **(−0,152281; +0,040950; −0,410425) mm**; docked delta −0,232891750079 kg.
+- **Reservation:** nền 23,632323–36,982323 kg giữ nguyên; cộng allowance ESC4 riêng 0,250–0,500 kg (không nằm trong CAD, không nằm trong internals 1,000–2,000 kg, không nằm trong bucket chung 18,400–30,050 kg) → reservation G4 **23,882323–37,482323 kg**. Pin allowance 8S **22,800–24,800 kg** giữ nguyên, tách riêng, không double-count.
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD weighed full (đo thực) | 73,973261325 | 73,973261325 |
+| Pin allowance 8S (giữ nguyên) | 22,800 | 24,800 |
+| Reservation nền (giữ nguyên) | 23,632323 | 36,982323 |
+| Allowance ESC4 riêng (`DESIGN_ASSUMPTION`) | 0,250 | 0,500 |
+| **Reservation G4** | **23,882323** | **37,482323** |
+| **Dự phóng tổng G4** | **120,655584** | **136,255584** |
+| Ngưỡng 140 kg | 140,000 | 140,000 |
+| **Biên còn lại so 140 kg** | **+19,344416** | **+3,744416** |
+
+- Low chính xác 120,655584325 kg → **120,655584 kg**; high 136,255584325 kg → **136,255584 kg**; biên +19,344415675 / +3,744415675 kg. So G3: low +0,017108325 kg, high +0,267108325 kg. **Không overrun.** Nếu vendor xác nhận chỉ 3 kênh thì bỏ allowance ESC4; nếu ESC4 thực >0,500 kg hoặc high >140 kg thì ghi overrun, đề xuất cắt giảm và chờ @human, không ẩn.
+
+### 38.4 Clearance, bảo toàn và trạng thái kiểm chứng
+
+- **Top-level diff:** 316 part nền giữ nguyên, `changed = []`; G3 mass khớp tuyệt đối; baseline `cad/` không sửa. Do đó các bảo vệ và khe cũ không bị thay đổi: upper rail–cell **28,500000 mm**; funnel–dock **3,000 mm** và belt–track box **6,324 mm** theo G3-V baseline (không đo lại vì các part liên quan không đổi hình học/bounding box). Camera pad `[508,−25,600 → 520,25,603]`, bracket `[495,−25,596 → 520,25,600]`, mast `[340,−20,413 → 520,20,596]`, camera body `[405,−55,310 → 435,15,350]`, lens `[435,−32,318 → 447,−8,342]` giữ nguyên; mast chạm mặt dưới bracket tại Z596.
+- **Exact B-rep distance các tuyến mới (mm):** motor tree vs track_left_box_frame **10,100**; vs track_right_box_frame **10,100**; vs vỏ/nắp/rib G3 **6,000**; vs cánh tay P4 **45,478**. Connector P4 ref vs khối cánh tay P4 thực **20,506** (nằm lơ lửng trong vùng làm việc P4, không phải mount kết cấu — giả định). Flail ref vs cánh tay P4 130,798; track L ref 54,231; track R ref 601,116.
+- **LIFT/E-stop/camera:** trunk trái 24 V vs LIFT pads/eyes **10,021** (gần nhất `LIFT_A1_M8_eye_Dring`); trunk phải signal vs LIFT **10,021** (`LIFT_A2_M8_eye_Dring`); motor tree vs LIFT **24,500** (`LIFT_A4_pad_SS304_3mm_40x40`); charge tree vs LIFT **237,601**; camera route vs LIFT **253,925**. Hai trunk vs `Uguard_rear` tương ứng **1,000000 mm** mỗi bên. Đầu cuối trunk trái/phải chạm **mặt trên** khối connector E-stop POM tại (X457,Y+360,Z264) và (X457,Y−360,Z264): khoảng cách **0,000000 mm** có chủ đích, không xuyên thể tích. Camera route bắt đầu chạm mặt +Y thân camera tại (420,15,330): **0,000 mm** chủ đích; vs bracket **12,500**; vs lens **26,177**.
+- **Pad–pogo:** pogo pins 1–4 của dock tại X531…545, Y(−85…−71)/(−65…−51)/(51…65)/(71…85), Z258…272; hai pad robot X530…531 chạm mặt đầu pogo tại X531. Exact interference docked **0 overlap**, xác nhận tiếp xúc mặt không xuyên thể tích; không có hạ tầng LiDAR/RTK/camera pad mới.
+- **Clamp baseline:** giữ nguyên 8 POM + 8 trụ SS304. Tuyến trái đi qua 3 clamp trái (X−200/50/300,Y230,Z270) và `rear_clamp_1` tại X−482/Y120; các clamp phải 1–3 và `rear_clamp_2` được giữ nhưng **không bị tuyến tham chiếu mới đi qua**. Việc chọn/bố trí clamp thực và service loop là `DESIGN_ASSUMPTION`/`PENDING_TEST` ở GĐ5.
+- **Trạng thái bắt buộc:** mọi số trên là bằng chứng CAD exact B-rep, không phải FEA/thử nghiệm. 20 part G4 đều `REFERENCE_ENVELOPE`/`DESIGN_ASSUMPTION`, `material=None`, không tuyên bố gauge/ampacity/vendor/pinout/IP. Độ bền, tản nhiệt, IP, bán kính uốn, khả năng đi dây thực, tương thích điện từ, phối hợp bảo vệ = **UNVERIFIED_CERT**; thử nghiệm vật lý/thử uốn/rung = **PENDING_TEST**; hình học mới = `PROVISIONAL_DFM`; lô mẫu 001 **HOLD**, gate sản xuất **CLOSED**. **G4-V vẫn chờ @verifier kiểm độc lập; @cad-fixer không tự chấp nhận gate.**
+
+### 38.5 Export STEP/STL & log (GĐ4)
+
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.step` — **6.567.157 bytes**; `cad step inspect`: **414 part** (233 distinct), bounds 1.383,5×1.075×603 mm, mass **73,973261325011 kg**, unweighed 75, inverted 0.
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.stl` — **3.544.634 bytes**, binary STL **70.891 tam giác**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — **6.996.094 bytes**; `cad step inspect`: **434 part** (248 distinct), bounds 1.647,5×1.075×603 mm, mass **83,984291025037 kg**, unweighed 76, inverted 0.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — **3.787.434 bytes**, binary STL **75.747 tam giác**.
+- Log đầy đủ: `draft/narrow-frame-inner-rails/rebuild_g4.log`; manifest: `draft/narrow-frame-inner-rails/g4_electrical_manifest.csv`; code: `draft/narrow-frame-inner-rails/cad/narrow_frame_electrical_g4.py` + `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py`.
+
+### 38.6 Giả định mở và câu hỏi cần kỹ sư/vendor xác nhận
+
+1. **Cửa sạc riêng X+ `charge_in`:** D5 yêu cầu tuyến sạc về hộp; vị trí Y−120…−80 trên mặt X+ được chọn vì vùng signal/camera đã chiếm. Cần xác nhận cửa sạc riêng hay gộp connector multi-pin; chưa có thiết kế lỗ/gioăng/IP.
+2. **Connector motor P4/flail/track:** vị trí là `DESIGN_ASSUMPTION`; P4 ref hiện cách khối cánh tay thực 20,506 mm, chỉ là envelope vùng làm việc, không phải mount. Track motor chưa có CAD (`RESERVATION_ONLY`). Cần vendor chốt connector, vị trí, kích thước, dòng/điện áp.
+3. **NTC/BMS sense:** tuyến 4 NTC là một leaf fused, kết thúc tại mặt BMS connector; ánh xạ kênh/pinout/chân không được khẳng định. Cần kỹ sư điện xác nhận.
+4. **Bán kính uốn, service loop, tiết diện/dòng thực:** các tuyến là centerline trực giao bán kính tham chiếu; chưa phải cáp thật. Cần thử uốn/rung và chọn cáp sau khi có tải.
+5. **Cửa X+ signal dùng chung:** camera route và trunk phải signal cùng kết thúc tại envelope `g4_conn_box_signal_out`; cần xác nhận one multi-pin hay tách cửa. Chưa có pinout.
+6. **ESC4:** envelope chỉ tồn tại nếu vendor xác nhận 4 kênh; allowance riêng 0,250–0,500 kg có thể bỏ nếu 3 kênh. Nếu mass thực >0,500 kg hoặc high >140 kg phải ghi overrun và chờ @human.
+7. **Clamp/thực thi cơ khí:** một số clamp baseline không được tuyến tham chiếu mới đi qua; cần GĐ5 quyết định giữ/bỏ/dời clamp thực, không tự ý xóa trong GĐ4.
+8. **Bảo vệ điện:** GĐ4 không thay đổi fuse/contactor/BMS/busbar và không tạo bảo vệ nối tiếp thứ hai; phối hợp bảo vệ, tiết diện, dòng sạc, tiêu chuẩn an toàn vẫn là câu hỏi mở cho kỹ sư điện và các gate sau.

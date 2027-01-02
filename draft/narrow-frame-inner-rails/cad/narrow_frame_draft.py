@@ -534,6 +534,11 @@ def _base_robot():
     # and unweighed centerlines. All material=None; nothing baseline edited.
     from narrow_frame_electrical_g4 import g4_electrical_parts
     parts.extend(g4_electrical_parts())
+    # GĐ5: modelled A2-70 stainless screw heads/washers for lid, camera
+    # bracket/mast/pad, E-stop bases, LIFT pads and accessible G3 box mount
+    # pads. Existing G3/G4 geometry is untouched; shanks/holes stay reserved.
+    from narrow_frame_mech_g5 import g5_mechanical_parts
+    parts.extend(g5_mechanical_parts())
     for p in underbody_parts():
         if (p.label or "").startswith(("U1_", "U2_", "U3_", "U4_", "U9_")):
             continue

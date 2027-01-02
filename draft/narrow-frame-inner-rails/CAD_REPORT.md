@@ -967,3 +967,87 @@ Các dòng đã loại khỏi reservation: tray + end plate + gusset (thực 3,2
 6. **ESC4:** envelope chỉ tồn tại nếu vendor xác nhận 4 kênh; allowance riêng 0,250–0,500 kg có thể bỏ nếu 3 kênh. Nếu mass thực >0,500 kg hoặc high >140 kg phải ghi overrun và chờ @human.
 7. **Clamp/thực thi cơ khí:** tuyến trái đi qua 3 clamp trái + `rear_clamp_1` (khe POM 0,200000 mm) và có khe dương 2,000000 mm tới `rear_clamp_2` POM; clamp phải 1–3 và `rear_clamp_2` không bị tuyến phải đi qua (min 131,000000 mm). Cần GĐ5 quyết định giữ/bỏ/dời clamp thực và service loop, không tự ý xóa trong GĐ4.
 8. **Bảo vệ điện:** GĐ4 không thay đổi fuse/contactor/BMS/busbar và không tạo bảo vệ nối tiếp thứ hai; phối hợp bảo vệ, tiết diện, dòng sạc, tiêu chuẩn an toàn vẫn là câu hỏi mở cho kỹ sư điện và các gate sau.
+
+## 39. GĐ5-1 — HOÀN THIỆN CƠ KHÍ PROTOTYPE PHẦN 1: FASTENER/RETENTION A2-70 THỰC MODELED + MANIFEST/BOM/DFM/ASSEMBLY
+
+### 39.1 Điều kiện vào, phạm vi và file thay đổi
+
+- **Điều kiện vào:** G4-V **PASS** tại `HEAD = origin/main = 1c5bc20193f28fb486d019ccc1fa428437d6143a` / nội dung kỹ thuật `f46e41cc1a94790d33d5195964440cebd20952a7` (báo cáo độc lập @verifier `message:2b42fc43-6f3d-431d-869f-3f925ed13292`, Thread `thread:cd0cc79e-d59c-4da2-8d41-cbce41bb6eb2`, 2027-01-02 14:15:40; Task #12 đã được @human accept). Mục này ghi nhận thi công **G5-1**, **không phải G5-V PASS**.
+- **Phạm vi đã duyệt:** `docs/spec_gd4_gd6.md` §4 (GĐ5) và `docs/standards/draft_gd4_gd6.md` §3/§5, theo D1–D6/E1–E4 đã duyệt. Không sửa/xóa baseline `cad/`; không sửa geometry G3 hoặc G4-2 (đặc biệt tuyến G4 đã PASS, clamp POM/SS304, camera pad/bracket/mast, E-stop/LIFT).
+- **File code mới:** `draft/narrow-frame-inner-rails/cad/narrow_frame_mech_g5.py` — 78 part `g5_*` bằng A2-70 stainless thật (`A2_70_Stainless_Steel`, density **7930 kg/m³**, `MODELED_ACTUAL`), mỗi part là một leaf được cân. Sửa `_base_robot()` trong `draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py` chỉ để `parts.extend(g5_mechanical_parts())` sau G4, trước underbody; không đổi bất kỳ part cũ nào.
+- **Giới hạn modeled công khai:** chỉ modeled **đầu vít (socket head) + long đen bên ngoài** tại vị trí tiếp cận được. **Không** modeled shank/ren/lỗ/nut/insert vì sẽ xuyên qua solid hiện có hoặc cần lỗ chưa có trong baseline CAD; các phần đó vẫn nằm trong bucket reservation hardware/retention và là `PENDING_TEST`. Không khoét lỗ, không dời/xóa placeholder, không bịa vật liệu.
+- **Hồ sơ mới:** `g5_mechanical_manifest.csv` (97 dòng: 78 part modeled + subtotal + 8 dòng retained + 10 dòng open/reservation), `gd3_gd4_bom.csv` (492 dòng part occurrence + 6 dòng tổng hợp, draft/as-planned), `DFM_gd3_gd4.md`, `ASSEMBLY_gd3_gd4.md`, `rebuild_g5.log`; cập nhật `docs/WORKFLOW_STATUS.md`.
+
+### 39.2 Hardware G5 đã modeled (78 part, A2-70)
+
+| Nhóm | Số part | Vị trí chạm mặt | Mass CAD (kg) | Ghi chú |
+|---|---:|---|---:|---|
+| Vít + long đen nắp hộp G3 | 12 (6 × M4 + 6 long đen OD9×0,8) | Nắp Z413, Y70, X=−180/−70/40/150/260/350 — đồng trục 6 standoff G3 | 0,008251577642 | Đầu vít D7×3,5; không chạm rib/mast (khe tới mast 45,5 mm) |
+| Vít + long đen bracket camera trước | 8 (4 × M4) | Mặt X405, (Y,Z)=(−52,305),(12,305),(−52,355),(12,355) | 0,005501051761 | Ngoài đường bao thân camera; khe tới body 0,500 mm, tới lens 35,929 mm |
+| Vít + long đen chân mast camera | 8 (4 × M4) | Mặt foot Z416, (X,Y)=(350,±12),(368,±12) | 0,005501051761 | Cách riser; khe tới rib3 22,000 mm |
+| Vít + long đen depth pad camera | 4 (2 × M4) | Mặt pad Z603, (X,Y)=(514,±19) | 0,002750525881 | Vít nhô lên Z607,3; pad/bracket/mast giữ nguyên |
+| Vít + long đen chân E-stop trái/phải | 8 (4 × M3) | Base Z243, X466,5, Y=±352/±368 | 0,002565274079 | Long đen OD6×0,5/đầu D5,5×3 trong dải trống 7 mm X463..470; khe Uguard_rear 0,500 mm mỗi bên; chỉ là hardware phụ trợ, không thay bulông chính |
+| Vít + long đen pad LIFT A1–A4 | 32 (16 × M5) | 4 pad Z243, lưới ±14 mm X / ±12 mm Y quanh tâm mỗi pad | 0,030759870884 | Ngoài đường bao eye (khe tới eye 9,024873 mm mỗi pad); không chứng nhận tải nâng |
+| Vít + long đen neo pad hộp G3 | 6 (3 × M5) | Sàn trong hộp Z235 tại (90,−225) rail_2, (375,−225) rail_3, (160,−135) crossmember_2 | 0,005767475791 | Đầu vít D8,5×3,5 trên long đen OD10; khe tới heatsink base 5,000 mm, tới ESC4 reserve 184,643 mm |
+| **Tổng G5 modeled** | **78** | | **0,061096827798** | Tất cả `MODELED_ACTUAL`, weighed leaf |
+
+- **Retained (không sửa, không tính lại mass G5):** 6 standoff nhôm + nắp/vỏ/rib/gasket G3; mast SS304, bracket trước SS304 5 mm, depth pad SS304 3 mm; 2 base SS304 + Uguard + mushroom + connector POM E-stop; 4 pad SS304 + 4 eye M8 LIFT; 8 POM clamp + 8 trụ SS304 baseline. G3 mass vẫn **7,065354943583 kg**; G4 mass vẫn **0**.
+- **Open items đã công bố (không bịa geometry):** (1) fastener cho `g3_box_mount_pad_rail_1` và `crossmember_1` chưa modeled vì placeholder nội thất (`g3_esc_driver_module_1/2`) che phía trên — không dời/xóa placeholder; (2) shank/ren/nut/insert của mọi vít G5 chưa modeled, còn trong reservation; (3) chưa có clamp mới cho trunk phải và tuyến camera — giữ nguyên tuyến G4 đã PASS; (4) motor track ×2, belt, motor cắt, bearing, camera body/lens, connector G4 giữ `REFERENCE_ENVELOPE`/`RESERVATION_ONLY` `material=None`, không bịa hình học/mass.
+- **Threadlock/clamp:** không dùng threadlock trên POM/PA6-GF; clamp POM chỉ khóa cơ khí/nyloc/bu lông/ren kim loại. Không sửa clamp, không siết lại tuyến G4.
+
+### 39.3 Rebuild nguội, part count, exact interference và kiểm tra tiếp xúc
+
+- **Invalidate cache cuối:** chuyển `C:\Users\quang.vo\.cache\cad\interference` sang backup `%TEMP%\g5_interference_cache_backup_20270102_132154`; `cad delete` 4 document; `cad server stop/start`; rebuild toàn bộ từ đầu. Log nguồn `%TEMP%\g5_rebuild_final.log`; exit 0, tổng **39,14 s**, **0 cache hits**.
+
+| Model | Document ID | Part | Bounds (mm) | Cache (nguội) | Thời gian build |
+|---|---|---:|---|---|---:|
+| narrow_frame_chassis_draft | `5a5338ef-35e1-5994-8a24-4a63923df5be` | 126 | 1.060 × 770 × 195 | 1 run; **1.540 misses, 0 hits** | 9,81 s (cold) |
+| sensor_guard_low_draft | `4957babc-7c3e-5631-8fa8-1b7299c1002a` | 6 | 25 × 180 × 300 | 1 run; **25 misses, 0 hits** | 0,15 s (warm trong phiên) |
+| p6_robot_narrow_frame_full_drafts | `4b4b8f09-0e62-5ccd-9633-3ed45e14aa36` | **492** | 1.384 × 1.075 × **607,3** | 15 bodies run; **6.597 misses, 0 hits** | 16,88 s |
+| p6_docked_post_a_narrow_frame_full_drafts | `0c5522fb-3a06-519f-b39b-4788ca8dde1b` | **512** | 1.648 × 1.075 × **607,3** | 1 run + 14 replayed; **4.675 misses, 0 hits** | 11,39 s |
+
+- **Top-level diff so G4-2:** old 330 → new 408 (**+78 thêm, 0 gỡ, 0 đổi** `changed=[]`); tất cả 78 nhãn thêm đều `g5_*`, đúng danh sách manifest. Engine: full 414 → **492**, docked 434 → **512**. Toàn bộ 414 part G4-2 giữ nguyên hình học/bounding box; **chỉ 78 leaf mới được cân thêm**. Bounds Z tăng 603 → 607,3 mm do đầu vít M4 trên depth pad camera (Z603..607,3).
+- **Exact interference B-rep, pose `as built`, sau rebuild nguội + cache đo trống, chạy full rồi docked cùng phiên:**
+
+| Model | Part | boxes_meet | distinct | apart | kept từ full cùng phiên | measured (kernel) | overlaps | fits | unmeasured | partial | Thời gian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| Full | 492 | 1.007 | 885 | 362 | 0 | 523 | **0** | 0 | **0** | false | 18,36 s |
+| Docked | 512 | 1.039 | 917 | 5 | 885 | 27 | **0** | 0 | **0** | false | 7,8 s |
+
+- **Kết luận exact interference:** **full OK — 0 cặp chia sẻ thể tích; docked OK — 0 cặp chia sẻ thể tích, không cặp nào bị bỏ qua/không đo được** (`measured_in = engine`, `min_volume = 0,001 mm³`, `fits = []`, `overlaps = []`, `unmeasured = []`, `partial = false`). Các cặp kept của docked là kết quả full trong cùng phiên nguội, không phải cache cũ.
+- **Kiểm tra tiếp xúc/khoảng cách G5 (exact B-rep, mm):** long đen chạm mặt đích 0,000 chủ đích (nắp Z413, bracket X405, foot mast Z416, pad camera Z603, base E-stop Z243, pad LIFT Z243, sàn hộp Z235). Khoảng cách tới part lân cận: bracket camera vs thân camera **0,500** / lens **35,929**; mast foot vs rib nắp **22,000**; nắp vs mast **45,500**; E-stop vs `Uguard_rear` **0,500** mỗi bên / vs mushroom **11,824** (theo bề mặt trụ thực); LIFT A1–A4 vs eye **9,024873** mỗi pad; box anchor vs heatsink base **5,000** / vs ESC4 reserve **184,643**. Không có xuyên thể tích (exact interference ở trên xác nhận 0).
+
+### 39.4 Mass CAD thực, CoG, delta và reservation/dự phóng sau G5-1
+
+- **Engine `cad model inspect --json`:** full mass **74,034358152805 kg** (raw 74,0343581528045), **492 part**, bounds 1.383,5 × 1.075 × **607,3** mm, unweighed 75, inverted 0. Docked mass **84,045387852831 kg**, **512 part**, bounds 1.647,5 × 1.075 × **607,3** mm, unweighed 76, inverted 0.
+- **Leaf aggregation:** full mass **74,034358152805 kg**, CoG **(−226,883106; +66,037134; +151,841218) mm** (raw −226,88310595770736; +66,03713437983953; +151,84121753407047), **417 leaf có vật liệu** (339 G4-2 + 78 g5). G3 = **7,065354943583 kg**; G4 = **0,000000000000 kg**; G5 = **0,061096827798 kg** (tổng 78 leaf khớp tuyệt đối).
+- **Delta so G4-2 (`1c5bc20`/`f46e41c`):** mass **+0,061096827798 kg** (đúng G5 modeled; 414 occurrence cũ không đổi); CoG **(+0,306117; −0,063425; +0,127943) mm**; docked mass +0,061096827798 kg. Delta so G3 `0f6c21b`: mass −0,171794922281 kg (G4-2 −0,232891750079 + G5 +0,061096827798); CoG G5 so G3 = (+0,153836; −0,022475; −0,282482) mm.
+- **Reservation:** nền **23,632323–36,982323 kg** giữ nguyên; allowance ESC4 riêng **0,250–0,500 kg** giữ nguyên → reservation G5 **23,882323–37,482323 kg** (không đổi tổng vì mass G5 **0,061096828 kg** được trừ trong bucket chung hardware/retention thuộc 18,400–30,050 kg). Pin allowance 8S **22,800–24,800 kg** giữ nguyên, tách riêng, không double-count. Trong bucket chung, phần còn lại cho camera/harness/connector/fastener/retention giảm đúng 0,061096828 kg CAD weighed.
+
+| Hạng mục | Low (kg) | High (kg) |
+|---|---:|---:|
+| CAD weighed full (đo thực, G5-1) | 74,034358153 | 74,034358153 |
+| Pin allowance 8S (giữ nguyên) | 22,800 | 24,800 |
+| Reservation nền (giữ nguyên) | 23,632323 | 36,982323 |
+| Allowance ESC4 riêng (`DESIGN_ASSUMPTION`) | 0,250 | 0,500 |
+| **Reservation G5** | **23,882323** | **37,482323** |
+| **Dự phóng tổng G5** | **120,716681** | **136,316681** |
+| Ngưỡng 140 kg | 140,000 | 140,000 |
+| **Biên còn lại so 140 kg** | **+19,283319** | **+3,683319** |
+
+- Low chính xác 120,716681152804 kg → **120,716681 kg**; high 136,316681152805 kg → **136,316681 kg**; biên +19,283319 / +3,683319 kg. **Không overrun.** So G4-2: low +0,061096828 kg, high +0,061096828 kg. Nếu ESC4 thực >0,500 kg hoặc high >140 kg phải ghi overrun, đề xuất cắt giảm và chờ @human.
+
+### 39.5 Export STEP/STL & log (G5-1)
+
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.step` — **6.793.150 bytes**; `cad step inspect`: **492 part** (242 distinct), bounds 1.383,5×1.075×**607,3** mm, mass **74,034358152809 kg**, unweighed 75, inverted 0.
+- `draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.stl` — **4.657.434 bytes**, binary STL **93.147 tam giác**.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.step` — **7.098.783 bytes**; `cad step inspect`: **512 part** (255 distinct), bounds 1.647,5×1.075×**607,3** mm, mass **84,045387852835 kg**, unweighed 76, inverted 0.
+- `draft/narrow-frame-inner-rails/exports/p6_docked_post_a_narrow_frame_full_drafts.stl` — **4.900.234 bytes**, binary STL **98.003 tam giác**.
+- Các export trên được ghi từ đúng document cuối của phiên rebuild nguội G5-1; log đầy đủ `draft/narrow-frame-inner-rails/rebuild_g5.log`; manifest `g5_mechanical_manifest.csv`; BOM `gd3_gd4_bom.csv`; DFM `DFM_gd3_gd4.md`; assembly `ASSEMBLY_gd3_gd4.md`.
+
+### 39.6 Giả định mở, DFM/assembly và trạng thái kiểm chứng G5
+
+- **Torque/ren/insert/nut/threadlock:** chỉ là `DESIGN_ASSUMPTION`/`PENDING_TEST`; không khẳng định torque đạt, pull-out đạt, ren ăn được hay IP. Không threadlock trên POM/PA6-GF. Mọi thử vật lý (pull-out, rung, uốn cáp, tải LIFT, FOV camera) = `PENDING_TEST`.
+- **DFM:** giữ nguyên 2 điểm HOLD baseline (track frame neck **0,203 mm** ARC #30; guard ring K-factor/springback **988,03 vs 986,4 mm**); không sửa geometry baseline để “cho dễ gia công”; `PROVISIONAL_DFM` chưa xưởng duyệt. Xem `DFM_gd3_gd4.md`.
+- **Assembly:** trình tự nháp khung/track → tray/pin (không cấp điện) → hộp G3/pad → thiết bị trong hộp → nắp + 6 vít M4 → camera (4+4+2 vít M4) → E-stop (4 vít M3) → LIFT (16 vít M5) → harness G4/clamp (không đổi tuyến) → checkpoint. Xem `ASSEMBLY_gd3_gd4.md`.
+- **Nhãn bắt buộc:** 78 part G5 = `MODELED_ACTUAL` (chỉ đầu vít + long đen ngoài); envelope/placeholder = `REFERENCE_ENVELOPE`/`RESERVATION_ONLY`, `material=None`; kết cấu/điện/chứng nhận = `UNVERIFIED_CERT`; thử nghiệm = `PENDING_TEST`; DFM = `PROVISIONAL_DFM`; lô mẫu 001 **HOLD**; gate sản xuất **CLOSED**. Không FEA/thử vật lý/chứng nhận. **G5-V đang chờ @verifier kiểm độc lập; @cad-fixer không tự chấp nhận gate.**

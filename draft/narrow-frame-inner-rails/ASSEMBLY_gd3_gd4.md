@@ -1,6 +1,8 @@
 # Hướng dẫn lắp GĐ3–GĐ5 — narrow-frame prototype-ready (bản nháp / as-planned)
 
 > Trạng thái: **`PENDING_TEST`** — quy trình nháp cho prototype, chưa được xưởng/verifier phê duyệt, không phải as-built. Torque/ren/insert/standard part chỉ là **`DESIGN_ASSUMPTION`** trừ khi trích nguồn baseline; không có chứng nhận an toàn/FEA/thử vật lý. **Dừng trước mua vật tư, cắt/hàn, cấp điện pin, chạy flail.** Lô mẫu 001 `HOLD`, gate sản xuất `CLOSED`.
+>
+> **Đính chính G5-2 (2027-01-02):** long đen nắp M4 trong CAD là **OD9/ID4,4 × 0,8** (bản G5-1 ghi nhầm ID2,2); làm rõ long đen bracket camera ở X405,0–405,8 và đầu vít ở X405,8–409,3. Không đổi geometry/export; xem `CAD_REPORT.md` §40.
 
 ## 1. An toàn và điều kiện tiên quyết
 
@@ -14,13 +16,13 @@
 
 | Nhóm | Hardware G5 | Vị trí / vị trí chạm mặt | Ghi chú lắp |
 |---|---|---|---|
-| Nắp hộp G3 | 6 × M4 A2-70 socket head + long đen OD9/ID2,2 × 0,8 (12 part) | Trên nắp Z413, tâm Y=70, X=−180,−70,40,150,260,350 (đồng trục 6 standoff) | Long đen chạm mặt nắp; đầu vít D7 × 3,5 phía trên. Không có lỗ/ren modeled — xem mục 6 |
-| Bracket camera trước | 4 × M4 A2-70 + long đen OD9 (8 part) | Mặt X+ bracket tại X405, (Y,Z)=(−52,305),(12,305),(−52,355),(12,355) | Ngoài đường bao thân camera; long đen/đầu vít nhô ra X405,8–409,3 |
-| Chân mast camera | 4 × M4 A2-70 + long đen OD9 (8 part) | Trên mặt foot Z416, (X,Y)=(350,±12),(368,±12) | Tránh riser X384..390 và rib nắp |
-| Depth pad camera | 2 × M4 A2-70 + long đen OD9 (4 part) | Trên pad Z603, (X,Y)=(514,±19) | Vít nhô lên Z607,3; không dùng làm điểm tì tải |
+| Nắp hộp G3 | 6 × M4 A2-70 socket head + long đen OD9/ID4,4 × 0,8 (12 part) | Trên nắp Z413, tâm Y=70, X=−180,−70,40,150,260,350 (đồng trục 6 standoff) | Long đen chạm mặt nắp; đầu vít D7 × 3,5 phía trên. Cụm hardware nắp còn cách rib4 4,0 mm (gần hơn mast 45,5 mm). Không có lỗ/ren modeled — xem mục 6 |
+| Bracket camera trước | 4 × M4 A2-70 + long đen OD9/ID4,4 × 0,8 (8 part) | Mặt X+ bracket tại X405, (Y,Z)=(−52,305),(12,305),(−52,355),(12,355) | Ngoài đường bao thân camera; long đen X405,0–405,8; đầu vít X405,8–409,3; cả cụm nhô tới X409,3 |
+| Chân mast camera | 4 × M4 A2-70 + long đen OD9/ID4,4 × 0,8 (8 part) | Trên mặt foot Z416, (X,Y)=(350,±12),(368,±12) | Tránh riser X384..390 và rib nắp |
+| Depth pad camera | 2 × M4 A2-70 + long đen OD9/ID4,4 × 0,8 (4 part) | Trên pad Z603, (X,Y)=(514,±19) | Vít nhô lên Z607,3; không dùng làm điểm tì tải |
 | Chân E-stop trái/phải | 4 × M3 A2-70 + long đen OD6/ID3,4 × 0,5 (8 part) | Dải X=466,5, Y=±352 và ±368 trên base Z243 | Khe 0,5 mm mỗi bên giữa Uguard_rear (X≤463) và mushroom (X≥470); chỉ là hardware phụ trợ |
 | Pad LIFT A1–A4 | 16 × M5 A2-70 + long đen OD10/ID5,5 × 0,8 (32 part) | Trên 4 pad Z243, lưới ±14 mm X / ±12 mm Y quanh tâm mỗi pad | Ngoài đường bao eye (X±14,Y±4); không chạm eye; không chứng nhận tải nâng |
-| Pad mount hộp G3 | 3 × M5 A2-70 + long đen OD10 (6 part) | Trên sàn trong hộp Z235 tại (X,Y)=(90,−225) [rail_2], (375,−225) [rail_3], (160,−135) [crossmember_2] | Đầu vít phía trong hộp, đồng trục pad; shank đi xuống pad/khung không modeled |
+| Pad mount hộp G3 | 3 × M5 A2-70 + long đen OD10/ID5,5 × 0,8 (6 part) | Trên sàn trong hộp Z235 tại (X,Y)=(90,−225) [rail_2], (375,−225) [rail_3], (160,−135) [crossmember_2] | Đầu vít phía trong hộp, đồng trục pad; shank đi xuống pad/khung không modeled |
 
 Tổng G5: **78 part modeled**, mass CAD **0,061096827798 kg**, trừ trong bucket chung hardware/retention (18,400–30,050 kg). Hai pad `rail_1`, `crossmember_1` bị placeholder nội thất che nên **chưa có fastener modeled** — open item, không tự dời/xóa placeholder.
 

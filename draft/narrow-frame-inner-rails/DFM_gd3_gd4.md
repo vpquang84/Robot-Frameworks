@@ -29,14 +29,14 @@
 
 ### 3.1 Hộp điều khiển G3
 - Vỏ 2 mm nhôm, 5 tấm (đáy + 4 thành) + gasket silicone + nắp 2 mm; các tấm chỉ **chạm mặt** trong CAD, chưa có mối hàn/keo/tán/bản lề. Cần xưởng chọn phương án liên kết vỏ (hàn TIG, tán, keo kết cấu?) và kiểm kín nước; CAD không mô hình mối hàn.
-- 6 standoff nhôm D8 nằm giữa đáy và nắp, chịu 6 vít nắp M4 G5 đặt đồng trục phía trên. Chiều dày thành standoff/ren trong cần kiểm pull-out; nếu nhôm mỏng phải dùng insert ren.
+- 6 standoff nhôm D8 nằm giữa đáy và nắp, chịu 6 vít nắp M4 G5 đặt đồng trục phía trên. Long đen nắp M4 trong CAD là **OD9/ID4,4 × 0,8** (bản G5-1 ghi nhầm ID2,2; đính chính G5-2). Chiều dày thành standoff/ren trong cần kiểm pull-out; nếu nhôm mỏng phải dùng insert ren.
 - 4 rib trên nắp dày 3 mm cao 10 mm: biên dạng dài 596 mm, dễ cong khi chấn/hàn; câu hỏi access hàn và thứ tự hàn để không cong nắp.
 - 5 mount pad galv Carbon 3/5 mm: hiện là khối hộp, chưa có lỗ. Hai pad `rail_1`, `crossmember_1` bị placeholder nội thất che phía trên nên **chưa modeled fastener** (xem `g5_mechanical_manifest.csv`); không dời/xóa placeholder trong G5.
 - Shield 1 mm DX51D trên mặt X−: cần kiểm khe hở với vỏ nhôm và biện pháp chống ăn mòn điện hóa; chưa có fastener riêng trong CAD.
 
 ### 3.2 Camera bracket/mast/pad
 - Mast SS304 là part fused (foot X340..390, riser X384..390, arm tới X520, dày 3–4 mm) chạm mặt dưới bracket tại Z596. Hàn/ghi chú: cần đồ gá giữ vuông góc riser–arm; kiểm phẳng mặt foot Z416 và mặt đỡ pad.
-- Bracket trước SS304 5 mm đặt trên mặt X+ hộp; 4 vít M4 G5 nằm ở 4 góc ngoài đường bao thân camera, không cắt vào body/lens. Đầu vít/ long đen nhô ra X405,8–409,3; kiểm khe với thân camera (body bắt đầu X405 nhưng chỉ trong Z310..350).
+- Bracket trước SS304 5 mm đặt trên mặt X+ hộp; 4 vít M4 G5 nằm ở 4 góc ngoài đường bao thân camera, không cắt vào body/lens. Long đen OD9/ID4,4 × 0,8 ở X405,0–405,8; đầu vít ở X405,8–409,3; cả cụm nhô tới X409,3. Kiểm khe với thân camera (body bắt đầu X405 nhưng chỉ trong Z310..350).
 - Depth pad SS304 3 mm (baseline `wp3c_raised_camera_depth_pad_reserve_SS304_3mm`) được giữ; 2 vít M4 G5 trên mặt trên Z603. Vít nhô lên Z607,3 — **không** dùng làm điểm tì tải; đây là hardware retention.
 - Camera body/lens vẫn là placeholder `material=None`; chưa có FOV/rung/chống nước.
 

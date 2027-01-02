@@ -70,3 +70,10 @@ Mọi torque trên phải được xưởng/kỹ sư xác nhận bằng thử pu
 - Không modeled độ dày/vát cạnh/lớp phủ/ăn mòn; không có FEA, rung, uốn cáp, IP, tải LIFT, chứng nhận an toàn.
 - Hai pad hộp G3 (`rail_1`, `crossmember_1`) bị placeholder che, chưa có fastener; trunk phải/camera chưa có clamp mới; E-stop base chưa có liên kết chính xuống khung. Đây là các open item trong `g5_mechanical_manifest.csv`, cần quyết định thiết kế/change request trước khi sản xuất.
 - Không sửa baseline `cad/`, G3, G4-2; mọi thay đổi hình học sau G5 phải qua change request và gate lại.
+
+## 7. Trạng thái đóng gói GĐ6-1
+
+- GĐ6-1 chỉ đóng gói prototype-ready trên nguyên trạng CAD G5-1; không sửa code CAD, baseline `cad/`, geometry, CSV manifest/BOM hay nội dung lắp §1–§6. Bằng chứng rebuild nguội cuối, exact interference full+docked 0, clearance, mass/CoG và export STEP/STL nằm tại `CAD_REPORT.md` §41 và `rebuild_g6.log`.
+- Hướng dẫn lắp này vẫn là bản nháp G5-2 đã đính chính: long đen nắp M4 **OD9/ID4,4×0,8**; bracket camera tách **long đen X405,0–405,8 / đầu vít X405,8–409,3**; khe cụm nắp tới rib4 **4,000000 mm** (gần hơn mast 45,5 mm). Không đổi torque giả định, bản đồ retention, 11 bước lắp hay checkpoint.
+- Vẫn **`PENDING_TEST`**, chưa kiểm vật lý; không threadlock POM/PA6-GF; không dùng eye/pad LIFT để nâng thật khi chưa kiểm định tải. Các giới hạn shank/ren/lỗ/nut/insert chưa modeled, 2 pad hộp bị che, clamp trunk phải/camera và liên kết chính base E-stop vẫn là open item. Mọi thay đổi hình học sau G5 phải qua change request và gate lại.
+- Dừng trước mua vật tư, cắt/hàn, cấp điện pin, chạy flail; lô mẫu 001 `HOLD`, gate sản xuất `CLOSED`. G6-V chưa PASS; @cad-fixer không tự accept gate.

@@ -1,0 +1,229 @@
+# =============================================================================
+# GĐ6-1 — REBUILD NGUỘI CUỐI + EXACT INTERFERENCE FULL/DOCKED + BẢO TOÀN
+#          + MASS/CoG/CLEARANCE + EXPORT + BÀN GIAO G6-V
+# =============================================================================
+# Ngày đo          : 2027-01-02 (giờ máy +07:00)
+# Người thực hiện  : @cad-fixer (người duy nhất sửa CAD draft)
+# Baseline kỹ thuật: G3-V PASS tại 0f6c21becfcda24f7be6063c1c3dcba40e277a21
+# Điều kiện vào    : G4-V PASS tại 1c5bc20193f28fb486d019ccc1fa428437d6143a
+#                    / nội dung kỹ thuật f46e41cc1a94790d33d5195964440cebd20952a7
+#                    G5-V PASS tại HEAD = origin/main
+#                    02703397a48c1b60de1dbd10b0a7f6a09cfcd550
+#                    (CAD G5-1 cc85675fa8ee476d91679628638a15bad1b07010;
+#                     hồ sơ G5-2 f04a432f9c2c45d8890e3aca077ee8d4ff3f8de1)
+#                    báo cáo @verifier message:50b73090-f096-4341-888e-2d6bb65e669d
+#                    Thread thread:e7193e31-acae-471a-bd86-1fd9d2919e36
+# Task/Thread      : G6-1 Task #17 task:d637e70b-896a-47a4-a627-cda1f27dd86d
+#                    Thread thread:72855fee-83e9-4671-a29c-8b65da135ee6
+#                    accountable @verifier; Claim @cad-fixer done sau handoff
+# Code/commit      : G6-1 KHÔNG sửa code CAD. Code/geometry giữ đúng G5-1
+#                    cc85675fa8ee476d91679628638a15bad1b07010; file log/báo cáo
+#                    nằm trong commit bàn giao G6-1 nên không tự chứa hash của nó.
+# Thay đổi G6-1   : chỉ đo/kiểm/xuất lại từ model G5-1; cập nhật báo cáo §41,
+#                    DFM, ASSEMBLY, dashboard, thêm rebuild_g6.log; 2 STEP được
+#                    ghi lại, 2 STL byte-identical. Không sửa baseline cad/,
+#                    geometry G3/G4/G5, CSV manifest/BOM hay code draft.
+# CAD engine       : cad 0.11.32 (build123d 0.13.0 / OCP 8.0.1.2.0)
+# Đơn vị           : mm, mm³, kg. Hệ tọa độ: +X trước, +Y trái, +Z lên.
+# Trạng thái       : G6-1 kỹ thuật hoàn tất, đã bàn giao @verifier; G6-V CHƯA
+#                    PASS. UNVERIFIED_CERT / PENDING_TEST / PROVISIONAL_DFM;
+#                    lô mẫu 001 HOLD; gate sản xuất CLOSED.
+# =============================================================================
+
+## 0. INVALIDATE CACHE (chỉ cache engine; không đụng file nguồn/repo)
+# cad delete 5a5338ef-35e1-5994-8a24-4a63923df5be
+#            4957babc-7c3e-5631-8fa8-1b7299c1002a
+#            4b4b8f09-0e62-5ccd-9633-3ed45e14aa36
+#            0c5522fb-3a06-519f-b39b-4788ca8dde1b -y --json
+#   -> %TEMP%\g6_delete_final.json; exit 0
+# cad server stop; cad server start (server mới, cache đo trống)
+# Chuyển C:\Users\quang.vo\.cache\cad\interference
+#   -> %TEMP%\g6_interference_cache_backup_20270102_140854
+# Rebuild: cad run draft/narrow-frame-inner-rails/cad/narrow_frame_draft.py
+#   (PYTHONPATH gồm cad\assemblies;cad\parts + toàn bộ draft/*/cad liên quan)
+# Log nguồn phiên cuối: %TEMP%\g6_rebuild_final.log (10.036 bytes)
+# Tổng thời gian rebuild: 29,65 s; exit 0; 0 cache hits.
+
+## 1. REBUILD NGUỘI — PART COUNT / BOUNDS / CACHE
+
+# | Model | Document ID | Part | Bounds (mm) | Cache trong phiên nguội | Thời gian |
+# |---|---|---:|---|---|---:|
+# | narrow_frame_chassis_draft | 5a5338ef-35e1-5994-8a24-4a63923df5be | 126 | 1.060 × 770 × 195 | 1 run; 1540 misses, 0 hits | 6,81 s (cold) |
+# | sensor_guard_low_draft | 4957babc-7c3e-5631-8fa8-1b7299c1002a | 6 | 25 × 180 × 300 | 1 run; 25 misses, 0 hits | 0,14 s (warm trong phiên) |
+# | p6_robot_narrow_frame_full_drafts | 4b4b8f09-0e62-5ccd-9633-3ed45e14aa36 | 492 | 1.384 × 1.075 × 607,3 | 15 bodies run; 6597 misses, 0 hits | 12,54 s (warm trong phiên) |
+# | p6_docked_post_a_narrow_frame_full_drafts | 0c5522fb-3a06-519f-b39b-4788ca8dde1b | 512 | 1.648 × 1.075 × 607,3 | 1 run + 14 replayed; 4675 misses, 0 hits | 9,06 s (warm trong phiên) |
+#
+# "Warm" = dùng lại phần đã dựng trong chính phiên server mới; cả 4 model có
+# misses > 0, hits = 0; không dùng cache/document từ phiên trước.
+
+## 2. BẢO TOÀN / DIFF LABEL
+
+# So baseline G3 0f6c21becfcda24f7be6063c1c3dcba40e277a21 (top-level labels):
+#   TOP_LEVEL old=316 new=408 added=98 removed=6 changed=0
+#   ADDED_BY_PREFIX {'g4_': 20, 'g5_': 78}; OTHER_ADDED []
+#   REMOVED (6):
+#     wp3c_raised_M12_bulkhead_body_1
+#     wp3c_raised_M12_bulkhead_body_2
+#     wp3c_raised_M12_bulkhead_nut_1
+#     wp3c_raised_M12_bulkhead_nut_2
+#     wp3c_raised_narrow_harness_24V_left_with_IMU_RTK_branches
+#     wp3c_raised_narrow_harness_signal_right_OD6
+#   CHANGED []
+# So snapshot G4-2:
+#   TOP_LEVEL old=330 new=408 added=78 removed=0 changed=0 all_g5=True
+# So snapshot G5 (leaf):
+#   LEAF_ITEMS 492; LEAF_DIFF_VS_G5 old=492 new=492 added=0 removed=0 changed=0
+#   (vật liệu, density, volume, mass, bbox)
+# Baseline cad/ không sửa; geometry G3/G4-2/G5 không đổi.
+
+## 3. EXACT INTERFERENCE — B-rep, pose "as built", cùng phiên nguội
+# Lệnh: cad model interference <id> --json (min_volume 0.001 mm³), full rồi docked.
+# Nguồn: %TEMP%\g6_interf_full_final.json, %TEMP%\g6_interf_docked_final.json
+# docked kept=885 là cặp đã đo ở full cùng phiên, không phải cache cũ.
+
+# | Model | Part | boxes_meet | distinct | apart | kept | measured | overlaps | fits | unmeasured | partial | engine |
+# |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+# | full | 492 | 1007 | 885 | 362 | 0 | 523 | 0 | 0 | 0 | false | 13.18 s |
+# | docked | 512 | 1039 | 917 | 5 | 885 | 27 | 0 | 0 | 0 | false | 8.85 s |
+#
+# Summary full:
+#   OK p6_robot_narrow_frame_full_drafts: no two parts share volume
+#   (492 parts at 1 pose, the boxes of 1007 pairs met: 362 apart, 523 measured, in 13.18 s)
+# Summary docked:
+#   OK p6_docked_post_a_narrow_frame_full_drafts: no two parts share volume
+#   (512 parts at 1 pose, the boxes of 1039 pairs met: 5 apart, 885 kept, 27 measured, in 8.85 s)
+# findings=[]; overlaps=[]; fits=[]; unmeasured=[]; partial=false
+# measured_in="engine"; resolved={"poses":[],"fits":[],"min_volume":0.001}
+# Thời gian tường: full 15,91 s; docked 10,25 s.
+# Các khoảng cách 0,000000 mm ở mục 6 là mặt chạm chủ đích giữa solid rời,
+# không phải giao thể tích; exact interference xác nhận 0 overlap toàn bộ.
+
+## 4. MASS / CoG / DELTA
+# cad model inspect --json (nguồn %TEMP%\g6_inspect_full_final.json,
+# g6_inspect_docked_final.json); tổng hợp leaf %TEMP%\g6_measure_summary.json.
+#
+#   full   mass=74.0343581528045 kg (raw), parts=492 (242 distinct),
+#          volume=53557674.25486517 mm³,
+#          bounds=1383.5 × 1075 × 607.3 mm, unweighed=75, inverted=0
+#   docked mass=84.04538785283053 kg, parts=512 (256 distinct),
+#          volume=54889155.233337864 mm³,
+#          bounds=1647.5 × 1075 × 607.3 mm, unweighed=76, inverted=0
+#
+# Leaf aggregation (bỏ qua material=None):
+#   RESULT total_mass_kg=74.034358152805
+#          cog=(-226.883106, +66.037134, +151.841218) mm
+#          weighed_leaves=417
+#   G3_MASS 7.065354943583 kg
+#   G4_MASS 0.000000000000 kg
+#   G5_MASS 0.061096827798 kg (78 leaves; min 0.000076108695, max 0.001574957955 kg)
+#
+# Delta so G4-2 (1c5bc20 / f46e41c):
+#   full mass = +0.061096827798 kg; CoG delta = (+0.306117, -0.063425, +0.127943) mm
+# Delta so G3 0f6c21b:
+#   full mass = -0.171794922281 kg; CoG delta = (+0.153836, -0.022475, -0.282482) mm
+# Các delta trùng G5-1/G5-2; không phát sinh thay đổi geometry.
+# Docked distinct 256 thay vì 255 của G5 STEP: xem mục 7 (serialization dedup,
+# không phải drift; occurrences/mass/volume/vật liệu giữ nguyên).
+
+## 5. RESERVATION / PIN ALLOWANCE / DỰ PHÓNG
+# Reservation nền (giữ nguyên)             : 23.632323 – 36.982323 kg
+# Allowance ESC4 riêng (DESIGN_ASSUMPTION) :  0.250    –  0.500    kg
+# Reservation G6                           : 23.882323 – 37.482323 kg
+# Pin allowance 8S (giữ nguyên, tách riêng) : 22.800   – 24.800    kg
+# G5 modeled 0.061096827798 kg đã trừ trong bucket chung hardware/retention
+# 18.400–30.050 kg; tổng reservation không đổi. Không double-count; ESC4 không
+# nằm trong CAD, không nằm trong internals 1.000–2.000 kg, không nằm trong bucket chung.
+#
+# Forecast low  = 74.0343581528045 + 22.8 + 23.882323 = 120.7166811528045 kg
+#               -> 120.716681 kg; biên so 140 kg = +19.283319 kg
+# Forecast high = 74.0343581528045 + 24.8 + 37.482323 = 136.3166811528045 kg
+#               -> 136.316681 kg; biên so 140 kg = +3.683319 kg
+# KHÔNG overrun. Nếu ESC4 thực >0.500 kg hoặc high >140 kg: ghi overrun, đề xuất
+# cắt giảm, chờ @human; nếu vendor xác nhận 3 kênh thì bỏ allowance ESC4.
+
+## 6. CLEARANCE / CONTACT CUỐI
+# Nguồn: %TEMP%\g6_clearance_check.py -> g6_clearance_check_out.txt
+# (cad run, exit 0, 25,85 s); một số số G5 kiểm lại từ g5_clearance_check_out.txt.
+#
+# | Hạng mục | Cặp đo | Kết quả (mm) |
+# |---|---|---:|
+# | Upper rails – cell blocks | rails Z200–230 vs 8 cell max top Z171.5 | 28.500000 (đạt ≥10) |
+# | Funnel – dock housing | receiver_funnel_left/right vs contact_housing_left/right_PA6 | 3.000000 mỗi bên |
+# | Funnel – nearest dock part | funnel trái -> cone_guide_pin_2; phải -> cone_guide_pin_1 | 2.9591817715 mỗi bên |
+# | Belt – track box | belt trái/phải vs 14 frame leaf mỗi bên; tại inner long rail | 6.324007 mỗi bên |
+# | Camera depth pad – support bracket | wp3c_raised_camera_depth_pad_reserve_SS304_3mm vs camera_pad_support_bracket_SS304 | 0.000000 (mặt chạm chủ đích) |
+# | Camera mast – support bracket | g3_camera_pad_mast_SS304 vs support bracket / ngược lại | 0.000000 (mặt chạm chủ đích) |
+# | Camera front bracket – body | bracket plate X400–405 vs body X405–435 | 0.000000 tại X405 (mặt chạm chủ đích); lens X435–447 |
+# | Camera G4 route – front bracket | g4_route_camera_front vs front bracket plate | 12.500000 |
+# | Camera G4 route – body / lens | vs body / lens D24 | 0.000000 (mặt đầu chủ đích) / 26.177280 |
+# | Camera G5 bracket hardware – body / lens | 8 part g5_cam_bracket_* vs body / lens | 0.500000 / 35.929037 |
+# | Camera +X | washer X405.0–405.8; screw head X405.8–409.3 | max X 409.300000 (< body X435, lens X447) |
+# | E-stop G5 – Uguard_rear | trái/phải vs Uguard_rear tương ứng | 0.500000 mỗi bên |
+# | E-stop G5 – mushroom D40 2NC | trái/phải vs mushroom | 11.824383 mỗi bên |
+# | LIFT G5 – eye D-ring | A1..A4 (8 part/pad) vs eye M8 tương ứng | 9.024873 mỗi pad |
+# | G4 trunk – LIFT pads/eyes | trunk trái / phải | 10.020824 mỗi tuyến (A1/A2 eye) |
+# | Motor / charge / camera route – LIFT | motor tree / charge tree / camera route | 24.500000 / 237.601330 / 253.925428 |
+# | G4 trunk – E-stop | trái/phải vs Uguard_rear tương ứng | 1.000000 mỗi bên |
+# | G4 trunk – connector block POM | trái/phải vs block tương ứng | 0.000000 (mặt đầu chủ đích) |
+# | Clamp harness | trunk trái / phải vs 16 part clamp mỗi bên | 0.200000 (left_1_POM) / 131.000000 (right_3_POM) |
+# | Clamp rear_2 | trunk trái vs rear_2_POM / SS304_post | 2.000000 / 6.816654 |
+# | G5 lid hardware – rib4 / mast | g5_lid_* vs rib_4 / camera_pad_mast | 4.000000 (tại washer) / 45.500000 |
+# | G5 mast foot – rib3 | g5_mast_foot_* vs box_top_rib_3 | 22.000000 |
+# | G5 box anchor – heatsink / ESC4 | g5_box_anchor_* vs heatsink base / g4_conn_esc4_reserve | 5.000000 / 184.643413 |
+#
+# Tất cả là khoảng cách B-rep exact; không kết luận FEA/mỏi/rung/nhiệt/IP.
+
+## 7. EXPORT STEP/STL (từ đúng document cuối, sau rebuild nguội)
+# Nguồn: %TEMP%\g6_export_{full,docked}_{step,stl}.json;
+#        %TEMP%\g6_step_{full,docked}_final.json (cad step inspect);
+#        %TEMP%\g6_inspect_{full,docked}_final.json; STL đọc header binary.
+
+# full STEP   : draft/narrow-frame-inner-rails/exports/p6_robot_narrow_frame_full_drafts.step
+#               6,793,150 bytes; SHA-256 3FACD5D3FE2215F00A7793097CC35A59F3974A574F8C1282C431B47959338F7E
+#               cad step inspect: 492 occ (242 distinct), bounds 1383.5 × 1075 × 607.3,
+#               volume 53557674.25493798 mm³, mass 74.03435815280875 kg,
+#               unweighed 75, inverted 0, 14 materials;
+#               A2_70_Stainless_Steel 78 parts @ 7930 kg/m³
+# full STL    : .../p6_robot_narrow_frame_full_drafts.stl
+#               4,657,434 bytes; SHA-256 4997570916ACE6A0D2DF21EC0BDE49852006C34CC3D198247507ED1E933B7F28
+#               binary STL 93,147 triangles; written=false (byte-identical)
+# docked STEP : .../p6_docked_post_a_narrow_frame_full_drafts.step
+#               7,160,448 bytes; SHA-256 BF5E6123709A20EB10BFB6E554E8627EBD2044A11B48888C80A15BDAD5F51CA0
+#               cad step inspect: 512 occ (256 distinct), bounds 1647.5 × 1075 × 607.3,
+#               volume 54889155.23341065 mm³, mass 84.04538785283476 kg,
+#               unweighed 76, inverted 0, 16 materials;
+#               A2_70_Stainless_Steel 78 parts @ 7930 kg/m³
+# docked STL  : .../p6_docked_post_a_narrow_frame_full_drafts.stl
+#               4,900,234 bytes; SHA-256 2A5DD5B26552EE9ED63ED458D12A9CB6084769AEAD92B2A614ED351148E7DB95
+#               binary STL 98,003 triangles; written=false (byte-identical)
+#
+# Minh bạch thay đổi blob STEP so G5-1:
+# - Full: cùng kích thước 6,793,150 B nhưng hash đổi (DCD600F3… -> 3FACD5D3…).
+# - Docked: 7,098,783 -> 7,160,448 B (+61,665 B), hash 0DC88063… -> BF5E6123…;
+#   distinct 255 -> 256 dù occurrences vẫn 512, mass/volume/bounds/vật liệu không đổi.
+#   Đây là biến thiên tuần tự hóa/dedup shape của writer STEP khi xuất từ phiên
+#   nguội mới, không phải thay đổi geometry: leaf diff 492/492 = 0, mass/CoG
+#   trùng G5, STL byte-identical. G6-V kiểm độc lập lại STEP/STL và xác nhận.
+
+## 8. HỒ SƠ / KIỂM CHỨNG / GIẢ ĐỊNH MỞ
+# - CSV không đổi; kiểm lại:
+#   g5_mechanical_manifest.csv 97 dòng / 11 cột; 78 added_modeled = 0.061096827797765 kg
+#   gd3_gd4_bom.csv 498 dòng / 11 cột; 492 part P001..P492 = 74.034358152804444 kg
+#   + 6 dòng tổng hợp; g4_electrical_manifest.csv 30 dòng / 10 cột.
+# - Nhãn: 78 part g5_* MODELED_ACTUAL (chỉ đầu vít + long đen ngoài); envelope/
+#   placeholder REFERENCE_ENVELOPE/RESERVATION_ONLY material=None; UNVERIFIED_CERT/
+#   PENDING_TEST/PROVISIONAL_DFM; lô mẫu HOLD; gate sản xuất CLOSED.
+# - Giữ 2 điểm HOLD baseline: track frame neck 0.203 mm ARC #30; guard ring
+#   K-factor/springback 988.03 vs 986.4 mm. Không FEA/thử vật lý.
+# - Giới hạn/open items: shank/ren/lỗ/nut/insert chưa modeled; 2 pad hộp
+#   rail_1/crossmember_1 bị placeholder che chưa có fastener; chưa clamp mới
+#   trunk phải/camera; E-stop base chưa có liên kết chính xuống khung;
+#   envelope motor track x2/belt/motor cắt/bearing/camera body-lens/connector G4
+#   còn material=None; không threadlock POM/PA6-GF; không dùng eye/pad LIFT
+#   để nâng thật khi chưa kiểm định.
+# - Câu hỏi mở kỹ sư/vendor: xem CAD_REPORT.md §41.8 và docs/spec_gd4_gd6.md §6.
+# - Hồ sơ: CAD_REPORT.md §41 (giữ §37/§38/§39/§40); DFM_gd3_gd4.md §7;
+#   ASSEMBLY_gd3_gd4.md §7; docs/WORKFLOW_STATUS.md (dashboard).
+# - G6-V: @verifier mở/claim và kiểm độc lập tại commit bàn giao; @cad-fixer
+#   không tự accept gate, sau handoff không giữ Claim nào.
+# - Dừng trước mua vật tư, cắt/hàn, cấp điện pin, chạy flail.

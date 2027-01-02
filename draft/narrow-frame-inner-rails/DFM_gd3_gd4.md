@@ -86,3 +86,9 @@
 6. Có cần sơn phủ/mạ/anodize cho nhôm G3, thép mạ kẽm, inox A2-70/SS304? Tiêu chuẩn ăn mòn nào?
 7. Kế hoạch đo/kiểm: pull-out ren, mô-men siết, rung, uốn cáp, tải LIFT, FOV camera — ai làm, thiết bị nào, biên bản nào?
 8. Có cần sửa 2 điểm HOLD baseline không, hay giữ nguyên cho prototype và ghi thành rủi ro?
+
+## 7. Trạng thái đóng gói GĐ6-1 (chỉ hồ sơ, không đổi geometry/DFM)
+
+- GĐ6-1 đóng gói prototype-ready trên nguyên trạng CAD G5-1; không sửa code CAD, baseline `cad/`, geometry G3/G4-2/G5 hay CSV manifest/BOM. Rebuild nguội cuối, exact interference full+docked 0 và `cad step inspect` được ghi tại `CAD_REPORT.md` §41 và `rebuild_g6.log`.
+- Toàn bộ nội dung DFM §1–§6 và bản đính chính G5-2 (long đen nắp M4 **OD9/ID4,4×0,8**; bracket camera long đen X405,0–405,8 / đầu vít X405,8–409,3; khe cụm nắp tới rib4 **4,000000 mm**) vẫn hiệu lực nguyên trạng. Kiểm lại CSV: `g5_mechanical_manifest.csv` 97 dòng / 11 cột, `gd3_gd4_bom.csv` 498 dòng / 11 cột, `g4_electrical_manifest.csv` 30 dòng / 10 cột; tổng G5 0,061096827797765 kg và tổng part BOM 74,034358152804444 kg khớp model full 74,034358152805 kg.
+- Trạng thái DFM vẫn **`PROVISIONAL_DFM`**, chưa xưởng duyệt; giữ 2 điểm HOLD baseline (track frame neck 0,203 mm ARC #30; guard ring K-factor/springback 988,03 vs 986,4 mm). Không FEA/thử vật lý/chứng nhận. Dừng trước mua vật tư, cắt/hàn, cấp điện pin, chạy flail; lô mẫu 001 `HOLD`, gate sản xuất `CLOSED`.
